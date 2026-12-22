@@ -100,10 +100,9 @@ const STOP_CONFIG: StopConfig[] = [
   },
   {
     code: '05',
-    kmValue: 1200,
-    kmLabel: '1,200+ KM',
-    plusSuffix: true,
-    coords: 'PAN-INDIA PERMITS',
+    kmValue: 440,
+    kmLabel: '~440 KM',
+    coords: '12.2253° N · 79.0747° E',
     img: '/images/dest-arunachalam.webp',
     objectPos: '46% 36%',
     slug: '/all-india-tempo-traveller-ongole',
@@ -113,6 +112,21 @@ const STOP_CONFIG: StopConfig[] = [
     labelY: 265,
     anchor: 'end',
     pathD: 'M 155.9 198.8 Q 140 230 133.2 261.3',
+  },
+  {
+    code: '06',
+    kmValue: 1200,
+    kmLabel: '1,200+ KM',
+    plusSuffix: true,
+    coords: 'PAN-INDIA PERMITS',
+    img: '/images/dest-kerala.webp',
+    objectPos: '50% 45%',
+    slug: '/all-india-tempo-traveller-ongole',
+    x: 197.5,
+    y: 115.2,
+    labelX: 211,
+    labelY: 119,
+    anchor: 'start',
   },
 ];
 
@@ -201,7 +215,7 @@ export const ScrollHighway = memo(function ScrollHighway({
 
   const stops = STOP_CONFIG.map((cfg, i) => ({
     ...cfg,
-    coords: i === 4 ? rLabel.panIndia : cfg.coords,
+    coords: i === 5 ? rLabel.panIndia : cfg.coords,
     name: t.stops[i] ?? '',
     subtitle: t.stopSubtitles[i] ?? '',
     duration: t.stopDurations[i] ?? '',
@@ -220,11 +234,11 @@ export const ScrollHighway = memo(function ScrollHighway({
       const roadW = roadRef.current?.clientWidth ?? window.innerWidth - 96;
       const isMobile = window.innerWidth < 640;
       const vanW = isMobile ? 96 : 178;
-      // Align van center accurately with the 5 milestone dots (10% .. 90%) while keeping headlights on-screen
-      const startX = Math.max(isMobile ? 4 : 2, roadW * 0.1 - vanW / 2);
+      // Align van center accurately with the 6 milestone dots (8.33% .. 91.67%) while keeping headlights on-screen
+      const startX = Math.max(isMobile ? 4 : 2, roadW * 0.0833 - vanW / 2);
       const endX = Math.min(
         Math.max(startX, roadW - vanW - (isMobile ? 10 : 8)),
-        roadW * 0.9 - vanW / 2
+        roadW * 0.9167 - vanW / 2
       );
       setRoadMetrics({ startX, endX });
     };
@@ -253,11 +267,11 @@ export const ScrollHighway = memo(function ScrollHighway({
   });
 
   // Leg-by-leg SVG pathLength animations synchronized with active chapters
-  const leg1 = useTransform(smooth, [0.02, 0.25], [0, 1]); // Ongole -> Vijayawada
-  const leg2 = useTransform(smooth, [0.25, 0.5], [0, 1]); // Ongole -> Srisailam
-  const leg3 = useTransform(smooth, [0.5, 0.75], [0, 1]); // Ongole -> Tirupati
-  const leg4 = useTransform(smooth, [0.75, 0.98], [0, 1]); // Tirupati -> All India
-  const legProgress = [null, leg1, leg2, leg3, leg4];
+  const leg1 = useTransform(smooth, [0.02, 0.2], [0, 1]); // Ongole -> Vijayawada
+  const leg2 = useTransform(smooth, [0.2, 0.4], [0, 1]); // Ongole -> Srisailam
+  const leg3 = useTransform(smooth, [0.4, 0.6], [0, 1]); // Ongole -> Tirupati
+  const leg4 = useTransform(smooth, [0.6, 0.8], [0, 1]); // Tirupati -> Arunachalam
+  const legProgress = [null, leg1, leg2, leg3, leg4, null];
 
   // Subtle background vertical parallax (kept within scale bleed so edges never show)
   const bgY = useTransform(
@@ -436,7 +450,7 @@ export const ScrollHighway = memo(function ScrollHighway({
           })}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0A08]/65 via-transparent to-[#0B0A08]/20" />
           <div className="pointer-events-none absolute bottom-2.5 left-3 flex items-center gap-2 rounded-full border border-[#D4AF6A]/40 bg-[#0B0A08]/85 px-3 py-1 text-[9.5px] font-semibold tracking-[0.18em] text-[#F3DFB3] uppercase">
-            <span className="tabular-nums text-[#D4AF6A]">{current.code} / 05</span>
+            <span className="tabular-nums text-[#D4AF6A]">{current.code} / 06</span>
             <span className="text-white/25">·</span>
             <span>{current.kmLabel}</span>
           </div>
@@ -530,7 +544,7 @@ export const ScrollHighway = memo(function ScrollHighway({
                 <span>{rLabel.header}</span>
               </span>
               <span className="tabular-nums text-[#8F8578]">
-                {current.code} / 05
+                {current.code} / 06
               </span>
             </div>
 
@@ -610,22 +624,22 @@ export const ScrollHighway = memo(function ScrollHighway({
               ))}
 
               {/* Served extended route hubs (Hyderabad & Chennai) in crisp matching brass-ivory */}
-              <circle cx={94.4} cy={31.6} r={2.8} fill="#D4AF6A" opacity={activeStop === 4 ? 0.95 : 0.65} />
+              <circle cx={94.4} cy={31.6} r={2.8} fill="#D4AF6A" opacity={activeStop === 5 ? 0.95 : 0.65} />
               <text
                 x={103}
                 y={34.5}
-                fill={activeStop === 4 ? '#F3DFB3' : '#CFC6B8'}
+                fill={activeStop === 5 ? '#F3DFB3' : '#CFC6B8'}
                 fontSize="8"
                 fontWeight="500"
                 letterSpacing={lang === 'en' ? '1' : '0'}
               >
                 {rLabel.hyderabad}
               </text>
-              <circle cx={212} cy={223.1} r={2.6} fill="#D4AF6A" opacity={activeStop === 4 ? 0.95 : 0.6} />
+              <circle cx={212} cy={223.1} r={2.6} fill="#D4AF6A" opacity={activeStop === 5 ? 0.95 : 0.6} />
               <text
                 x={221}
                 y={226}
-                fill={activeStop === 4 ? '#F3DFB3' : '#CFC6B8'}
+                fill={activeStop === 5 ? '#F3DFB3' : '#CFC6B8'}
                 fontSize="8"
                 fontWeight="500"
                 letterSpacing={lang === 'en' ? '1' : '0'}
@@ -650,7 +664,7 @@ export const ScrollHighway = memo(function ScrollHighway({
 
               {/* Subtle pan-India expansion arcs (Hyderabad, Kerala, Shirdi/North) */}
               <motion.g
-                animate={{ opacity: activeStop === 4 ? 0.72 : 0.2 }}
+                animate={{ opacity: activeStop === 5 ? 0.85 : activeStop === 4 ? 0.45 : 0.2 }}
                 transition={{ duration: 0.45 }}
               >
                 <path
@@ -714,9 +728,9 @@ export const ScrollHighway = memo(function ScrollHighway({
               {/* Ambient glow behind Ongole Origin */}
               <circle cx={197.5} cy={115.2} r={22} fill="url(#ongolePulse)" />
 
-              {/* Clickable destination nodes */}
-              {stops.map((stop, i) => {
-                const isActive = i === activeStop;
+              {/* Clickable destination nodes (01–05 have pinpoint map coordinates; 06 illuminates All-India rays) */}
+              {stops.slice(0, 5).map((stop, i) => {
+                const isActive = i === activeStop || (activeStop === 5 && i === 0);
                 const reached = i <= activeStop;
                 return (
                   <g
@@ -820,16 +834,16 @@ export const ScrollHighway = memo(function ScrollHighway({
             {/* Full-bleed faint asphalt curb rail spanning edge-to-edge */}
             <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-10 h-[1px] bg-white/10" />
 
-            {/* Illuminated brass route ribbon spanning Ongole (10%) to All India (90%) */}
-            <div className="pointer-events-none absolute right-[10%] bottom-0 left-[10%] z-20 h-[1.5px] bg-white/14 sm:h-[2px]">
+            {/* Illuminated brass route ribbon spanning Ongole (8.33%) to All India (91.67%) */}
+            <div className="pointer-events-none absolute right-[8.33%] bottom-0 left-[8.33%] z-20 h-[1.5px] bg-white/14 sm:h-[2px]">
               <motion.div
                 style={{ scaleX: railScaleX }}
                 className="gpu-layer h-full w-full origin-left bg-gradient-to-r from-[#8C6D34] via-[#D4AF6A] to-[#FFF0C4] shadow-[0_0_10px_rgba(212,175,106,0.75)]"
               />
             </div>
 
-            {/* 5 Brass Milestone Reflector Studs aligned with the 5 stop columns */}
-            <div className="pointer-events-none absolute right-0 bottom-[-2px] left-0 z-30 grid grid-cols-5">
+            {/* 6 Brass Milestone Reflector Studs aligned with the 6 stop columns */}
+            <div className="pointer-events-none absolute right-0 bottom-[-2px] left-0 z-30 grid grid-cols-6">
               {stops.map((stop, i) => {
                 const reached = i <= activeStop;
                 return (
@@ -861,8 +875,8 @@ export const ScrollHighway = memo(function ScrollHighway({
             </motion.div>
           </div>
 
-          {/* 5 Clickable Chapter Tabs spanning full width directly under milestone studs */}
-          <div className="mt-2 grid w-full grid-cols-5 gap-0.5 px-1 text-center sm:mt-2.5 sm:gap-2 sm:px-2">
+          {/* 6 Clickable Chapter Tabs spanning full width directly under milestone studs */}
+          <div className="mt-2 grid w-full grid-cols-6 gap-0.5 px-1 text-center sm:mt-2.5 sm:gap-2 sm:px-2">
             {stops.map((stop, i) => {
               const isActive = i === activeStop;
               const reached = i <= activeStop;
@@ -880,7 +894,7 @@ export const ScrollHighway = memo(function ScrollHighway({
                   }`}
                 >
                   <span
-                    className={`max-w-full truncate text-[8.5px] font-semibold tracking-[0.04em] uppercase transition-colors sm:text-[11px] sm:tracking-[0.14em] ${
+                    className={`max-w-full truncate text-[7.5px] font-semibold tracking-[0.02em] uppercase transition-colors sm:text-[11px] sm:tracking-[0.12em] ${
                       isActive
                         ? 'text-[#FBF8F3]'
                         : reached

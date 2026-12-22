@@ -8,7 +8,7 @@ interface PreloaderProps {
   lang: Lang;
 }
 
-const MILESTONE_PCTS = [0, 0.25, 0.5, 0.75, 1];
+const MILESTONE_PCTS = [0, 0.2, 0.4, 0.6, 0.8, 1];
 
 /**
  * Cinema-Grade Departure Preloader:
@@ -236,7 +236,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
               </div>
             </div>
 
-            <div className="mt-2.5 grid grid-cols-5 text-center">
+            <div className="mt-2.5 grid grid-cols-6 text-center">
               {milestones.map((m, i) => {
                 const reached = i <= stopIdx;
                 return (

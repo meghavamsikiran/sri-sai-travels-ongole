@@ -173,6 +173,15 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileMenuOpen]);
+
   const filteredJourneys =
     activeCat === 'All'
       ? JOURNEYS
@@ -234,12 +243,14 @@ export default function App() {
 
   const scrollToSection = (sectionId: string) => {
     setMobileMenuOpen(false);
-    // Delay slightly on mobile so menu collapse never cancels smooth scroll
-    window.setTimeout(() => {
+    // Always measure the fixed top bar row only — never the expanding/closing mobile dropdown!
+    window.requestAnimationFrame(() => {
       const target = document.getElementById(sectionId);
       if (target) {
+        const header = document.querySelector('header');
         const headerH =
-          document.querySelector('header')?.getBoundingClientRect().height ?? 68;
+          header?.firstElementChild?.getBoundingClientRect().height ??
+          (window.innerWidth >= 640 ? 68 : 60);
         const paddedEl =
           target.tagName === 'SECTION'
             ? target
@@ -250,7 +261,7 @@ export default function App() {
           target.getBoundingClientRect().top + window.scrollY - headerH + topOffset;
         window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
       }
-    }, 60);
+    });
   };
 
   if (activeRoute) {
@@ -1346,10 +1357,26 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Precision Floating Action Dock (reveals cleanly on scroll; auto-hides over Route Atlas) */}
+      {/* Click-outside backdrop to dismiss mobile navigation menu */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.button
+            type="button"
+            aria-label="Close navigation menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setMobileMenuOpen(false)}
+            className="fixed inset-0 z-[45] cursor-default bg-black/60 lg:hidden"
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Precision Floating Action Dock (reveals cleanly on scroll; auto-hides over Route Atlas & open mobile menu) */}
       <div
         className={`bottom-safe fixed right-4 left-4 z-40 flex items-center justify-center transition-all duration-300 md:right-6 md:left-auto ${
-          hideDockForAtlas || !showMobileDock
+          hideDockForAtlas || !showMobileDock || mobileMenuOpen
             ? 'translate-y-16 opacity-0 pointer-events-none'
             : 'translate-y-0 opacity-100 pointer-events-auto'
         }`}

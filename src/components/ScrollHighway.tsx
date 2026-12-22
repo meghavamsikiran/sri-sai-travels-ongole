@@ -26,6 +26,8 @@ interface StopConfig {
   plusSuffix?: boolean;
   coords: string;
   img: string;
+  /** Per-image focal point so key landmarks never crop awkwardly on any screen ratio */
+  objectPos: string;
   slug?: string;
   /** Accurate projected coordinates on 360x320 South India Atlas */
   x: number;
@@ -44,6 +46,7 @@ const STOP_CONFIG: StopConfig[] = [
     kmLabel: '0 KM',
     coords: '15.5057° N · 80.0499° E',
     img: '/images/cta-highway.webp',
+    objectPos: '72% 45%',
     x: 197.5,
     y: 115.2,
     labelX: 211,
@@ -56,6 +59,7 @@ const STOP_CONFIG: StopConfig[] = [
     kmLabel: '145 KM',
     coords: '16.5062° N · 80.6480° E',
     img: '/images/dest-vijayawada.webp',
+    objectPos: '56% 42%',
     slug: '/vijayawada-hyderabad-car-tempo-ongole',
     x: 236.9,
     y: 70.7,
@@ -70,6 +74,7 @@ const STOP_CONFIG: StopConfig[] = [
     kmLabel: '215 KM',
     coords: '16.0736° N · 78.8687° E',
     img: '/images/dest-srisailam.webp',
+    objectPos: '52% 40%',
     slug: '/srisailam-tempo-traveller-ongole',
     x: 119.6,
     y: 89.9,
@@ -84,6 +89,7 @@ const STOP_CONFIG: StopConfig[] = [
     kmLabel: '260 KM',
     coords: '13.6288° N · 79.4192° E',
     img: '/images/dest-tirupati.webp',
+    objectPos: '60% 38%',
     slug: '/tirupati-tempo-traveller-ongole',
     x: 155.9,
     y: 198.8,
@@ -99,6 +105,7 @@ const STOP_CONFIG: StopConfig[] = [
     plusSuffix: true,
     coords: 'PAN-INDIA PERMITS',
     img: '/images/dest-arunachalam.webp',
+    objectPos: '46% 36%',
     slug: '/all-india-tempo-traveller-ongole',
     x: 133.2,
     y: 261.3,
@@ -311,10 +318,10 @@ export const ScrollHighway = memo(function ScrollHighway({
       aria-label={t.eyebrow}
       className="relative h-[225vh] border-y border-[#D4AF6A]/20 bg-[#0B0A08] sm:h-[245vh]"
     >
-      {/* Sticky full-bleed cinema stage (flush under fixed header) */}
-      <div className="sticky top-[60px] flex h-[calc(100svh-60px)] min-h-[560px] w-full flex-col justify-between overflow-hidden bg-[#0B0A08] sm:top-[68px] sm:h-[calc(100svh-68px)] sm:min-h-[600px]">
-        {/* Full-Bleed Real Destination Photography Layers (Zero Pasted Cutouts!) */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#0B0A08]">
+      {/* Sticky cinema stage (adaptive panoramic frame on mobile/tablet, full-bleed on desktop) */}
+      <div className="sticky top-[60px] flex h-[calc(100svh-60px)] min-h-[520px] w-full flex-col justify-between overflow-hidden bg-[#0B0A08] sm:top-[68px] sm:h-[calc(100svh-68px)] sm:min-h-[600px]">
+        {/* Desktop Full-Bleed Real Destination Photography Layers (lg+) */}
+        <div className="pointer-events-none absolute inset-0 hidden overflow-hidden bg-[#0B0A08] lg:block">
           {stops.map((stop, i) => {
             const isActive = activeStop === i;
             return (
@@ -337,7 +344,8 @@ export const ScrollHighway = memo(function ScrollHighway({
                   alt={stop.name}
                   loading="eager"
                   decoding="async"
-                  className="h-full w-full object-cover object-center"
+                  style={{ objectPosition: stop.objectPos }}
+                  className="h-full w-full object-cover"
                 />
               </motion.div>
             );
@@ -348,14 +356,12 @@ export const ScrollHighway = memo(function ScrollHighway({
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,10,8,0.8)_0%,rgba(11,10,8,0.14)_24%,rgba(11,10,8,0.14)_58%,rgba(11,10,8,0.92)_88%,#0B0A08_100%)]" />
 
           {/* Subtle Leica-style brass viewfinder corner ticks */}
-          <div className="hidden lg:block">
-            <span className="absolute top-6 left-8 h-5 w-5 border-t border-l border-[#D4AF6A]/35" />
-            <span className="absolute top-6 right-8 h-5 w-5 border-t border-r border-[#D4AF6A]/35" />
-          </div>
+          <span className="absolute top-6 left-8 h-5 w-5 border-t border-l border-[#D4AF6A]/35" />
+          <span className="absolute top-6 right-8 h-5 w-5 border-t border-r border-[#D4AF6A]/35" />
         </div>
 
         {/* TOP BAR: Compact Editorial Heading + Live Synchronized Odometer */}
-        <div className="relative z-20 flex w-full flex-col justify-between gap-2.5 px-4 pt-4 sm:flex-row sm:items-start sm:gap-3 sm:px-8 sm:pt-7 lg:px-12 xl:px-16">
+        <div className="relative z-20 flex w-full flex-col justify-between gap-2 px-4 pt-3.5 sm:flex-row sm:items-start sm:gap-3 sm:px-8 sm:pt-6 lg:px-12 lg:pt-7 xl:px-16">
           <div className="min-w-0">
             <div className="flex items-center gap-2.5">
               <span className="h-[1px] w-6 bg-[#D4AF6A] sm:w-7" />
@@ -363,14 +369,14 @@ export const ScrollHighway = memo(function ScrollHighway({
                 {t.eyebrow}
               </span>
             </div>
-            <h2 className="font-display mt-1 text-[23px] leading-[1.08] font-medium text-[#F6F2EB] sm:mt-2 sm:text-4xl lg:text-[42px]">
+            <h2 className="font-display mt-1 text-[21px] leading-[1.08] font-medium text-[#F6F2EB] sm:mt-2 sm:text-3xl lg:text-[42px]">
               {t.titleStart}{' '}
               <em className="text-[#D4AF6A] italic">{t.titleAccent}</em>
             </h2>
           </div>
 
-          {/* Synchronized Odometer + Chapter Status (ultra-compact on mobile so temple stays wide open) */}
-          <div className="inline-flex shrink-0 items-center gap-3 self-start rounded-xl border border-[#D4AF6A]/30 bg-[#0B0A08]/88 px-3.5 py-2 shadow-[0_12px_32px_rgba(0,0,0,0.45)] sm:gap-5 sm:rounded-2xl sm:px-5 sm:py-3">
+          {/* Synchronized Odometer + Chapter Status (ultra-compact on mobile so photo stays generous) */}
+          <div className="inline-flex shrink-0 items-center gap-3 self-start rounded-xl border border-[#D4AF6A]/30 bg-[#0B0A08]/88 px-3 py-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.45)] sm:gap-5 sm:rounded-2xl sm:px-5 sm:py-3">
             <div className="hidden sm:block">
               <div className="flex items-center gap-1.5 text-[9px] font-semibold tracking-[0.2em] text-[#9E9589] uppercase">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF6A] shadow-[0_0_8px_rgba(212,175,106,0.95)]" />
@@ -403,8 +409,41 @@ export const ScrollHighway = memo(function ScrollHighway({
           </div>
         </div>
 
+        {/* Mobile & Tablet Adaptive Panoramic Photo Frame (natural landscape ratio — zero awkward vertical cropping!) */}
+        <div className="relative z-20 mx-4 mt-2.5 flex-1 max-h-[33svh] min-h-[150px] overflow-hidden rounded-2xl border border-[#D4AF6A]/22 bg-[#141210] shadow-[0_14px_38px_rgba(0,0,0,0.55)] sm:mx-8 sm:mt-3.5 sm:max-h-[36svh] sm:min-h-[220px] lg:hidden">
+          {stops.map((stop, i) => {
+            const isActive = activeStop === i;
+            return (
+              <motion.img
+                key={`mob-${stop.img}`}
+                src={stop.img}
+                alt={stop.name}
+                loading="eager"
+                decoding="async"
+                initial={false}
+                animate={{
+                  opacity: isActive ? 1 : 0,
+                  scale: prefersReducedMotion ? 1 : isActive ? 1.03 : 1.08,
+                }}
+                transition={{
+                  opacity: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+                  scale: { duration: isActive ? 5.5 : 0.7, ease: 'easeOut' },
+                }}
+                style={{ objectPosition: stop.objectPos }}
+                className="gpu-layer absolute inset-0 h-full w-full object-cover"
+              />
+            );
+          })}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0A08]/65 via-transparent to-[#0B0A08]/20" />
+          <div className="pointer-events-none absolute bottom-2.5 left-3 flex items-center gap-2 rounded-full border border-[#D4AF6A]/40 bg-[#0B0A08]/85 px-3 py-1 text-[9.5px] font-semibold tracking-[0.18em] text-[#F3DFB3] uppercase">
+            <span className="tabular-nums text-[#D4AF6A]">{current.code} / 05</span>
+            <span className="text-white/25">·</span>
+            <span>{current.kmLabel}</span>
+          </div>
+        </div>
+
         {/* CENTER STAGE: Left Chapter Story + Right Cartographic South-India Atlas Radar */}
-        <div className="relative z-20 flex flex-1 items-end justify-between gap-6 px-5 pb-4 sm:items-center sm:px-8 sm:pb-6 lg:px-12 xl:px-16">
+        <div className="relative z-20 flex items-end justify-between gap-6 px-4 pt-3 pb-2 sm:px-8 sm:pt-4 sm:pb-4 lg:flex-1 lg:items-center lg:px-12 lg:pt-0 lg:pb-6 xl:px-16">
           {/* Left Editorial Chapter Overlay */}
           <div className="w-full max-w-xl">
             <AnimatePresence mode="wait">

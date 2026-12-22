@@ -230,7 +230,16 @@ export default function App() {
     window.setTimeout(() => {
       const target = document.getElementById(sectionId);
       if (target) {
-        const y = target.getBoundingClientRect().top + window.scrollY - 72;
+        const headerH =
+          document.querySelector('header')?.getBoundingClientRect().height ?? 68;
+        const paddedEl =
+          target.tagName === 'SECTION'
+            ? target
+            : (target.querySelector('section') ?? target);
+        const pt = parseFloat(window.getComputedStyle(paddedEl).paddingTop) || 0;
+        const topOffset = Math.max(0, pt - 28);
+        const y =
+          target.getBoundingClientRect().top + window.scrollY - headerH + topOffset;
         window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
       }
     }, 60);

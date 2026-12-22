@@ -87,3 +87,4 @@ for (const route of ROUTES) {
   fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
   console.log(`Prerendered SEO route: /${route.slug}/index.html`);
 }
+

@@ -209,3 +209,4 @@ export function RoutePage({ route, lang, onChangeLang, onNavigate }: RoutePagePr
     </div>
   );
 }
+

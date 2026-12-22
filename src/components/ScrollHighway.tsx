@@ -111,9 +111,9 @@ const STOP_CONFIG: StopConfig[] = [
 
 /** Real Andhra Pradesh & Tamil Nadu East Coast silhouette projected into 360x320 */
 const COAST_LINE =
-  'M 346 44 C 318 68, 286 80, 270 86.5 C 248 94, 232 98, 221.9 102.1 C 211 107, 206 112, 205.4 115.5 C 202 124, 198.5 130, 197.5 135.5 C 199 148, 202 155, 204.7 162.2 C 208 175, 210 183, 211.3 188.9 C 213 204, 214 214, 213.3 223.2 C 211 233, 209 239, 206.7 243.7 C 196 258, 189 266, 183 274 C 180 285, 179.5 298, 179 318';
+  'M 360 32 C 328 56, 290 78, 270 86.5 C 248 94, 232 98, 221.9 102.1 C 211 107, 206 112, 205.4 115.5 C 202 124, 198.5 130, 197.5 135.5 C 199 148, 202 155, 204.7 162.2 C 208 175, 210 183, 211.3 188.9 C 213 204, 214 214, 213.3 223.2 C 211 233, 209 239, 206.7 243.7 C 196 258, 189 266, 183 274 C 180 285, 179.5 298, 179 320';
 
-const SEA_AREA = `${COAST_LINE} L 360 318 L 360 0 L 346 0 Z`;
+const SEA_AREA = `${COAST_LINE} L 360 320 L 360 32 Z`;
 
 /** Smooth plateau interpolation: holds exact stop KM while viewing each chapter, rolls between stops */
 function interpolateKm(progress: number): { value: number; isPlus: boolean } {
@@ -527,24 +527,26 @@ export const ScrollHighway = memo(function ScrollHighway({
                 />
               ))}
 
-              {/* Quiet geographic reference cities (Hyderabad & Chennai) */}
-              <circle cx={94.4} cy={31.6} r={2} fill="rgba(255,255,255,0.25)" />
+              {/* Served extended route hubs (Hyderabad & Chennai) in crisp matching brass-ivory */}
+              <circle cx={94.4} cy={31.6} r={2.8} fill="#D4AF6A" opacity={activeStop === 4 ? 0.95 : 0.65} />
               <text
-                x={101}
-                y={34}
-                fill="rgba(255,255,255,0.34)"
-                fontSize="7.5"
-                letterSpacing="1.2"
+                x={103}
+                y={34.5}
+                fill={activeStop === 4 ? '#F3DFB3' : '#CFC6B8'}
+                fontSize="8"
+                fontWeight="500"
+                letterSpacing="1"
               >
                 HYDERABAD
               </text>
-              <circle cx={212} cy={223.1} r={2} fill="rgba(255,255,255,0.25)" />
+              <circle cx={212} cy={223.1} r={2.6} fill="#D4AF6A" opacity={activeStop === 4 ? 0.95 : 0.6} />
               <text
                 x={221}
                 y={226}
-                fill="rgba(255,255,255,0.34)"
-                fontSize="7.5"
-                letterSpacing="1.2"
+                fill={activeStop === 4 ? '#F3DFB3' : '#CFC6B8'}
+                fontSize="8"
+                fontWeight="500"
+                letterSpacing="1"
               >
                 CHENNAI
               </text>
@@ -564,25 +566,50 @@ export const ScrollHighway = memo(function ScrollHighway({
                   )
               )}
 
-              {/* Subtle pan-India expansion arcs from Tirupati/Arunachalam when on Stop 05 */}
+              {/* Subtle pan-India expansion arcs (Hyderabad, Kerala, Shirdi/North) */}
               <motion.g
-                animate={{ opacity: activeStop === 4 ? 0.65 : 0.12 }}
+                animate={{ opacity: activeStop === 4 ? 0.72 : 0.2 }}
                 transition={{ duration: 0.45 }}
               >
                 <path
-                  d="M 133.2 261.3 Q 78 268 42 292"
+                  d="M 133.2 261.3 Q 82 276 34 300"
                   fill="none"
                   stroke="#D4AF6A"
-                  strokeWidth="1"
-                  strokeDasharray="2 4"
+                  strokeWidth="1.1"
+                  strokeDasharray="2.5 4"
                 />
                 <path
-                  d="M 197.5 115.2 Q 140 60 94.4 31.6"
+                  d="M 197.5 115.2 Q 140 62 94.4 31.6"
+                  fill="none"
+                  stroke="#D4AF6A"
+                  strokeWidth="1.1"
+                  strokeDasharray="2.5 4"
+                />
+                <path
+                  d="M 94.4 31.6 Q 68 18 42 8"
                   fill="none"
                   stroke="#D4AF6A"
                   strokeWidth="1"
-                  strokeDasharray="2 4"
+                  strokeDasharray="2.5 4"
                 />
+                <text
+                  x="30"
+                  y="309"
+                  fill="#D4AF6A"
+                  fontSize="7"
+                  letterSpacing="0.8"
+                >
+                  KERALA
+                </text>
+                <text
+                  x="16"
+                  y="14"
+                  fill="#D4AF6A"
+                  fontSize="7"
+                  letterSpacing="0.8"
+                >
+                  SHIRDI / NORTH
+                </text>
               </motion.g>
 
               {/* Scroll-driven glowing brass route legs */}
@@ -664,12 +691,20 @@ export const ScrollHighway = memo(function ScrollHighway({
                       x={stop.labelX}
                       y={stop.labelY}
                       textAnchor={stop.anchor}
-                      fill={isActive ? '#FFF3D1' : reached ? '#D8CFBF' : 'rgba(255,255,255,0.42)'}
-                      fontSize={isActive ? '10' : '8.5'}
+                      fill={isActive ? '#FFF3D1' : reached ? '#D8CFBF' : 'rgba(255,255,255,0.48)'}
+                      fontSize={isActive ? '9.5' : '8.5'}
                       fontWeight={isActive ? 700 : 500}
                       letterSpacing={lang === 'en' ? '0.8' : '0'}
                     >
-                      {lang === 'en' ? stop.name.toUpperCase() : stop.name}
+                      {i === 4
+                        ? lang === 'te'
+                          ? 'అరుణాచలం'
+                          : lang === 'hi'
+                            ? 'अरुणाचलम'
+                            : 'ARUNACHALAM'
+                        : lang === 'en'
+                          ? stop.name.toUpperCase()
+                          : stop.name}
                     </text>
                   </g>
                 );

@@ -30,9 +30,9 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
   useEffect(() => {
     const measure = () => {
       const roadW = roadRef.current?.clientWidth ?? Math.min(820, window.innerWidth - 48);
-      const vanW = window.innerWidth < 640 ? 114 : 152;
-      const startX = Math.max(4, roadW * 0.1 - vanW / 2);
-      const endX = Math.min(Math.max(startX, roadW - vanW - 4), roadW * 0.9 - vanW / 2);
+      const vanW = window.innerWidth < 640 ? 156 : 224;
+      const startX = Math.max(2, roadW * 0.1 - vanW / 2);
+      const endX = Math.min(Math.max(startX, roadW - vanW - 2), roadW * 0.9 - vanW / 2);
       setRoadMetrics({ startX, endX });
     };
     measure();
@@ -165,10 +165,15 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
           <div className="relative z-10 mx-auto w-full max-w-4xl px-5 pb-8 sm:px-10 sm:pb-10">
             <div
               ref={roadRef}
-              className="relative h-[70px] w-full overflow-hidden rounded-t-xl border-b border-white/15 bg-[linear-gradient(180deg,rgba(11,10,8,0)_0%,rgba(22,19,15,0.88)_60%,rgba(12,11,9,0.98)_100%)] sm:h-[86px]"
+              className="relative h-[88px] w-full overflow-hidden border-b border-white/15 sm:h-[118px]"
             >
+              {/* Subtle tarmac sheen */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[34px] bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(28,24,18,0.55)_75%,rgba(12,11,9,0.95)_100%)]"
+              />
               {/* Scrolling tarmac lane dashes */}
-              <div className="pointer-events-none absolute right-0 bottom-[10px] left-0 overflow-hidden sm:bottom-[13px]">
+              <div className="pointer-events-none absolute right-0 bottom-[11px] left-0 overflow-hidden sm:bottom-[14px]">
                 <div
                   className="flex w-[180%] items-center gap-9 sm:gap-12"
                   style={{ transform: `translate3d(${-progress * 190}px, 0, 0)` }}
@@ -183,21 +188,21 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
               </div>
 
               {/* Trailing illuminated gold ribbon */}
-              <div className="pointer-events-none absolute right-[10%] bottom-0 left-[10%] h-[2px] bg-white/10">
+              <div className="pointer-events-none absolute right-[10%] bottom-0 left-[10%] h-[2px] bg-white/12">
                 <div
                   className="h-full origin-left bg-gradient-to-r from-[#8C6D34] via-[#D4AF6A] to-[#FFF0C4] shadow-[0_0_12px_rgba(212,175,106,0.75)]"
                   style={{ width: `${progress * 100}%` }}
                 />
               </div>
 
-              {/* Running Sculpted Force Tempo Traveller */}
+              {/* Running Real Photorealistic Force Tempo Traveller */}
               <div
                 className="gpu-layer pointer-events-none absolute bottom-[2px] left-0 z-10 sm:bottom-[2px]"
                 style={{ transform: `translate3d(${vanX}px, 0, 0)` }}
               >
                 <LuxuryTempoRig
                   wheelRotate={wheelAngle}
-                  className="w-[114px] sm:w-[152px]"
+                  className="w-[156px] sm:w-[224px]"
                 />
               </div>
             </div>

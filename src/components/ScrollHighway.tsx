@@ -170,10 +170,10 @@ export const ScrollHighway = memo(function ScrollHighway({
   useEffect(() => {
     const measure = () => {
       const roadW = roadRef.current?.clientWidth ?? window.innerWidth - 96;
-      const vanW = window.innerWidth < 640 ? 106 : 146;
+      const vanW = window.innerWidth < 640 ? 136 : 188;
       // Align van center exactly with the 5 stop column centers (10% .. 90%)
-      const startX = Math.max(4, roadW * 0.1 - vanW / 2);
-      const endX = Math.min(Math.max(startX, roadW - vanW - 4), roadW * 0.9 - vanW / 2);
+      const startX = Math.max(2, roadW * 0.1 - vanW / 2);
+      const endX = Math.min(Math.max(startX, roadW - vanW - 2), roadW * 0.9 - vanW / 2);
       setRoadMetrics({ startX, endX });
     };
     measure();
@@ -676,15 +676,7 @@ export const ScrollHighway = memo(function ScrollHighway({
         </div>
 
         {/* BOTTOM ARCHITECTURAL HIGHWAY & CHAPTER RAIL (Zero Overlap Over Temple Views!) */}
-        <div className="relative z-20 border-t border-[#D4AF6A]/25 bg-[#0B0A08]/95 px-2.5 pt-1 pb-2.5 sm:px-8 sm:pt-1.5 sm:pb-3.5 lg:px-12 xl:px-16">
-          {/* Continuous top hairline progress bar */}
-          <div className="absolute top-0 right-0 left-0 h-[1.5px] bg-white/10">
-            <motion.div
-              style={{ scaleX: railScaleX }}
-              className="gpu-layer h-full w-full origin-left bg-gradient-to-r from-[#8C6D34] via-[#D4AF6A] to-[#FFF0C4]"
-            />
-          </div>
-
+        <div className="relative z-20 border-t border-white/[0.08] bg-[linear-gradient(180deg,rgba(11,10,8,0.88)_0%,rgba(11,10,8,0.98)_40%,#0B0A08_100%)] px-2.5 pt-1 pb-2.5 sm:px-8 sm:pt-1.5 sm:pb-3.5 lg:px-12 xl:px-16">
           <div className="flex items-end gap-2 sm:gap-4">
             <button
               type="button"
@@ -697,16 +689,19 @@ export const ScrollHighway = memo(function ScrollHighway({
             </button>
 
             <div className="min-w-0 flex-1">
-              {/* Dedicated Obsidian Asphalt Highway Track with Sculpted Running Force Tempo */}
+              {/* Seamless Dark Asphalt Highway Track with Real Photorealistic Force Tempo */}
               <div
                 ref={roadRef}
-                className="relative h-[58px] w-full overflow-hidden bg-[linear-gradient(180deg,rgba(11,10,8,0)_0%,rgba(22,19,15,0.88)_55%,rgba(12,11,9,1)_100%)] sm:h-[72px]"
+                className="relative h-[74px] w-full overflow-hidden sm:h-[98px]"
               >
-                {/* Ambient distant guardrail hairline */}
-                <div className="absolute right-0 bottom-[18px] left-0 h-[1px] bg-white/[0.07] sm:bottom-[22px]" />
+                {/* Soft tarmac reflection plane fading cleanly to transparent at top & edges */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[28px] bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(28,24,18,0.55)_75%,rgba(12,11,9,0.95)_100%)] sm:h-[34px]"
+                />
 
                 {/* Scroll-coupled scrolling tarmac center lane dashes */}
-                <div className="pointer-events-none absolute right-0 bottom-[8px] left-0 overflow-hidden sm:bottom-[10px]">
+                <div className="pointer-events-none absolute right-0 bottom-[9px] left-0 overflow-hidden sm:bottom-[12px]">
                   <motion.div
                     style={{ x: roadDashX }}
                     className="gpu-layer flex w-[180%] items-center gap-8 sm:gap-11"
@@ -720,8 +715,8 @@ export const ScrollHighway = memo(function ScrollHighway({
                   </motion.div>
                 </div>
 
-                {/* Live illuminated brass road ribbon trailing from Ongole (10%) to current stop (90%) */}
-                <div className="pointer-events-none absolute right-[10%] bottom-0 left-[10%] h-[2px] bg-white/10">
+                {/* Single iconic illuminated brass road ribbon trailing from Ongole (10%) to All India (90%) */}
+                <div className="pointer-events-none absolute right-[10%] bottom-0 left-[10%] h-[2px] bg-white/12">
                   <motion.div
                     style={{ scaleX: railScaleX }}
                     className="gpu-layer h-full w-full origin-left bg-gradient-to-r from-[#8C6D34] via-[#D4AF6A] to-[#FFF0C4] shadow-[0_0_12px_rgba(212,175,106,0.75)]"
@@ -748,7 +743,7 @@ export const ScrollHighway = memo(function ScrollHighway({
                   })}
                 </div>
 
-                {/* Sculpted Side-Profile Sri Sai Travels Force Tempo Traveller cruising on asphalt */}
+                {/* Real Photorealistic Force Tempo Traveller cruising on asphalt */}
                 <motion.div
                   style={{ x: vanX }}
                   className="gpu-layer pointer-events-none absolute bottom-[1px] left-0 z-10 sm:bottom-[1px]"
@@ -756,7 +751,7 @@ export const ScrollHighway = memo(function ScrollHighway({
                   <LuxuryTempoRig
                     wheelRotate={wheelRotate}
                     pitch={prefersReducedMotion ? 0 : vanPitch}
-                    className="w-[106px] sm:w-[146px]"
+                    className="w-[136px] sm:w-[188px]"
                   />
                 </motion.div>
               </div>

@@ -1346,14 +1346,12 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Precision Floating Action Dock (auto-hides during Route Atlas so bottom chapter rail stays 100% clear) */}
+      {/* Precision Floating Action Dock (reveals cleanly on scroll; auto-hides over Route Atlas) */}
       <div
         className={`bottom-safe fixed right-4 left-4 z-40 flex items-center justify-center transition-all duration-300 md:right-6 md:left-auto ${
-          hideDockForAtlas
+          hideDockForAtlas || !showMobileDock
             ? 'translate-y-16 opacity-0 pointer-events-none'
-            : showMobileDock
-              ? 'translate-y-0 opacity-100 pointer-events-auto'
-              : 'translate-y-16 opacity-0 pointer-events-none md:translate-y-0 md:opacity-100 md:pointer-events-auto'
+            : 'translate-y-0 opacity-100 pointer-events-auto'
         }`}
       >
         <div className="glass-nav flex w-full max-w-sm items-center gap-2 rounded-full border border-[#D4AF6A]/35 bg-[#110F0C]/90 p-1.5 shadow-[0_18px_48px_rgba(0,0,0,0.65)] md:w-auto">

@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #0b0a08;
+  --bg-elevated: #141210;
+  --bg-silk: #f4efe6;
+  --ink-silk: #181512;
+  --ink-muted-dark: #a69c8e;
+  --ink-muted-light: #625a50;
+  --brass: #d4af6a;
+  --brass-soft: rgba(212, 175, 106, 0.22);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-obsidian);
+    color: #f6f2eb;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--bg-obsidian);
+  }
+
+  ::selection {
+    background-color: rgba(212, 175, 106, 0.32);
+    color: #ffffff;
+  }
+}
+
+.font-display {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Seamless GPU-composited marquee track */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  animation: marquee-left 52s linear infinite;
+}
+
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-slow {
+    animation: none;
+  }
+}
+
+/* Rich solid-translucent chrome (zero macOS Chrome/Safari backdrop-blur flicker) */
+.glass-nav {
+  background-color: rgba(11, 10, 8, 0.94);
+  transform: translate3d(0, 0, 0);
+}
+
+/* Isolated GPU layer for scroll-linked motion */
+.gpu-layer {
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Hide scrollbars cleanly for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe-area spacing for iPhone home bar */
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.bottom-safe {
+  bottom: max(1rem, env(safe-area-inset-bottom));
+}

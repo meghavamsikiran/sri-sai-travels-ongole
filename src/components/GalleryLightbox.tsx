@@ -1,0 +1,221 @@
+import { useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowLeft, ArrowRight, Check, MapPin, Phone, X } from 'lucide-react';
+import { PHONE_LINK, waUrl } from '../data/siteData';
+import { WhatsAppGlyph } from './Icons';
+
+export interface AlbumPhoto {
+  id: string;
+  src: string;
+  title: string;
+  subtitle: string;
+  category: string;
+  highlights?: string[];
+}
+
+interface GalleryLightboxProps {
+  photos: AlbumPhoto[];
+  activeIndex: number | null;
+  onChangeIndex: (index: number | null) => void;
+}
+
+/**
+ * Scalable Lightroom-style fullscreen album lightbox:
+ * smoothly handles 10, 30, 50 or 100+ client trip photos with
+ * keyboard navigation, counter, and auto-scrolling thumbnail filmstrip.
+ */
+export function GalleryLightbox({
+  photos,
+  activeIndex,
+  onChangeIndex,
+}: GalleryLightboxProps) {
+  const thumbRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (activeIndex === null) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onChangeIndex(null);
+      if (e.key === 'ArrowRight') {
+        onChangeIndex((activeIndex + 1) % photos.length);
+      }
+      if (e.key === 'ArrowLeft') {
+        onChangeIndex((activeIndex - 1 + photos.length) % photos.length);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [activeIndex, photos.length, onChangeIndex]);
+
+  useEffect(() => {
+    thumbRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      inline: 'center',
+      block: 'nearest',
+    });
+  }, [activeIndex]);
+
+  const current = activeIndex !== null ? photos[activeIndex] : null;
+
+  return (
+    <AnimatePresence>
+      {current && activeIndex !== null && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={() => onChangeIndex(null)}
+          className="fixed inset-0 z-[90] flex flex-col justify-between bg-[#060504]/94 p-3 backdrop-blur-lg sm:p-5"
+        >
+          {/* Top bar */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="mx-auto flex w-full max-w-6xl items-center justify-between py-2"
+          >
+            <div className="flex items-center gap-3">
+              <span className="tabular-nums rounded-full border border-[#D4AF6A]/40 bg-[#D4AF6A]/10 px-3.5 py-1 text-[11px] font-semibold tracking-[0.18em] text-[#F3DFB3]">
+                {String(activeIndex + 1).padStart(2, '0')} /{' '}
+                {String(photos.length).padStart(2, '0')}
+              </span>
+              <span className="hidden text-xs font-medium tracking-[0.18em] text-[#A69C8E] uppercase sm:inline">
+                {current.category}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onChangeIndex(null)}
+              aria-label="Close gallery"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/60 text-white transition hover:border-[#D4AF6A] hover:text-[#D4AF6A]"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          {/* Center Main Stage */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-6 overflow-y-auto py-3 md:grid-cols-12"
+          >
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10 bg-black md:col-span-8 md:max-h-[62vh]">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={current.id}
+                  src={current.src}
+                  alt={current.title}
+                  initial={{ opacity: 0, scale: 1.02 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.28 }}
+                  className="h-full w-full object-contain md:object-cover"
+                />
+              </AnimatePresence>
+
+              {/* Arrows */}
+              <button
+                type="button"
+                onClick={() =>
+                  onChangeIndex((activeIndex - 1 + photos.length) % photos.length)
+                }
+                aria-label="Previous photo"
+                className="absolute top-1/2 left-3 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/60 text-white backdrop-blur transition hover:border-[#D4AF6A] hover:text-[#D4AF6A]"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onChangeIndex((activeIndex + 1) % photos.length)}
+                aria-label="Next photo"
+                className="absolute top-1/2 right-3 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/60 text-white backdrop-blur transition hover:border-[#D4AF6A] hover:text-[#D4AF6A]"
+              >
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="flex flex-col justify-center rounded-2xl border border-white/10 bg-[#12100D] p-6 md:col-span-4">
+              <div className="text-[10px] font-semibold tracking-[0.22em] text-[#D4AF6A] uppercase">
+                {current.category}
+              </div>
+              <h3 className="font-display mt-2 text-3xl font-medium leading-tight text-white">
+                {current.title}
+              </h3>
+              <p className="mt-2 inline-flex items-start gap-1.5 text-xs text-[#B5AB9C]">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D4AF6A]" />
+                <span>{current.subtitle}</span>
+              </p>
+
+              {current.highlights && current.highlights.length > 0 && (
+                <div className="mt-5 space-y-2 border-t border-white/[0.08] pt-4">
+                  {current.highlights.map((h) => (
+                    <div key={h} className="flex items-center gap-2 text-xs text-[#E8E0D4]">
+                      <Check className="h-3.5 w-3.5 shrink-0 text-[#D4AF6A]" />
+                      <span>{h}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className="mt-6 flex flex-col gap-2.5">
+                <a
+                  href={PHONE_LINK}
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D4AF6A] px-5 py-3 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988]"
+                >
+                  <Phone className="h-3.5 w-3.5" />
+                  <span>Call Now</span>
+                </a>
+                <a
+                  href={waUrl(
+                    `Hello Sri Sai Travels, I saw "${current.title}" in your trip gallery and would like a quote.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-5 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase transition hover:border-[#25D366]/60"
+                >
+                  <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
+                  <span>WhatsApp Quote</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Scrollable Thumbnail Filmstrip (Scales Effortlessly to 30+ / 100+ Photos) */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="mx-auto w-full max-w-6xl pt-2 pb-safe"
+          >
+            <div className="no-scrollbar flex items-center gap-2.5 overflow-x-auto px-1 py-1">
+              {photos.map((photo, i) => {
+                const isActive = i === activeIndex;
+                return (
+                  <button
+                    key={photo.id}
+                    ref={isActive ? thumbRef : undefined}
+                    type="button"
+                    onClick={() => onChangeIndex(i)}
+                    className={`relative h-14 w-20 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 transition ${
+                      isActive
+                        ? 'scale-105 border-[#D4AF6A] opacity-100 shadow-[0_0_16px_rgba(212,175,106,0.45)]'
+                        : 'border-transparent opacity-50 hover:opacity-85'
+                    }`}
+                  >
+                    <img
+                      src={photo.src}
+                      alt={photo.title}
+                      className="h-full w-full object-cover"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+

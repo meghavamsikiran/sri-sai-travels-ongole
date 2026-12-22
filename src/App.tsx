@@ -1,0 +1,1137 @@
+import { useEffect, useRef, useState } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useSpring,
+} from 'framer-motion';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  Clock,
+  Compass,
+  Images,
+  MapPin,
+  Menu,
+  Phone,
+  RotateCcw,
+  ShieldCheck,
+  Star,
+  X,
+} from 'lucide-react';
+import {
+  CATEGORIES,
+  FLEET_OPTIONS,
+  GOOGLE_REVIEW_URL,
+  JOURNEYS,
+  PHONE_LINK,
+  REVIEWS,
+  type Journey,
+  type TripCategory,
+  waUrl,
+} from './data/siteData';
+import { ALL_ALBUM_PHOTOS, ALBUM_FILTERS } from './data/tripAlbum';
+import { GoogleGlyph, WhatsAppGlyph } from './components/Icons';
+import { Preloader } from './components/Preloader';
+import { JourneyTimeline } from './components/JourneyTimeline';
+import { ScrollHighway } from './components/ScrollHighway';
+import { GalleryLightbox } from './components/GalleryLightbox';
+
+export default function App() {
+  const [preloading, setPreloading] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
+  const [showMobileDock, setShowMobileDock] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeCat, setActiveCat] = useState<TripCategory>('All');
+  const [showAll, setShowAll] = useState(false);
+  const [activeFleetId, setActiveFleetId] = useState(FLEET_OPTIONS[0].id);
+  const [albumFilter, setAlbumFilter] = useState('All');
+  const [albumVisibleCount, setAlbumVisibleCount] = useState(6);
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [preloaderKey, setPreloaderKey] = useState(0);
+
+  const heroRef = useRef<HTMLElement>(null);
+
+  // Page scroll progress hairline (single clean useScroll listener)
+  const { scrollYProgress } = useScroll();
+  const progressScale = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 36);
+      setShowMobileDock(window.scrollY > 380);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Keyboard controls for lightbox modal
+  useEffect(() => {
+    if (lightboxIdx === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxIdx(null);
+      if (e.key === 'ArrowRight') {
+        setLightboxIdx((i) => (i === null ? null : (i + 1) % JOURNEYS.length));
+      }
+      if (e.key === 'ArrowLeft') {
+        setLightboxIdx((i) =>
+          i === null ? null : (i - 1 + JOURNEYS.length) % JOURNEYS.length
+        );
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [lightboxIdx]);
+
+  const filteredJourneys =
+    activeCat === 'All'
+      ? JOURNEYS
+      : JOURNEYS.filter((j) => j.category === activeCat);
+
+  const visibleJourneys = showAll
+    ? filteredJourneys
+    : filteredJourneys.slice(0, activeCat === 'All' ? 5 : 6);
+
+  const activeFleet =
+    FLEET_OPTIONS.find((f) => f.id === activeFleetId) ?? FLEET_OPTIONS[0];
+
+  const filteredAlbum =
+    albumFilter === 'All'
+      ? ALL_ALBUM_PHOTOS
+      : ALL_ALBUM_PHOTOS.filter((p) => p.category === albumFilter);
+
+  const visibleAlbum = filteredAlbum.slice(0, albumVisibleCount);
+
+  const openJourney = (journey: Journey) => {
+    setAlbumFilter('All');
+    const idx = ALL_ALBUM_PHOTOS.findIndex((p) => p.id === `journey-${journey.id}`);
+    if (idx !== -1) setLightboxIdx(idx);
+  };
+
+  const openAlbumPhoto = (photoId: string) => {
+    const idx = ALL_ALBUM_PHOTOS.findIndex((p) => p.id === photoId);
+    if (idx !== -1) setLightboxIdx(idx);
+  };
+
+  const scrollToSection = (sectionId: string) => {
+    setMobileMenuOpen(false);
+    // Delay slightly on mobile so menu collapse never cancels smooth scroll
+    window.setTimeout(() => {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        const y = target.getBoundingClientRect().top + window.scrollY - 72;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    }, 60);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#0B0A08] text-[#F6F2EB] antialiased">
+      {/* Cinematic Force Tempo Highway Preloader */}
+      {preloading && (
+        <Preloader key={preloaderKey} onDone={() => setPreloading(false)} />
+      )}
+
+      {/* Precision Scroll Progress Hairline */}
+      <motion.div
+        style={{ scaleX: progressScale }}
+        className="gpu-layer fixed top-0 right-0 left-0 z-[70] h-[2px] origin-left bg-gradient-to-r from-[#8C6D34] via-[#D4AF6A] to-[#F3DFB3]"
+      />
+
+      {/* Refined Glassmorphic Navigation */}
+      <header
+        className={`gpu-layer fixed top-0 right-0 left-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
+          scrolled
+            ? 'glass-nav border-b border-white/[0.08] bg-[#0B0A08]/88 shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
+            : 'border-b border-transparent bg-gradient-to-b from-[#0B0A08]/80 via-[#0B0A08]/35 to-transparent'
+        }`}
+      >
+        <div className="flex w-full items-center justify-between gap-2 px-3.5 py-3 sm:px-8 lg:px-12">
+          <a
+            href="#top"
+            onClick={(e) => {
+              e.preventDefault();
+              setMobileMenuOpen(false);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="group flex min-w-0 items-center gap-2.5 sm:gap-3"
+          >
+            <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D4AF6A]/60 p-[2px] transition group-hover:border-[#F3DFB3] sm:h-11 sm:w-11">
+              <img
+                src="/images/logo.jpg"
+                alt="Sri Sai Travels"
+                className="h-full w-full rounded-full object-cover"
+              />
+            </div>
+            <div className="min-w-0 leading-tight">
+              <div className="truncate text-[12px] font-semibold tracking-[0.12em] text-[#F6F2EB] uppercase sm:text-sm sm:tracking-[0.14em]">
+                Sri Sai Travels
+              </div>
+              <div className="truncate text-[9px] font-medium tracking-[0.16em] text-[#D4AF6A] uppercase sm:text-[10px] sm:tracking-[0.2em]">
+                Ongole · 30+ Yrs
+              </div>
+            </div>
+          </a>
+
+          <nav className="hidden items-center gap-9 text-[11px] font-medium tracking-[0.2em] text-[#CFC7BA] uppercase md:flex">
+            {[
+              ['Journeys', 'gallery'],
+              ['Fleet', 'fleet'],
+              ['How It Works', 'experience'],
+              ['Reviews', 'reviews'],
+            ].map(([label, id]) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(id);
+                }}
+                className="relative py-1 transition hover:text-[#F3DFB3] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[1px] after:origin-left after:scale-x-0 after:bg-[#D4AF6A] after:transition-transform after:duration-300 hover:after:scale-x-100"
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+            <a
+              href={PHONE_LINK}
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#D4AF6A]/70 bg-[#D4AF6A] px-3.5 py-2 text-[10px] font-bold tracking-[0.12em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3DFB3] sm:gap-2 sm:px-5 sm:py-2.5 sm:text-[11px] sm:tracking-[0.14em]"
+            >
+              <Phone className="h-3.5 w-3.5 shrink-0" />
+              <span>Call Now</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/50 text-white transition hover:border-[#D4AF6A]/70 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A] md:hidden"
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Dropdown Navigation */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="glass-nav overflow-hidden border-t border-white/10 bg-[#0B0A08]/95 md:hidden"
+            >
+              <div className="flex flex-col px-5 py-3 text-xs font-medium tracking-[0.18em] text-[#E6DFD3] uppercase">
+                {[
+                  ['Organised Journeys', 'gallery'],
+                  ['Tempo & Car Fleet', 'fleet'],
+                  ['Client Photo Album', 'moments'],
+                  ['How Your Trip Flows', 'experience'],
+                  ['Customer Reviews', 'reviews'],
+                ].map(([label, id]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => scrollToSection(id)}
+                    className="flex w-full cursor-pointer items-center justify-between border-b border-white/[0.07] py-4 text-left transition active:bg-white/[0.05] hover:text-[#D4AF6A] last:border-b-0"
+                  >
+                    <span>{label}</span>
+                    <ArrowRight className="h-3.5 w-3.5 text-[#D4AF6A]/70" />
+                  </button>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+
+      {/* Full-Bleed Cinematic Hero Section */}
+      <section
+        id="top"
+        ref={heroRef}
+        className="relative flex flex-col overflow-hidden bg-[#0B0A08] md:min-h-[100svh] md:justify-end"
+      >
+        {/* MOBILE: Dedicated unblocked hero photo showing "SRI SAI TRAVELS" stickering cleanly */}
+        <div className="relative w-full pt-16 md:hidden">
+          <div className="relative aspect-square w-full overflow-hidden bg-[#0B0A08]">
+            <img
+              src="/images/hero-mobile-card.jpg"
+              alt="Sri Sai Travels AC Force Tempo Traveller"
+              className="h-full w-full object-cover object-center"
+            />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B0A08] via-[#0B0A08]/45 to-transparent" />
+            <div className="absolute top-3.5 left-4 inline-flex items-center gap-1.5 rounded-full border border-[#D4AF6A]/45 bg-black/75 px-3 py-1 text-[10px] font-medium tracking-[0.16em] text-[#F3DFB3] uppercase">
+              <Star className="h-3 w-3 fill-[#D4AF6A] text-[#D4AF6A]" />
+              <span>5.0 Google Rated</span>
+            </div>
+          </div>
+        </div>
+
+        {/* DESKTOP: Full-bleed static ghat highway hero photo (zero parallax flicker) */}
+        <div className="pointer-events-none absolute inset-0 hidden md:block">
+          <img
+            src="/images/hero-desktop.jpg"
+            alt="Sri Sai Travels Force Tempo Traveller on Nallamala Ghat Highway"
+            className="h-full w-full object-cover object-[68%_center]"
+          />
+        </div>
+
+        {/* Desktop atmospheric gradient masks for razor-sharp serif legibility */}
+        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#0B0A08]/95 via-[#0B0A08]/60 to-[#0B0A08]/10 md:block" />
+        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-t from-[#0B0A08] via-transparent to-[#0B0A08]/50 md:block" />
+
+        {/* Hero Typography & Actions */}
+        <div className="relative z-10 w-full px-5 pt-4 pb-10 sm:px-8 md:pt-32 md:pb-10 lg:px-12">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: preloading ? 0.1 : 0, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-2xl"
+          >
+            <div className="mb-4 flex items-center gap-3">
+              <span className="h-[1px] w-7 bg-[#D4AF6A]" />
+              <span className="text-[10px] font-semibold tracking-[0.26em] text-[#D4AF6A] uppercase sm:text-[11px]">
+                Ongole · Andhra Pradesh · All-India Permits
+              </span>
+            </div>
+
+            <h1 className="font-display text-[clamp(2.6rem,6vw,5.4rem)] leading-[0.98] font-medium tracking-[-0.015em] text-[#FBF8F3]">
+              Your Trusted{' '}
+              <em className="bg-gradient-to-r from-[#D4AF6A] via-[#F3DFB3] to-[#C69948] bg-clip-text text-transparent italic">
+                Tempo &amp; Car
+              </em>{' '}
+              Partner Across India.
+            </h1>
+
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#CFC7BA] sm:text-base">
+              Three decades of calm, punctual journeys from Ongole —{' '}
+              <span className="font-medium text-white">
+                12, 14 &amp; 17-Seater AC Force Tempo Travellers with TV
+              </span>{' '}
+              and chauffeur-driven AC cars for Srisailam, Tirupati, weddings, airport transfers &amp; custom All-India tours.
+            </p>
+
+            {/* Refined Action Row — Zero phone numbers displayed on buttons */}
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <motion.a
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                href={PHONE_LINK}
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#D4AF6A] px-7 py-3.5 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase shadow-[0_12px_32px_rgba(212,175,106,0.28)] transition hover:bg-[#E7C988]"
+              >
+                <Phone className="h-4 w-4" />
+                <span>Call Now</span>
+              </motion.a>
+
+              <motion.a
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                href={waUrl(
+                  'Hello Sri Sai Travels, I would like to check availability for a Tempo Traveller / Car.'
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-nav inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/[0.08] px-7 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase transition hover:border-[#25D366]/60 hover:bg-white/[0.14]"
+              >
+                <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
+                <span>WhatsApp</span>
+              </motion.a>
+
+              <a
+                href="#gallery"
+                className="inline-flex items-center gap-2 px-3 py-3 text-xs font-medium tracking-[0.16em] text-[#D8CFBF] uppercase transition hover:text-[#F3DFB3]"
+              >
+                <span>View Trips</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Full-Bleed Continuous Destination Marquee Strip (solid translucent, zero backdrop-blur flicker) */}
+        <div className="relative z-10 w-full border-t border-white/[0.08] bg-[#0B0A08]/88 pt-5 pb-7">
+          <div className="mb-3.5 flex items-center justify-between px-5 sm:px-8 lg:px-12">
+            <span className="text-[10px] font-semibold tracking-[0.26em] text-[#A69C8E] uppercase">
+              Signature Routes &amp; Organised Journeys
+            </span>
+            <span className="hidden text-[10px] tracking-[0.2em] text-[#7D7469] uppercase sm:inline">
+              Hover to pause · Tap to explore
+            </span>
+          </div>
+
+          <div className="w-full overflow-hidden">
+            <div className="animate-marquee-slow gap-4 pl-4 sm:gap-5 sm:pl-8">
+              {[...JOURNEYS, ...JOURNEYS].map((item, idx) => (
+                <button
+                  key={`${item.id}-${idx}`}
+                  type="button"
+                  onClick={() => openJourney(item)}
+                  className="group relative aspect-[16/10] w-[265px] shrink-0 cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-[#141210] text-left transition duration-500 hover:border-[#D4AF6A]/60 sm:w-[320px]"
+                >
+                  <img
+                    src={item.img}
+                    alt={item.title}
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
+                  <span className="font-display tabular-nums absolute top-2.5 right-3 text-lg font-medium text-white/75">
+                    {item.code}
+                  </span>
+                  <div className="absolute inset-x-3.5 bottom-3">
+                    <div className="text-[10px] font-semibold tracking-[0.2em] text-[#D4AF6A] uppercase">
+                      {item.category}
+                    </div>
+                    <div className="mt-0.5 line-clamp-1 text-sm font-semibold text-white">
+                      {item.title}
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Architectural Trust Metrics Strip */}
+      <section className="border-y border-[#D4AF6A]/15 bg-[#110F0C]">
+        <div className="grid grid-cols-2 divide-x divide-y divide-white/[0.06] md:grid-cols-4 md:divide-y-0">
+          {[
+            { value: '30+', label: 'Years Serving Ongole' },
+            { value: '5.0 ★', label: 'Google Verified Rating' },
+            { value: '12 · 14 · 17', label: 'Seater AC Tempo + Cars' },
+            { value: '24 / 7', label: 'All-India & Airport Dispatch' },
+          ].map((stat, i) => (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: i * 0.06 }}
+              className="px-5 py-7 text-center sm:py-9"
+            >
+              <div className="font-display tabular-nums text-3xl font-medium text-[#F3DFB3] sm:text-4xl">
+                {stat.value}
+              </div>
+              <div className="mt-1.5 text-[10px] font-semibold tracking-[0.2em] text-[#A69C8E] uppercase sm:text-[11px]">
+                {stat.label}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* WARM ALABASTER SILK CONTRAST BAND — Organised Trips Gallery */}
+      <section
+        id="gallery"
+        className="bg-[#F4EFE6] py-20 text-[#181512] sm:py-28"
+      >
+        <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
+          {/* Editorial Section Header + Animated Category Underline Tabs */}
+          <div className="flex flex-col justify-between gap-8 border-b border-[#181512]/12 pb-8 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-3">
+                <span className="h-[1px] w-8 bg-[#9A7432]" />
+                <span className="text-[11px] font-semibold tracking-[0.24em] text-[#8E692A] uppercase">
+                  Curated Gallery
+                </span>
+              </div>
+              <h2 className="font-display mt-4 text-4xl leading-[1.06] font-medium text-[#181512] sm:text-5xl lg:text-6xl">
+                Organised Journeys We Are <em className="text-[#8E692A] italic">Known For.</em>
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#625A50] sm:text-[15px]">
+                Every destination below is photographed to reflect our real Andhra Pradesh, South India, and All-India routes. Tap any journey to inspect highlights and inquire instantly.
+              </p>
+            </div>
+
+            <div className="no-scrollbar flex items-center gap-1 overflow-x-auto pb-1">
+              {CATEGORIES.map((cat) => {
+                const isActive = activeCat === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => {
+                      setActiveCat(cat);
+                      setShowAll(false);
+                    }}
+                    className={`relative shrink-0 cursor-pointer px-4 py-2.5 text-[11px] font-semibold tracking-[0.18em] uppercase transition ${
+                      isActive
+                        ? 'text-[#181512]'
+                        : 'text-[#7A7165] hover:text-[#181512]'
+                    }`}
+                  >
+                    {cat}
+                    {isActive && (
+                      <motion.span
+                        layoutId="galleryActiveTab"
+                        transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                        className="absolute right-2 bottom-0 left-2 h-[2px] bg-[#9A7432]"
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Asymmetric Editorial Gallery Grid */}
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+            <AnimatePresence mode="popLayout">
+              {visibleJourneys.map((trip, idx) => {
+                const isHeroFeature = activeCat === 'All' && idx === 0;
+                return (
+                  <motion.article
+                    key={trip.id}
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    onClick={() => openJourney(trip)}
+                    className={`group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#181512]/10 bg-white shadow-[0_6px_28px_rgba(24,21,18,0.06)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(24,21,18,0.14)] ${
+                      isHeroFeature ? 'sm:col-span-2 lg:col-span-2' : ''
+                    }`}
+                  >
+                    <div
+                      className={`relative overflow-hidden bg-[#E7E0D4] ${
+                        isHeroFeature
+                          ? 'aspect-[16/10] sm:aspect-[16/9]'
+                          : 'aspect-[4/3]'
+                      }`}
+                    >
+                      <img
+                        src={trip.img}
+                        alt={trip.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-60 transition group-hover:opacity-80" />
+
+                      <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1 text-[10px] font-semibold tracking-[0.18em] text-[#181512] uppercase shadow-sm">
+                        <span>{trip.code}</span>
+                        <span className="h-1 w-1 rounded-full bg-[#9A7432]" />
+                        <span>{trip.category}</span>
+                      </div>
+
+                      <div className="absolute right-4 bottom-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/92 text-[#181512] shadow-md transition duration-300 group-hover:scale-110 group-hover:bg-[#181512] group-hover:text-[#F3DFB3]">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium tracking-[0.12em] text-[#8E692A] uppercase">
+                          <span className="inline-flex items-center gap-1.5">
+                            <MapPin className="h-3.5 w-3.5" />
+                            {trip.route}
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-[#6E6559]">
+                            <Clock className="h-3 w-3" />
+                            {trip.duration}
+                          </span>
+                        </div>
+                        <h3 className="font-display mt-2.5 text-2xl font-semibold leading-tight text-[#181512] sm:text-[28px]">
+                          {trip.title}
+                        </h3>
+                        <p className="mt-2.5 text-sm leading-relaxed text-[#5E564C]">
+                          {trip.caption}
+                        </p>
+                      </div>
+
+                      <div className="mt-5 flex items-center justify-between border-t border-[#181512]/10 pt-4 text-xs font-medium text-[#4A433B]">
+                        <span>{trip.vehicle}</span>
+                        <span className="inline-flex items-center gap-1 font-semibold text-[#181512] transition group-hover:text-[#8E692A]">
+                          Explore
+                          <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+                        </span>
+                      </div>
+                    </div>
+                  </motion.article>
+                );
+              })}
+            </AnimatePresence>
+          </div>
+
+          {/* Animated View More Toggle */}
+          {filteredJourneys.length > (activeCat === 'All' ? 5 : 6) && (
+            <div className="mt-12 text-center">
+              <motion.button
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                type="button"
+                onClick={() => setShowAll((v) => !v)}
+                className="inline-flex cursor-pointer items-center gap-3 rounded-full border border-[#181512] bg-[#181512] px-8 py-4 text-xs font-semibold tracking-[0.18em] text-[#F4EFE6] uppercase shadow-lg transition hover:bg-[#2E2923]"
+              >
+                <span>
+                  {showAll
+                    ? 'Show Fewer Journeys'
+                    : `View More Journeys (${
+                        filteredJourneys.length - (activeCat === 'All' ? 5 : 6)
+                      } More)`}
+                </span>
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform duration-300 ${
+                    showAll ? 'rotate-180' : ''
+                  }`}
+                />
+              </motion.button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Scroll-Driven Interactive Highway Strip (Scroll = Gas Pedal!) */}
+      <ScrollHighway />
+
+      {/* Scroll-Driven Highway Timeline */}
+      <div id="experience">
+        <JourneyTimeline />
+      </div>
+
+      {/* Scalable Client Trip Moments Vault (Built for 10 / 20 / 30 / 100+ Photos!) */}
+      <section
+        id="moments"
+        className="border-t border-white/[0.08] bg-[#110F0C] py-20 sm:py-28"
+      >
+        <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
+          <div className="flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 lg:flex-row lg:items-end">
+            <div>
+              <div className="flex items-center gap-3">
+                <span className="h-[1px] w-8 bg-[#D4AF6A]" />
+                <span className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.24em] text-[#D4AF6A] uppercase">
+                  <Images className="h-3.5 w-3.5" />
+                  <span>Full Photo Archive · {ALL_ALBUM_PHOTOS.length} Photos</span>
+                </span>
+              </div>
+              <h2 className="font-display mt-4 text-4xl font-medium text-[#F6F2EB] sm:text-5xl">
+                Client Trips &amp; <em className="text-[#D4AF6A] italic">Fleet Album.</em>
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A69C8E] sm:text-[15px]">
+                Built to grow with every pilgrimage and family tour — tap any photo to launch the full album filmstrip viewer with swipe and keyboard controls.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {ALBUM_FILTERS.map((cat) => {
+                const active = albumFilter === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => {
+                      setAlbumFilter(cat);
+                      setAlbumVisibleCount(6);
+                    }}
+                    className={`cursor-pointer rounded-full px-4 py-2 text-[11px] font-semibold tracking-[0.15em] uppercase transition ${
+                      active
+                        ? 'bg-[#D4AF6A] text-[#0B0A08]'
+                        : 'border border-white/15 bg-white/[0.03] text-[#CFC7BA] hover:border-[#D4AF6A]/45 hover:text-white'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Responsive Photo Wall Grid */}
+          <div className="mt-9 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+            <AnimatePresence mode="popLayout">
+              {visibleAlbum.map((photo, idx) => (
+                <motion.button
+                  key={photo.id}
+                  type="button"
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.28, delay: (idx % 6) * 0.03 }}
+                  onClick={() => openAlbumPhoto(photo.id)}
+                  className="group relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-[#181512] text-left transition hover:border-[#D4AF6A]/65"
+                >
+                  <img
+                    src={photo.src}
+                    alt={photo.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-108"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent opacity-80 transition group-hover:opacity-100" />
+                  <div className="absolute inset-x-3 bottom-2.5 sm:inset-x-3.5 sm:bottom-3">
+                    <div className="text-[9px] font-semibold tracking-[0.18em] text-[#D4AF6A] uppercase sm:text-[10px]">
+                      {photo.category}
+                    </div>
+                    <div className="mt-0.5 line-clamp-1 text-xs font-semibold text-white sm:text-[13px]">
+                      {photo.title}
+                    </div>
+                  </div>
+                </motion.button>
+              ))}
+            </AnimatePresence>
+          </div>
+
+          {/* Pagination Controls (Scales Cleanly to 30+ / 100+ Photos) */}
+          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <span className="tabular-nums text-[11px] font-medium tracking-[0.18em] text-[#8A8073] uppercase">
+              Showing {visibleAlbum.length} of {filteredAlbum.length} Photos
+            </span>
+
+            {visibleAlbum.length < filteredAlbum.length && (
+              <button
+                type="button"
+                onClick={() => setAlbumVisibleCount((c) => c + 6)}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#D4AF6A]/55 bg-[#D4AF6A]/10 px-6 py-2.5 text-[11px] font-semibold tracking-[0.16em] text-[#F3DFB3] uppercase transition hover:bg-[#D4AF6A] hover:text-[#0B0A08]"
+              >
+                <span>Load More Photos</span>
+                <ChevronDown className="h-3.5 w-3.5" />
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setLightboxIdx(0)}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-6 py-2.5 text-[11px] font-semibold tracking-[0.16em] text-white uppercase transition hover:border-[#D4AF6A]/60"
+            >
+              <Images className="h-3.5 w-3.5 text-[#D4AF6A]" />
+              <span>Open Full Filmstrip</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Studio Fleet Showcase (Dark Obsidian) */}
+      <section
+        id="fleet"
+        className="border-t border-white/[0.08] bg-[#0B0A08] py-24 sm:py-32"
+      >
+        <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
+          <div className="flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 lg:flex-row lg:items-end">
+            <div>
+              <div className="flex items-center gap-3">
+                <span className="h-[1px] w-8 bg-[#D4AF6A]" />
+                <span className="text-[11px] font-semibold tracking-[0.24em] text-[#D4AF6A] uppercase">
+                  The Fleet
+                </span>
+              </div>
+              <h2 className="font-display mt-4 text-4xl font-medium text-[#F6F2EB] sm:text-5xl">
+                Built for Quiet, <em className="text-[#D4AF6A] italic">Effortless</em> Miles.
+              </h2>
+            </div>
+
+            {/* Interactive Fleet Switcher */}
+            <div className="flex flex-wrap gap-2">
+              {FLEET_OPTIONS.map((fleet) => {
+                const active = fleet.id === activeFleetId;
+                return (
+                  <button
+                    key={fleet.id}
+                    type="button"
+                    onClick={() => setActiveFleetId(fleet.id)}
+                    className={`relative cursor-pointer rounded-full px-5 py-2.5 text-[11px] font-semibold tracking-[0.16em] uppercase transition ${
+                      active
+                        ? 'bg-[#D4AF6A] text-[#0B0A08]'
+                        : 'border border-white/15 bg-white/[0.03] text-[#CFC7BA] hover:border-[#D4AF6A]/45 hover:text-white'
+                    }`}
+                  >
+                    {fleet.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeFleet.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-10 grid items-center gap-8 overflow-hidden rounded-3xl border border-[#D4AF6A]/18 bg-[#12100D] lg:grid-cols-12"
+            >
+              <div className="relative aspect-[4/3] w-full overflow-hidden lg:col-span-7 lg:aspect-[16/10.5]">
+                <img
+                  src={activeFleet.image}
+                  alt={activeFleet.label}
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#12100D]/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#12100D]/40" />
+                <span className="absolute top-5 left-5 rounded-full border border-[#D4AF6A]/50 bg-black/78 px-4 py-1.5 text-[10px] font-semibold tracking-[0.2em] text-[#F3DFB3] uppercase">
+                  {activeFleet.capacity}
+                </span>
+              </div>
+
+              <div className="p-7 sm:p-10 lg:col-span-5 lg:p-12">
+                <div className="text-[11px] font-semibold tracking-[0.2em] text-[#D4AF6A] uppercase">
+                  {activeFleet.tagline}
+                </div>
+                <h3 className="font-display mt-3 text-3xl font-medium text-[#F6F2EB] sm:text-4xl">
+                  {activeFleet.label}
+                </h3>
+                <p className="mt-4 text-sm leading-relaxed text-[#B2A89A] sm:text-[15px]">
+                  {activeFleet.description}
+                </p>
+
+                <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+                  {activeFleet.specs.map((spec) => (
+                    <li
+                      key={spec}
+                      className="flex items-center gap-2.5 text-xs font-medium text-[#E5DDD0]"
+                    >
+                      <span className="flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border border-[#D4AF6A]/45 bg-[#D4AF6A]/10 text-[#D4AF6A]">
+                        <Check className="h-2.5 w-2.5" />
+                      </span>
+                      <span>{spec}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-6 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-xs text-[#B2A89A]">
+                  <span className="font-semibold text-[#D4AF6A]">Ideal for: </span>
+                  {activeFleet.idealFor}
+                </div>
+
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <a
+                    href={PHONE_LINK}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#D4AF6A] px-6 py-3 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988]"
+                  >
+                    <Phone className="h-3.5 w-3.5" />
+                    <span>Call Now</span>
+                  </a>
+                  <a
+                    href={waUrl(
+                      `Hello Sri Sai Travels, I would like a quote for the ${activeFleet.label}.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.05] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase transition hover:border-[#25D366]/60 hover:bg-white/[0.1]"
+                  >
+                    <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </section>
+
+      {/* High-Impact Trust & Reviews Section (Warm Silk Contrast) */}
+      <section id="reviews" className="bg-[#F4EFE6] py-20 text-[#181512] sm:py-28">
+        <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
+          <div className="flex flex-col justify-between gap-8 border-b border-[#181512]/12 pb-8 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-3">
+                <span className="h-[1px] w-8 bg-[#9A7432]" />
+                <span className="text-[11px] font-semibold tracking-[0.24em] text-[#8E692A] uppercase">
+                  Voices From The Road
+                </span>
+              </div>
+              <h2 className="font-display mt-4 text-4xl leading-[1.06] font-medium text-[#181512] sm:text-5xl">
+                See What Our <em className="text-[#8E692A] italic">Customers</em> Say.
+              </h2>
+            </div>
+
+            <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+              <div className="flex items-center gap-3 rounded-2xl border border-[#181512]/10 bg-white px-5 py-3 shadow-sm">
+                <GoogleGlyph className="h-6 w-6" />
+                <div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="tabular-nums text-base font-bold text-[#181512]">5.0</span>
+                    <div className="flex gap-0.5">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className="h-3.5 w-3.5 fill-[#D49B2A] text-[#D49B2A]" />
+                      ))}
+                    </div>
+                  </div>
+                  <div className="text-[10px] font-semibold tracking-[0.14em] text-[#6E6559] uppercase">
+                    Verified on Google Maps
+                  </div>
+                </div>
+              </div>
+
+              <a
+                href={GOOGLE_REVIEW_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#181512] px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#F4EFE6] uppercase transition hover:bg-[#2F2923]"
+              >
+                <Star className="h-3.5 w-3.5 fill-[#D4AF6A] text-[#D4AF6A]" />
+                <span>Write a Review</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Authentic Proprietor & Lead Driver Trust Feature */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-10 grid overflow-hidden rounded-3xl border border-[#181512]/10 bg-white shadow-[0_10px_36px_rgba(24,21,18,0.07)] lg:grid-cols-12"
+          >
+            <div className="relative aspect-[16/14] w-full overflow-hidden bg-[#E7E0D4] sm:aspect-[16/10] lg:col-span-5 lg:aspect-auto lg:min-h-[340px]">
+              <img
+                src="/images/driver-with-van.jpg"
+                alt="Vasu — Proprietor and Lead Driver, Sri Sai Travels Ongole"
+                className="h-full w-full object-cover object-top"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+              <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.16em] text-[#181512] uppercase shadow-sm">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-700" />
+                <span>Verified Owner &amp; Fleet</span>
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-7">
+              <div className="text-[11px] font-semibold tracking-[0.22em] text-[#8E692A] uppercase">
+                Meet Your Host &amp; Lead Chauffeur
+              </div>
+              <h3 className="font-display mt-2 text-3xl font-medium leading-tight text-[#181512] sm:text-4xl">
+                Driven Personally by <em className="text-[#8E692A] italic">Vasu</em> &amp; Team.
+              </h3>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5A5248] sm:text-[15px]">
+                When you book Sri Sai Travels in Ongole, you speak directly with the owner — never a middleman app. Our family-run fleet knows every Srisailam ghat curve, Tirupati darshan timing, and All-India highway route so elders, women, and children travel with complete peace of mind.
+              </p>
+
+              <div className="mt-6 flex flex-wrap gap-2.5">
+                {[
+                  'Direct Owner Booking',
+                  'Ghat-Road Experts',
+                  'Real Vehicle — AP16 TQ 1010',
+                  'Zero Hidden Charges',
+                ].map((badge) => (
+                  <span
+                    key={badge}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#181512]/10 bg-[#F4EFE6] px-3.5 py-1.5 text-[11px] font-medium text-[#3E372F]"
+                  >
+                    <Check className="h-3 w-3 text-[#8E692A]" />
+                    <span>{badge}</span>
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a
+                  href={PHONE_LINK}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#181512] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-[#F4EFE6] uppercase transition hover:bg-[#2F2923]"
+                >
+                  <Phone className="h-3.5 w-3.5" />
+                  <span>Call Now</span>
+                </a>
+                <a
+                  href={waUrl(
+                    'Hello Vasu garu / Sri Sai Travels, I would like to book a Tempo Traveller / Car.'
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#181512]/20 bg-white px-6 py-3 text-xs font-semibold tracking-[0.14em] text-[#181512] uppercase transition hover:border-[#25D366]"
+                >
+                  <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </motion.div>
+
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {REVIEWS.map((rev, i) => (
+              <motion.article
+                key={rev.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.45, delay: (i % 3) * 0.08 }}
+                className="flex flex-col justify-between rounded-2xl border border-[#181512]/10 bg-white p-7 shadow-[0_6px_26px_rgba(24,21,18,0.05)]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex gap-0.5">
+                      {[...Array(5)].map((_, idx) => (
+                        <Star key={idx} className="h-4 w-4 fill-[#D49B2A] text-[#D49B2A]" />
+                      ))}
+                    </div>
+                    <span className="rounded-full bg-[#F4EFE6] px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-[#6D6253] uppercase">
+                      {rev.lang}
+                    </span>
+                  </div>
+
+                  <p className="font-display mt-5 text-[21px] leading-[1.4] font-medium text-[#181512]">
+                    “{rev.quote}”
+                  </p>
+                </div>
+
+                <div className="mt-6 flex items-center justify-between border-t border-[#181512]/8 pt-4">
+                  <div>
+                    <div className="text-sm font-semibold text-[#181512]">{rev.name}</div>
+                    <div className="text-[11px] text-[#6E6559]">{rev.trip}</div>
+                  </div>
+                  <ShieldCheck className="h-4.5 w-4.5 shrink-0 text-emerald-700" />
+                </div>
+              </motion.article>
+            ))}
+          </div>
+
+          <p className="mt-6 text-center text-[11px] text-[#7A7165]">
+            First time posting a Google review? If Google shows a quick info tooltip, simply tap anywhere on the review box to select 5 stars and post.
+          </p>
+        </div>
+      </section>
+
+      {/* Grand Finale Full-Bleed Atmospheric CTA */}
+      <section className="relative overflow-hidden py-28 sm:py-36">
+        <img
+          src="/images/cta-highway.jpg"
+          alt="Scenic South Indian ghat highway leading toward a hilltop temple at dusk"
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0B0A08]/80 via-[#0B0A08]/60 to-[#0B0A08]" />
+
+        <div className="relative z-10 mx-auto max-w-3xl px-5 text-center sm:px-8">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF6A]/45 bg-black/70 px-4 py-1.5 text-[10px] font-semibold tracking-[0.24em] text-[#F3DFB3] uppercase">
+            <Compass className="h-3.5 w-3.5 text-[#D4AF6A]" />
+            <span>Open 24 Hours · Ongole to All-India</span>
+          </div>
+
+          <h2 className="font-display mt-6 text-4xl leading-[1.06] font-medium text-white sm:text-6xl">
+            Wherever Your Heart Travels, <em className="text-[#F3DFB3] italic">We Take You There.</em>
+          </h2>
+
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#D8CFBF] sm:text-base">
+            Speak directly with our Ongole office for honest rates, instant Tempo Traveller &amp; car availability, and custom All-India itineraries.
+          </p>
+
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+            <motion.a
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              href={PHONE_LINK}
+              className="inline-flex items-center gap-2.5 rounded-full bg-[#D4AF6A] px-8 py-4 text-xs font-bold tracking-[0.16em] text-[#0B0A08] uppercase shadow-[0_14px_38px_rgba(212,175,106,0.3)] transition hover:bg-[#E7C988]"
+            >
+              <Phone className="h-4 w-4" />
+              <span>Call Now</span>
+            </motion.a>
+            <motion.a
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              href={waUrl(
+                'Hello Sri Sai Travels, I would like to plan a trip from Ongole.'
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass-nav inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/[0.1] px-8 py-4 text-xs font-semibold tracking-[0.16em] text-white uppercase transition hover:border-[#25D366]/60 hover:bg-white/[0.16]"
+            >
+              <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
+              <span>WhatsApp</span>
+            </motion.a>
+          </div>
+        </div>
+      </section>
+
+      {/* Refined Minimal Footer */}
+      <footer className="border-t border-white/[0.08] bg-[#0B0A08] px-5 pt-14 pb-28 sm:px-8 md:pb-14 lg:px-12">
+        <div className="mx-auto flex w-full flex-col items-center justify-between gap-8 text-center md:flex-row md:text-left">
+          <div className="flex items-center gap-3.5">
+            <img
+              src="/images/logo.jpg"
+              alt="Sri Sai Travels"
+              className="h-12 w-12 rounded-full border border-[#D4AF6A]/50 object-cover"
+            />
+            <div>
+              <div className="text-sm font-semibold tracking-[0.16em] text-white uppercase">
+                Sri Sai Travels
+              </div>
+              <div className="mt-0.5 text-xs text-[#9E9589]">
+                Ongole, Prakasam District, Andhra Pradesh · Open 24 Hours
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-6 text-[11px] font-medium tracking-[0.18em] text-[#A69C8E] uppercase">
+            <a href="#gallery" className="transition hover:text-[#D4AF6A]">Journeys</a>
+            <a href="#fleet" className="transition hover:text-[#D4AF6A]">Fleet</a>
+            <a href="#reviews" className="transition hover:text-[#D4AF6A]">Reviews</a>
+            <a
+              href={GOOGLE_REVIEW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition hover:text-[#D4AF6A]"
+            >
+              Google Reviews
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                setPreloaderKey((k) => k + 1);
+                setPreloading(true);
+              }}
+              className="inline-flex cursor-pointer items-center gap-1.5 text-[#D4AF6A] transition hover:text-[#F3DFB3]"
+            >
+              <RotateCcw className="h-3 w-3" />
+              <span>Replay Road Intro</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-10 border-t border-white/[0.06] pt-6 text-center text-[11px] text-[#787065]">
+          © {new Date().getFullYear()} Sri Sai Travels, Ongole · 12, 14 &amp; 17-Seater AC Tempo Travellers · AC Cars · All-India Tour Permits
+        </div>
+      </footer>
+
+      {/* Mobile-First Precision Floating Action Dock (reveals cleanly on scroll on mobile so Hero stays unobstructed) */}
+      <div
+        className={`bottom-safe fixed right-4 left-4 z-40 flex items-center justify-center transition-all duration-300 md:right-6 md:left-auto md:translate-y-0 md:opacity-100 md:pointer-events-auto ${
+          showMobileDock
+            ? 'translate-y-0 opacity-100 pointer-events-auto'
+            : 'translate-y-16 opacity-0 pointer-events-none'
+        }`}
+      >
+        <div className="glass-nav flex w-full max-w-sm items-center gap-2 rounded-full border border-[#D4AF6A]/35 bg-[#110F0C]/90 p-1.5 shadow-[0_18px_48px_rgba(0,0,0,0.65)] md:w-auto">
+          <a
+            href={waUrl(
+              'Hello Sri Sai Travels, I want to book a Tempo Traveller / Car.'
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[11px] font-semibold tracking-[0.14em] text-white uppercase transition hover:bg-white/[0.08] md:flex-none"
+          >
+            <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
+            <span>WhatsApp</span>
+          </a>
+          <a
+            href={PHONE_LINK}
+            className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#D4AF6A] px-5 py-2.5 text-[11px] font-bold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988] md:flex-none"
+          >
+            <Phone className="h-3.5 w-3.5" />
+            <span>Call Now</span>
+          </a>
+        </div>
+      </div>
+
+      {/* Scalable Lightroom-Style Fullscreen Gallery Filmstrip Lightbox */}
+      <GalleryLightbox
+        photos={ALL_ALBUM_PHOTOS}
+        activeIndex={lightboxIdx}
+        onChangeIndex={setLightboxIdx}
+      />
+    </div>
+  );
+}

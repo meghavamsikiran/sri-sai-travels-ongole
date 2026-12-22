@@ -88,6 +88,7 @@ export interface SiteCopy {
     desc: string;
     showing: (shown: number, total: number) => string;
     loadMore: string;
+    showLess: string;
     openFilmstrip: string;
   };
   fleet: {
@@ -294,6 +295,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       desc: 'Built to grow with every pilgrimage and family tour — tap any photo to launch the full album filmstrip viewer with swipe and keyboard controls.',
       showing: (shown, total) => `Showing ${shown} of ${total} Photos`,
       loadMore: 'Load More Photos',
+      showLess: 'Show Less',
       openFilmstrip: 'Open Full Filmstrip',
     },
     fleet: {
@@ -559,6 +561,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       desc: 'ప్రతి కొత్త ట్రిప్ ఫోటోలు ఇక్కడ చేరుతుంటాయి — పెద్దగా చూడటానికి ఏదైనా ఫోటోపై క్లిక్ చేయండి.',
       showing: (shown, total) => `${total} లో ${shown} ఫోటోలు చూపిస్తున్నాము`,
       loadMore: 'మరిన్ని ఫోటోలు చూడండి',
+      showLess: 'తక్కువ ఫోటోలు చూపించు',
       openFilmstrip: 'పూర్తి ఆల్బమ్ తెరవండి',
     },
     fleet: {
@@ -824,6 +827,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       desc: 'हर नई यात्रा की तस्वीरें यहाँ जुड़ती रहती हैं — बड़ा देखने के लिए किसी भी फोटो पर टैप करें।',
       showing: (shown, total) => `${total} में से ${shown} फोटो दिख रहे हैं`,
       loadMore: 'और फोटो देखें',
+      showLess: 'कम फोटो दिखाएँ',
       openFilmstrip: 'पूरा एल्बम खोलें',
     },
     fleet: {

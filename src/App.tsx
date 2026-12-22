@@ -872,14 +872,29 @@ export default function App() {
               {t.album.showing(visibleAlbum.length, filteredAlbum.length)}
             </span>
 
-            {visibleAlbum.length < filteredAlbum.length && (
+            {filteredAlbum.length > 6 && (
               <button
                 type="button"
-                onClick={() => setAlbumVisibleCount((c) => c + 6)}
+                onClick={() => {
+                  if (visibleAlbum.length < filteredAlbum.length) {
+                    setAlbumVisibleCount((c) => c + 6);
+                  } else {
+                    setAlbumVisibleCount(6);
+                    scrollToSection('moments');
+                  }
+                }}
                 className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#D4AF6A]/55 bg-[#D4AF6A]/10 px-6 py-2.5 text-[11px] font-semibold tracking-[0.14em] text-[#F3DFB3] uppercase transition hover:bg-[#D4AF6A] hover:text-[#0B0A08]"
               >
-                <span>{t.album.loadMore}</span>
-                <ChevronDown className="h-3.5 w-3.5" />
+                <span>
+                  {visibleAlbum.length < filteredAlbum.length
+                    ? t.album.loadMore
+                    : t.album.showLess}
+                </span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-300 ${
+                    visibleAlbum.length >= filteredAlbum.length ? 'rotate-180' : ''
+                  }`}
+                />
               </button>
             )}
 

@@ -19,3 +19,4 @@ export function trackEvent(event: ConversionEvent, location: string) {
     // Analytics must never interrupt navigation or dialing
   }
 }
+

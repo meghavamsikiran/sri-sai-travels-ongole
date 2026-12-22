@@ -159,24 +159,25 @@ export const MOMENT_TRANSLATIONS: Record<
 
 export const GOOGLE_LIVE_COPY: Record<Lang, { badge: string; title: string; desc: string; cta: string; phoneLabel: string }> = {
   en: {
-    badge: 'Live Reviews on Google Maps',
-    title: 'Real Feedback From Real Ongole Travellers',
-    desc: 'We never display invented testimonials. Read our verified Google Maps reviews directly — or share your own trip experience in 30 seconds.',
-    cta: 'Read & Post on Google',
+    badge: 'Google Reviews',
+    title: 'Travelled With Us Recently?',
+    desc: 'Read genuine traveller feedback or share your trip experience on Google Maps.',
+    cta: 'Leave a Review',
     phoneLabel: 'Direct Booking Desk',
   },
   te: {
-    badge: 'గూగుల్ మ్యాప్స్‌లో అసలైన రివ్యూస్',
-    title: 'ఒంగోలు ప్రయాణికుల నిజమైన అభిప్రాయాలు',
-    desc: 'మా వెబ్‌సైట్‌లో కల్పిత రివ్యూస్ పెట్టము. నేరుగా గూగుల్ మ్యాప్స్‌లో మా నిజమైన కస్టమర్ రివ్యూస్ చదవండి లేదా మీ అనుభవాన్ని పంచుకోండి.',
-    cta: 'గూగుల్‌లో రివ్యూస్ చూడండి',
+    badge: 'గూగుల్ రివ్యూస్',
+    title: 'ఇటీవల మాతో ప్రయాణించారా?',
+    desc: 'గూగుల్ మ్యాప్స్‌లో మా ప్రయాణికుల అభిప్రాయాలను చూడండి లేదా మీ అనుభవాన్ని పంచుకోండి.',
+    cta: 'రివ్యూ ఇవ్వండి',
     phoneLabel: 'నేరుగా బుకింగ్ నంబర్',
   },
   hi: {
-    badge: 'गूगल मैप्स पर असली रिव्यू',
-    title: 'ओंगोल यात्रियों की सच्ची राय',
-    desc: 'हम वेबसाइट पर नकली रिव्यू नहीं दिखाते। सीधे गूगल मैप्स पर हमारे असली ग्राहक रिव्यू पढ़ें या अपना अनुभव साझा करें।',
-    cta: 'गूगल पर रिव्यू देखें',
+    badge: 'गूगल रिव्यू',
+    title: 'क्या आपने हाल ही में हमारे साथ यात्रा की?',
+    desc: 'गूगल मैप्स पर यात्रियों की राय पढ़ें या अपना अनुभव साझा करें।',
+    cta: 'रिव्यू लिखें',
     phoneLabel: 'सीधा बुकिंग नंबर',
   },
 };
+

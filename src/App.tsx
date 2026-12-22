@@ -1135,16 +1135,12 @@ export default function App() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent('review_click', 'google_banner')}
-              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[#D4AF6A] px-6 py-3 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988]"
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[#D4AF6A] px-6 py-3 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3DFB3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#181512]"
             >
               <Star className="h-3.5 w-3.5 fill-[#0B0A08]" />
               <span>{GOOGLE_LIVE_COPY[lang].cta}</span>
             </a>
           </div>
-
-          <p className="mt-6 text-center text-[11px] text-[#7A7165]">
-            {t.reviews.tip}
-          </p>
         </div>
       </section>
 

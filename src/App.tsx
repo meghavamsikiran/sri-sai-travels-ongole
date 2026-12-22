@@ -135,6 +135,7 @@ export default function App() {
   };
   const [scrolled, setScrolled] = useState(false);
   const [showMobileDock, setShowMobileDock] = useState(false);
+  const [hideDockForAtlas, setHideDockForAtlas] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeCat, setActiveCat] = useState<TripCategory>('All');
   const [showAll, setShowAll] = useState(false);
@@ -158,6 +159,14 @@ export default function App() {
     const onScroll = () => {
       setScrolled(window.scrollY > 36);
       setShowMobileDock(window.scrollY > 380);
+      const atlasEl = document.getElementById('route-atlas');
+      if (atlasEl) {
+        const r = atlasEl.getBoundingClientRect();
+        // Hide bottom floating dock while the Route Atlas occupies the viewport bottom
+        setHideDockForAtlas(r.top < window.innerHeight * 0.45 && r.bottom > window.innerHeight * 0.85);
+      } else {
+        setHideDockForAtlas(false);
+      }
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -1337,12 +1346,14 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Mobile-First Precision Floating Action Dock (reveals cleanly on scroll on mobile so Hero stays unobstructed) */}
+      {/* Precision Floating Action Dock (auto-hides during Route Atlas so bottom chapter rail stays 100% clear) */}
       <div
-        className={`bottom-safe fixed right-4 left-4 z-40 flex items-center justify-center transition-all duration-300 md:right-6 md:left-auto md:translate-y-0 md:opacity-100 md:pointer-events-auto ${
-          showMobileDock
-            ? 'translate-y-0 opacity-100 pointer-events-auto'
-            : 'translate-y-16 opacity-0 pointer-events-none'
+        className={`bottom-safe fixed right-4 left-4 z-40 flex items-center justify-center transition-all duration-300 md:right-6 md:left-auto ${
+          hideDockForAtlas
+            ? 'translate-y-16 opacity-0 pointer-events-none'
+            : showMobileDock
+              ? 'translate-y-0 opacity-100 pointer-events-auto'
+              : 'translate-y-16 opacity-0 pointer-events-none md:translate-y-0 md:opacity-100 md:pointer-events-auto'
         }`}
       >
         <div className="glass-nav flex w-full max-w-sm items-center gap-2 rounded-full border border-[#D4AF6A]/35 bg-[#110F0C]/90 p-1.5 shadow-[0_18px_48px_rgba(0,0,0,0.65)] md:w-auto">

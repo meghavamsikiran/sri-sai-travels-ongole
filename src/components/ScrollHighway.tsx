@@ -115,17 +115,20 @@ const COAST_LINE =
 
 const SEA_AREA = `${COAST_LINE} L 360 318 L 360 0 L 346 0 Z`;
 
-/** Piecewise linear interpolation so odometer always matches active chapter KM */
+/** Smooth plateau interpolation: holds exact stop KM while viewing each chapter, rolls between stops */
 function interpolateKm(progress: number): { value: number; isPlus: boolean } {
   const clamped = Math.max(0, Math.min(1, progress));
   const segCount = STOP_CONFIG.length - 1;
   const scaled = clamped * segCount;
   const lower = Math.min(segCount - 1, Math.floor(scaled));
-  const frac = scaled - lower;
+  const rawFrac = scaled - lower;
+  // Plateau on [0, 0.28] and [0.72, 1.0]; smoothstep rollout across middle band
+  const t = Math.max(0, Math.min(1, (rawFrac - 0.28) / 0.44));
+  const eased = t * t * (3 - 2 * t);
   const a = STOP_CONFIG[lower].kmValue;
   const b = STOP_CONFIG[lower + 1].kmValue;
-  const value = Math.round(a + (b - a) * frac);
-  return { value, isPlus: clamped >= 0.94 };
+  const value = Math.round(a + (b - a) * eased);
+  return { value, isPlus: clamped >= 0.92 };
 }
 
 interface ScrollHighwayProps {
@@ -224,6 +227,7 @@ export const ScrollHighway = memo(function ScrollHighway({
 
   return (
     <section
+      id="route-atlas"
       ref={trackRef}
       aria-label={t.eyebrow}
       className="relative h-[225vh] border-y border-[#D4AF6A]/20 bg-[#0B0A08] sm:h-[245vh]"
@@ -637,8 +641,8 @@ export const ScrollHighway = memo(function ScrollHighway({
           </div>
         </div>
 
-        {/* BOTTOM ARCHITECTURAL CHAPTER RAIL (extra bottom padding on mobile for floating dock clearance) */}
-        <div className="relative z-20 border-t border-white/10 bg-[#0B0A08]/92 px-3 pt-3 pb-[82px] sm:px-8 sm:pt-3.5 sm:pb-4 lg:px-12 xl:px-16">
+        {/* BOTTOM ARCHITECTURAL CHAPTER RAIL */}
+        <div className="relative z-20 border-t border-white/10 bg-[#0B0A08]/92 px-3 pt-3 pb-3.5 sm:px-8 sm:pt-3.5 sm:pb-4 lg:px-12 xl:px-16">
           {/* Continuous scroll-linked brass hairline progress bar */}
           <div className="absolute top-0 right-0 left-0 h-[2px] bg-white/10">
             <motion.div
@@ -653,7 +657,7 @@ export const ScrollHighway = memo(function ScrollHighway({
               onClick={() => scrollToMilestone(activeStop - 1)}
               disabled={activeStop === 0}
               aria-label="Previous destination"
-              className="hidden h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-[#F3DFB3] transition hover:border-[#D4AF6A] hover:bg-[#D4AF6A]/15 disabled:cursor-not-allowed disabled:opacity-30 sm:flex"
+              className="hidden h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/[0.04] text-[#F3DFB3] transition hover:border-[#D4AF6A] hover:bg-[#D4AF6A]/15 disabled:cursor-not-allowed disabled:opacity-30 sm:flex"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -706,7 +710,7 @@ export const ScrollHighway = memo(function ScrollHighway({
               onClick={() => scrollToMilestone(activeStop + 1)}
               disabled={activeStop === stops.length - 1}
               aria-label="Next destination"
-              className="hidden h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-[#F3DFB3] transition hover:border-[#D4AF6A] hover:bg-[#D4AF6A]/15 disabled:cursor-not-allowed disabled:opacity-30 sm:flex"
+              className="hidden h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/[0.04] text-[#F3DFB3] transition hover:border-[#D4AF6A] hover:bg-[#D4AF6A]/15 disabled:cursor-not-allowed disabled:opacity-30 sm:flex"
             >
               <ChevronRight className="h-4 w-4" />
             </button>

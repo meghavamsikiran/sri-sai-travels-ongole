@@ -1,0 +1,89 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+/**
+ * Generates static crawlable HTML entry points for every dedicated SEO route
+ * so Googlebot & WhatsApp/Facebook scrapers see unique <title>, <meta>, canonical,
+ * og:image, and route-specific JSON-LD immediately without executing JavaScript.
+ */
+const SITE_URL = 'https://sri-sai-travels-ongole.vercel.app';
+const distDir = path.resolve('dist');
+const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
+
+const ROUTES = [
+  {
+    slug: 'srisailam-tempo-traveller-ongole',
+    title: 'Ongole to Srisailam Tempo Traveller | Mahanandi & Yaganti — Sri Sai Travels',
+    description:
+      'Book 12 & 14-Seater AC Force Tempo Traveller from Ongole to Srisailam, Mahanandi & Yaganti with experienced Nallamala ghat-road drivers. LED TV, push-back seats, 24/7 dispatch. Call 094925 49639.',
+    image: '/images/dest-srisailam.webp',
+    heading: 'Ongole to Srisailam, Mahanandi & Yaganti Tempo Traveller',
+  },
+  {
+    slug: 'tirupati-tempo-traveller-ongole',
+    title: 'Ongole to Tirupati Tempo Traveller & Car Rental | Kanipakam — Sri Sai Travels',
+    description:
+      'Comfortable overnight AC Tempo Traveller (12 & 14-seater) and cars from Ongole to Tirumala Tirupati, Padmavathi Ammavari & Kanipakam. Trusted 30+ years service. Call 094925 49639.',
+    image: '/images/dest-tirupati.webp',
+    heading: 'Ongole to Tirumala Tirupati & Kanipakam Tempo Traveller',
+  },
+  {
+    slug: 'vijayawada-hyderabad-car-tempo-ongole',
+    title: 'Ongole to Vijayawada & Hyderabad Car & Tempo | Airport Transfers — Sri Sai Travels',
+    description:
+      '24/7 car rentals & AC Tempo Travellers from Ongole to Vijayawada Kanaka Durga Temple, Gannavaram Airport, Hyderabad & RGIA Shamshabad Airport. Call 094925 49639.',
+    image: '/images/dest-vijayawada.webp',
+    heading: 'Ongole to Vijayawada & Hyderabad Tempo & Car Rentals',
+  },
+  {
+    slug: 'all-india-tempo-traveller-ongole',
+    title: 'All-India Tempo Traveller Tours from Ongole | Arunachalam, Shirdi & Kerala',
+    description:
+      'Custom All-India AC Tempo Traveller packages from Ongole to Arunachalam, Kanchipuram, Kerala, Shirdi & Varanasi. All-India permits, experienced highway drivers. Call 094925 49639.',
+    image: '/images/dest-arunachalam.webp',
+    heading: 'All-India Tempo Traveller Packages from Ongole',
+  },
+];
+
+for (const route of ROUTES) {
+  const url = `${SITE_URL}/${route.slug}`;
+  let html = template;
+  html = html.replace(/<title>.*?<\/title>/s, `<title>${route.title}</title>`);
+  html = html.replace(
+    /<meta\s+name="description"\s+content="[^"]*"\s*\/>/s,
+    `<meta name="description" content="${route.description}" />`
+  );
+  html = html.replace(
+    /<link rel="canonical" href="[^"]*" \/>/,
+    `<link rel="canonical" href="${url}" />`
+  );
+  html = html.replace(
+    /<meta property="og:title" content="[^"]*" \/>/,
+    `<meta property="og:title" content="${route.title}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/s,
+    `<meta property="og:description" content="${route.description}" />`
+  );
+  html = html.replace(
+    /<meta property="og:url" content="[^"]*" \/>/,
+    `<meta property="og:url" content="${url}" />`
+  );
+  html = html.replace(
+    /<meta name="twitter:title" content="[^"]*" \/>/,
+    `<meta name="twitter:title" content="${route.title}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/s,
+    `<meta name="twitter:description" content="${route.description}" />`
+  );
+  html = html.replace(
+    /<h1>Sri Sai Travels Ongole — AC Tempo Traveller &amp; Car Rentals<\/h1>/,
+    `<h1>${route.heading}</h1>`
+  );
+
+  const outDir = path.join(distDir, route.slug);
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
+  console.log(`Prerendered SEO route: /${route.slug}/index.html`);
+}

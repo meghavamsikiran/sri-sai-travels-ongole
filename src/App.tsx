@@ -34,6 +34,7 @@ import {
 import { ALL_ALBUM_PHOTOS, ALBUM_FILTERS } from './data/tripAlbum';
 import { COPY, LANG_OPTIONS, type Lang } from './data/translations';
 import { GOOGLE_LIVE_COPY, MOMENT_TRANSLATIONS, TRUST_CARDS } from './data/tripExtras';
+import { ROUTE_GUIDES } from './data/routes';
 import { trackEvent } from './utils/track';
 import { GoogleGlyph, WhatsAppGlyph } from './components/Icons';
 import { Preloader } from './components/Preloader';
@@ -41,6 +42,7 @@ import { JourneyTimeline } from './components/JourneyTimeline';
 import { ScrollHighway } from './components/ScrollHighway';
 import { GalleryLightbox } from './components/GalleryLightbox';
 import { LocalSeoFaq } from './components/LocalSeoFaq';
+import { RoutePage } from './components/RoutePage';
 
 const CURRENT_YEAR = new Date().getFullYear();
 const INTRO_SEEN_KEY = 'sst_intro_seen';
@@ -67,6 +69,31 @@ export default function App() {
   }, [lang]);
 
   // Play intro animation once per browser session (instant 0ms load on repeat visits!)
+  const [pathname, setPathname] = useState(() =>
+    typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') || '/' : '/'
+  );
+
+  useEffect(() => {
+    const onPop = () => setPathname(window.location.pathname.replace(/\/+$/, '') || '/');
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  const navigate = (nextPath: string) => {
+    const clean = nextPath.replace(/\/+$/, '') || '/';
+    window.history.pushState({}, '', clean);
+    setPathname(clean);
+  };
+
+  useEffect(() => {
+    if (pathname === '/') {
+      document.title =
+        'Sri Sai Travels Ongole | Tempo Travels & Car Rentals — Srisailam, Tirupati & All-India';
+    }
+  }, [pathname]);
+
+  const activeRoute = ROUTE_GUIDES.find((r) => `/${r.slug}` === pathname) ?? null;
+
   const [preloading, setPreloading] = useState(() => {
     try {
       return window.sessionStorage.getItem(INTRO_SEEN_KEY) !== '1';
@@ -208,6 +235,17 @@ export default function App() {
       }
     }, 60);
   };
+
+  if (activeRoute) {
+    return (
+      <RoutePage
+        route={activeRoute}
+        lang={lang}
+        onChangeLang={setLang}
+        onNavigate={navigate}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#0B0A08] text-[#F6F2EB] antialiased">
@@ -1252,7 +1290,24 @@ export default function App() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-white/[0.06] pt-6 text-center text-[11px] text-[#787065]">
+        {/* Crawlable Dedicated SEO Route Links */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-white/[0.06] pt-6 text-[11px] font-medium text-[#A69C8E]">
+          {ROUTE_GUIDES.map((route) => (
+            <a
+              key={route.slug}
+              href={`/${route.slug}`}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate(`/${route.slug}`);
+              }}
+              className="transition hover:text-[#D4AF6A]"
+            >
+              {route.navLabel[lang]}
+            </a>
+          ))}
+        </div>
+
+        <div className="mt-6 border-t border-white/[0.06] pt-6 text-center text-[11px] text-[#787065]">
           © {CURRENT_YEAR} {t.footer.copyright}
         </div>
       </footer>

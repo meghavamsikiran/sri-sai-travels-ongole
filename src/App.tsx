@@ -16,7 +16,6 @@ import {
   MapPin,
   Menu,
   Phone,
-  RotateCcw,
   ShieldCheck,
   Star,
   X,
@@ -143,7 +142,6 @@ export default function App() {
   const [albumFilter, setAlbumFilter] = useState('All');
   const [albumVisibleCount, setAlbumVisibleCount] = useState(6);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
-  const [preloaderKey, setPreloaderKey] = useState(0);
 
   const heroRef = useRef<HTMLElement>(null);
 
@@ -279,10 +277,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#0B0A08] text-[#F6F2EB] antialiased">
-      {/* Cinematic Force Tempo Highway Preloader (plays once per session or via Replay button) */}
+      {/* Cinematic Force Tempo Highway Preloader (plays once per session) */}
       {preloading && (
         <Preloader
-          key={preloaderKey}
           lang={lang}
           onDone={markIntroDone}
         />
@@ -1320,18 +1317,6 @@ export default function App() {
             >
               {t.footer.googleReviews}
             </a>
-            <button
-              type="button"
-              onClick={() => {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                setPreloaderKey((k) => k + 1);
-                setPreloading(true);
-              }}
-              className="inline-flex cursor-pointer items-center gap-1.5 text-[#D4AF6A] transition hover:text-[#F3DFB3]"
-            >
-              <RotateCcw className="h-3 w-3" />
-              <span>{t.footer.replayIntro}</span>
-            </button>
           </div>
         </div>
 

@@ -129,7 +129,6 @@ export interface SiteCopy {
   footer: {
     location: string;
     googleReviews: string;
-    replayIntro: string;
     copyright: string;
   };
   waMessages: {
@@ -402,7 +401,6 @@ export const COPY: Record<Lang, SiteCopy> = {
     footer: {
       location: 'Ongole, Prakasam District, Andhra Pradesh · Open 24 Hours',
       googleReviews: 'Google Reviews',
-      replayIntro: 'Replay Road Intro',
       copyright:
         'Sri Sai Travels, Ongole · 12 & 14-Seater AC Tempo Travellers · AC Cars · All-India Tour Permits',
     },
@@ -679,7 +677,6 @@ export const COPY: Record<Lang, SiteCopy> = {
     footer: {
       location: 'ఒంగోలు, ప్రకాశం జిల్లా, ఆంధ్రప్రదేశ్ · 24 గంటలూ తెరిచి ఉంటుంది',
       googleReviews: 'గూగుల్ రివ్యూస్',
-      replayIntro: 'రోడ్ ఇంట్రో మళ్లీ చూడండి',
       copyright:
         'శ్రీ సాయి ట్రావెల్స్, ఒంగోలు · 12 & 14-సీటర్ ఏసీ టెంపో ట్రావెలర్లు · ఏసీ కార్లు · ఆల్-ఇండియా పర్మిట్లు',
     },
@@ -956,7 +953,6 @@ export const COPY: Record<Lang, SiteCopy> = {
     footer: {
       location: 'ओंगोल, प्रकाशम जिला, आंध्र प्रदेश · 24 घंटे खुला',
       googleReviews: 'गूगल रिव्यू',
-      replayIntro: 'रोड इंट्रो फिर से देखें',
       copyright:
         'श्री साईं ट्रैवल्स, ओंगोल · 12 और 14-सीटर एसी टेम्पो ट्रैवलर · एसी कारें · ऑल-इंडिया परमिट',
     },

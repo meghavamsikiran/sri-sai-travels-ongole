@@ -39,6 +39,7 @@ import { Preloader } from './components/Preloader';
 import { JourneyTimeline } from './components/JourneyTimeline';
 import { ScrollHighway } from './components/ScrollHighway';
 import { GalleryLightbox } from './components/GalleryLightbox';
+import { LocalSeoFaq } from './components/LocalSeoFaq';
 
 export default function App() {
   const [lang, setLang] = useState<Lang>(() => {
@@ -1090,6 +1091,9 @@ export default function App() {
           </p>
         </div>
       </section>
+
+      {/* Local SEO FAQ Accordion (Matches FAQPage JSON-LD Schema) */}
+      <LocalSeoFaq lang={lang} />
 
       {/* Grand Finale Full-Bleed Atmospheric CTA */}
       <section className="relative overflow-hidden py-28 sm:py-36">

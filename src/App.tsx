@@ -778,8 +778,8 @@ export default function App() {
         </div>
       </section>
 
-      {/* Scroll-Driven Interactive Highway Strip (Scroll = Gas Pedal!) */}
-      <ScrollHighway lang={lang} />
+      {/* Interactive Scroll-Driven Ongole Route Atlas */}
+      <ScrollHighway lang={lang} onNavigate={navigate} />
 
       {/* Scroll-Driven Highway Timeline */}
       <div id="experience">

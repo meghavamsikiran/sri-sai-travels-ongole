@@ -10,9 +10,9 @@ interface PreloaderProps {
 const MILESTONE_PCTS = [0, 0.25, 0.5, 0.75, 1];
 
 /**
- * Photorealistic Opening Preloader:
- * Uses the real Twilight Ghat Highway photography + real Sri Sai Travels
- * Force Tempo Traveller cutout (zero cartoon SVGs!).
+ * Cinema-Grade Editorial Departure Preloader:
+ * Full-bleed twilight ghat highway photography with slow push-in, brass emblem
+ * progress ring, and minimalist illuminated route rail — zero pasted cutouts.
  */
 export function Preloader({ onDone, lang }: PreloaderProps) {
   const [visible, setVisible] = useState(true);
@@ -25,7 +25,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
 
   useEffect(() => {
     const start = performance.now();
-    const duration = 1650;
+    const duration = 1550;
     let raf = 0;
 
     const tick = (now: number) => {
@@ -38,7 +38,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
         setTimeout(() => {
           setVisible(false);
           onDone();
-        }, 220);
+        }, 200);
       }
     };
     raf = requestAnimationFrame(tick);
@@ -57,7 +57,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
           key="preloader"
           initial={{ y: 0 }}
           exit={{ y: '-100%' }}
-          transition={{ duration: 0.78, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
           onClick={() => {
             setVisible(false);
             onDone();
@@ -65,13 +65,16 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
           className="fixed inset-0 z-[100] flex cursor-pointer flex-col justify-between overflow-hidden bg-[#0B0A08] text-[#F6F2EB]"
           aria-label="Loading Sri Sai Travels"
         >
-          {/* Full-Bleed Real Twilight Ghat Highway Backdrop */}
-          <img
+          {/* Full-Bleed Real Twilight Ghat Highway Backdrop with gentle zoom */}
+          <motion.img
             src="/images/cta-highway.webp"
             alt=""
-            className="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover opacity-55"
+            initial={{ scale: 1.09 }}
+            animate={{ scale: 1.01 }}
+            transition={{ duration: 1.9, ease: [0.22, 1, 0.36, 1] }}
+            className="gpu-layer pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55"
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0A08]/88 via-[#0B0A08]/55 to-[#0B0A08]" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0A08]/88 via-[#0B0A08]/58 to-[#0B0A08]" />
 
           {/* Top Editorial Bar */}
           <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-6 pt-7 text-[10px] font-medium tracking-[0.26em] text-[#CFC7BA] uppercase sm:px-10 sm:pt-9">
@@ -80,12 +83,12 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
           </div>
 
           {/* Center Emblem + Brand Title */}
-          <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pt-2 text-center">
+          <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 text-center">
             <motion.div
-              initial={{ scale: 0.88, opacity: 0 }}
+              initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="relative mb-5 flex h-24 w-24 items-center justify-center sm:h-28 sm:w-28"
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="relative mb-6 flex h-24 w-24 items-center justify-center sm:h-28 sm:w-28"
             >
               <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full -rotate-90">
                 <circle
@@ -93,7 +96,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
                   cy="60"
                   r="57"
                   fill="none"
-                  stroke="rgba(212,175,106,0.22)"
+                  stroke="rgba(212,175,106,0.2)"
                   strokeWidth="1.2"
                 />
                 <circle
@@ -111,14 +114,14 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
               <img
                 src="/images/logo.webp"
                 alt="Sri Sai Travels"
-                className="h-[82%] w-[82%] rounded-full border border-[#D4AF6A]/45 object-cover shadow-[0_0_42px_rgba(212,175,106,0.3)]"
+                className="h-[82%] w-[82%] rounded-full border border-[#D4AF6A]/45 object-cover shadow-[0_0_48px_rgba(212,175,106,0.28)]"
               />
             </motion.div>
 
             <motion.h1
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1, duration: 0.5 }}
+              transition={{ delay: 0.08, duration: 0.45 }}
               className="font-display text-5xl leading-none font-medium tracking-[0.02em] text-[#FBF8F3] sm:text-6xl"
             >
               Sri Sai <em className="text-[#D4AF6A] italic">Travels</em>
@@ -128,7 +131,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
               {t.preloaderSub}
             </p>
 
-            <div className="mt-5 inline-flex items-center gap-3 rounded-full border border-[#D4AF6A]/35 bg-[#0B0A08]/65 px-4 py-1.5 text-[10px] font-semibold tracking-[0.22em] uppercase">
+            <div className="mt-6 inline-flex items-center gap-3 rounded-full border border-[#D4AF6A]/35 bg-[#0B0A08]/80 px-4 py-1.5 text-[10px] font-semibold tracking-[0.22em] uppercase">
               <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF6A] shadow-[0_0_10px_rgba(212,175,106,0.95)]" />
               <span className="text-[#F3DFB3]">{milestones[stopIdx].name}</span>
               <span className="text-white/25">|</span>
@@ -138,38 +141,41 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
             </div>
           </div>
 
-          {/* Photorealistic Real Force Tempo Cutout Gliding Across Bottom Highway */}
-          <div className="relative z-10 w-full pb-7 sm:pb-9">
-            <div className="relative h-36 w-full overflow-hidden sm:h-48">
+          {/* Minimalist Illuminated Route Horizon Rail */}
+          <div className="relative z-10 mx-auto w-full max-w-4xl px-6 pb-8 sm:px-10 sm:pb-10">
+            <div className="relative pt-5 pb-3">
+              {/* Hairline base rail */}
+              <div className="absolute top-[23px] right-[6%] left-[6%] h-[1px] bg-white/15" />
+              {/* Live gold fill */}
               <div
-                className="gpu-layer absolute bottom-5 z-20 sm:bottom-6"
-                style={{
-                  right: `calc(6% + ${progress * 52}%)`,
-                }}
-              >
-                <div className="pointer-events-none absolute bottom-[22%] -left-20 h-16 w-32 rounded-full bg-[radial-gradient(ellipse_at_right,rgba(255,232,168,0.45),transparent_72%)] sm:-left-28 sm:h-24 sm:w-44" />
-                <div className="pointer-events-none absolute right-2 -bottom-2 left-2 h-5 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.92)_0%,transparent_76%)]" />
-                <motion.img
-                  src="/images/tempo-cutout.webp"
-                  alt=""
-                  animate={{ y: [0, -1.5, 0, -1, 0] }}
-                  transition={{ repeat: Infinity, duration: 0.85, ease: 'easeInOut' }}
-                  className="relative h-auto w-[180px] select-none drop-shadow-[0_14px_24px_rgba(0,0,0,0.8)] sm:w-[270px]"
-                  draggable={false}
-                />
-              </div>
-
-              {/* Asphalt progress rail */}
-              <div className="absolute inset-x-0 bottom-0 h-10 border-t border-white/15 bg-gradient-to-b from-[#171411]/90 to-[#0B0907]">
-                <div
-                  className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-[#8C6D34] via-[#D4AF6A] to-[#FFF0C4]"
-                  style={{ width: `${Math.max(6, progress * 100)}%` }}
-                />
-                <div className="mt-4 flex w-full items-center justify-around gap-6 opacity-40">
-                  {[...Array(16)].map((_, i) => (
-                    <span key={i} className="h-[2px] w-8 rounded-full bg-[#D4AF6A]" />
-                  ))}
-                </div>
+                className="gpu-layer absolute top-[22.5px] left-[6%] h-[2px] origin-left bg-gradient-to-r from-[#8C6D34] via-[#D4AF6A] to-[#FFF0C4]"
+                style={{ width: `${progress * 88}%` }}
+              />
+              {/* 5 Precision Route Nodes */}
+              <div className="relative grid grid-cols-5 text-center">
+                {milestones.map((m, i) => {
+                  const reached = i <= stopIdx;
+                  return (
+                    <div key={m.name} className="flex flex-col items-center gap-2.5">
+                      <span
+                        className={`h-2 w-2 rounded-full transition-all duration-300 ${
+                          i === stopIdx
+                            ? 'scale-125 bg-[#FFF0C4] shadow-[0_0_14px_rgba(212,175,106,1)]'
+                            : reached
+                              ? 'bg-[#D4AF6A]'
+                              : 'bg-white/20'
+                        }`}
+                      />
+                      <span
+                        className={`text-[9px] font-semibold tracking-[0.14em] uppercase transition-colors sm:text-[10px] ${
+                          reached ? 'text-[#F3DFB3]' : 'text-[#6F665B]'
+                        }`}
+                      >
+                        {m.name}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 

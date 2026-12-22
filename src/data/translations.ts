@@ -71,6 +71,11 @@ export interface SiteCopy {
     approaching: string;
     odometer: string;
     stops: string[];
+    stopSubtitles: string[];
+    stopDurations: string[];
+    routeAction: string;
+    quoteAction: string;
+    scrollHint: string;
   };
   timeline: {
     eyebrow: string;
@@ -255,12 +260,23 @@ export const COPY: Record<Lang, SiteCopy> = {
       },
     },
     highway: {
-      eyebrow: 'Scroll To Drive',
+      eyebrow: 'Interactive Route Atlas',
       titleStart: 'From Ongole to',
       titleAccent: 'Every Corner of India.',
-      approaching: 'Approaching',
-      odometer: 'Odometer',
-      stops: ['Ongole', 'Srisailam', 'Tirupati', 'Vijayawada', 'All India'],
+      approaching: 'Active Chapter',
+      odometer: 'Route Distance',
+      stops: ['Ongole', 'Vijayawada', 'Srisailam', 'Tirupati', 'All India'],
+      stopSubtitles: [
+        'Doorstep, Railway Station & Bus-Stand dispatch across Ongole with 12 & 14-Seater AC Force Tempo Travellers and AC cars.',
+        'Direct NH-16 darshan & airport runs along the Krishna River to Kanaka Durga Temple, Amaravati & Gannavaram Airport.',
+        'Our signature Nallamala forest ghat pilgrimage covering Mallikarjuna Jyotirlinga, Mahanandi & Yaganti.',
+        'Overnight chilled AC departures for peaceful Tirumala Tirupati, Padmavathi Ammavari & Kanipakam darshan.',
+        'Interstate tourist permits for Arunachalam, Kerala, Shirdi, Varanasi & custom family tours across India.',
+      ],
+      stopDurations: ['Origin Hub', '~3 hrs', '~5 hrs', '~5.5 hrs', 'Multi-Day'],
+      routeAction: 'View Route Guide',
+      quoteAction: 'Plan This Trip',
+      scrollHint: 'Scroll to follow the route',
     },
     timeline: {
       eyebrow: 'The Road Ahead',
@@ -521,12 +537,23 @@ export const COPY: Record<Lang, SiteCopy> = {
       },
     },
     highway: {
-      eyebrow: 'స్క్రోల్ చేసి డ్రైవ్ చేయండి',
+      eyebrow: 'రూట్ అట్లాస్',
       titleStart: 'ఒంగోలు నుండి',
       titleAccent: 'భారతదేశం నలుమూలలకు.',
-      approaching: 'తదుపరి గమ్యం',
-      odometer: 'ఓడోమీటర్',
-      stops: ['ఒంగోలు', 'శ్రీశైలం', 'తిరుపతి', 'విజయవాడ', 'ఆల్ ఇండియా'],
+      approaching: 'ప్రస్తుత గమ్యం',
+      odometer: 'ప్రయాణ దూరం',
+      stops: ['ఒంగోలు', 'విజయవాడ', 'శ్రీశైలం', 'తిరుపతి', 'ఆల్ ఇండియా'],
+      stopSubtitles: [
+        '12 & 14-సీటర్ ఏసీ ఫోర్స్ టెంపో ట్రావెలర్లు మరియు ఏసీ కార్లతో ఒంగోలులో ఇంటి వద్ద, రైల్వే స్టేషన్ లేదా బస్‌స్టాండ్ నుండి తక్షణ సేవ.',
+        'కృష్ణా నది తీరాన కనకదుర్గమ్మ ఆలయం, అమరావతి మరియు గన్నవరం ఎయిర్‌పోర్ట్ కోసం నేరుగా NH-16 సేవలు.',
+        'అనుభవజ్ఞులైన ఘాట్-రోడ్ డ్రైవర్లతో నల్లమల అడవుల గుండా శ్రీశైలం, మహానంది & యాగంటి కుటుంబ యాత్ర.',
+        'తిరుమల తిరుపతి, పద్మావతి అమ్మవారు & కాణిపాకం దర్శనం కోసం రాత్రి హాయిగా బయలుదేరే ఏసీ టెంపో సేవ.',
+        'అరుణాచలం, కేరళ, షిర్డీ, కాశీ మరియు భారతదేశం అంతటా కుటుంబ యాత్రల కోసం ఆల్-ఇండియా పర్మిట్లు.',
+      ],
+      stopDurations: ['ప్రారంభ కేంద్రం', '~3 గంటలు', '~5 గంటలు', '~5.5 గంటలు', 'బహుళ రోజులు'],
+      routeAction: 'రూట్ వివరాలు',
+      quoteAction: 'ట్రిప్ ప్లాన్ చేయండి',
+      scrollHint: 'మార్గాన్ని చూడటానికి స్క్రోల్ చేయండి',
     },
     timeline: {
       eyebrow: 'సులభమైన బుకింగ్',
@@ -787,12 +814,23 @@ export const COPY: Record<Lang, SiteCopy> = {
       },
     },
     highway: {
-      eyebrow: 'स्क्रॉल करके ड्राइव करें',
+      eyebrow: 'रूट एटलस',
       titleStart: 'ओंगोल से',
       titleAccent: 'पूरे भारत के हर कोने तक।',
-      approaching: 'अगला पड़ाव',
-      odometer: 'ओडोमीटर',
-      stops: ['ओंगोल', 'श्रीशैलम', 'तिरुपति', 'विजयवाड़ा', 'ऑल इंडिया'],
+      approaching: 'सक्रिय पड़ाव',
+      odometer: 'यात्रा दूरी',
+      stops: ['ओंगोल', 'विजयवाड़ा', 'श्रीशैलम', 'तिरुपति', 'ऑल इंडिया'],
+      stopSubtitles: [
+        '12 और 14-सीटर एसी फोर्स टेम्पो ट्रैवलर व एसी कारों के साथ ओंगोल में घर, रेलवे स्टेशन और बस-स्टैंड से तुरंत पिकअप।',
+        'कृष्णा नदी किनारे कनकदुर्गा मंदिर, अमरावती और गन्नवरम एयरपोर्ट के लिए सीधी NH-16 सेवा।',
+        'अनुभवी घाट-रोड ड्राइवरों के साथ नल्लमला पहाड़ियों से श्रीशैलम, महानंदी और यागंती की सुरक्षित तीर्थयात्रा।',
+        'तिरुमला तिरुपति, पद्मावती अम्मावारी और काणिपाकम दर्शन के लिए आरामदायक रात्रि एसी यात्रा।',
+        'अरुणाचलम, केरल, शिरडी, वाराणसी और पूरे भारत के कस्टम फैमिली टूर के लिए ऑल-इंडिया परमिट।',
+      ],
+      stopDurations: ['प्रस्थान केंद्र', '~3 घंटे', '~5 घंटे', '~5.5 घंटे', 'मल्टी-डे'],
+      routeAction: 'रूट गाइड देखें',
+      quoteAction: 'ट्रिप प्लान करें',
+      scrollHint: 'रूट देखने के लिए स्क्रॉल करें',
     },
     timeline: {
       eyebrow: 'आसान बुकिंग प्रक्रिया',

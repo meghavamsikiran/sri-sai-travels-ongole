@@ -5,59 +5,98 @@ interface LuxuryTempoRigProps {
   wheelRotate: MotionValue<number> | number;
   /** Optional subtle suspension pitch tilt in degrees */
   pitch?: MotionValue<number> | number;
-  /** Width class, e.g. 'w-[140px] sm:w-[192px]' */
+  /** Width class, e.g. 'w-[96px] sm:w-[176px]' */
   className?: string;
 }
 
 /**
  * Photorealistic Force Tempo Traveller (12/14-Seater High-Roof AC Coach)
- * Built from a clean Apple-Vision studio cutout of our 90-degree orthographic
- * side-profile photograph, overlaid with calibrated rotating real steel wheel
- * hubcaps, warm LED headlight cone, and ruby rear tail-light glow.
- *
- * Total image payload: 41.6 KB (34 KB body + 4.1 KB rear wheel + 3.5 KB front wheel).
- * Zero cartoon SVGs. 100% GPU-composited (transform + opacity only).
+ * Clean Apple-Vision studio cutout of our 90° orthographic side-profile photo
+ * with sub-pixel calibrated rotating real steel wheel hubcaps, natural dipped
+ * automotive headlight illumination (no hard polygon cone edges!), subtle
+ * road-surface light pools, and feather-soft ruby tail-light glow.
  */
 export function LuxuryTempoRig({
   wheelRotate,
   pitch = 0,
-  className = 'w-[140px] sm:w-[192px]',
+  className = 'w-[96px] sm:w-[176px]',
 }: LuxuryTempoRigProps) {
   return (
     <motion.div
       style={{ rotate: pitch }}
       className={`gpu-layer relative origin-[55%_86%] select-none ${className}`}
     >
-      {/* Volumetric warm LED headlight cone aligned to the real headlamp (right side) */}
+      {/* Natural soft dipped headlight atmosphere (feathered radial gradients — ZERO hard polygon edges) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[62%] left-[96%] h-[44px] w-[110px] -translate-y-1/2 sm:h-[62px] sm:w-[175px]"
+        className="pointer-events-none absolute top-[63%] left-[93%] h-[42px] w-[72px] sm:h-[64px] sm:w-[136px]"
         style={{
           background:
-            'linear-gradient(90deg, rgba(255,244,208,0.52) 0%, rgba(212,175,106,0.22) 34%, rgba(212,175,106,0.04) 72%, rgba(212,175,106,0) 100%)',
-          clipPath: 'polygon(0% 34%, 100% 0%, 100% 100%, 0% 66%)',
+            'radial-gradient(ellipse 100% 56% at 8% 48%, rgba(255,244,205,0.42) 0%, rgba(235,198,125,0.18) 32%, rgba(212,175,106,0.05) 60%, rgba(212,175,106,0) 78%)',
+          transform: 'translateY(-44%) rotate(7deg)',
+          transformOrigin: 'left center',
         }}
       />
-      {/* Warm headlamp lens flare hotspot */}
+
+      {/* Realistic warm light pool cast DOWN onto the dark asphalt road ahead of the front tire */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[61%] left-[97%] h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,252,238,0.92)_0%,rgba(255,220,145,0.4)_45%,transparent_75%)] sm:h-5 sm:w-5"
+        className="pointer-events-none absolute bottom-[-3px] left-[90%] h-[10px] w-[62px] sm:h-[14px] sm:w-[122px]"
+        style={{
+          background:
+            'radial-gradient(ellipse 92% 95% at 14% 65%, rgba(255,242,198,0.48) 0%, rgba(212,175,106,0.18) 42%, rgba(212,175,106,0) 78%)',
+        }}
       />
 
-      {/* Ruby LED tail-light glow aligned behind the real rear lamp (left side) */}
+      {/* Subtle warm headlamp bulb core right on the real headlight glass */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[54%] left-[5%] h-8 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(239,68,68,0.55)_0%,rgba(239,68,68,0.14)_48%,transparent_75%)] sm:h-10 sm:w-14"
+        className="pointer-events-none absolute top-[62%] left-[98.2%] h-3 w-3 -translate-x-1/2 -translate-y-1/2 sm:h-4 sm:w-4"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(255,253,242,0.92) 0%, rgba(255,226,158,0.42) 42%, rgba(255,212,130,0) 72%)',
+        }}
       />
 
-      {/* Grounded contact shadow hugging both rubber tires along the asphalt */}
+      {/* Feather-soft LED ruby tail-light glow strictly on the rear lamp (ZERO outer oval clipping!) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[2%] bottom-[-2px] left-[2%] h-[7px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.98)_0%,rgba(0,0,0,0.65)_58%,transparent_82%)]"
+        className="pointer-events-none absolute top-[55.5%] left-[5.5%] h-4 w-4 -translate-x-1/2 -translate-y-1/2 sm:h-6 sm:w-6"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(255,110,95,0.55) 0%, rgba(220,38,38,0.2) 40%, rgba(220,38,38,0) 70%)',
+        }}
+      />
+      {/* Faint ruby reflection kissing the tarmac just behind the rear bumper */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[-2px] left-[-6%] h-[7px] w-[26px] sm:h-[9px] sm:w-[42px]"
+        style={{
+          background:
+            'radial-gradient(ellipse 90% 90% at 75% 60%, rgba(220,38,38,0.28) 0%, rgba(220,38,38,0) 74%)',
+        }}
+      />
+
+      {/* Two individual grounded rubber-tire contact shadows (no flat bar hovering between axles) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[-2px] left-[14%] h-[5px] w-[23%] rounded-full"
+        style={{
+          background:
+            'radial-gradient(ellipse at center, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0) 80%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[-2px] left-[74%] h-[5px] w-[23%] rounded-full"
+        style={{
+          background:
+            'radial-gradient(ellipse at center, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0) 80%)',
+        }}
       />
 
       {/* Real photorealistic 90° orthographic Force Tempo Traveller cutout */}
-      <div className="relative aspect-[680/326] w-full">
+      <div className="relative z-10 aspect-[680/326] w-full">
         <img
           src="/images/tempo-side-studio.webp"
           alt="Sri Sai Travels white Force Tempo Traveller"

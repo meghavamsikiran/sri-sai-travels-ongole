@@ -30,9 +30,13 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
   useEffect(() => {
     const measure = () => {
       const roadW = roadRef.current?.clientWidth ?? Math.min(820, window.innerWidth - 48);
-      const vanW = window.innerWidth < 640 ? 156 : 224;
-      const startX = Math.max(2, roadW * 0.1 - vanW / 2);
-      const endX = Math.min(Math.max(startX, roadW - vanW - 2), roadW * 0.9 - vanW / 2);
+      const isMobile = window.innerWidth < 640;
+      const vanW = isMobile ? 112 : 210;
+      const startX = Math.max(isMobile ? 4 : 2, roadW * 0.1 - vanW / 2);
+      const endX = Math.min(
+        Math.max(startX, roadW - vanW - (isMobile ? 10 : 8)),
+        roadW * 0.9 - vanW / 2
+      );
       setRoadMetrics({ startX, endX });
     };
     measure();
@@ -165,30 +169,25 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
           <div className="relative z-10 mx-auto w-full max-w-4xl px-5 pb-8 sm:px-10 sm:pb-10">
             <div
               ref={roadRef}
-              className="relative h-[88px] w-full overflow-hidden border-b border-white/15 sm:h-[118px]"
+              className="relative h-[66px] w-full overflow-x-clip sm:h-[112px]"
             >
-              {/* Subtle tarmac sheen */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-[34px] bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(28,24,18,0.55)_75%,rgba(12,11,9,0.95)_100%)]"
-              />
-              {/* Scrolling tarmac lane dashes */}
-              <div className="pointer-events-none absolute right-0 bottom-[11px] left-0 overflow-hidden sm:bottom-[14px]">
+              {/* Scrolling tarmac lane dashes cleanly along asphalt bottom plane */}
+              <div className="pointer-events-none absolute right-0 bottom-[3px] left-0 z-0 overflow-hidden sm:bottom-[5px]">
                 <div
-                  className="flex w-[180%] items-center gap-9 sm:gap-12"
+                  className="flex w-[180%] items-center gap-7 sm:gap-12"
                   style={{ transform: `translate3d(${-progress * 190}px, 0, 0)` }}
                 >
                   {[...Array(24)].map((_, i) => (
                     <span
                       key={i}
-                      className="h-[1.5px] w-8 shrink-0 rounded-full bg-[#E5DAC8]/22 sm:w-10"
+                      className="h-[1px] w-6 shrink-0 rounded-full bg-[#E5DAC8]/16 sm:h-[1.5px] sm:w-10"
                     />
                   ))}
                 </div>
               </div>
 
               {/* Trailing illuminated gold ribbon */}
-              <div className="pointer-events-none absolute right-[10%] bottom-0 left-[10%] h-[2px] bg-white/12">
+              <div className="pointer-events-none absolute right-[10%] bottom-0 left-[10%] z-20 h-[1.5px] bg-white/14 sm:h-[2px]">
                 <div
                   className="h-full origin-left bg-gradient-to-r from-[#8C6D34] via-[#D4AF6A] to-[#FFF0C4] shadow-[0_0_12px_rgba(212,175,106,0.75)]"
                   style={{ width: `${progress * 100}%` }}
@@ -197,12 +196,12 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
 
               {/* Running Real Photorealistic Force Tempo Traveller */}
               <div
-                className="gpu-layer pointer-events-none absolute bottom-[2px] left-0 z-10 sm:bottom-[2px]"
+                className="gpu-layer pointer-events-none absolute bottom-[2px] left-0 z-10 sm:bottom-[3px]"
                 style={{ transform: `translate3d(${vanX}px, 0, 0)` }}
               >
                 <LuxuryTempoRig
                   wheelRotate={wheelAngle}
-                  className="w-[156px] sm:w-[224px]"
+                  className="w-[112px] sm:w-[210px]"
                 />
               </div>
             </div>

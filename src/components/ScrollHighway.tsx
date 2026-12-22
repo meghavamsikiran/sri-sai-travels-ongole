@@ -170,10 +170,14 @@ export const ScrollHighway = memo(function ScrollHighway({
   useEffect(() => {
     const measure = () => {
       const roadW = roadRef.current?.clientWidth ?? window.innerWidth - 96;
-      const vanW = window.innerWidth < 640 ? 136 : 188;
-      // Align van center exactly with the 5 stop column centers (10% .. 90%)
-      const startX = Math.max(2, roadW * 0.1 - vanW / 2);
-      const endX = Math.min(Math.max(startX, roadW - vanW - 2), roadW * 0.9 - vanW / 2);
+      const isMobile = window.innerWidth < 640;
+      const vanW = isMobile ? 96 : 178;
+      // Align van center accurately with the 5 milestone dots (10% .. 90%) while keeping headlights on-screen
+      const startX = Math.max(isMobile ? 4 : 2, roadW * 0.1 - vanW / 2);
+      const endX = Math.min(
+        Math.max(startX, roadW - vanW - (isMobile ? 10 : 8)),
+        roadW * 0.9 - vanW / 2
+      );
       setRoadMetrics({ startX, endX });
     };
     measure();
@@ -299,8 +303,8 @@ export const ScrollHighway = memo(function ScrollHighway({
           })}
 
           {/* Editorial scrims: crisp dark reading zone left & bottom, open golden monument view right/center */}
-          <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(11,10,8,0.92)_0%,rgba(11,10,8,0.68)_36%,rgba(11,10,8,0.22)_66%,rgba(11,10,8,0.65)_100%)]" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,10,8,0.82)_0%,rgba(11,10,8,0.18)_24%,rgba(11,10,8,0.18)_62%,rgba(11,10,8,0.96)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(11,10,8,0.92)_0%,rgba(11,10,8,0.66)_36%,rgba(11,10,8,0.2)_66%,rgba(11,10,8,0.62)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,10,8,0.8)_0%,rgba(11,10,8,0.14)_24%,rgba(11,10,8,0.14)_58%,rgba(11,10,8,0.92)_88%,#0B0A08_100%)]" />
 
           {/* Subtle Leica-style brass viewfinder corner ticks */}
           <div className="hidden lg:block">
@@ -310,42 +314,43 @@ export const ScrollHighway = memo(function ScrollHighway({
         </div>
 
         {/* TOP BAR: Compact Editorial Heading + Live Synchronized Odometer */}
-        <div className="relative z-20 flex w-full flex-col justify-between gap-3 px-5 pt-5 sm:flex-row sm:items-start sm:px-8 sm:pt-7 lg:px-12 xl:px-16">
+        <div className="relative z-20 flex w-full flex-col justify-between gap-2.5 px-4 pt-4 sm:flex-row sm:items-start sm:gap-3 sm:px-8 sm:pt-7 lg:px-12 xl:px-16">
           <div className="min-w-0">
             <div className="flex items-center gap-2.5">
-              <span className="h-[1px] w-7 bg-[#D4AF6A]" />
-              <span className="text-[10px] font-semibold tracking-[0.24em] text-[#D4AF6A] uppercase sm:text-[11px]">
+              <span className="h-[1px] w-6 bg-[#D4AF6A] sm:w-7" />
+              <span className="text-[10px] font-semibold tracking-[0.22em] text-[#D4AF6A] uppercase sm:text-[11px] sm:tracking-[0.24em]">
                 {t.eyebrow}
               </span>
             </div>
-            <h2 className="font-display mt-1.5 text-2xl leading-[1.08] font-medium text-[#F6F2EB] sm:mt-2 sm:text-4xl lg:text-[42px]">
+            <h2 className="font-display mt-1 text-[23px] leading-[1.08] font-medium text-[#F6F2EB] sm:mt-2 sm:text-4xl lg:text-[42px]">
               {t.titleStart}{' '}
               <em className="text-[#D4AF6A] italic">{t.titleAccent}</em>
             </h2>
           </div>
 
-          {/* Synchronized Odometer + Chapter Status (Zero Contradiction!) */}
-          <div className="flex shrink-0 items-center justify-between gap-4 self-start rounded-xl border border-[#D4AF6A]/30 bg-[#0B0A08]/88 px-4 py-2.5 shadow-[0_12px_32px_rgba(0,0,0,0.45)] sm:justify-start sm:rounded-2xl sm:gap-5 sm:px-5 sm:py-3">
-            <div>
+          {/* Synchronized Odometer + Chapter Status (ultra-compact on mobile so temple stays wide open) */}
+          <div className="inline-flex shrink-0 items-center gap-3 self-start rounded-xl border border-[#D4AF6A]/30 bg-[#0B0A08]/88 px-3.5 py-2 shadow-[0_12px_32px_rgba(0,0,0,0.45)] sm:gap-5 sm:rounded-2xl sm:px-5 sm:py-3">
+            <div className="hidden sm:block">
               <div className="flex items-center gap-1.5 text-[9px] font-semibold tracking-[0.2em] text-[#9E9589] uppercase">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF6A] shadow-[0_0_8px_rgba(212,175,106,0.95)]" />
                 <span>{t.approaching}</span>
               </div>
-              <div className="mt-0.5 min-w-[78px] text-xs font-semibold text-[#F3DFB3] sm:min-w-[96px] sm:text-sm">
+              <div className="mt-0.5 min-w-[96px] text-sm font-semibold text-[#F3DFB3]">
                 {current.name}
               </div>
             </div>
-            <div className="h-7 w-[1px] bg-white/12" />
-            <div className="min-w-[88px] text-right sm:min-w-[110px]">
-              <div className="text-[9px] font-semibold tracking-[0.2em] text-[#9E9589] uppercase">
-                {t.odometer}
-              </div>
-              <div className="font-display tabular-nums flex items-baseline justify-end gap-0.5 text-xl leading-none font-semibold text-white sm:text-2xl">
+            <div className="hidden h-7 w-[1px] bg-white/12 sm:block" />
+            <div className="flex items-baseline gap-2 sm:block sm:min-w-[110px] sm:text-right">
+              <span className="flex items-center gap-1.5 text-[9px] font-semibold tracking-[0.18em] text-[#9E9589] uppercase sm:justify-end sm:tracking-[0.2em]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF6A] sm:hidden" />
+                <span>{t.odometer}</span>
+              </span>
+              <div className="font-display tabular-nums flex items-baseline justify-end gap-0.5 text-lg leading-none font-semibold text-white sm:text-2xl">
                 <span ref={kmRef}>0</span>
                 <span
                   ref={plusRef}
                   style={{ opacity: 0 }}
-                  className="text-base text-[#D4AF6A] transition-opacity duration-200"
+                  className="text-sm text-[#D4AF6A] transition-opacity duration-200 sm:text-base"
                 >
                   +
                 </span>
@@ -675,8 +680,8 @@ export const ScrollHighway = memo(function ScrollHighway({
           </div>
         </div>
 
-        {/* BOTTOM ARCHITECTURAL HIGHWAY & CHAPTER RAIL (Zero Overlap Over Temple Views!) */}
-        <div className="relative z-20 border-t border-white/[0.08] bg-[linear-gradient(180deg,rgba(11,10,8,0.88)_0%,rgba(11,10,8,0.98)_40%,#0B0A08_100%)] px-2.5 pt-1 pb-2.5 sm:px-8 sm:pt-1.5 sm:pb-3.5 lg:px-12 xl:px-16">
+        {/* BOTTOM ARCHITECTURAL HIGHWAY & CHAPTER RAIL (Seamless blend — zero hard top seam!) */}
+        <div className="relative z-20 bg-[linear-gradient(180deg,rgba(11,10,8,0)_0%,rgba(11,10,8,0.88)_30%,#0B0A08_68%,#0B0A08_100%)] px-2 pt-2 pb-2.5 sm:px-8 sm:pt-3 sm:pb-3.5 lg:px-12 xl:px-16">
           <div className="flex items-end gap-2 sm:gap-4">
             <button
               type="button"
@@ -692,39 +697,33 @@ export const ScrollHighway = memo(function ScrollHighway({
               {/* Seamless Dark Asphalt Highway Track with Real Photorealistic Force Tempo */}
               <div
                 ref={roadRef}
-                className="relative h-[74px] w-full overflow-hidden sm:h-[98px]"
+                className="relative h-[58px] w-full overflow-x-clip sm:h-[94px]"
               >
-                {/* Soft tarmac reflection plane fading cleanly to transparent at top & edges */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[28px] bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(28,24,18,0.55)_75%,rgba(12,11,9,0.95)_100%)] sm:h-[34px]"
-                />
-
-                {/* Scroll-coupled scrolling tarmac center lane dashes */}
-                <div className="pointer-events-none absolute right-0 bottom-[9px] left-0 overflow-hidden sm:bottom-[12px]">
+                {/* Scroll-coupled scrolling tarmac center dashes cleanly ON the asphalt plane (below rims) */}
+                <div className="pointer-events-none absolute right-0 bottom-[3px] left-0 z-0 overflow-hidden sm:bottom-[4px]">
                   <motion.div
                     style={{ x: roadDashX }}
-                    className="gpu-layer flex w-[180%] items-center gap-8 sm:gap-11"
+                    className="gpu-layer flex w-[180%] items-center gap-7 sm:gap-11"
                   >
                     {[...Array(28)].map((_, i) => (
                       <span
                         key={i}
-                        className="h-[1.5px] w-7 shrink-0 rounded-full bg-[#E5DAC8]/22 sm:w-9"
+                        className="h-[1px] w-5 shrink-0 rounded-full bg-[#E5DAC8]/16 sm:h-[1.5px] sm:w-9"
                       />
                     ))}
                   </motion.div>
                 </div>
 
-                {/* Single iconic illuminated brass road ribbon trailing from Ongole (10%) to All India (90%) */}
-                <div className="pointer-events-none absolute right-[10%] bottom-0 left-[10%] h-[2px] bg-white/12">
+                {/* Single iconic illuminated brass road ribbon sitting flush under the rubber tires */}
+                <div className="pointer-events-none absolute right-[10%] bottom-0 left-[10%] z-20 h-[1.5px] bg-white/14 sm:h-[2px]">
                   <motion.div
                     style={{ scaleX: railScaleX }}
-                    className="gpu-layer h-full w-full origin-left bg-gradient-to-r from-[#8C6D34] via-[#D4AF6A] to-[#FFF0C4] shadow-[0_0_12px_rgba(212,175,106,0.75)]"
+                    className="gpu-layer h-full w-full origin-left bg-gradient-to-r from-[#8C6D34] via-[#D4AF6A] to-[#FFF0C4] shadow-[0_0_10px_rgba(212,175,106,0.75)]"
                   />
                 </div>
 
-                {/* 5 Brass Milestone Reflector Studs aligned with stop column centers */}
-                <div className="pointer-events-none absolute right-0 bottom-[-1px] left-0 grid grid-cols-5">
+                {/* 5 Brass Milestone Reflector Studs cleanly above shadows */}
+                <div className="pointer-events-none absolute right-0 bottom-[-2px] left-0 z-30 grid grid-cols-5">
                   {stops.map((stop, i) => {
                     const reached = i <= activeStop;
                     return (
@@ -743,21 +742,21 @@ export const ScrollHighway = memo(function ScrollHighway({
                   })}
                 </div>
 
-                {/* Real Photorealistic Force Tempo Traveller cruising on asphalt */}
+                {/* Real Photorealistic Force Tempo Traveller cruising cleanly on top of the road */}
                 <motion.div
                   style={{ x: vanX }}
-                  className="gpu-layer pointer-events-none absolute bottom-[1px] left-0 z-10 sm:bottom-[1px]"
+                  className="gpu-layer pointer-events-none absolute bottom-[2px] left-0 z-10 sm:bottom-[2px]"
                 >
                   <LuxuryTempoRig
                     wheelRotate={wheelRotate}
                     pitch={prefersReducedMotion ? 0 : vanPitch}
-                    className="w-[136px] sm:w-[188px]"
+                    className="w-[96px] sm:w-[178px]"
                   />
                 </motion.div>
               </div>
 
               {/* 5 Clickable Chapter Tabs aligned directly under the asphalt milestone studs */}
-              <div className="mt-1.5 grid grid-cols-5 gap-1 text-center sm:mt-2 sm:gap-2">
+              <div className="mt-2 grid grid-cols-5 gap-0.5 text-center sm:mt-2.5 sm:gap-2">
                 {stops.map((stop, i) => {
                   const isActive = i === activeStop;
                   const reached = i <= activeStop;
@@ -768,17 +767,19 @@ export const ScrollHighway = memo(function ScrollHighway({
                       onClick={() => scrollToMilestone(i)}
                       aria-label={`Jump to ${stop.name}`}
                       aria-current={isActive ? 'step' : undefined}
-                      className={`group flex cursor-pointer flex-col items-center gap-0.5 rounded-xl px-1 py-1.5 transition sm:px-2 sm:py-2 ${
-                        isActive ? 'bg-[#D4AF6A]/12' : 'hover:bg-white/[0.04]'
+                      className={`group flex cursor-pointer flex-col items-center gap-0.5 rounded-lg px-0.5 py-1.5 transition sm:rounded-xl sm:px-2 sm:py-2 ${
+                        isActive
+                          ? 'border border-[#D4AF6A]/25 bg-[#D4AF6A]/10'
+                          : 'border border-transparent hover:bg-white/[0.04]'
                       }`}
                     >
                       <span
-                        className={`max-w-full truncate text-[9px] font-semibold tracking-[0.06em] uppercase transition-colors sm:text-[11px] sm:tracking-[0.14em] ${
+                        className={`max-w-full truncate text-[8.5px] font-semibold tracking-[0.04em] uppercase transition-colors sm:text-[11px] sm:tracking-[0.14em] ${
                           isActive
                             ? 'text-[#FBF8F3]'
                             : reached
-                              ? 'text-[#D8CFBF]'
-                              : 'text-[#7A7165] group-hover:text-[#B5AB9C]'
+                              ? 'text-[#CFC6B8]'
+                              : 'text-[#736A5F] group-hover:text-[#B5AB9C]'
                         }`}
                       >
                         {stop.name}

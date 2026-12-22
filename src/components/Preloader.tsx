@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { COPY, type Lang } from '../data/translations';
+import { LuxuryTempoRig } from './LuxuryTempoRig';
 
 interface PreloaderProps {
   onDone: () => void;
@@ -10,13 +11,16 @@ interface PreloaderProps {
 const MILESTONE_PCTS = [0, 0.25, 0.5, 0.75, 1];
 
 /**
- * Cinema-Grade Editorial Departure Preloader:
- * Full-bleed twilight ghat highway photography with slow push-in, brass emblem
- * progress ring, and minimalist illuminated route rail — zero pasted cutouts.
+ * Cinema-Grade Departure Preloader:
+ * Twilight ghat highway backdrop, circular brass emblem progress ring, and the
+ * sculpted side-profile Sri Sai Travels Force Tempo Traveller cruising smoothly
+ * across the dedicated dark asphalt strip from Ongole to All India.
  */
 export function Preloader({ onDone, lang }: PreloaderProps) {
   const [visible, setVisible] = useState(true);
   const [progress, setProgress] = useState(0);
+  const roadRef = useRef<HTMLDivElement>(null);
+  const [roadMetrics, setRoadMetrics] = useState({ startX: 16, endX: 520 });
   const t = COPY[lang];
   const milestones = t.highway.stops.map((name, idx) => ({
     name,
@@ -24,8 +28,21 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
   }));
 
   useEffect(() => {
+    const measure = () => {
+      const roadW = roadRef.current?.clientWidth ?? Math.min(820, window.innerWidth - 48);
+      const vanW = window.innerWidth < 640 ? 114 : 152;
+      const startX = Math.max(4, roadW * 0.1 - vanW / 2);
+      const endX = Math.min(Math.max(startX, roadW - vanW - 4), roadW * 0.9 - vanW / 2);
+      setRoadMetrics({ startX, endX });
+    };
+    measure();
+    window.addEventListener('resize', measure, { passive: true });
+    return () => window.removeEventListener('resize', measure);
+  }, []);
+
+  useEffect(() => {
     const start = performance.now();
-    const duration = 1550;
+    const duration = 1750;
     let raf = 0;
 
     const tick = (now: number) => {
@@ -38,7 +55,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
         setTimeout(() => {
           setVisible(false);
           onDone();
-        }, 200);
+        }, 240);
       }
     };
     raf = requestAnimationFrame(tick);
@@ -49,6 +66,9 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
     (acc, m, i) => (progress >= m.pct - 0.08 ? i : acc),
     0
   );
+
+  const vanX = roadMetrics.startX + (roadMetrics.endX - roadMetrics.startX) * progress;
+  const wheelAngle = progress * 1260;
 
   return (
     <AnimatePresence>
@@ -71,7 +91,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
             alt=""
             initial={{ scale: 1.09 }}
             animate={{ scale: 1.01 }}
-            transition={{ duration: 1.9, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 2.0, ease: [0.22, 1, 0.36, 1] }}
             className="gpu-layer pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0A08]/88 via-[#0B0A08]/58 to-[#0B0A08]" />
@@ -141,42 +161,71 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
             </div>
           </div>
 
-          {/* Minimalist Illuminated Route Horizon Rail */}
-          <div className="relative z-10 mx-auto w-full max-w-4xl px-6 pb-8 sm:px-10 sm:pb-10">
-            <div className="relative pt-5 pb-3">
-              {/* Hairline base rail */}
-              <div className="absolute top-[23px] right-[6%] left-[6%] h-[1px] bg-white/15" />
-              {/* Live gold fill */}
-              <div
-                className="gpu-layer absolute top-[22.5px] left-[6%] h-[2px] origin-left bg-gradient-to-r from-[#8C6D34] via-[#D4AF6A] to-[#FFF0C4]"
-                style={{ width: `${progress * 88}%` }}
-              />
-              {/* 5 Precision Route Nodes */}
-              <div className="relative grid grid-cols-5 text-center">
-                {milestones.map((m, i) => {
-                  const reached = i <= stopIdx;
-                  return (
-                    <div key={m.name} className="flex flex-col items-center gap-2.5">
-                      <span
-                        className={`h-2 w-2 rounded-full transition-all duration-300 ${
-                          i === stopIdx
-                            ? 'scale-125 bg-[#FFF0C4] shadow-[0_0_14px_rgba(212,175,106,1)]'
-                            : reached
-                              ? 'bg-[#D4AF6A]'
-                              : 'bg-white/20'
-                        }`}
-                      />
-                      <span
-                        className={`text-[9px] font-semibold tracking-[0.14em] uppercase transition-colors sm:text-[10px] ${
-                          reached ? 'text-[#F3DFB3]' : 'text-[#6F665B]'
-                        }`}
-                      >
-                        {m.name}
-                      </span>
-                    </div>
-                  );
-                })}
+          {/* Dedicated Asphalt Highway Track with Sculpted Running Tempo Traveller */}
+          <div className="relative z-10 mx-auto w-full max-w-4xl px-5 pb-8 sm:px-10 sm:pb-10">
+            <div
+              ref={roadRef}
+              className="relative h-[70px] w-full overflow-hidden rounded-t-xl border-b border-white/15 bg-[linear-gradient(180deg,rgba(11,10,8,0)_0%,rgba(22,19,15,0.88)_60%,rgba(12,11,9,0.98)_100%)] sm:h-[86px]"
+            >
+              {/* Scrolling tarmac lane dashes */}
+              <div className="pointer-events-none absolute right-0 bottom-[10px] left-0 overflow-hidden sm:bottom-[13px]">
+                <div
+                  className="flex w-[180%] items-center gap-9 sm:gap-12"
+                  style={{ transform: `translate3d(${-progress * 190}px, 0, 0)` }}
+                >
+                  {[...Array(24)].map((_, i) => (
+                    <span
+                      key={i}
+                      className="h-[1.5px] w-8 shrink-0 rounded-full bg-[#E5DAC8]/22 sm:w-10"
+                    />
+                  ))}
+                </div>
               </div>
+
+              {/* Trailing illuminated gold ribbon */}
+              <div className="pointer-events-none absolute right-[10%] bottom-0 left-[10%] h-[2px] bg-white/10">
+                <div
+                  className="h-full origin-left bg-gradient-to-r from-[#8C6D34] via-[#D4AF6A] to-[#FFF0C4] shadow-[0_0_12px_rgba(212,175,106,0.75)]"
+                  style={{ width: `${progress * 100}%` }}
+                />
+              </div>
+
+              {/* Running Sculpted Force Tempo Traveller */}
+              <div
+                className="gpu-layer pointer-events-none absolute bottom-[2px] left-0 z-10 sm:bottom-[2px]"
+                style={{ transform: `translate3d(${vanX}px, 0, 0)` }}
+              >
+                <LuxuryTempoRig
+                  wheelRotate={wheelAngle}
+                  className="w-[114px] sm:w-[152px]"
+                />
+              </div>
+            </div>
+
+            <div className="mt-2.5 grid grid-cols-5 text-center">
+              {milestones.map((m, i) => {
+                const reached = i <= stopIdx;
+                return (
+                  <div key={m.name} className="flex flex-col items-center gap-1.5">
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full transition-all duration-300 ${
+                        i === stopIdx
+                          ? 'scale-125 bg-[#FFF0C4] shadow-[0_0_12px_rgba(212,175,106,1)]'
+                          : reached
+                            ? 'bg-[#D4AF6A]'
+                            : 'bg-white/20'
+                      }`}
+                    />
+                    <span
+                      className={`text-[9px] font-semibold tracking-[0.12em] uppercase transition-colors sm:text-[10px] ${
+                        reached ? 'text-[#F3DFB3]' : 'text-[#6F665B]'
+                      }`}
+                    >
+                      {m.name}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
 
             <div className="mt-4 text-center text-[10px] tracking-[0.24em] text-[#8E8477] uppercase">

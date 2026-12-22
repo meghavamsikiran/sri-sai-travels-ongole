@@ -1,4 +1,4 @@
-import { memo, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import {
   AnimatePresence,
   motion,
@@ -7,6 +7,7 @@ import {
   useScroll,
   useSpring,
   useTransform,
+  useVelocity,
 } from 'framer-motion';
 import {
   ArrowRight,
@@ -18,6 +19,7 @@ import {
 } from 'lucide-react';
 import { COPY, type Lang } from '../data/translations';
 import { waUrl } from '../data/siteData';
+import { LuxuryTempoRig } from './LuxuryTempoRig';
 
 interface StopConfig {
   code: string;
@@ -158,10 +160,34 @@ export const ScrollHighway = memo(function ScrollHighway({
   }));
 
   const trackRef = useRef<HTMLElement>(null);
+  const roadRef = useRef<HTMLDivElement>(null);
   const kmRef = useRef<HTMLSpanElement>(null);
   const plusRef = useRef<HTMLSpanElement>(null);
   const stopIdxRef = useRef(0);
   const [activeStop, setActiveStop] = useState(0);
+  const [roadMetrics, setRoadMetrics] = useState({ startX: 24, endX: 760 });
+
+  useEffect(() => {
+    const measure = () => {
+      const roadW = roadRef.current?.clientWidth ?? window.innerWidth - 96;
+      const vanW = window.innerWidth < 640 ? 106 : 146;
+      // Align van center exactly with the 5 stop column centers (10% .. 90%)
+      const startX = Math.max(4, roadW * 0.1 - vanW / 2);
+      const endX = Math.min(Math.max(startX, roadW - vanW - 4), roadW * 0.9 - vanW / 2);
+      setRoadMetrics({ startX, endX });
+    };
+    measure();
+    const ro =
+      typeof ResizeObserver !== 'undefined' && roadRef.current
+        ? new ResizeObserver(measure)
+        : null;
+    if (ro && roadRef.current) ro.observe(roadRef.current);
+    window.addEventListener('resize', measure, { passive: true });
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: trackRef,
@@ -189,6 +215,14 @@ export const ScrollHighway = memo(function ScrollHighway({
   );
   const scrollCueOpacity = useTransform(smooth, [0, 0.14], [1, 0]);
   const railScaleX = smooth;
+
+  // Dedicated asphalt highway tempo rig animations (100% GPU-composited)
+  const vanX = useTransform(smooth, [0, 1], [roadMetrics.startX, roadMetrics.endX]);
+  const wheelRotate = useTransform(smooth, [0, 1], prefersReducedMotion ? [0, 0] : [0, 1620]);
+  const roadDashX = useTransform(smooth, [0, 1], prefersReducedMotion ? [0, 0] : [0, -240]);
+  const scrollVelocity = useVelocity(smooth);
+  const rawPitch = useTransform(scrollVelocity, [-1.8, 0, 1.8], [0.85, 0, -0.95]);
+  const vanPitch = useSpring(rawPitch, { stiffness: 180, damping: 24 });
 
   useMotionValueEvent(smooth, 'change', (latest) => {
     const clamped = Math.max(0, Math.min(1, latest));
@@ -641,68 +675,126 @@ export const ScrollHighway = memo(function ScrollHighway({
           </div>
         </div>
 
-        {/* BOTTOM ARCHITECTURAL CHAPTER RAIL */}
-        <div className="relative z-20 border-t border-white/10 bg-[#0B0A08]/92 px-3 pt-3 pb-3.5 sm:px-8 sm:pt-3.5 sm:pb-4 lg:px-12 xl:px-16">
-          {/* Continuous scroll-linked brass hairline progress bar */}
-          <div className="absolute top-0 right-0 left-0 h-[2px] bg-white/10">
+        {/* BOTTOM ARCHITECTURAL HIGHWAY & CHAPTER RAIL (Zero Overlap Over Temple Views!) */}
+        <div className="relative z-20 border-t border-[#D4AF6A]/25 bg-[#0B0A08]/95 px-2.5 pt-1 pb-2.5 sm:px-8 sm:pt-1.5 sm:pb-3.5 lg:px-12 xl:px-16">
+          {/* Continuous top hairline progress bar */}
+          <div className="absolute top-0 right-0 left-0 h-[1.5px] bg-white/10">
             <motion.div
               style={{ scaleX: railScaleX }}
               className="gpu-layer h-full w-full origin-left bg-gradient-to-r from-[#8C6D34] via-[#D4AF6A] to-[#FFF0C4]"
             />
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-4">
+          <div className="flex items-end gap-2 sm:gap-4">
             <button
               type="button"
               onClick={() => scrollToMilestone(activeStop - 1)}
               disabled={activeStop === 0}
               aria-label="Previous destination"
-              className="hidden h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/[0.04] text-[#F3DFB3] transition hover:border-[#D4AF6A] hover:bg-[#D4AF6A]/15 disabled:cursor-not-allowed disabled:opacity-30 sm:flex"
+              className="mb-2.5 hidden h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/[0.04] text-[#F3DFB3] transition hover:border-[#D4AF6A] hover:bg-[#D4AF6A]/15 disabled:cursor-not-allowed disabled:opacity-30 sm:flex"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
 
-            <div className="grid flex-1 grid-cols-5 gap-1 text-center sm:gap-2">
-              {stops.map((stop, i) => {
-                const isActive = i === activeStop;
-                const reached = i <= activeStop;
-                return (
-                  <button
-                    key={stop.code}
-                    type="button"
-                    onClick={() => scrollToMilestone(i)}
-                    aria-label={`Jump to ${stop.name}`}
-                    aria-current={isActive ? 'step' : undefined}
-                    className={`group flex cursor-pointer flex-col items-center gap-1 rounded-xl px-1 py-1.5 transition sm:px-2 sm:py-2 ${
-                      isActive ? 'bg-[#D4AF6A]/12' : 'hover:bg-white/[0.04]'
-                    }`}
+            <div className="min-w-0 flex-1">
+              {/* Dedicated Obsidian Asphalt Highway Track with Sculpted Running Force Tempo */}
+              <div
+                ref={roadRef}
+                className="relative h-[58px] w-full overflow-hidden bg-[linear-gradient(180deg,rgba(11,10,8,0)_0%,rgba(22,19,15,0.88)_55%,rgba(12,11,9,1)_100%)] sm:h-[72px]"
+              >
+                {/* Ambient distant guardrail hairline */}
+                <div className="absolute right-0 bottom-[18px] left-0 h-[1px] bg-white/[0.07] sm:bottom-[22px]" />
+
+                {/* Scroll-coupled scrolling tarmac center lane dashes */}
+                <div className="pointer-events-none absolute right-0 bottom-[8px] left-0 overflow-hidden sm:bottom-[10px]">
+                  <motion.div
+                    style={{ x: roadDashX }}
+                    className="gpu-layer flex w-[180%] items-center gap-8 sm:gap-11"
                   >
-                    <span
-                      className={`h-2 w-2 rounded-full transition-all duration-300 ${
-                        isActive
-                          ? 'scale-125 bg-[#FFF0C4] shadow-[0_0_12px_rgba(212,175,106,1)]'
-                          : reached
-                            ? 'bg-[#D4AF6A]'
-                            : 'bg-white/25 group-hover:bg-white/50'
-                      }`}
-                    />
-                    <span
-                      className={`max-w-full truncate text-[9px] font-semibold tracking-[0.06em] uppercase transition-colors sm:text-[11px] sm:tracking-[0.14em] ${
-                        isActive
-                          ? 'text-[#FBF8F3]'
-                          : reached
-                            ? 'text-[#D8CFBF]'
-                            : 'text-[#7A7165] group-hover:text-[#B5AB9C]'
+                    {[...Array(28)].map((_, i) => (
+                      <span
+                        key={i}
+                        className="h-[1.5px] w-7 shrink-0 rounded-full bg-[#E5DAC8]/22 sm:w-9"
+                      />
+                    ))}
+                  </motion.div>
+                </div>
+
+                {/* Live illuminated brass road ribbon trailing from Ongole (10%) to current stop (90%) */}
+                <div className="pointer-events-none absolute right-[10%] bottom-0 left-[10%] h-[2px] bg-white/10">
+                  <motion.div
+                    style={{ scaleX: railScaleX }}
+                    className="gpu-layer h-full w-full origin-left bg-gradient-to-r from-[#8C6D34] via-[#D4AF6A] to-[#FFF0C4] shadow-[0_0_12px_rgba(212,175,106,0.75)]"
+                  />
+                </div>
+
+                {/* 5 Brass Milestone Reflector Studs aligned with stop column centers */}
+                <div className="pointer-events-none absolute right-0 bottom-[-1px] left-0 grid grid-cols-5">
+                  {stops.map((stop, i) => {
+                    const reached = i <= activeStop;
+                    return (
+                      <div key={`stud-${stop.code}`} className="flex justify-center">
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full transition-all duration-300 ${
+                            i === activeStop
+                              ? 'scale-125 bg-[#FFF0C4] shadow-[0_0_10px_rgba(212,175,106,1)]'
+                              : reached
+                                ? 'bg-[#D4AF6A]'
+                                : 'bg-white/25'
+                          }`}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Sculpted Side-Profile Sri Sai Travels Force Tempo Traveller cruising on asphalt */}
+                <motion.div
+                  style={{ x: vanX }}
+                  className="gpu-layer pointer-events-none absolute bottom-[1px] left-0 z-10 sm:bottom-[1px]"
+                >
+                  <LuxuryTempoRig
+                    wheelRotate={wheelRotate}
+                    pitch={prefersReducedMotion ? 0 : vanPitch}
+                    className="w-[106px] sm:w-[146px]"
+                  />
+                </motion.div>
+              </div>
+
+              {/* 5 Clickable Chapter Tabs aligned directly under the asphalt milestone studs */}
+              <div className="mt-1.5 grid grid-cols-5 gap-1 text-center sm:mt-2 sm:gap-2">
+                {stops.map((stop, i) => {
+                  const isActive = i === activeStop;
+                  const reached = i <= activeStop;
+                  return (
+                    <button
+                      key={stop.code}
+                      type="button"
+                      onClick={() => scrollToMilestone(i)}
+                      aria-label={`Jump to ${stop.name}`}
+                      aria-current={isActive ? 'step' : undefined}
+                      className={`group flex cursor-pointer flex-col items-center gap-0.5 rounded-xl px-1 py-1.5 transition sm:px-2 sm:py-2 ${
+                        isActive ? 'bg-[#D4AF6A]/12' : 'hover:bg-white/[0.04]'
                       }`}
                     >
-                      {stop.name}
-                    </span>
-                    <span className="hidden text-[10px] text-[#8E8477] tabular-nums sm:inline">
-                      {stop.kmLabel}
-                    </span>
-                  </button>
-                );
-              })}
+                      <span
+                        className={`max-w-full truncate text-[9px] font-semibold tracking-[0.06em] uppercase transition-colors sm:text-[11px] sm:tracking-[0.14em] ${
+                          isActive
+                            ? 'text-[#FBF8F3]'
+                            : reached
+                              ? 'text-[#D8CFBF]'
+                              : 'text-[#7A7165] group-hover:text-[#B5AB9C]'
+                        }`}
+                      >
+                        {stop.name}
+                      </span>
+                      <span className="hidden text-[10px] text-[#8E8477] tabular-nums sm:inline">
+                        {stop.kmLabel}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <button
@@ -710,7 +802,7 @@ export const ScrollHighway = memo(function ScrollHighway({
               onClick={() => scrollToMilestone(activeStop + 1)}
               disabled={activeStop === stops.length - 1}
               aria-label="Next destination"
-              className="hidden h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/[0.04] text-[#F3DFB3] transition hover:border-[#D4AF6A] hover:bg-[#D4AF6A]/15 disabled:cursor-not-allowed disabled:opacity-30 sm:flex"
+              className="mb-2.5 hidden h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/[0.04] text-[#F3DFB3] transition hover:border-[#D4AF6A] hover:bg-[#D4AF6A]/15 disabled:cursor-not-allowed disabled:opacity-30 sm:flex"
             >
               <ChevronRight className="h-4 w-4" />
             </button>

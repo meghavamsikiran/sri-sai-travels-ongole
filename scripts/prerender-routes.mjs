@@ -6,7 +6,7 @@ import path from 'node:path';
  * so Googlebot & WhatsApp/Facebook scrapers see unique escaped <title>, <meta>,
  * canonical, og:url, and <h1> immediately without executing JavaScript.
  */
-const SITE_URL = 'https://sri-sai-travels-ongole.vercel.app';
+const SITE_URL = 'https://srisaitravelsongole.com';
 const distDir = path.resolve('dist');
 const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
 

@@ -56,7 +56,7 @@ const STOP_CONFIG: StopConfig[] = [
   {
     code: '02',
     kmValue: 145,
-    kmLabel: '145 KM',
+    kmLabel: '~145 KM',
     coords: '16.5062° N · 80.6480° E',
     img: '/images/dest-vijayawada.webp',
     objectPos: '56% 42%',
@@ -70,8 +70,8 @@ const STOP_CONFIG: StopConfig[] = [
   },
   {
     code: '03',
-    kmValue: 215,
-    kmLabel: '215 KM',
+    kmValue: 180,
+    kmLabel: '~180 KM',
     coords: '16.0736° N · 78.8687° E',
     img: '/images/dest-srisailam.webp',
     objectPos: '52% 40%',
@@ -86,7 +86,7 @@ const STOP_CONFIG: StopConfig[] = [
   {
     code: '04',
     kmValue: 260,
-    kmLabel: '260 KM',
+    kmLabel: '~260 KM',
     coords: '13.6288° N · 79.4192° E',
     img: '/images/dest-tirupati.webp',
     objectPos: '60% 38%',

@@ -18,13 +18,13 @@ export interface RouteGuide {
   navLabel: Record<Lang, string>;
 }
 
-export const SITE_URL = 'https://sri-sai-travels-ongole.vercel.app';
+export const SITE_URL = 'https://srisaitravelsongole.com';
 
 export const ROUTE_GUIDES: RouteGuide[] = [
   {
     slug: 'srisailam-tempo-traveller-ongole',
     image: '/images/dest-srisailam.webp',
-    distance: '~215 KM (one-way)',
+    distance: '~180 KM (one-way)',
     duration: '2 – 3 Days',
     vehicles: '12 & 14-Seater AC Tempo · AC Cars',
     seoTitle:

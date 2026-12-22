@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   AnimatePresence,
   motion,
@@ -42,7 +42,16 @@ import { JourneyTimeline } from './components/JourneyTimeline';
 import { ScrollHighway } from './components/ScrollHighway';
 import { GalleryLightbox } from './components/GalleryLightbox';
 import { LocalSeoFaq } from './components/LocalSeoFaq';
-import { RoutePage } from './components/RoutePage';
+
+const RoutePage = lazy(() =>
+  import('./components/RoutePage').then((m) => ({ default: m.RoutePage }))
+);
+
+const HOME_TITLE =
+  'Sri Sai Travels Ongole | Tempo Travels & Car Rentals — Srisailam, Tirupati & All-India';
+const HOME_DESC =
+  'Sri Sai Travels Ongole — 30+ years trusted Tempo Travels & Car Rentals in Ongole. 12 & 14-Seater AC Force Tempo Travellers with LED TV and Innova/Ertiga/Etios cars for Srisailam, Mahanandi, Yaganti, Tirupati, Vijayawada, Hyderabad, airport transfers, weddings & All-India tours. Open 24/7. Call 094925 49639.';
+const SITE_ORIGIN = 'https://sri-sai-travels-ongole.vercel.app';
 
 const CURRENT_YEAR = new Date().getFullYear();
 const INTRO_SEEN_KEY = 'sst_intro_seen';
@@ -87,8 +96,22 @@ export default function App() {
 
   useEffect(() => {
     if (pathname === '/') {
-      document.title =
-        'Sri Sai Travels Ongole | Tempo Travels & Car Rentals — Srisailam, Tirupati & All-India';
+      document.title = HOME_TITLE;
+      document
+        .querySelector('meta[name="description"]')
+        ?.setAttribute('content', HOME_DESC);
+      document
+        .querySelector('link[rel="canonical"]')
+        ?.setAttribute('href', `${SITE_ORIGIN}/`);
+      document
+        .querySelector('meta[property="og:title"]')
+        ?.setAttribute('content', HOME_TITLE);
+      document
+        .querySelector('meta[property="og:description"]')
+        ?.setAttribute('content', HOME_DESC);
+      document
+        .querySelector('meta[property="og:url"]')
+        ?.setAttribute('content', `${SITE_ORIGIN}/`);
     }
   }, [pathname]);
 
@@ -140,30 +163,6 @@ export default function App() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  // Keyboard controls for lightbox modal
-  useEffect(() => {
-    if (lightboxIdx === null) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxIdx(null);
-      if (e.key === 'ArrowRight') {
-        setLightboxIdx((i) => (i === null ? null : (i + 1) % JOURNEYS.length));
-      }
-      if (e.key === 'ArrowLeft') {
-        setLightboxIdx((i) =>
-          i === null ? null : (i - 1 + JOURNEYS.length) % JOURNEYS.length
-        );
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [lightboxIdx]);
 
   const filteredJourneys =
     activeCat === 'All'
@@ -247,12 +246,14 @@ export default function App() {
 
   if (activeRoute) {
     return (
-      <RoutePage
-        route={activeRoute}
-        lang={lang}
-        onChangeLang={setLang}
-        onNavigate={navigate}
-      />
+      <Suspense fallback={<div className="min-h-screen bg-[#0B0A08]" />}>
+        <RoutePage
+          route={activeRoute}
+          lang={lang}
+          onChangeLang={setLang}
+          onNavigate={navigate}
+        />
+      </Suspense>
     );
   }
 

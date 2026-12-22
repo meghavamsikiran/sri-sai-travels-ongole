@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { ArrowLeft, ArrowRight, Check, Clock, MapPin, Phone, Route } from 'lucide-react';
 import { PHONE_LINK, waUrl } from '../data/siteData';
-import { ROUTE_GUIDES, type RouteGuide } from '../data/routes';
+import { ROUTE_GUIDES, SITE_URL, type RouteGuide } from '../data/routes';
 import { COPY, LANG_OPTIONS, type Lang } from '../data/translations';
 import { trackEvent } from '../utils/track';
 import { WhatsAppGlyph } from './Icons';
@@ -18,7 +18,23 @@ export function RoutePage({ route, lang, onChangeLang, onNavigate }: RoutePagePr
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
+    const canonical = `${SITE_URL}/${route.slug}`;
     document.title = route.seoTitle;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute('content', route.seoDescription);
+    document
+      .querySelector('link[rel="canonical"]')
+      ?.setAttribute('href', canonical);
+    document
+      .querySelector('meta[property="og:title"]')
+      ?.setAttribute('content', route.seoTitle);
+    document
+      .querySelector('meta[property="og:description"]')
+      ?.setAttribute('content', route.seoDescription);
+    document
+      .querySelector('meta[property="og:url"]')
+      ?.setAttribute('content', canonical);
   }, [route]);
 
   const otherRoutes = ROUTE_GUIDES.filter((r) => r.slug !== route.slug);
@@ -31,6 +47,7 @@ export function RoutePage({ route, lang, onChangeLang, onNavigate }: RoutePagePr
           <button
             type="button"
             onClick={() => onNavigate('/')}
+            aria-label="Back to home"
             className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold tracking-[0.14em] text-[#D4AF6A] uppercase transition hover:text-[#F3DFB3]"
           >
             <ArrowLeft className="h-4 w-4" />

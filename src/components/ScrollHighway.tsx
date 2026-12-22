@@ -98,6 +98,20 @@ export const ScrollHighway = memo(function ScrollHighway({ lang }: { lang: Lang 
     }
   });
 
+  const scrollToMilestone = (stopIndex: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const absTop = rect.top + window.scrollY;
+    const vh = window.innerHeight;
+    // Matches useScroll offset: ['start 85%', 'end 15%']
+    const startY = absTop - vh * 0.85;
+    const endY = absTop + rect.height - vh * 0.15;
+    const ratio = stops.length > 1 ? stopIndex / (stops.length - 1) : 0;
+    const targetY = startY + ratio * (endY - startY);
+    window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+  };
+
   return (
     <section
       ref={trackRef}
@@ -156,7 +170,8 @@ export const ScrollHighway = memo(function ScrollHighway({ lang }: { lang: Lang 
             <img
               src={stop.img}
               alt={stop.name}
-              loading="lazy"
+              loading="eager"
+              decoding="async"
               className="h-full w-full object-cover object-center"
             />
           </motion.div>
@@ -219,7 +234,8 @@ export const ScrollHighway = memo(function ScrollHighway({ lang }: { lang: Lang 
             <button
               key={stop.name}
               type="button"
-              onClick={() => setActiveStop(i)}
+              onClick={() => scrollToMilestone(i)}
+              aria-label={`Jump to ${stop.name}`}
               className="group flex cursor-pointer flex-col items-center gap-1.5"
             >
               <span

@@ -13,7 +13,7 @@ export const TRUST_CARDS: Record<Lang, TrustCardCopy[]> = {
       tag: 'Pilgrimage',
       title: 'Srisailam, Mahanandi & Yaganti Specialists',
       desc: 'Frequent family departures through Nallamala ghat roads with experienced, patient drivers who understand temple timings and elder comfort.',
-      meta: '12 · 14 · 17-Seater AC Tempo',
+      meta: '12 & 14-Seater AC Tempo',
     },
     {
       tag: 'Punctuality',
@@ -33,7 +33,7 @@ export const TRUST_CARDS: Record<Lang, TrustCardCopy[]> = {
       tag: 'పుణ్యక్షేత్రాలు',
       title: 'శ్రీశైలం, మహానంది & యాగంటి నిపుణులు',
       desc: 'నల్లమల ఘాట్ రోడ్ అనుభవం, ఆలయ దర్శన సమయాలపై అవగాహన ఉన్న మర్యాదగల డ్రైవర్లతో పెద్దలకు మరియు కుటుంబాలకు సురక్షిత ప్రయాణం.',
-      meta: '12 · 14 · 17-సీటర్ ఏసీ టెంపో',
+      meta: '12 & 14-సీటర్ ఏసీ టెంపో',
     },
     {
       tag: 'సమయపాలన',
@@ -53,7 +53,7 @@ export const TRUST_CARDS: Record<Lang, TrustCardCopy[]> = {
       tag: 'तीर्थयात्रा',
       title: 'श्रीशैलम, महानंदी और यागंती विशेषज्ञ',
       desc: 'नल्लमला घाट-रोड अनुभव और मंदिर दर्शन समय की पूरी जानकारी वाले विनम्र ड्राइवरों के साथ परिवार और बुजुर्गों की सुरक्षित यात्रा।',
-      meta: '12 · 14 · 17-सीटर एसी टेम्पो',
+      meta: '12 & 14-सीटर एसी टेम्पो',
     },
     {
       tag: 'समय की पाबंदी',
@@ -78,7 +78,7 @@ export const MOMENT_TRANSLATIONS: Record<
     'moment-van-ghat': {
       title: 'Force Traveller on Nallamala Ghat Road',
       subtitle: 'AP16 TQ 1010 · Srisailam Highway',
-      highlights: ['17-Seater AC Force Traveller', 'Ghat-Road Experienced Driver', 'All-India Permit'],
+      highlights: ['14-Seater AC Force Traveller', 'Ghat-Road Experienced Driver', 'All-India Permit'],
     },
     'moment-van-front': {
       title: 'Sri Sai Travels Flagship Coach',
@@ -105,7 +105,7 @@ export const MOMENT_TRANSLATIONS: Record<
     'moment-van-ghat': {
       title: 'నల్లమల ఘాట్ రోడ్‌లో ఫోర్స్ ట్రావెలర్',
       subtitle: 'AP16 TQ 1010 · శ్రీశైలం మార్గం',
-      highlights: ['17-సీటర్ ఏసీ ఫోర్స్ ట్రావెలర్', 'ఘాట్-రోడ్ అనుభవజ్ఞులైన డ్రైవర్', 'ఆల్-ఇండియా పర్మిట్'],
+      highlights: ['14-సీటర్ ఏసీ ఫోర్స్ ట్రావెలర్', 'ఘాట్-రోడ్ అనుభవజ్ఞులైన డ్రైవర్', 'ఆల్-ఇండియా పర్మిట్'],
     },
     'moment-van-front': {
       title: 'శ్రీ సాయి ట్రావెల్స్ ప్రధాన కోచ్',
@@ -132,7 +132,7 @@ export const MOMENT_TRANSLATIONS: Record<
     'moment-van-ghat': {
       title: 'नल्लमला घाट रोड पर फोर्स ट्रैवलर',
       subtitle: 'AP16 TQ 1010 · श्रीशैलम हाईवे',
-      highlights: ['17-सीटर एसी फोर्स ट्रैवलर', 'अनुभवी घाट-रोड ड्राइवर', 'ऑल-इंडिया परमिट'],
+      highlights: ['14-सीटर एसी फोर्स ट्रैवलर', 'अनुभवी घाट-रोड ड्राइवर', 'ऑल-इंडिया परमिट'],
     },
     'moment-van-front': {
       title: 'श्री साईं ट्रैवल्स प्रमुख कोच',

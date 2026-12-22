@@ -159,7 +159,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     heroTitleAccent: 'Tempo & Car',
     heroTitleEnd: 'Partner Across India.',
     heroDescPrefix: 'Three decades of calm, punctual journeys from Ongole — ',
-    heroDescBold: '12, 14 & 17-Seater AC Force Tempo Travellers with TV',
+    heroDescBold: '12 & 14-Seater AC Force Tempo Travellers with TV',
     heroDescSuffix:
       ' and chauffeur-driven AC cars for Srisailam, Tirupati, weddings, airport transfers & custom All-India tours.',
     marqueeLabel: 'Signature Routes & Organised Journeys',
@@ -167,7 +167,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     stats: [
       { value: '30+', label: 'Years Serving Ongole' },
       { value: '5.0 ★', label: 'Google Verified Rating' },
-      { value: '12 · 14 · 17', label: 'Seater AC Tempo + Cars' },
+      { value: '12 & 14', label: 'Seater AC Tempo + Cars' },
       { value: '24 / 7', label: 'All-India & Airport Dispatch' },
     ],
     galleryEyebrow: 'Curated Gallery',
@@ -192,7 +192,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         title: 'Srisailam, Mahanandi & Yaganti',
         route: 'Ongole → Nallamala Ghat Circuit',
         duration: '2 – 3 Days',
-        vehicle: '17-Seater AC Tempo Traveller',
+        vehicle: '14-Seater AC Tempo Traveller',
         caption:
           'Our most requested family pilgrimage through the misty Nallamala forests, driven by seasoned ghat-road chauffeurs.',
       },
@@ -216,7 +216,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         title: 'Arunachalam & Kanchipuram Yatra',
         route: 'Ongole → Tamil Nadu Temple Circuit',
         duration: '3 – 4 Days',
-        vehicle: '17-Seater AC Tempo Traveller',
+        vehicle: '14-Seater AC Tempo Traveller',
         caption:
           'Dedicated full-moon Girivalam and South India temple yatras with interstate permits and rested drivers.',
       },
@@ -240,7 +240,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         title: 'Weddings & Grand Celebrations',
         route: 'Ongole & Prakasam District',
         duration: 'Custom Event Fleet',
-        vehicle: '12 / 14 / 17-Seater Tempo Fleet',
+        vehicle: '12 & 14-Seater Tempo Fleet',
         caption:
           'Seamless guest shuttles, marriage baraat convoys, and reception transport handled with punctuality and warmth.',
       },
@@ -270,7 +270,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       steps: [
         {
           title: 'Tell Us Your Route & Group Size',
-          desc: 'Call or message on WhatsApp with your destination, travel dates, and guest count — from 4 to 17+ travellers.',
+          desc: 'Call or message on WhatsApp with your destination, travel dates, and guest count — from 4 to 14 travellers.',
         },
         {
           title: 'Spotless Vehicle Assigned Instantly',
@@ -304,8 +304,8 @@ export const COPY: Record<Lang, SiteCopy> = {
       idealForLabel: 'Ideal for',
       items: {
         'tempo-17': {
-          label: '17-Seater Tempo',
-          capacity: '17 Guests + Driver',
+          label: '14-Seater Tempo',
+          capacity: '14 Guests + Driver',
           tagline: 'Flagship Force Traveller · AC + LED TV',
           description:
             'Our signature long-distance group coach built for pilgrimages, extended families, and All-India yatras. Generous aisle room, high-roof standing clearance, and dual-zone cooling across every row.',
@@ -386,7 +386,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       googleReviews: 'Google Reviews',
       replayIntro: 'Replay Road Intro',
       copyright:
-        'Sri Sai Travels, Ongole · 12, 14 & 17-Seater AC Tempo Travellers · AC Cars · All-India Tour Permits',
+        'Sri Sai Travels, Ongole · 12 & 14-Seater AC Tempo Travellers · AC Cars · All-India Tour Permits',
     },
     waMessages: {
       general:
@@ -424,7 +424,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     heroTitleAccent: 'టెంపో & కారు',
     heroTitleEnd: 'ప్రయాణ భాగస్వామి.',
     heroDescPrefix: 'ఒంగోలు నుండి 30+ ఏళ్ల నమ్మకమైన ప్రయాణాలు — ',
-    heroDescBold: '12, 14 & 17-సీటర్ ఏసీ టెంపో ట్రావెలర్లు (టీవీతో)',
+    heroDescBold: '12 & 14-సీటర్ ఏసీ టెంపో ట్రావెలర్లు (టీవీతో)',
     heroDescSuffix:
       ' మరియు సౌకర్యవంతమైన ఏసీ కార్లు. శ్రీశైలం, తిరుపతి, పెళ్లిళ్లు, ఎయిర్‌పోర్ట్ పికప్‌లు మరియు ఆల్-ఇండియా టూర్లకు అందుబాటులో ఉన్నాయి.',
     marqueeLabel: 'ప్రసిద్ధ మార్గాలు & యాత్రలు',
@@ -432,7 +432,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     stats: [
       { value: '30+', label: 'ఏళ్లుగా ఒంగోలులో సేవలు' },
       { value: '5.0 ★', label: 'గూగుల్ వెరిఫైడ్ రేటింగ్' },
-      { value: '12 · 14 · 17', label: 'సీటర్ ఏసీ టెంపో + కార్లు' },
+      { value: '12 & 14', label: 'సీటర్ ఏసీ టెంపో + కార్లు' },
       { value: '24 / 7', label: 'ఆల్-ఇండియా & ఎయిర్‌పోర్ట్ సేవలు' },
     ],
     galleryEyebrow: 'మా ప్రయాణాల గ్యాలరీ',
@@ -457,7 +457,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         title: 'శ్రీశైలం, మహానంది & యాగంటి',
         route: 'ఒంగోలు → నల్లమల ఘాట్ మార్గం',
         duration: '2 – 3 రోజులు',
-        vehicle: '17-సీటర్ ఏసీ టెంపో ట్రావెలర్',
+        vehicle: '14-సీటర్ ఏసీ టెంపో ట్రావెలర్',
         caption:
           'అనుభవజ్ఞులైన ఘాట్-రోడ్ డ్రైవర్లతో నల్లమల అడవుల గుండా సురక్షితమైన కుటుంబ తీర్థయాత్ర.',
       },
@@ -481,7 +481,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         title: 'అరుణాచలం & కాంచీపురం యాత్ర',
         route: 'ఒంగోలు → తమిళనాడు ఆలయాల టూర్',
         duration: '3 – 4 రోజులు',
-        vehicle: '17-సీటర్ ఏసీ టెంపో ట్రావెలర్',
+        vehicle: '14-సీటర్ ఏసీ టెంపో ట్రావెలర్',
         caption:
           'పౌర్ణమి గిరిప్రదక్షిణ మరియు దక్షిణ భారత ఆలయ యాత్రల కోసం ఆల్-ఇండియా పర్మిట్‌తో సౌకర్యవంతమైన వాహనాలు.',
       },
@@ -505,7 +505,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         title: 'పెళ్లిళ్లు & శుభకార్యాల రవాణా',
         route: 'ఒంగోలు & ప్రకాశం జిల్లా',
         duration: 'మీ అవసరానికి అనుగుణంగా',
-        vehicle: '12 / 14 / 17-సీటర్ టెంపో వాహనాలు',
+        vehicle: '12 & 14-సీటర్ టెంపో వాహనాలు',
         caption:
           'పెళ్లిళ్లు, రిసెప్షన్లు మరియు బంధువుల స్టేషన్ పికప్‌ల కోసం సమయానికి చేరుకునే టెంపో & కారు సేవలు.',
       },
@@ -535,7 +535,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       steps: [
         {
           title: 'మీ రూట్ & ప్రయాణికుల సంఖ్య చెప్పండి',
-          desc: '4 నుండి 17+ మంది వరకు ఎక్కడికి, ఏ తేదీల్లో వెళ్లాలనుకుంటున్నారో కాల్ లేదా వాట్సాప్‌లో తెలియజేయండి.',
+          desc: '4 నుండి 14 మంది వరకు ఎక్కడికి, ఏ తేదీల్లో వెళ్లాలనుకుంటున్నారో కాల్ లేదా వాట్సాప్‌లో తెలియజేయండి.',
         },
         {
           title: 'శుభ్రమైన వాహనం & స్పష్టమైన ధర',
@@ -569,8 +569,8 @@ export const COPY: Record<Lang, SiteCopy> = {
       idealForLabel: 'ఉత్తమమైనవి',
       items: {
         'tempo-17': {
-          label: '17-సీటర్ టెంపో',
-          capacity: '17 మంది + డ్రైవర్',
+          label: '14-సీటర్ టెంపో',
+          capacity: '14 మంది + డ్రైవర్',
           tagline: 'ఫోర్స్ ట్రావెలర్ · ఏసీ + ఎల్‌ఈడీ టీవీ',
           description:
             'పుణ్యక్షేత్ర యాత్రలు, పెద్ద కుటుంబాలు మరియు ఆల్-ఇండియా టూర్ల కోసం విశాలమైన ఏసీ టెంపో ట్రావెలర్. మంచి లెగ్‌రూమ్ మరియు చల్లని ఏసీ సదుపాయం.',
@@ -651,7 +651,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       googleReviews: 'గూగుల్ రివ్యూస్',
       replayIntro: 'రోడ్ ఇంట్రో మళ్లీ చూడండి',
       copyright:
-        'శ్రీ సాయి ట్రావెల్స్, ఒంగోలు · 12, 14 & 17-సీటర్ ఏసీ టెంపో ట్రావెలర్లు · ఏసీ కార్లు · ఆల్-ఇండియా పర్మిట్లు',
+        'శ్రీ సాయి ట్రావెల్స్, ఒంగోలు · 12 & 14-సీటర్ ఏసీ టెంపో ట్రావెలర్లు · ఏసీ కార్లు · ఆల్-ఇండియా పర్మిట్లు',
     },
     waMessages: {
       general:
@@ -689,7 +689,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     heroTitleAccent: 'टेम्पो और कार',
     heroTitleEnd: 'यात्रा साथी।',
     heroDescPrefix: 'ओंगोल से 30+ वर्षों की सुरक्षित और समय पर सेवा — ',
-    heroDescBold: '12, 14 और 17-सीटर एसी टेम्पो ट्रैवलर (टीवी के साथ)',
+    heroDescBold: '12 और 14-सीटर एसी टेम्पो ट्रैवलर (टीवी के साथ)',
     heroDescSuffix:
       ' और आरामदायक एसी कारें। श्रीशैलम, तिरुपति, शादी, एयरपोर्ट पिकअप और ऑल-इंडिया टूर के लिए उपलब्ध।',
     marqueeLabel: 'प्रमुख रूट्स और यात्राएँ',
@@ -697,7 +697,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     stats: [
       { value: '30+', label: 'वर्षों से ओंगोल में सेवा' },
       { value: '5.0 ★', label: 'गूगल वेरिफाइड रेटिंग' },
-      { value: '12 · 14 · 17', label: 'सीटर एसी टेम्पो + कारें' },
+      { value: '12 & 14', label: 'सीटर एसी टेम्पो + कारें' },
       { value: '24 / 7', label: 'ऑल-इंडिया व एयरपोर्ट सेवा' },
     ],
     galleryEyebrow: 'हमारी यात्रा गैलरी',
@@ -722,7 +722,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         title: 'श्रीशैलम, महानंदी और यागंती',
         route: 'ओंगोल → नल्लमला घाट सर्किट',
         duration: '2 – 3 दिन',
-        vehicle: '17-सीटर एसी टेम्पो ट्रैवलर',
+        vehicle: '14-सीटर एसी टेम्पो ट्रैवलर',
         caption:
           'अनुभवी घाट-रोड ड्राइवरों के साथ नल्लमला पहाड़ियों से होकर सुरक्षित पारिवारिक तीर्थयात्रा।',
       },
@@ -746,7 +746,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         title: 'अरुणाचलम और कांचीपुरम यात्रा',
         route: 'ओंगोल → तमिलनाडु मंदिर सर्किट',
         duration: '3 – 4 दिन',
-        vehicle: '17-सीटर एसी टेम्पो ट्रैवलर',
+        vehicle: '14-सीटर एसी टेम्पो ट्रैवलर',
         caption:
           'पूर्णिमा गिरिवलम और दक्षिण भारत मंदिर यात्रा के लिए ऑल-इंडिया परमिट वाली आरामदायक गाड़ियाँ।',
       },
@@ -770,7 +770,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         title: 'शादी और बड़े पारिवारिक समारोह',
         route: 'ओंगोल व प्रकाशम जिला',
         duration: 'जरूरत अनुसार बुकिंग',
-        vehicle: '12 / 14 / 17-सीटर टेम्पो फ्लीट',
+        vehicle: '12 और 14-सीटर टेम्पो फ्लीट',
         caption:
           'शादी, रिसेप्शन और मेहमानों के स्टेशन पिकअप के लिए समय पर पहुँचने वाली गाड़ियाँ।',
       },
@@ -800,7 +800,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       steps: [
         {
           title: 'अपना रूट और यात्रियों की संख्या बताएँ',
-          desc: '4 से 17+ यात्रियों के लिए कहाँ और किस तारीख को जाना है, कॉल या व्हाट्सएप पर बताएँ।',
+          desc: '4 से 14 यात्रियों के लिए कहाँ और किस तारीख को जाना है, कॉल या व्हाट्सएप पर बताएँ।',
         },
         {
           title: 'साफ गाड़ी और स्पष्ट किराया',
@@ -834,8 +834,8 @@ export const COPY: Record<Lang, SiteCopy> = {
       idealForLabel: 'उपयुक्त',
       items: {
         'tempo-17': {
-          label: '17-सीटर टेम्पो',
-          capacity: '17 यात्री + ड्राइवर',
+          label: '14-सीटर टेम्पो',
+          capacity: '14 यात्री + ड्राइवर',
           tagline: 'फोर्स ट्रैवलर · एसी + एलईडी टीवी',
           description:
             'तीर्थयात्रा, बड़े परिवार और ऑल-इंडिया टूर के लिए हमारी सबसे लोकप्रिय एसी टेम्पो ट्रैवलर। भरपूर लेगरूम और शानदार कूलिंग।',
@@ -916,7 +916,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       googleReviews: 'गूगल रिव्यू',
       replayIntro: 'रोड इंट्रो फिर से देखें',
       copyright:
-        'श्री साईं ट्रैवल्स, ओंगोल · 12, 14 और 17-सीटर एसी टेम्पो ट्रैवलर · एसी कारें · ऑल-इंडिया परमिट',
+        'श्री साईं ट्रैवल्स, ओंगोल · 12 और 14-सीटर एसी टेम्पो ट्रैवलर · एसी कारें · ऑल-इंडिया परमिट',
     },
     waMessages: {
       general:

@@ -36,7 +36,7 @@ export const JOURNEYS: Journey[] = [
     title: 'Srisailam, Mahanandi & Yaganti',
     route: 'Ongole → Nallamala Ghat Circuit',
     duration: '2 – 3 Days',
-    vehicle: '17-Seater AC Tempo Traveller',
+    vehicle: '14-Seater AC Tempo Traveller',
     category: 'Pilgrimage',
     img: '/images/dest-srisailam.webp',
     caption:
@@ -91,7 +91,7 @@ export const JOURNEYS: Journey[] = [
     title: 'Arunachalam & Kanchipuram Yatra',
     route: 'Ongole → Tamil Nadu Temple Circuit',
     duration: '3 – 4 Days',
-    vehicle: '17-Seater AC Tempo Traveller',
+    vehicle: '14-Seater AC Tempo Traveller',
     category: 'All-India',
     img: '/images/dest-arunachalam.webp',
     caption:
@@ -145,7 +145,7 @@ export const JOURNEYS: Journey[] = [
     title: 'Weddings & Grand Celebrations',
     route: 'Ongole & Prakasam District',
     duration: 'Custom Event Fleet',
-    vehicle: '12 / 14 / 17-Seater Tempo Fleet',
+    vehicle: '12 & 14-Seater Tempo Fleet',
     category: 'Events',
     img: '/images/dest-wedding.webp',
     caption:
@@ -191,8 +191,8 @@ export interface FleetOption {
 export const FLEET_OPTIONS: FleetOption[] = [
   {
     id: 'tempo-17',
-    label: '17-Seater Tempo',
-    capacity: '17 Guests + Driver',
+    label: '14-Seater Tempo',
+    capacity: '14 Guests + Driver',
     tagline: 'Flagship Force Traveller · AC + LED TV',
     description:
       'Our signature long-distance group coach built for pilgrimages, extended families, and All-India yatras. Generous aisle room, high-roof standing clearance, and dual-zone cooling across every row.',
@@ -257,10 +257,10 @@ export const REVIEWS: ReviewItem[] = [
   {
     id: 1,
     name: 'Ramesh Babu & Family',
-    trip: 'Ongole → Srisailam · 17-Seater Tempo',
+    trip: 'Ongole → Srisailam · 14-Seater Tempo',
     lang: 'English',
     quote:
-      'Took a 17-seater AC Tempo to Srisailam, Mahanandi, and Yaganti. Spotless vehicle, smooth ghat driving, and driver anna was patient and cooperative throughout.',
+      'Took a 14-seater AC Tempo to Srisailam, Mahanandi, and Yaganti. Spotless vehicle, smooth ghat driving, and driver anna was patient and cooperative throughout.',
   },
   {
     id: 2,
@@ -308,7 +308,7 @@ export const JOURNEY_STEPS = [
   {
     num: '01',
     title: 'Tell Us Your Route & Group Size',
-    desc: 'Call or message on WhatsApp with your destination, travel dates, and guest count — from 4 to 17+ travellers.',
+    desc: 'Call or message on WhatsApp with your destination, travel dates, and guest count — from 4 to 14 travellers.',
   },
   {
     num: '02',

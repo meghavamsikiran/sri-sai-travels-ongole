@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   AnimatePresence,
   motion,
@@ -41,10 +41,7 @@ import { JourneyTimeline } from './components/JourneyTimeline';
 import { ScrollHighway } from './components/ScrollHighway';
 import { GalleryLightbox } from './components/GalleryLightbox';
 import { LocalSeoFaq } from './components/LocalSeoFaq';
-
-const RoutePage = lazy(() =>
-  import('./components/RoutePage').then((m) => ({ default: m.RoutePage }))
-);
+import { RoutePage } from './components/RoutePage';
 
 const HOME_TITLE =
   'Sri Sai Travels Ongole | Tempo Travels & Car Rentals — Srisailam, Tirupati & All-India';
@@ -264,14 +261,12 @@ export default function App() {
 
   if (activeRoute) {
     return (
-      <Suspense fallback={<div className="min-h-screen bg-[#0B0A08]" />}>
-        <RoutePage
-          route={activeRoute}
-          lang={lang}
-          onChangeLang={setLang}
-          onNavigate={navigate}
-        />
-      </Suspense>
+      <RoutePage
+        route={activeRoute}
+        lang={lang}
+        onChangeLang={setLang}
+        onNavigate={navigate}
+      />
     );
   }
 

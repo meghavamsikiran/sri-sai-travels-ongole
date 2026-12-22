@@ -266,7 +266,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       odometer: 'Route Distance',
       stops: ['Ongole', 'Vijayawada', 'Srisailam', 'Tirupati', 'All India'],
       stopSubtitles: [
-        'Doorstep, Railway Station & Bus-Stand dispatch across Ongole with 12 & 14-Seater AC Force Tempo Travellers and AC cars.',
+        'Pickup from Railway Station, Bus Stand, or anywhere in Ongole with 12 & 14-Seater AC Force Tempo Travellers and AC cars.',
         'Direct NH-16 darshan & airport runs along the Krishna River to Kanaka Durga Temple, Amaravati & Gannavaram Airport.',
         'Our signature Nallamala forest ghat pilgrimage covering Mallikarjuna Jyotirlinga, Mahanandi & Yaganti.',
         'Overnight chilled AC departures for peaceful Tirumala Tirupati, Padmavathi Ammavari & Kanipakam darshan.',
@@ -294,7 +294,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           title: 'Punctual Pickup Across Ongole',
-          desc: 'Our experienced, courteous chauffeur arrives right at your doorstep, Ongole Railway Station, or Bus Stand on time.',
+          desc: 'Our experienced, courteous chauffeur arrives on time at Ongole Railway Station, Bus Stand, or anywhere in Ongole.',
         },
         {
           title: 'Peaceful Darshan & Safe Return',
@@ -542,7 +542,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       odometer: 'ప్రయాణ దూరం',
       stops: ['ఒంగోలు', 'విజయవాడ', 'శ్రీశైలం', 'తిరుపతి', 'ఆల్ ఇండియా'],
       stopSubtitles: [
-        '12 & 14-సీటర్ ఏసీ ఫోర్స్ టెంపో ట్రావెలర్లు మరియు ఏసీ కార్లతో ఒంగోలులో ఇంటి వద్ద, రైల్వే స్టేషన్ లేదా బస్‌స్టాండ్ నుండి తక్షణ సేవ.',
+        '12 & 14-సీటర్ ఏసీ ఫోర్స్ టెంపో ట్రావెలర్లు మరియు ఏసీ కార్లతో రైల్వే స్టేషన్, బస్‌స్టాండ్ లేదా ఒంగోలులో ఎక్కడి నుండైనా తక్షణ సేవ.',
         'కృష్ణా నది తీరాన కనకదుర్గమ్మ ఆలయం, అమరావతి మరియు గన్నవరం ఎయిర్‌పోర్ట్ కోసం నేరుగా NH-16 సేవలు.',
         'అనుభవజ్ఞులైన ఘాట్-రోడ్ డ్రైవర్లతో నల్లమల అడవుల గుండా శ్రీశైలం, మహానంది & యాగంటి కుటుంబ యాత్ర.',
         'తిరుమల తిరుపతి, పద్మావతి అమ్మవారు & కాణిపాకం దర్శనం కోసం రాత్రి హాయిగా బయలుదేరే ఏసీ టెంపో సేవ.',
@@ -570,7 +570,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           title: 'ఒంగోలులో సమయానికి పికప్',
-          desc: 'అనుభవజ్ఞులైన డ్రైవర్ మీ ఇంటి వద్దకు, రైల్వే స్టేషన్ లేదా బస్‌స్టాండ్‌కు టైమ్‌కు చేరుకుంటారు.',
+          desc: 'అనుభవజ్ఞులైన డ్రైవర్ సమయానికి రైల్వే స్టేషన్, బస్‌స్టాండ్ లేదా ఒంగోలులో ఎక్కడి నుండైనా పికప్ చేస్తారు.',
         },
         {
           title: 'ఆనందకరమైన దర్శనం & సురక్షిత ప్రయాణం',
@@ -818,7 +818,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       odometer: 'यात्रा दूरी',
       stops: ['ओंगोल', 'विजयवाड़ा', 'श्रीशैलम', 'तिरुपति', 'ऑल इंडिया'],
       stopSubtitles: [
-        '12 और 14-सीटर एसी फोर्स टेम्पो ट्रैवलर व एसी कारों के साथ ओंगोल में घर, रेलवे स्टेशन और बस-स्टैंड से तुरंत पिकअप।',
+        '12 और 14-सीटर एसी फोर्स टेम्पो ट्रैवलर व एसी कारों के साथ रेलवे स्टेशन, बस-स्टैंड या ओंगोल में कहीं से भी तुरंत पिकअप।',
         'कृष्णा नदी किनारे कनकदुर्गा मंदिर, अमरावती और गन्नवरम एयरपोर्ट के लिए सीधी NH-16 सेवा।',
         'अनुभवी घाट-रोड ड्राइवरों के साथ नल्लमला पहाड़ियों से श्रीशैलम, महानंदी और यागंती की सुरक्षित तीर्थयात्रा।',
         'तिरुमला तिरुपति, पद्मावती अम्मावारी और काणिपाकम दर्शन के लिए आरामदायक रात्रि एसी यात्रा।',
@@ -846,7 +846,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           title: 'ओंगोल में समय पर पिकअप',
-          desc: 'अनुभवी और विनम्र ड्राइवर समय पर आपके घर, रेलवे स्टेशन या बस-स्टैंड पर पहुँचेंगे।',
+          desc: 'अनुभवी और विनम्र ड्राइवर समय पर रेलवे स्टेशन, बस-स्टैंड या ओंगोल में कहीं से भी पिकअप करते हैं।',
         },
         {
           title: 'सुखद दर्शन और सुरक्षित वापसी',

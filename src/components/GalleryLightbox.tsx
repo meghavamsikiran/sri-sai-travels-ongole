@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Check, MapPin, Phone, X } from 'lucide-react';
 import { PHONE_LINK, waUrl } from '../data/siteData';
 import { COPY, type Lang } from '../data/translations';
+import { trackEvent } from '../utils/track';
 import { WhatsAppGlyph } from './Icons';
 
 export interface AlbumPhoto {
@@ -35,6 +36,24 @@ export function GalleryLightbox({
 }: GalleryLightboxProps) {
   const t = COPY[lang];
   const thumbRef = useRef<HTMLButtonElement>(null);
+  const touchStartX = useRef<number | null>(null);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null || activeIndex === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(delta) < 45) return;
+    if (delta < 0) {
+      onChangeIndex((activeIndex + 1) % photos.length);
+    } else {
+      onChangeIndex((activeIndex - 1 + photos.length) % photos.length);
+    }
+  };
 
   useEffect(() => {
     if (activeIndex === null) return;
@@ -107,7 +126,11 @@ export function GalleryLightbox({
             onClick={(e) => e.stopPropagation()}
             className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-6 overflow-y-auto py-3 md:grid-cols-12"
           >
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10 bg-black md:col-span-8 md:max-h-[62vh]">
+            <div
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              className="relative aspect-[4/3] w-full touch-pan-y overflow-hidden rounded-2xl border border-white/10 bg-black md:col-span-8 md:max-h-[62vh]"
+            >
               <AnimatePresence mode="wait">
                 <motion.img
                   key={current.id}
@@ -168,6 +191,7 @@ export function GalleryLightbox({
               <div className="mt-6 flex flex-col gap-2.5">
                 <a
                   href={PHONE_LINK}
+                  onClick={() => trackEvent('call_click', 'lightbox')}
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D4AF6A] px-5 py-3 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988]"
                 >
                   <Phone className="h-3.5 w-3.5" />
@@ -177,6 +201,7 @@ export function GalleryLightbox({
                   href={waUrl(t.waMessages.photo(current.title))}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('whatsapp_click', 'lightbox')}
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-5 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase transition hover:border-[#25D366]/60"
                 >
                   <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
@@ -200,6 +225,7 @@ export function GalleryLightbox({
                     ref={isActive ? thumbRef : undefined}
                     type="button"
                     onClick={() => onChangeIndex(i)}
+                    aria-label={`View photo ${i + 1}: ${photo.title}`}
                     className={`relative h-14 w-20 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 transition ${
                       isActive
                         ? 'scale-105 border-[#D4AF6A] opacity-100 shadow-[0_0_16px_rgba(212,175,106,0.45)]'

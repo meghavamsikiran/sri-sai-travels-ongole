@@ -38,7 +38,7 @@ export const JOURNEYS: Journey[] = [
     duration: '2 – 3 Days',
     vehicle: '17-Seater AC Tempo Traveller',
     category: 'Pilgrimage',
-    img: '/images/dest-srisailam.jpg',
+    img: '/images/dest-srisailam.webp',
     caption:
       'Our most requested family pilgrimage through the misty Nallamala forests, driven by seasoned ghat-road chauffeurs.',
     highlights: [
@@ -57,7 +57,7 @@ export const JOURNEYS: Journey[] = [
     duration: '1 – 2 Days',
     vehicle: '14-Seater AC Tempo Traveller',
     category: 'Pilgrimage',
-    img: '/images/dest-tirupati.jpg',
+    img: '/images/dest-tirupati.webp',
     caption:
       'Peaceful overnight departures from Ongole with punctual temple drop-offs for families and senior citizens.',
     highlights: [
@@ -75,7 +75,7 @@ export const JOURNEYS: Journey[] = [
     duration: 'Same-Day Return',
     vehicle: '12-Seater AC Tempo & Cars',
     category: 'Pilgrimage',
-    img: '/images/dest-vijayawada.jpg',
+    img: '/images/dest-vijayawada.webp',
     caption:
       'Direct morning-to-evening darshan trips along the Krishna River with spotless vehicles and courteous service.',
     highlights: [
@@ -93,7 +93,7 @@ export const JOURNEYS: Journey[] = [
     duration: '3 – 4 Days',
     vehicle: '17-Seater AC Tempo Traveller',
     category: 'All-India',
-    img: '/images/dest-arunachalam.jpg',
+    img: '/images/dest-arunachalam.webp',
     caption:
       'Dedicated full-moon Girivalam and South India temple yatras with interstate permits and rested drivers.',
     highlights: [
@@ -111,7 +111,7 @@ export const JOURNEYS: Journey[] = [
     duration: '1 – 3 Days',
     vehicle: 'AC Tempo & Innova Crysta',
     category: 'Transfers',
-    img: '/images/dest-hyderabad.jpg',
+    img: '/images/dest-hyderabad.webp',
     caption:
       'Direct departures to Charminar, Ramoji Film City, Yadadri, corporate meetings, and Shamshabad Airport.',
     highlights: [
@@ -129,7 +129,7 @@ export const JOURNEYS: Journey[] = [
     duration: '5 – 7 Days',
     vehicle: '14-Seater AC Tempo Traveller',
     category: 'All-India',
-    img: '/images/dest-kerala.jpg',
+    img: '/images/dest-kerala.webp',
     caption:
       'Custom All-India family holidays crafted at transparent per-km rates with comfortable long-haul touring vans.',
     highlights: [
@@ -147,7 +147,7 @@ export const JOURNEYS: Journey[] = [
     duration: 'Custom Event Fleet',
     vehicle: '12 / 14 / 17-Seater Tempo Fleet',
     category: 'Events',
-    img: '/images/dest-wedding.jpg',
+    img: '/images/dest-wedding.webp',
     caption:
       'Seamless guest shuttles, marriage baraat convoys, and reception transport handled with punctuality and warmth.',
     highlights: [
@@ -165,7 +165,7 @@ export const JOURNEYS: Journey[] = [
     duration: 'On-Demand',
     vehicle: 'Toyota Innova Crysta · Ertiga · Etios',
     category: 'Transfers',
-    img: '/images/dest-airport.jpg',
+    img: '/images/dest-airport.webp',
     caption:
       'Chauffeur-driven AC cars ready round the clock for early-morning airport drops and urgent station pickups.',
     highlights: [
@@ -196,7 +196,7 @@ export const FLEET_OPTIONS: FleetOption[] = [
     tagline: 'Flagship Force Traveller · AC + LED TV',
     description:
       'Our signature long-distance group coach built for pilgrimages, extended families, and All-India yatras. Generous aisle room, high-roof standing clearance, and dual-zone cooling across every row.',
-    image: '/images/hero-desktop.jpg',
+    image: '/images/hero-desktop.webp',
     specs: [
       'Dual-Zone Roof AC',
       'LED TV & Surround Audio',
@@ -214,7 +214,7 @@ export const FLEET_OPTIONS: FleetOption[] = [
     tagline: 'Spotless Two-Tone Leatherette Interiors',
     description:
       'Step inside a calm, spotless cabin designed for effortless multi-day travel. Cushioned cognac-and-cream reclining seats, pleated privacy curtains, overhead storage racks, and gentle suspension for ghat roads.',
-    image: '/images/tempo-interior-pro.jpg',
+    image: '/images/tempo-interior-pro.webp',
     specs: [
       'Reclining Captain-Style Seating',
       'Spotless Sanitized Upholstery',
@@ -232,7 +232,7 @@ export const FLEET_OPTIONS: FleetOption[] = [
     tagline: 'Toyota Innova Crysta · Maruti Ertiga · Toyota Etios',
     description:
       'Private, punctual sedans and premium MPVs for executive business visits, Vijayawada and Hyderabad airport transfers, urgent Ongole railway pickups, and small-family darshan trips.',
-    image: '/images/dest-airport.jpg',
+    image: '/images/dest-airport.webp',
     specs: [
       'Innova Crysta · Ertiga · Etios',
       'Chilled Cabin AC',

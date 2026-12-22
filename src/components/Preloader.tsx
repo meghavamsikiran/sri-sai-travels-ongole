@@ -34,7 +34,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
 
   useEffect(() => {
     const start = performance.now();
-    const duration = 2250;
+    const duration = 1550;
     let raf = 0;
 
     const tick = (now: number) => {
@@ -139,7 +139,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
                 />
               </svg>
               <img
-                src="/images/logo.jpg"
+                src="/images/logo.webp"
                 alt="Sri Sai Travels"
                 className="h-[82%] w-[82%] rounded-full border border-[#D4AF6A]/45 object-cover shadow-[0_0_42px_rgba(212,175,106,0.28)]"
               />

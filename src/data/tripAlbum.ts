@@ -5,9 +5,6 @@ import type { AlbumPhoto } from '../components/GalleryLightbox';
  * Drop any future client trip photos (.jpg, .jpeg, .png, .webp) into
  * `src/assets/trips/` and Vite will automatically include them in the
  * Client Trip Gallery — zero code edits required!
- *
- * Example filename: `2026-srisailam-family-group.jpg`
- * becomes the card title: "2026 Srisailam Family Group".
  */
 const autoImportedTrips = import.meta.glob(
   '../assets/trips/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
@@ -35,7 +32,7 @@ const AUTO_PHOTOS: AlbumPhoto[] = Object.entries(autoImportedTrips).map(
 const FLEET_AND_MOMENT_PHOTOS: AlbumPhoto[] = [
   {
     id: 'moment-van-ghat',
-    src: '/images/hero-desktop.jpg',
+    src: '/images/hero-desktop.webp',
     title: 'Force Traveller on Nallamala Ghat Road',
     subtitle: 'AP16 TQ 1010 · Srisailam Highway',
     category: 'Our Fleet',
@@ -43,7 +40,7 @@ const FLEET_AND_MOMENT_PHOTOS: AlbumPhoto[] = [
   },
   {
     id: 'moment-van-front',
-    src: '/images/hero-mobile-card.jpg',
+    src: '/images/hero-mobile-card.webp',
     title: 'Sri Sai Travels Flagship Coach',
     subtitle: 'Signature White AC Tempo Traveller',
     category: 'Our Fleet',
@@ -51,7 +48,7 @@ const FLEET_AND_MOMENT_PHOTOS: AlbumPhoto[] = [
   },
   {
     id: 'moment-owner',
-    src: '/images/driver-with-van.jpg',
+    src: '/images/driver-with-van.webp',
     title: 'Vasu & Sri Sai Travels Team',
     subtitle: 'Direct Owner Service · Ongole',
     category: 'Our Fleet',
@@ -59,7 +56,7 @@ const FLEET_AND_MOMENT_PHOTOS: AlbumPhoto[] = [
   },
   {
     id: 'moment-cabin',
-    src: '/images/tempo-interior-pro.jpg',
+    src: '/images/tempo-interior-pro.webp',
     title: 'Luxury Two-Tone AC Cabin',
     subtitle: 'Cognac & Cream Reclining Seating',
     category: 'Our Fleet',
@@ -67,7 +64,7 @@ const FLEET_AND_MOMENT_PHOTOS: AlbumPhoto[] = [
   },
   {
     id: 'moment-highway-dusk',
-    src: '/images/cta-highway.jpg',
+    src: '/images/cta-highway.webp',
     title: 'Dawn & Dusk Temple Departures',
     subtitle: '24/7 Ongole Outstation Dispatch',
     category: 'Pilgrimage',
@@ -99,4 +96,3 @@ export const ALBUM_FILTERS = [
   'Transfers',
   'Our Fleet',
 ];
-

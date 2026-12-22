@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef, useState } from 'react';
-import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { TempoSvg } from './TempoSvg';
 import { COPY, type Lang } from '../data/translations';
 
@@ -11,6 +11,7 @@ const STOP_KMS = ['0 KM', '215 KM', '335 KM', '485 KM', '1,200+ KM'];
  * so trackpad/mobile scrolling stays locked at a silky 60/120fps with zero flicker.
  */
 export const ScrollHighway = memo(function ScrollHighway({ lang }: { lang: Lang }) {
+  const prefersReducedMotion = useReducedMotion();
   const t = COPY[lang].highway;
   const stops = t.stops.map((name, i) => ({ name, km: STOP_KMS[i] ?? '' }));
   const trackRef = useRef<HTMLDivElement>(null);
@@ -43,10 +44,10 @@ export const ScrollHighway = memo(function ScrollHighway({ lang }: { lang: Lang 
     restDelta: 0.001,
   });
 
-  // 100% GPU-composited transforms (NO left/width/top layout thrashing!)
-  const vanX = useTransform(smooth, [0, 1], [16, maxX]);
-  const wheelRotate = useTransform(smooth, [0, 1], [0, 1440]);
-  const hillsX = useTransform(smooth, [0, 1], [0, -140]);
+  // 100% GPU-composited transforms (respects prefers-reduced-motion)
+  const vanX = useTransform(smooth, [0, 1], prefersReducedMotion ? [16, 16] : [16, maxX]);
+  const wheelRotate = useTransform(smooth, [0, 1], prefersReducedMotion ? [0, 0] : [0, 1440]);
+  const hillsX = useTransform(smooth, [0, 1], prefersReducedMotion ? [0, 0] : [0, -140]);
   const roadScaleX = smooth;
 
   useMotionValueEvent(smooth, 'change', (latest) => {

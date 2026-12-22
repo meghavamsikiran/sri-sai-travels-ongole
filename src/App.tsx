@@ -27,19 +27,23 @@ import {
   GOOGLE_REVIEW_URL,
   JOURNEYS,
   PHONE_LINK,
-  REVIEWS,
   type Journey,
   type TripCategory,
   waUrl,
 } from './data/siteData';
 import { ALL_ALBUM_PHOTOS, ALBUM_FILTERS } from './data/tripAlbum';
 import { COPY, LANG_OPTIONS, type Lang } from './data/translations';
+import { GOOGLE_LIVE_COPY, MOMENT_TRANSLATIONS, TRUST_CARDS } from './data/tripExtras';
+import { trackEvent } from './utils/track';
 import { GoogleGlyph, WhatsAppGlyph } from './components/Icons';
 import { Preloader } from './components/Preloader';
 import { JourneyTimeline } from './components/JourneyTimeline';
 import { ScrollHighway } from './components/ScrollHighway';
 import { GalleryLightbox } from './components/GalleryLightbox';
 import { LocalSeoFaq } from './components/LocalSeoFaq';
+
+const CURRENT_YEAR = new Date().getFullYear();
+const INTRO_SEEN_KEY = 'sst_intro_seen';
 
 export default function App() {
   const [lang, setLang] = useState<Lang>(() => {
@@ -62,7 +66,23 @@ export default function App() {
     }
   }, [lang]);
 
-  const [preloading, setPreloading] = useState(true);
+  // Play intro animation once per browser session (instant 0ms load on repeat visits!)
+  const [preloading, setPreloading] = useState(() => {
+    try {
+      return window.sessionStorage.getItem(INTRO_SEEN_KEY) !== '1';
+    } catch {
+      return false;
+    }
+  });
+
+  const markIntroDone = () => {
+    try {
+      window.sessionStorage.setItem(INTRO_SEEN_KEY, '1');
+    } catch {
+      // ignore storage errors
+    }
+    setPreloading(false);
+  };
   const [scrolled, setScrolled] = useState(false);
   const [showMobileDock, setShowMobileDock] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -143,6 +163,16 @@ export default function App() {
         };
       }
     }
+    const mt = MOMENT_TRANSLATIONS[lang]?.[photo.id];
+    if (mt) {
+      return {
+        ...photo,
+        title: mt.title,
+        subtitle: mt.subtitle,
+        highlights: mt.highlights,
+        categoryLabel: t.categories[photo.category] ?? photo.category,
+      };
+    }
     return {
       ...photo,
       categoryLabel: t.categories[photo.category] ?? photo.category,
@@ -181,12 +211,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#0B0A08] text-[#F6F2EB] antialiased">
-      {/* Cinematic Force Tempo Highway Preloader */}
+      {/* Cinematic Force Tempo Highway Preloader (plays once per session or via Replay button) */}
       {preloading && (
         <Preloader
           key={preloaderKey}
           lang={lang}
-          onDone={() => setPreloading(false)}
+          onDone={markIntroDone}
         />
       )}
 
@@ -216,7 +246,7 @@ export default function App() {
           >
             <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D4AF6A]/60 p-[2px] transition group-hover:border-[#F3DFB3] sm:h-11 sm:w-11">
               <img
-                src="/images/logo.jpg"
+                src="/images/logo.webp"
                 alt="Sri Sai Travels"
                 className="h-full w-full rounded-full object-cover"
               />
@@ -278,6 +308,7 @@ export default function App() {
 
             <a
               href={PHONE_LINK}
+              onClick={() => trackEvent('call_click', 'navbar')}
               className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#D4AF6A]/70 bg-[#D4AF6A] px-3.5 py-2 text-[10px] font-bold tracking-[0.12em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3DFB3] sm:gap-2 sm:px-5 sm:py-2.5 sm:text-[11px] sm:tracking-[0.14em]"
             >
               <Phone className="h-3.5 w-3.5 shrink-0" />
@@ -357,7 +388,7 @@ export default function App() {
         <div className="relative w-full pt-16 md:hidden">
           <div className="relative aspect-square w-full overflow-hidden bg-[#0B0A08]">
             <img
-              src="/images/hero-mobile-card.jpg"
+              src="/images/hero-mobile-card.webp"
               alt="Sri Sai Travels AC Force Tempo Traveller"
               className="h-full w-full object-cover object-center"
             />
@@ -389,7 +420,7 @@ export default function App() {
         {/* DESKTOP: Full-bleed static ghat highway hero photo (zero parallax flicker) */}
         <div className="pointer-events-none absolute inset-0 hidden md:block">
           <img
-            src="/images/hero-desktop.jpg"
+            src="/images/hero-desktop.webp"
             alt="Sri Sai Travels Force Tempo Traveller on Nallamala Ghat Highway"
             className="h-full w-full object-cover object-[68%_center]"
           />
@@ -434,6 +465,7 @@ export default function App() {
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 href={PHONE_LINK}
+                onClick={() => trackEvent('call_click', 'hero')}
                 className="inline-flex items-center gap-2.5 rounded-full bg-[#D4AF6A] px-7 py-3.5 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase shadow-[0_12px_32px_rgba(212,175,106,0.28)] transition hover:bg-[#E7C988]"
               >
                 <Phone className="h-4 w-4" />
@@ -446,6 +478,7 @@ export default function App() {
                 href={waUrl(t.waMessages.general)}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('whatsapp_click', 'hero')}
                 className="glass-nav inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/[0.08] px-7 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase transition hover:border-[#25D366]/60 hover:bg-white/[0.14]"
               >
                 <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
@@ -993,7 +1026,7 @@ export default function App() {
           >
             <div className="relative aspect-[16/14] w-full overflow-hidden bg-[#E7E0D4] sm:aspect-[16/10] lg:col-span-5 lg:aspect-auto lg:min-h-[340px]">
               <img
-                src="/images/driver-with-van.jpg"
+                src="/images/driver-with-van.webp"
                 alt="Vasu — Proprietor and Lead Driver, Sri Sai Travels Ongole"
                 className="h-full w-full object-cover object-top"
               />
@@ -1048,42 +1081,65 @@ export default function App() {
             </div>
           </motion.div>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {REVIEWS.map((rev, i) => (
+          {/* Honest Service Trust Pillars (Zero fabricated reviewer names!) */}
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {TRUST_CARDS[lang].map((card, i) => (
               <motion.article
-                key={rev.id}
+                key={card.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.45, delay: (i % 3) * 0.08 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: i * 0.08 }}
                 className="flex flex-col justify-between rounded-2xl border border-[#181512]/10 bg-white p-7 shadow-[0_6px_26px_rgba(24,21,18,0.05)]"
               >
                 <div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex gap-0.5">
-                      {[...Array(5)].map((_, idx) => (
-                        <Star key={idx} className="h-4 w-4 fill-[#D49B2A] text-[#D49B2A]" />
-                      ))}
-                    </div>
-                    <span className="rounded-full bg-[#F4EFE6] px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-[#6D6253] uppercase">
-                      {rev.lang}
-                    </span>
-                  </div>
-
-                  <p className="font-display mt-5 text-[21px] leading-[1.4] font-medium text-[#181512]">
-                    “{rev.quote}”
+                  <span className="rounded-full bg-[#F4EFE6] px-3 py-1 text-[10px] font-semibold tracking-[0.14em] text-[#8E692A] uppercase">
+                    {card.tag}
+                  </span>
+                  <h3 className="font-display mt-4 text-2xl leading-snug font-semibold text-[#181512]">
+                    {card.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#5A5248]">
+                    {card.desc}
                   </p>
                 </div>
-
-                <div className="mt-6 flex items-center justify-between border-t border-[#181512]/8 pt-4">
-                  <div>
-                    <div className="text-sm font-semibold text-[#181512]">{rev.name}</div>
-                    <div className="text-[11px] text-[#6E6559]">{rev.trip}</div>
-                  </div>
-                  <ShieldCheck className="h-4.5 w-4.5 shrink-0 text-emerald-700" />
+                <div className="mt-5 flex items-center gap-2 border-t border-[#181512]/8 pt-4 text-xs font-medium text-[#3E372F]">
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-700" />
+                  <span>{card.meta}</span>
                 </div>
               </motion.article>
             ))}
+          </div>
+
+          {/* Live Google Maps Reviews Banner */}
+          <div className="mt-6 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#181512]/12 bg-[#181512] p-6 text-[#F4EFE6] sm:flex-row sm:items-center sm:p-8">
+            <div className="flex items-start gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white">
+                <GoogleGlyph className="h-6 w-6" />
+              </div>
+              <div>
+                <div className="text-[10px] font-semibold tracking-[0.18em] text-[#D4AF6A] uppercase">
+                  {GOOGLE_LIVE_COPY[lang].badge}
+                </div>
+                <h3 className="font-display mt-1 text-2xl font-medium text-white">
+                  {GOOGLE_LIVE_COPY[lang].title}
+                </h3>
+                <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#CFC7BA] sm:text-sm">
+                  {GOOGLE_LIVE_COPY[lang].desc}
+                </p>
+              </div>
+            </div>
+
+            <a
+              href={GOOGLE_REVIEW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent('review_click', 'google_banner')}
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[#D4AF6A] px-6 py-3 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988]"
+            >
+              <Star className="h-3.5 w-3.5 fill-[#0B0A08]" />
+              <span>{GOOGLE_LIVE_COPY[lang].cta}</span>
+            </a>
           </div>
 
           <p className="mt-6 text-center text-[11px] text-[#7A7165]">
@@ -1098,7 +1154,7 @@ export default function App() {
       {/* Grand Finale Full-Bleed Atmospheric CTA */}
       <section className="relative overflow-hidden py-28 sm:py-36">
         <img
-          src="/images/cta-highway.jpg"
+          src="/images/cta-highway.webp"
           alt="Scenic South Indian ghat highway leading toward a hilltop temple at dusk"
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover"
@@ -1149,7 +1205,7 @@ export default function App() {
         <div className="mx-auto flex w-full flex-col items-center justify-between gap-8 text-center md:flex-row md:text-left">
           <div className="flex items-center gap-3.5">
             <img
-              src="/images/logo.jpg"
+              src="/images/logo.webp"
               alt="Sri Sai Travels"
               className="h-12 w-12 rounded-full border border-[#D4AF6A]/50 object-cover"
             />
@@ -1159,6 +1215,16 @@ export default function App() {
               </div>
               <div className="mt-0.5 text-xs text-[#9E9589]">
                 {t.footer.location}
+              </div>
+              <div className="mt-1 text-xs text-[#D4AF6A]">
+                {GOOGLE_LIVE_COPY[lang].phoneLabel}:{' '}
+                <a
+                  href={PHONE_LINK}
+                  onClick={() => trackEvent('call_click', 'footer_text')}
+                  className="font-semibold tracking-wide underline-offset-4 hover:underline"
+                >
+                  +91 94925 49639
+                </a>
               </div>
             </div>
           </div>
@@ -1191,7 +1257,7 @@ export default function App() {
         </div>
 
         <div className="mt-10 border-t border-white/[0.06] pt-6 text-center text-[11px] text-[#787065]">
-          © {new Date().getFullYear()} {t.footer.copyright}
+          © {CURRENT_YEAR} {t.footer.copyright}
         </div>
       </footer>
 

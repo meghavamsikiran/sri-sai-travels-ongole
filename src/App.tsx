@@ -111,6 +111,12 @@ export default function App() {
       document
         .querySelector('meta[property="og:url"]')
         ?.setAttribute('content', `${SITE_ORIGIN}/`);
+      document
+        .querySelector('meta[name="twitter:title"]')
+        ?.setAttribute('content', HOME_TITLE);
+      document
+        .querySelector('meta[name="twitter:description"]')
+        ?.setAttribute('content', HOME_DESC);
     }
   }, [pathname]);
 
@@ -118,6 +124,11 @@ export default function App() {
 
   const [preloading, setPreloading] = useState(() => {
     try {
+      // Skip splash intro when landing directly on an SEO route page
+      if (window.location.pathname.replace(/\/+$/, '') !== '' && window.location.pathname !== '/') {
+        window.sessionStorage.setItem(INTRO_SEEN_KEY, '1');
+        return false;
+      }
       return window.sessionStorage.getItem(INTRO_SEEN_KEY) !== '1';
     } catch {
       return false;
@@ -169,7 +180,7 @@ export default function App() {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -201,6 +212,7 @@ export default function App() {
           ...photo,
           title: jt.title,
           subtitle: `${jt.route} · ${jt.duration}`,
+          highlights: jt.highlights ?? photo.highlights,
           categoryLabel: t.categories[photo.category] ?? photo.category,
         };
       }
@@ -461,11 +473,16 @@ export default function App() {
               <span>{t.mobileBadge}</span>
             </div>
             {/* Instant Mobile Language Pill right on the hero edge for 1-tap discoverability */}
-            <div className="absolute top-3.5 right-3.5 flex items-center rounded-full border border-white/20 bg-black/75 p-0.5">
+            <div
+              className="absolute top-3.5 right-3.5 flex items-center rounded-full border border-white/20 bg-black/75 p-0.5"
+              role="group"
+              aria-label="Choose language"
+            >
               {LANG_OPTIONS.map((opt) => (
                 <button
                   key={opt.code}
                   type="button"
+                  aria-label={opt.label}
                   onClick={() => setLang(opt.code)}
                   className={`cursor-pointer rounded-full px-2 py-1 text-[10px] font-bold transition ${
                     lang === opt.code
@@ -916,7 +933,13 @@ export default function App() {
 
             <button
               type="button"
-              onClick={() => setLightboxIdx(0)}
+              onClick={() => {
+                const firstId = filteredAlbum[0]?.id;
+                const targetIdx = firstId
+                  ? localizedAlbumPhotos.findIndex((p) => p.id === firstId)
+                  : 0;
+                setLightboxIdx(targetIdx >= 0 ? targetIdx : 0);
+              }}
               className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-6 py-2.5 text-[11px] font-semibold tracking-[0.14em] text-white uppercase transition hover:border-[#D4AF6A]/60"
             >
               <Images className="h-3.5 w-3.5 text-[#D4AF6A]" />
@@ -1025,6 +1048,7 @@ export default function App() {
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a
                     href={PHONE_LINK}
+                    onClick={() => trackEvent('call_click', `fleet_${activeFleet.id}`)}
                     className="inline-flex items-center gap-2 rounded-full bg-[#D4AF6A] px-6 py-3 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988]"
                   >
                     <Phone className="h-3.5 w-3.5" />
@@ -1034,6 +1058,7 @@ export default function App() {
                     href={waUrl(t.waMessages.fleet(ft?.label ?? activeFleet.label))}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackEvent('whatsapp_click', `fleet_${activeFleet.id}`)}
                     className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.05] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase transition hover:border-[#25D366]/60 hover:bg-white/[0.1]"
                   >
                     <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
@@ -1141,6 +1166,7 @@ export default function App() {
               <div className="mt-7 flex flex-wrap gap-3">
                 <a
                   href={PHONE_LINK}
+                  onClick={() => trackEvent('call_click', 'owner_section')}
                   className="inline-flex items-center gap-2 rounded-full bg-[#181512] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-[#F4EFE6] uppercase transition hover:bg-[#2F2923]"
                 >
                   <Phone className="h-3.5 w-3.5" />
@@ -1150,6 +1176,7 @@ export default function App() {
                   href={waUrl(t.waMessages.owner)}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('whatsapp_click', 'owner_section')}
                   className="inline-flex items-center gap-2 rounded-full border border-[#181512]/20 bg-white px-6 py-3 text-xs font-semibold tracking-[0.14em] text-[#181512] uppercase transition hover:border-[#25D366]"
                 >
                   <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
@@ -1254,6 +1281,7 @@ export default function App() {
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
               href={PHONE_LINK}
+              onClick={() => trackEvent('call_click', 'cta_finale')}
               className="inline-flex items-center gap-2.5 rounded-full bg-[#D4AF6A] px-8 py-4 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase shadow-[0_14px_38px_rgba(212,175,106,0.3)] transition hover:bg-[#E7C988]"
             >
               <Phone className="h-4 w-4" />
@@ -1265,6 +1293,7 @@ export default function App() {
               href={waUrl(t.waMessages.general)}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('whatsapp_click', 'cta_finale')}
               className="glass-nav inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/[0.1] px-8 py-4 text-xs font-semibold tracking-[0.14em] text-white uppercase transition hover:border-[#25D366]/60 hover:bg-white/[0.16]"
             >
               <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
@@ -1369,6 +1398,7 @@ export default function App() {
             href={waUrl(t.waMessages.general)}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent('whatsapp_click', 'floating_dock')}
             className="inline-flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[11px] font-semibold tracking-[0.14em] text-white uppercase transition hover:bg-white/[0.08] md:flex-none"
           >
             <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
@@ -1376,6 +1406,7 @@ export default function App() {
           </a>
           <a
             href={PHONE_LINK}
+            onClick={() => trackEvent('call_click', 'floating_dock')}
             className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#D4AF6A] px-5 py-2.5 text-[11px] font-bold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988] md:flex-none"
           >
             <Phone className="h-3.5 w-3.5" />

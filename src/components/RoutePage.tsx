@@ -35,6 +35,12 @@ export function RoutePage({ route, lang, onChangeLang, onNavigate }: RoutePagePr
     document
       .querySelector('meta[property="og:url"]')
       ?.setAttribute('content', canonical);
+    document
+      .querySelector('meta[name="twitter:title"]')
+      ?.setAttribute('content', route.seoTitle);
+    document
+      .querySelector('meta[name="twitter:description"]')
+      ?.setAttribute('content', route.seoDescription);
   }, [route]);
 
   const otherRoutes = ROUTE_GUIDES.filter((r) => r.slug !== route.slug);
@@ -44,23 +50,33 @@ export function RoutePage({ route, lang, onChangeLang, onNavigate }: RoutePagePr
       {/* Sticky Minimal Header */}
       <header className="glass-nav sticky top-0 z-50 border-b border-white/[0.08] px-4 py-3 sm:px-8 lg:px-12">
         <div className="flex w-full items-center justify-between gap-2">
-          <button
-            type="button"
-            onClick={() => onNavigate('/')}
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/');
+            }}
             aria-label="Back to home"
             className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold tracking-[0.14em] text-[#D4AF6A] uppercase transition hover:text-[#F3DFB3]"
           >
             <ArrowLeft className="h-4 w-4" />
             <span className="hidden sm:inline">{t.brandName}</span>
-            <span className="sm:hidden">Home</span>
-          </button>
+            <span className="sm:hidden">
+              {lang === 'te' ? 'హోమ్' : lang === 'hi' ? 'होम' : 'Home'}
+            </span>
+          </a>
 
           <div className="flex items-center gap-2">
-            <div className="flex items-center rounded-full border border-white/15 bg-white/[0.05] p-0.5">
+            <div
+              className="flex items-center rounded-full border border-white/15 bg-white/[0.05] p-0.5"
+              role="group"
+              aria-label="Choose language"
+            >
               {LANG_OPTIONS.map((opt) => (
                 <button
                   key={opt.code}
                   type="button"
+                  aria-label={opt.label}
                   onClick={() => onChangeLang(opt.code)}
                   className={`cursor-pointer rounded-full px-2.5 py-1 text-[10px] font-semibold transition ${
                     lang === opt.code
@@ -90,7 +106,7 @@ export function RoutePage({ route, lang, onChangeLang, onNavigate }: RoutePagePr
         <div className="relative aspect-[16/10] w-full overflow-hidden sm:aspect-[16/7] lg:max-h-[460px]">
           <img
             src={route.image}
-            alt={route.title.en}
+            alt={route.title[lang]}
             className="h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0B0A08] via-[#0B0A08]/45 to-transparent" />
@@ -191,16 +207,19 @@ export function RoutePage({ route, lang, onChangeLang, onNavigate }: RoutePagePr
         </div>
         <div className="mt-5 grid gap-4 sm:grid-cols-3">
           {otherRoutes.map((other) => (
-            <button
+            <a
               key={other.slug}
-              type="button"
-              onClick={() => onNavigate(`/${other.slug}`)}
+              href={`/${other.slug}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(`/${other.slug}`);
+              }}
               className="group flex cursor-pointer flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#12100D] text-left transition hover:border-[#D4AF6A]/60"
             >
               <div className="aspect-[16/10] w-full overflow-hidden">
                 <img
                   src={other.image}
-                  alt={other.title.en}
+                  alt={other.title[lang]}
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
               </div>
@@ -211,7 +230,7 @@ export function RoutePage({ route, lang, onChangeLang, onNavigate }: RoutePagePr
                   <ArrowRight className="h-3 w-3" />
                 </div>
               </div>
-            </button>
+            </a>
           ))}
         </div>
       </section>
@@ -220,7 +239,13 @@ export function RoutePage({ route, lang, onChangeLang, onNavigate }: RoutePagePr
       <footer className="border-t border-white/[0.08] px-5 py-10 text-center text-xs text-[#9E9589]">
         <div>{t.footer.location}</div>
         <div className="mt-1.5 text-[#D4AF6A]">
-          <a href={PHONE_LINK} className="font-semibold hover:underline">+91 94925 49639</a>
+          <a
+            href={PHONE_LINK}
+            onClick={() => trackEvent('call_click', `route_${route.slug}_footer`)}
+            className="font-semibold hover:underline"
+          >
+            +91 94925 49639
+          </a>
         </div>
       </footer>
     </div>

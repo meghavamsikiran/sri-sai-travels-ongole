@@ -43,7 +43,7 @@ export function GalleryLightbox({
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null || activeIndex === null) return;
+    if (touchStartX.current === null || activeIndex === null || photos.length === 0) return;
     const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
     const delta = endX - touchStartX.current;
     touchStartX.current = null;
@@ -62,6 +62,7 @@ export function GalleryLightbox({
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onChangeIndex(null);
+      if (photos.length === 0) return;
       if (e.key === 'ArrowRight') {
         onChangeIndex((activeIndex + 1) % photos.length);
       }
@@ -140,7 +141,7 @@ export function GalleryLightbox({
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.28 }}
-                  className="h-full w-full object-contain md:object-cover"
+                  className="h-full w-full object-contain"
                 />
               </AnimatePresence>
 

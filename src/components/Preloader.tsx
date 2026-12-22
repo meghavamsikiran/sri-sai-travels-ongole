@@ -20,12 +20,25 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
   const [visible, setVisible] = useState(true);
   const [progress, setProgress] = useState(0);
   const roadRef = useRef<HTMLDivElement>(null);
+  const doneRef = useRef(false);
+  const finishTimerRef = useRef<number | null>(null);
   const [roadMetrics, setRoadMetrics] = useState({ startX: 16, endX: 520 });
   const t = COPY[lang];
   const milestones = t.highway.stops.map((name, idx) => ({
     name,
     pct: MILESTONE_PCTS[idx] ?? 0,
   }));
+
+  const finishIntro = () => {
+    if (doneRef.current) return;
+    doneRef.current = true;
+    if (finishTimerRef.current !== null) {
+      window.clearTimeout(finishTimerRef.current);
+      finishTimerRef.current = null;
+    }
+    setVisible(false);
+    onDone();
+  };
 
   useEffect(() => {
     const measure = () => {
@@ -45,6 +58,19 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
   }, []);
 
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      finishIntro();
+      return;
+    }
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') finishIntro();
+    };
+    window.addEventListener('keydown', onKeyDown);
+
     const start = performance.now();
     const duration = 1750;
     let raf = 0;
@@ -56,15 +82,22 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
       if (raw < 1) {
         raf = requestAnimationFrame(tick);
       } else {
-        setTimeout(() => {
-          setVisible(false);
-          onDone();
+        finishTimerRef.current = window.setTimeout(() => {
+          finishIntro();
         }, 240);
       }
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [onDone]);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('keydown', onKeyDown);
+      if (finishTimerRef.current !== null) {
+        window.clearTimeout(finishTimerRef.current);
+        finishTimerRef.current = null;
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const stopIdx = milestones.reduce(
     (acc, m, i) => (progress >= m.pct - 0.08 ? i : acc),
@@ -82,10 +115,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
           initial={{ y: 0 }}
           exit={{ y: '-100%' }}
           transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
-          onClick={() => {
-            setVisible(false);
-            onDone();
-          }}
+          onClick={finishIntro}
           className="fixed inset-0 z-[100] flex cursor-pointer flex-col justify-between overflow-hidden bg-[#0B0A08] text-[#F6F2EB]"
           aria-label="Loading Sri Sai Travels"
         >

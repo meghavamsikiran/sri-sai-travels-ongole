@@ -85,8 +85,8 @@ for (const route of ROUTES) {
     `<meta name="twitter:description" content="${desc}" />`
   );
   html = html.replace(
-    /<h1>Sri Sai Travels Ongole — AC Tempo Traveller &amp; Car Rentals<\/h1>/,
-    `<h1>${heading}</h1>`
+    /<h1>Sri Sai Travels Ongole — AC Tempo Traveller &amp; Car Rentals<\/h1>\s*<p>[\s\S]*?<\/p>/,
+    `<h1>${heading}</h1>\n        <p>${desc}</p>`
   );
 
   const outDir = path.join(distDir, route.slug);

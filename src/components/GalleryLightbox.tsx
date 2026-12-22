@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Check, MapPin, Phone, X } from 'lucide-react';
 import { PHONE_LINK, waUrl } from '../data/siteData';
+import { COPY, type Lang } from '../data/translations';
 import { WhatsAppGlyph } from './Icons';
 
 export interface AlbumPhoto {
@@ -10,6 +11,7 @@ export interface AlbumPhoto {
   title: string;
   subtitle: string;
   category: string;
+  categoryLabel?: string;
   highlights?: string[];
 }
 
@@ -17,6 +19,7 @@ interface GalleryLightboxProps {
   photos: AlbumPhoto[];
   activeIndex: number | null;
   onChangeIndex: (index: number | null) => void;
+  lang: Lang;
 }
 
 /**
@@ -28,7 +31,9 @@ export function GalleryLightbox({
   photos,
   activeIndex,
   onChangeIndex,
+  lang,
 }: GalleryLightboxProps) {
+  const t = COPY[lang];
   const thumbRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -83,7 +88,7 @@ export function GalleryLightbox({
                 {String(photos.length).padStart(2, '0')}
               </span>
               <span className="hidden text-xs font-medium tracking-[0.18em] text-[#A69C8E] uppercase sm:inline">
-                {current.category}
+                {current.categoryLabel ?? current.category}
               </span>
             </div>
 
@@ -139,7 +144,7 @@ export function GalleryLightbox({
 
             <div className="flex flex-col justify-center rounded-2xl border border-white/10 bg-[#12100D] p-6 md:col-span-4">
               <div className="text-[10px] font-semibold tracking-[0.22em] text-[#D4AF6A] uppercase">
-                {current.category}
+                {current.categoryLabel ?? current.category}
               </div>
               <h3 className="font-display mt-2 text-3xl font-medium leading-tight text-white">
                 {current.title}
@@ -166,18 +171,16 @@ export function GalleryLightbox({
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D4AF6A] px-5 py-3 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988]"
                 >
                   <Phone className="h-3.5 w-3.5" />
-                  <span>Call Now</span>
+                  <span>{t.callNow}</span>
                 </a>
                 <a
-                  href={waUrl(
-                    `Hello Sri Sai Travels, I saw "${current.title}" in your trip gallery and would like a quote.`
-                  )}
+                  href={waUrl(t.waMessages.photo(current.title))}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-5 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase transition hover:border-[#25D366]/60"
                 >
                   <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
-                  <span>WhatsApp Quote</span>
+                  <span>{t.whatsappQuote}</span>
                 </a>
               </div>
             </div>

@@ -1,18 +1,14 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TempoSvg } from './TempoSvg';
+import { COPY, type Lang } from '../data/translations';
 
 interface PreloaderProps {
   onDone: () => void;
+  lang: Lang;
 }
 
-const MILESTONES = [
-  { name: 'Ongole', pct: 0 },
-  { name: 'Srisailam', pct: 0.25 },
-  { name: 'Tirupati', pct: 0.5 },
-  { name: 'Vijayawada', pct: 0.75 },
-  { name: 'All India', pct: 1 },
-];
+const MILESTONE_PCTS = [0, 0.25, 0.5, 0.75, 1];
 
 const STARS = [
   { top: '12%', left: '14%', size: 2, delay: 0.1 },
@@ -27,9 +23,14 @@ const STARS = [
   { top: '35%', left: '54%', size: 1.5, delay: 0.2 },
 ];
 
-export function Preloader({ onDone }: PreloaderProps) {
+export function Preloader({ onDone, lang }: PreloaderProps) {
   const [visible, setVisible] = useState(true);
   const [progress, setProgress] = useState(0);
+  const t = COPY[lang];
+  const milestones = t.highway.stops.map((name, idx) => ({
+    name,
+    pct: MILESTONE_PCTS[idx] ?? 0,
+  }));
 
   useEffect(() => {
     const start = performance.now();
@@ -55,7 +56,7 @@ export function Preloader({ onDone }: PreloaderProps) {
     return () => cancelAnimationFrame(raf);
   }, [onDone]);
 
-  const stopIdx = MILESTONES.reduce(
+  const stopIdx = milestones.reduce(
     (acc, m, i) => (progress >= m.pct - 0.08 ? i : acc),
     0
   );
@@ -154,13 +155,13 @@ export function Preloader({ onDone }: PreloaderProps) {
             </motion.h1>
 
             <p className="mt-3 text-[11px] font-medium tracking-[0.26em] text-[#C4BAAB] uppercase">
-              AC Tempo Travellers &amp; Cars Across India
+              {t.preloaderSub}
             </p>
 
             {/* Live Active Destination Readout */}
             <div className="mt-5 inline-flex items-center gap-3 rounded-full border border-[#D4AF6A]/30 bg-black/35 px-4 py-1.5 text-[10px] font-semibold tracking-[0.22em] uppercase backdrop-blur-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF6A] shadow-[0_0_10px_rgba(212,175,106,0.95)]" />
-              <span className="text-[#F3DFB3]">{MILESTONES[stopIdx].name}</span>
+              <span className="text-[#F3DFB3]">{milestones[stopIdx].name}</span>
               <span className="text-white/25">|</span>
               <span className="tabular-nums text-[#D4AF6A]">
                 {Math.round(progress * 100)}%
@@ -294,7 +295,7 @@ export function Preloader({ onDone }: PreloaderProps) {
 
             {/* Aligned Milestone Track Below Highway */}
             <div className="mx-auto mt-5 grid w-full max-w-4xl grid-cols-5 px-4 text-center sm:px-8">
-              {MILESTONES.map((m, i) => {
+              {milestones.map((m, i) => {
                 const reached = i <= stopIdx;
                 return (
                   <div key={m.name} className="flex flex-col items-center gap-1.5">
@@ -318,7 +319,7 @@ export function Preloader({ onDone }: PreloaderProps) {
             </div>
 
             <div className="mt-5 text-center text-[10px] tracking-[0.24em] text-[#7A7064] uppercase">
-              Tap anywhere to skip
+              {t.preloaderSkip}
             </div>
           </div>
         </motion.div>

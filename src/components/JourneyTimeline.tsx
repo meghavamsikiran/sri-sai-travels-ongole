@@ -1,8 +1,9 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
-import { JOURNEY_STEPS } from '../data/siteData';
+import { COPY, type Lang } from '../data/translations';
 
-export const JourneyTimeline = memo(function JourneyTimeline() {
+export const JourneyTimeline = memo(function JourneyTimeline({ lang }: { lang: Lang }) {
+  const t = COPY[lang].timeline;
   const containerRef = useRef<HTMLDivElement>(null);
   const [lineHeight, setLineHeight] = useState(420);
 
@@ -41,20 +42,20 @@ export const JourneyTimeline = memo(function JourneyTimeline() {
               <div className="flex items-center gap-3">
                 <span className="h-[1px] w-8 bg-[#D4AF6A]" />
                 <span className="text-[11px] font-semibold tracking-[0.24em] text-[#D4AF6A] uppercase">
-                  The Road Ahead
+                  {t.eyebrow}
                 </span>
               </div>
               <h2 className="font-display mt-5 text-4xl leading-[1.08] font-medium text-[#F6F2EB] sm:text-5xl">
-                Every Mile Planned With <em className="text-[#D4AF6A] italic">Quiet Care.</em>
+                {t.titleStart} <em className="text-[#D4AF6A] italic">{t.titleAccent}</em>
               </h2>
               <p className="mt-5 max-w-md text-sm leading-relaxed text-[#A69C8E] sm:text-[15px]">
-                From your first phone call in Ongole to stepping back home after darshan or an All-India family tour, every detail is handled personally.
+                {t.desc}
               </p>
 
               {/* Micro Route Badge */}
               <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-[#D4AF6A]/25 bg-white/[0.03] px-4 py-2 text-[11px] font-medium tracking-[0.16em] text-[#D8CFBF] uppercase">
                 <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
-                <span>24/7 Dispatch · Instant Confirmation</span>
+                <span>{t.badge}</span>
               </div>
             </div>
           </div>
@@ -77,9 +78,11 @@ export const JourneyTimeline = memo(function JourneyTimeline() {
             />
 
             <div className="space-y-12 sm:space-y-16">
-              {JOURNEY_STEPS.map((step, i) => (
+              {t.steps.map((step, i) => {
+                const num = String(i + 1).padStart(2, '0');
+                return (
                 <motion.div
-                  key={step.num}
+                  key={num}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
@@ -88,7 +91,7 @@ export const JourneyTimeline = memo(function JourneyTimeline() {
                 >
                   <div className="flex items-baseline gap-4">
                     <span className="font-display tabular-nums text-3xl font-medium text-[#D4AF6A] sm:text-4xl">
-                      {step.num}
+                      {num}
                     </span>
                     <h3 className="text-lg font-semibold tracking-tight text-[#F6F2EB] transition group-hover:text-[#F3DFB3] sm:text-xl">
                       {step.title}
@@ -98,7 +101,8 @@ export const JourneyTimeline = memo(function JourneyTimeline() {
                     {step.desc}
                   </p>
                 </motion.div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>

@@ -1,21 +1,18 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion';
 import { TempoSvg } from './TempoSvg';
+import { COPY, type Lang } from '../data/translations';
 
-const STOPS = [
-  { name: 'Ongole', km: '0 KM' },
-  { name: 'Srisailam', km: '215 KM' },
-  { name: 'Tirupati', km: '335 KM' },
-  { name: 'Vijayawada', km: '485 KM' },
-  { name: 'All India', km: '1,200+ KM' },
-];
+const STOP_KMS = ['0 KM', '215 KM', '335 KM', '485 KM', '1,200+ KM'];
 
 /**
  * Scroll-Driven Interactive Highway Strip (100% GPU-composited, zero scroll re-renders):
  * Uses transform (x, scaleX, rotate) and direct DOM textContent for the odometer
  * so trackpad/mobile scrolling stays locked at a silky 60/120fps with zero flicker.
  */
-export const ScrollHighway = memo(function ScrollHighway() {
+export const ScrollHighway = memo(function ScrollHighway({ lang }: { lang: Lang }) {
+  const t = COPY[lang].highway;
+  const stops = t.stops.map((name, i) => ({ name, km: STOP_KMS[i] ?? '' }));
   const trackRef = useRef<HTMLDivElement>(null);
   const roadRef = useRef<HTMLDivElement>(null);
   const kmRef = useRef<HTMLSpanElement>(null);
@@ -58,7 +55,7 @@ export const ScrollHighway = memo(function ScrollHighway() {
     if (kmRef.current) {
       kmRef.current.textContent = Math.round(clamped * 1200).toLocaleString('en-IN');
     }
-    const idx = Math.min(STOPS.length - 1, Math.round(clamped * (STOPS.length - 1)));
+    const idx = Math.min(stops.length - 1, Math.round(clamped * (stops.length - 1)));
     if (idx !== stopIdxRef.current) {
       stopIdxRef.current = idx;
       setActiveStop(idx);
@@ -76,11 +73,11 @@ export const ScrollHighway = memo(function ScrollHighway() {
           <div className="flex items-center gap-3">
             <span className="h-[1px] w-8 bg-[#D4AF6A]" />
             <span className="text-[11px] font-semibold tracking-[0.24em] text-[#D4AF6A] uppercase">
-              Scroll To Drive
+              {t.eyebrow}
             </span>
           </div>
           <h2 className="font-display mt-3 text-3xl font-medium text-[#F6F2EB] sm:text-4xl">
-            From Ongole to <em className="text-[#D4AF6A] italic">Every Corner of India.</em>
+            {t.titleStart} <em className="text-[#D4AF6A] italic">{t.titleAccent}</em>
           </h2>
         </div>
 
@@ -88,16 +85,16 @@ export const ScrollHighway = memo(function ScrollHighway() {
         <div className="flex items-center gap-5 rounded-2xl border border-[#D4AF6A]/25 bg-[#12100D] px-5 py-3">
           <div>
             <div className="text-[9px] font-semibold tracking-[0.22em] text-[#9E9589] uppercase">
-              Approaching
+              {t.approaching}
             </div>
             <div className="min-w-[86px] text-sm font-semibold text-[#F3DFB3]">
-              {STOPS[activeStop].name}
+              {stops[activeStop].name}
             </div>
           </div>
           <div className="h-7 w-[1px] bg-white/10" />
           <div className="min-w-[92px] text-right">
             <div className="text-[9px] font-semibold tracking-[0.22em] text-[#9E9589] uppercase">
-              Odometer
+              {t.odometer}
             </div>
             <div className="font-display tabular-nums text-xl font-semibold text-white">
               <span ref={kmRef}>0</span> <span className="text-xs text-[#D4AF6A]">KM</span>
@@ -168,7 +165,7 @@ export const ScrollHighway = memo(function ScrollHighway() {
 
       {/* Milestone Pins Below Road */}
       <div className="mx-auto mt-5 grid w-full grid-cols-5 px-3 text-center sm:px-8 lg:px-12 xl:px-16">
-        {STOPS.map((stop, i) => {
+        {stops.map((stop, i) => {
           const reached = i <= activeStop;
           return (
             <div key={stop.name} className="flex flex-col items-center gap-1">

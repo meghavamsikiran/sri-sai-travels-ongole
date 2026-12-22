@@ -115,6 +115,47 @@ const COAST_LINE =
 
 const SEA_AREA = `${COAST_LINE} L 360 320 L 360 32 Z`;
 
+const RADAR_LABELS: Record<
+  Lang,
+  {
+    header: string;
+    bay: string;
+    hyderabad: string;
+    chennai: string;
+    kerala: string;
+    shirdiNorth: string;
+    panIndia: string;
+  }
+> = {
+  en: {
+    header: 'Andhra & South India',
+    bay: 'BAY OF BENGAL',
+    hyderabad: 'HYDERABAD',
+    chennai: 'CHENNAI',
+    kerala: 'KERALA',
+    shirdiNorth: 'SHIRDI / NORTH',
+    panIndia: 'PAN-INDIA PERMITS',
+  },
+  te: {
+    header: 'ఆంధ్ర & దక్షిణ భారతదేశం',
+    bay: 'బంగాళాఖాతం',
+    hyderabad: 'హైదరాబాద్',
+    chennai: 'చెన్నై',
+    kerala: 'కేరళ',
+    shirdiNorth: 'షిర్డీ / ఉత్తర భారతం',
+    panIndia: 'ఆల్-ఇండియా పర్మిట్లు',
+  },
+  hi: {
+    header: 'आंध्र और दक्षिण भारत',
+    bay: 'बंगाल की खाड़ी',
+    hyderabad: 'हैदराबाद',
+    chennai: 'चेन्नई',
+    kerala: 'केरल',
+    shirdiNorth: 'शिरडी / उत्तर भारत',
+    panIndia: 'ऑल-इंडिया परमिट',
+  },
+};
+
 /** Smooth plateau interpolation: holds exact stop KM while viewing each chapter, rolls between stops */
 function interpolateKm(progress: number): { value: number; isPlus: boolean } {
   const clamped = Math.max(0, Math.min(1, progress));
@@ -148,10 +189,12 @@ export const ScrollHighway = memo(function ScrollHighway({
 }: ScrollHighwayProps) {
   const prefersReducedMotion = useReducedMotion();
   const t = COPY[lang].highway;
+  const rLabel = RADAR_LABELS[lang];
   const waMsg = COPY[lang].waMessages.general;
 
   const stops = STOP_CONFIG.map((cfg, i) => ({
     ...cfg,
+    coords: i === 4 ? rLabel.panIndia : cfg.coords,
     name: t.stops[i] ?? '',
     subtitle: t.stopSubtitles[i] ?? '',
     duration: t.stopDurations[i] ?? '',
@@ -445,7 +488,7 @@ export const ScrollHighway = memo(function ScrollHighway({
             <div className="mb-2 flex items-center justify-between border-b border-white/[0.08] pb-2 text-[9px] font-semibold tracking-[0.22em] text-[#CFC7BA] uppercase">
               <span className="flex items-center gap-1.5 text-[#D4AF6A]">
                 <Compass className="h-3 w-3" />
-                <span>Andhra &amp; South India</span>
+                <span>{rLabel.header}</span>
               </span>
               <span className="tabular-nums text-[#8F8578]">
                 {current.code} / 05
@@ -505,12 +548,12 @@ export const ScrollHighway = memo(function ScrollHighway({
                 x="284"
                 y="196"
                 textAnchor="middle"
-                fill="rgba(212,175,106,0.26)"
-                fontSize="8.5"
-                letterSpacing="3"
-                style={{ fontStyle: 'italic' }}
+                fill="rgba(212,175,106,0.28)"
+                fontSize={lang === 'en' ? '8.5' : '9'}
+                letterSpacing={lang === 'en' ? '3' : '0'}
+                style={lang === 'en' ? { fontStyle: 'italic' } : undefined}
               >
-                BAY OF BENGAL
+                {rLabel.bay}
               </text>
 
               {/* Radar distance range rings centered on Ongole */}
@@ -535,9 +578,9 @@ export const ScrollHighway = memo(function ScrollHighway({
                 fill={activeStop === 4 ? '#F3DFB3' : '#CFC6B8'}
                 fontSize="8"
                 fontWeight="500"
-                letterSpacing="1"
+                letterSpacing={lang === 'en' ? '1' : '0'}
               >
-                HYDERABAD
+                {rLabel.hyderabad}
               </text>
               <circle cx={212} cy={223.1} r={2.6} fill="#D4AF6A" opacity={activeStop === 4 ? 0.95 : 0.6} />
               <text
@@ -546,9 +589,9 @@ export const ScrollHighway = memo(function ScrollHighway({
                 fill={activeStop === 4 ? '#F3DFB3' : '#CFC6B8'}
                 fontSize="8"
                 fontWeight="500"
-                letterSpacing="1"
+                letterSpacing={lang === 'en' ? '1' : '0'}
               >
-                CHENNAI
+                {rLabel.chennai}
               </text>
 
               {/* Base route guide arcs */}
@@ -586,29 +629,29 @@ export const ScrollHighway = memo(function ScrollHighway({
                   strokeDasharray="2.5 4"
                 />
                 <path
-                  d="M 94.4 31.6 Q 68 18 42 8"
+                  d="M 94.4 31.6 Q 62 30 28 24"
                   fill="none"
                   stroke="#D4AF6A"
                   strokeWidth="1"
                   strokeDasharray="2.5 4"
                 />
                 <text
-                  x="30"
-                  y="309"
+                  x="26"
+                  y="310"
                   fill="#D4AF6A"
-                  fontSize="7"
-                  letterSpacing="0.8"
+                  fontSize={lang === 'en' ? '7' : '8'}
+                  letterSpacing={lang === 'en' ? '0.8' : '0'}
                 >
-                  KERALA
+                  {rLabel.kerala}
                 </text>
                 <text
-                  x="16"
+                  x="10"
                   y="14"
                   fill="#D4AF6A"
-                  fontSize="7"
-                  letterSpacing="0.8"
+                  fontSize={lang === 'en' ? '7' : '8'}
+                  letterSpacing={lang === 'en' ? '0.8' : '0'}
                 >
-                  SHIRDI / NORTH
+                  {rLabel.shirdiNorth}
                 </text>
               </motion.g>
 

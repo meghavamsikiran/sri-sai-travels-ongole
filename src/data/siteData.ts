@@ -190,7 +190,7 @@ export interface FleetOption {
 
 export const FLEET_OPTIONS: FleetOption[] = [
   {
-    id: 'tempo-17',
+    id: 'tempo-14',
     label: '14-Seater Tempo',
     capacity: '14 Guests + Driver',
     tagline: 'Flagship Force Traveller · AC + LED TV',

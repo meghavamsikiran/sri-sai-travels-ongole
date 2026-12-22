@@ -321,7 +321,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       titleEnd: 'Miles.',
       idealForLabel: 'Ideal for',
       items: {
-        'tempo-17': {
+        'tempo-14': {
           label: '14-Seater Tempo',
           capacity: '14 Guests + Driver',
           tagline: 'Flagship Force Traveller · AC + LED TV',
@@ -598,7 +598,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       titleEnd: 'ప్రయాణాల కోసం.',
       idealForLabel: 'ఉత్తమమైనవి',
       items: {
-        'tempo-17': {
+        'tempo-14': {
           label: '14-సీటర్ టెంపో',
           capacity: '14 మంది + డ్రైవర్',
           tagline: 'ఫోర్స్ ట్రావెలర్ · ఏసీ + ఎల్‌ఈడీ టీవీ',
@@ -875,7 +875,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       titleEnd: 'सफर के लिए।',
       idealForLabel: 'उपयुक्त',
       items: {
-        'tempo-17': {
+        'tempo-14': {
           label: '14-सीटर टेम्पो',
           capacity: '14 यात्री + ड्राइवर',
           tagline: 'फोर्स ट्रैवलर · एसी + एलईडी टीवी',

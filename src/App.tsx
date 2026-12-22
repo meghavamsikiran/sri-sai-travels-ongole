@@ -86,8 +86,11 @@ export default function App() {
 
   const navigate = (nextPath: string) => {
     const clean = nextPath.replace(/\/+$/, '') || '/';
+    setMobileMenuOpen(false);
+    setLightboxIdx(null);
     window.history.pushState({}, '', clean);
     setPathname(clean);
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   useEffect(() => {

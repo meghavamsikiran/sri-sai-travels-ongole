@@ -497,18 +497,18 @@ export default function App() {
           </div>
         </div>
 
-        {/* DESKTOP: Full-bleed static ghat highway hero photo (zero parallax flicker) */}
-        <div className="pointer-events-none absolute inset-0 hidden md:block">
+        {/* DESKTOP: Full-bleed static ghat highway hero photo (framed so Tempo wheels stay clearly visible above marquee) */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 hidden md:bottom-[175px] md:block">
           <img
             src="/images/hero-desktop.webp"
             alt="Sri Sai Travels Force Tempo Traveller on Nallamala Ghat Highway"
-            className="h-full w-full object-cover object-[68%_center]"
+            className="h-full w-full object-cover object-[68%_82%]"
           />
         </div>
 
         {/* Desktop atmospheric gradient masks for razor-sharp serif legibility */}
-        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#0B0A08]/95 via-[#0B0A08]/60 to-[#0B0A08]/10 md:block" />
-        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-t from-[#0B0A08] via-transparent to-[#0B0A08]/50 md:block" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 hidden bg-gradient-to-r from-[#0B0A08]/95 via-[#0B0A08]/60 to-[#0B0A08]/10 md:bottom-[175px] md:block" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 hidden bg-gradient-to-t from-[#0B0A08] via-transparent to-[#0B0A08]/45 md:bottom-[175px] md:block" />
 
         {/* Hero Typography & Actions */}
         <div className="relative z-10 w-full px-5 pt-4 pb-10 sm:px-8 md:pt-32 md:pb-10 lg:px-12">

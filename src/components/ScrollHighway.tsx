@@ -831,7 +831,7 @@ export const ScrollHighway = memo(function ScrollHighway({
               ref={mapSvgRef}
               viewBox="106 14 224 188"
               className="h-auto w-full overflow-hidden rounded-lg select-none"
-              role="img"
+              role="group"
               aria-label={aria.routeMap}
             >
               <defs>
@@ -993,7 +993,7 @@ export const ScrollHighway = memo(function ScrollHighway({
                     className="cursor-pointer rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F4C9B6]"
                     role="button"
                     tabIndex={0}
-                    aria-label={aria.jumpToStop(stop.name)}
+                    aria-label={`${lang === 'en' ? stop.name.toUpperCase() : stop.name} — ${aria.jumpToStop(stop.name)}`}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();

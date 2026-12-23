@@ -92,12 +92,12 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
     });
 
     const controls = animate(progress, 1, {
-      duration: 4.0,
+      duration: 1.2,
       ease: [0.45, 0, 0.55, 1],
       onComplete: () => {
         finishTimerRef.current = window.setTimeout(() => {
           finishIntro();
-        }, 350);
+        }, 100);
       },
     });
 
@@ -121,7 +121,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
       aria-label={t.brandName}
       initial={{ y: 0 }}
       exit={{ y: '-100%' }}
-      transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
+      transition={{ duration: 0.3, ease: [0.76, 0, 0.24, 1] }}
       onClick={finishIntro}
       className="fixed inset-0 z-[100] flex cursor-pointer flex-col justify-between overflow-hidden bg-[#120D0B] text-[#FAF3EC]"
     >

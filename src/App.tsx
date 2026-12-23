@@ -27,7 +27,7 @@ import {
   GOOGLE_REVIEW_URL,
   JOURNEYS,
   matchesCategory,
-  openReviewPopup,
+  mapsDeviceUrl,
   PHONE_DISPLAY,
   PHONE_LINK,
   type Journey,
@@ -101,7 +101,8 @@ export default function App() {
   const [showAll, setShowAll] = useState(false);
   const [activeFleetId, setActiveFleetId] = useState(FLEET_OPTIONS[0].id);
   const [albumSection, setAlbumSection] = useState<GallerySectionKey>('srisailam');
-  const [albumVisibleCount, setAlbumVisibleCount] = useState(12);
+  const [albumScrollState, setAlbumScrollState] = useState({ left: false, right: true });
+  const albumRailRef = useRef<HTMLDivElement>(null);
   const [lightboxState, setLightboxState] = useState<{ photos: AlbumPhoto[]; index: number } | null>(null);
 
   useEffect(() => {
@@ -165,6 +166,7 @@ export default function App() {
   const [preloading, setPreloading] = useState(() => {
     try {
       if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
+      if (window.innerWidth < 768) return false;
       if (normalizePath(window.location.pathname) !== '/') return false;
       if (window.location.hash) return false;
       return window.sessionStorage.getItem(INTRO_SEEN_KEY) !== '1';
@@ -306,7 +308,34 @@ export default function App() {
     []
   );
 
-  const visibleAlbum = activeSectionAlbum.slice(0, albumVisibleCount);
+  const updateAlbumScrollState = () => {
+    const el = albumRailRef.current;
+    if (!el) return;
+    setAlbumScrollState({
+      left: el.scrollLeft > 4,
+      right: el.scrollLeft + el.clientWidth < el.scrollWidth - 4,
+    });
+  };
+
+  useEffect(() => {
+    const el = albumRailRef.current;
+    if (!el) return;
+    el.scrollTo({ left: 0, behavior: 'auto' });
+    const id = window.requestAnimationFrame(updateAlbumScrollState);
+    const onResize = () => updateAlbumScrollState();
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(id);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [albumSection, activeSectionAlbum.length]);
+
+  const scrollAlbumRail = (dir: -1 | 1) => {
+    const el = albumRailRef.current;
+    if (!el) return;
+    const step = Math.max(260, Math.round(el.clientWidth * 0.82));
+    el.scrollBy({ left: dir * step, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  };
 
   const openJourney = (journey: Journey) => {
     const section = getGalleryByJourneyId(journey.id);
@@ -602,7 +631,8 @@ export default function App() {
             <img
               src="/images/hero-mobile-card.webp"
               alt={ui.aria.heroMobileAlt}
-              loading="lazy"
+              loading="eager"
+              fetchPriority="high"
               className="h-full w-full object-cover object-center"
             />
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#120D0B] via-[#120D0B]/45 to-transparent" />
@@ -621,7 +651,7 @@ export default function App() {
                   key={opt.code}
                   type="button"
                   lang={opt.code}
-                  aria-label={opt.label}
+                  aria-label={`${opt.short} — ${opt.label}`}
                   aria-pressed={lang === opt.code}
                   onClick={() => setLang(opt.code)}
                   className={`cursor-pointer rounded-full px-2 py-1 text-[10px] font-bold transition ${
@@ -642,6 +672,7 @@ export default function App() {
           <img
             src="/images/hero-desktop.webp"
             alt={ui.aria.heroDesktopAlt}
+            fetchPriority="high"
             className="h-full w-full object-cover object-[72%_78%]"
           />
         </div>
@@ -865,25 +896,22 @@ export default function App() {
                 return (
                   <motion.article
                     key={trip.id}
-                    role="button"
-                    tabIndex={0}
                     initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    onClick={() => openJourney(trip)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        openJourney(trip);
-                      }
-                    }}
-                    className={`group flex cursor-pointer overflow-hidden rounded-2xl border border-[#1C1512]/10 bg-white shadow-[0_6px_28px_rgba(28,21,18,0.06)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(28,21,18,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9C2400] ${
+                    className={`group relative flex overflow-hidden rounded-2xl border border-[#1C1512]/10 bg-white shadow-[0_6px_28px_rgba(28,21,18,0.06)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(28,21,18,0.14)] focus-within:ring-2 focus-within:ring-[#9C2400] ${
                       isHeroFeature
                         ? 'flex-col sm:col-span-2 lg:flex-row xl:col-span-4'
                         : 'flex-col'
                     }`}
                   >
+                    <button
+                      type="button"
+                      onClick={() => openJourney(trip)}
+                      aria-label={jt?.title ?? trip.title}
+                      className="absolute inset-0 z-10 cursor-pointer"
+                    />
                     <div
                       className={`relative overflow-hidden bg-[#EAE0D7] ${
                         isHeroFeature
@@ -944,13 +972,13 @@ export default function App() {
                         <div className="flex shrink-0 items-center gap-2.5">
                           {trip.mapsRouteUrl && (
                             <a
-                              href={trip.mapsRouteUrl}
+                              href={mapsDeviceUrl(trip.mapsRouteUrl)}
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={(e) => e.stopPropagation()}
                               aria-label={ui.aria.openDirectionsFor(jt?.title ?? trip.title)}
                               title={ui.aria.routeDirections}
-                              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#1C1512]/15 bg-[#F6EFE7] text-[#9C2400] transition hover:border-[#9C2400] hover:bg-[#9C2400] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9C2400]"
+                              className="relative z-20 inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#1C1512]/15 bg-[#F6EFE7] text-[#9C2400] transition hover:border-[#9C2400] hover:bg-[#9C2400] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9C2400]"
                             >
                               <DirectionsGlyph className="h-4 w-4" />
                             </a>
@@ -1025,53 +1053,59 @@ export default function App() {
               </p>
             </div>
 
-            <div className="no-scrollbar flex flex-wrap items-center gap-2 pb-1">
+            <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
               {SECTION_GALLERIES.map((sec) => {
                 const active = albumSection === sec.key;
+                const count = getGallerySection(sec.key).photos.length;
                 return (
                   <button
                     key={sec.key}
                     type="button"
                     aria-pressed={active}
-                    onClick={() => {
-                      setAlbumSection(sec.key);
-                      setAlbumVisibleCount(12);
-                    }}
-                    className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3.5 py-2 text-[10.5px] font-semibold tracking-[0.1em] uppercase transition ${
+                    onClick={() => setAlbumSection(sec.key)}
+                    className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-[10.5px] font-semibold tracking-[0.1em] uppercase transition ${
                       active
                         ? 'bg-[#E28F6E] text-[#120D0B]'
                         : 'border border-white/15 bg-white/[0.03] text-[#D6C9BE] hover:border-[#E28F6E]/45 hover:text-white'
                     }`}
                   >
-                    {sec.label[lang]}
+                    <span>{sec.label[lang]}</span>
+                    <span
+                      className={`tabular-nums text-[9.5px] ${
+                        active ? 'text-[#120D0B]/75' : 'text-[#A6978C]'
+                      }`}
+                    >
+                      {count}
+                    </span>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Responsive Photo Wall Grid (8 initially fills 2 full 4-col rows on desktop!) */}
-          <div className="mt-9 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
-            <AnimatePresence mode="popLayout">
-              {visibleAlbum.map((photo, idx) => (
-                <motion.button
+          {/* Compact Single-Row Horizontal Snap Carousel (scales cleanly from 5 to 200+ photos without vertical bloat) */}
+          <div className="relative mt-8">
+            <div
+              ref={albumRailRef}
+              onScroll={updateAlbumScrollState}
+              className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 sm:gap-5"
+            >
+              {activeSectionAlbum.map((photo) => (
+                <button
                   key={photo.id}
                   type="button"
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.25, delay: (idx % 8) * 0.025 }}
                   onClick={() => openAlbumPhoto(photo.id)}
-                  className="group relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-[#1C1512] text-left transition hover:border-[#E28F6E]/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E]"
+                  className="group flex w-[78%] shrink-0 snap-start cursor-pointer flex-col overflow-hidden rounded-xl border border-white/10 bg-[#1C1512] text-left transition hover:border-[#E28F6E]/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E] sm:w-[46%] md:w-[31.6%] lg:w-[23.6%]"
                 >
-                  <img
-                    src={photo.src}
-                    alt={photo.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-108"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent opacity-80 transition group-hover:opacity-100" />
-                  <div className="absolute inset-x-3 bottom-2.5 sm:inset-x-3.5 sm:bottom-3">
+                  <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-[#0E0A08]">
+                    <img
+                      src={photo.src}
+                      alt={photo.title}
+                      loading="lazy"
+                      className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="flex-1 px-3.5 py-3">
                     <div className="text-[9px] font-semibold tracking-[0.16em] text-[#E28F6E] uppercase sm:text-[10px]">
                       {photo.categoryLabel}
                     </div>
@@ -1079,42 +1113,38 @@ export default function App() {
                       {photo.title}
                     </div>
                   </div>
-                </motion.button>
+                </button>
               ))}
-            </AnimatePresence>
+            </div>
           </div>
 
-          {/* Pagination Controls */}
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <span className="tabular-nums text-[11px] font-medium tracking-[0.16em] text-[#A6978C] uppercase">
-              {t.album.showing(visibleAlbum.length, activeSectionAlbum.length)}
-            </span>
-
-            {activeSectionAlbum.length > 12 && (
-              <button
-                type="button"
-                onClick={() => {
-                  if (visibleAlbum.length < activeSectionAlbum.length) {
-                    setAlbumVisibleCount((c) => c + 12);
-                  } else {
-                    setAlbumVisibleCount(12);
-                    scrollToSection('moments');
-                  }
-                }}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#E28F6E]/55 bg-[#E28F6E]/10 px-6 py-2.5 text-[11px] font-semibold tracking-[0.14em] text-[#F4C9B6] uppercase transition hover:bg-[#E28F6E] hover:text-[#120D0B]"
-              >
-                <span>
-                  {visibleAlbum.length < activeSectionAlbum.length
-                    ? t.album.loadMore
-                    : t.album.showLess}
-                </span>
-                <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform duration-300 ${
-                    visibleAlbum.length >= activeSectionAlbum.length ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-            )}
+          {/* Compact Carousel Controls + Fullscreen Filmstrip Launcher */}
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => scrollAlbumRail(-1)}
+                  disabled={!albumScrollState.left}
+                  aria-label={ui.aria.prevPhoto}
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#FAF3EC] transition hover:border-[#E28F6E]/60 hover:text-[#E28F6E] disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollAlbumRail(1)}
+                  disabled={!albumScrollState.right}
+                  aria-label={ui.aria.nextPhoto}
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#FAF3EC] transition hover:border-[#E28F6E]/60 hover:text-[#E28F6E] disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+              <span className="tabular-nums text-[11px] font-medium tracking-[0.14em] text-[#A6978C] uppercase">
+                {t.album.showing(activeSectionAlbum.length, activeSectionAlbum.length)}
+              </span>
+            </div>
 
             <button
               type="button"
@@ -1314,10 +1344,7 @@ export default function App() {
                 href={GOOGLE_REVIEW_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(e) => {
-                  trackEvent('review_click', 'reviews_header_write');
-                  openReviewPopup(e);
-                }}
+                onClick={() => trackEvent('review_click', 'reviews_header_write')}
                 className="inline-flex items-center gap-2 rounded-full bg-[#1C1512] px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#F6EFE7] uppercase transition hover:bg-[#32241F]"
               >
                 <Star className="h-3.5 w-3.5 fill-[#E28F6E] text-[#E28F6E]" aria-hidden="true" />
@@ -1459,10 +1486,7 @@ export default function App() {
                 href={GOOGLE_REVIEW_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(e) => {
-                  trackEvent('review_click', 'google_banner_write');
-                  openReviewPopup(e);
-                }}
+                onClick={() => trackEvent('review_click', 'google_banner_write')}
                 className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[#E28F6E] px-6 py-3 text-xs font-bold tracking-[0.14em] text-[#120D0B] uppercase transition hover:bg-[#EEA689] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C9B6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C1512]"
               >
                 <Star className="h-3.5 w-3.5 fill-[#120D0B]" aria-hidden="true" />

@@ -19,7 +19,7 @@ const VEHICLE_MAX_GUESTS: Record<VehicleKey, number> = {
   innova: 7,
   ertiga: 7,
   etios: 4,
-  other: 48,
+  other: 12,
 };
 
 function toLocalIsoDate(offsetDays = 0): string {
@@ -69,6 +69,7 @@ export function QuickQuoteForm({
   const phoneRef = useRef<HTMLInputElement>(null);
   const destRef = useRef<HTMLInputElement>(null);
   const dateRef = useRef<HTMLInputElement>(null);
+  const returnDateRef = useRef<HTMLInputElement>(null);
 
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -77,13 +78,15 @@ export function QuickQuoteForm({
   const [destination, setDestination] = useState(defaultDestination ?? '');
   const [destDirty, setDestDirty] = useState(Boolean(defaultDestination));
   const [date, setDate] = useState('');
+  const [returnDate, setReturnDate] = useState('');
+  const [stops, setStops] = useState('');
+  const [luggage, setLuggage] = useState('');
   const [vehicle, setVehicle] = useState<VehicleKey>('tempo');
   const [customVehicle, setCustomVehicle] = useState('');
   const [guestCount, setGuestCount] = useState(8);
-  const [errorField, setErrorField] = useState<'name' | 'phone' | 'dest' | 'date' | null>(null);
+  const [errorField, setErrorField] = useState<'name' | 'phone' | 'dest' | 'date' | 'returnDate' | null>(null);
   const [error, setError] = useState('');
   const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
-  const [popupBlocked, setPopupBlocked] = useState(false);
 
   const pickupValue = pickupDirty ? pickup : copy.defaultPickup;
   const destValue = destDirty ? destination : (defaultDestination ?? copy.defaultDest);
@@ -100,7 +103,6 @@ export function QuickQuoteForm({
     }
     if (submittedUrl) {
       setSubmittedUrl(null);
-      setPopupBlocked(false);
     }
   };
 
@@ -133,10 +135,16 @@ export function QuickQuoteForm({
       destRef.current?.focus();
       return;
     }
-    if (date && date < today) {
+    if (!date || date < today) {
       setError(copy.errDate);
       setErrorField('date');
       dateRef.current?.focus();
+      return;
+    }
+    if (returnDate && returnDate < date) {
+      setError(copy.errReturnDate);
+      setErrorField('returnDate');
+      returnDateRef.current?.focus();
       return;
     }
 
@@ -156,16 +164,18 @@ export function QuickQuoteForm({
       `• ${wl.phone}: ${phone.trim()}`,
       `• ${wl.pickup}: ${pickupValue.trim() || copy.defaultPickup}`,
       `• ${wl.destination}: ${destValue.trim()}`,
-      date ? `• ${wl.date}: ${formatReadableDate(date, lang)}` : null,
+      `• ${wl.date}: ${formatReadableDate(date, lang)}`,
+      returnDate ? `• ${wl.returnDate}: ${formatReadableDate(returnDate, lang)}` : null,
+      stops.trim() ? `• ${wl.stops}: ${stops.trim()}` : null,
+      luggage.trim() ? `• ${wl.luggage}: ${luggage.trim()}` : null,
       `• ${wl.vehicle}: ${vehicleLabel}`,
       `• ${wl.passengers}: ${guestCount === 1 ? copy.guestOne : copy.guestMany(guestCount)}`,
     ].filter(Boolean);
 
-    trackEvent('whatsapp_click', 'quote_form');
+    trackEvent('quote_draft_open', 'quote_form');
     const url = `${WHATSAPP_BASE}${encodeURIComponent(lines.join('\n'))}`;
     setSubmittedUrl(url);
-    const win = window.open(url, '_blank', 'noopener,noreferrer');
-    setPopupBlocked(!win);
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -296,6 +306,7 @@ export function QuickQuoteForm({
                 type="button"
                 onClick={() => {
                   setDate(today);
+                  if (returnDate && returnDate < today) setReturnDate('');
                   clearError();
                 }}
                 className={`cursor-pointer rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase transition ${
@@ -310,6 +321,7 @@ export function QuickQuoteForm({
                 type="button"
                 onClick={() => {
                   setDate(tomorrow);
+                  if (returnDate && returnDate < tomorrow) setReturnDate('');
                   clearError();
                 }}
                 className={`cursor-pointer rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase transition ${
@@ -327,16 +339,37 @@ export function QuickQuoteForm({
             ref={dateRef}
             type="date"
             min={today}
+            required
             aria-invalid={errorField === 'date'}
             aria-describedby={errorField === 'date' ? errorId : undefined}
             value={date}
             onChange={(e) => {
               setDate(e.target.value);
+              if (returnDate && returnDate < e.target.value) setReturnDate('');
               clearError();
             }}
             className="w-full rounded-xl border border-white/15 bg-[#1D1512] px-3.5 py-2.5 text-sm text-[#FAF3EC] [color-scheme:dark] outline-none transition focus:border-[#E28F6E] aria-[invalid=true]:border-amber-400"
           />
         </div>
+
+        <label className="block">
+          <span className="mb-1.5 block text-[10px] font-semibold tracking-[0.16em] text-[#A6978C] uppercase">
+            {copy.returnDateLabel}
+          </span>
+          <input
+            ref={returnDateRef}
+            type="date"
+            min={date || today}
+            aria-invalid={errorField === 'returnDate'}
+            aria-describedby={errorField === 'returnDate' ? errorId : undefined}
+            value={returnDate}
+            onChange={(e) => {
+              setReturnDate(e.target.value);
+              clearError();
+            }}
+            className="w-full rounded-xl border border-white/15 bg-[#1D1512] px-3.5 py-2.5 text-sm text-[#FAF3EC] [color-scheme:dark] outline-none transition focus:border-[#E28F6E] aria-[invalid=true]:border-amber-400"
+          />
+        </label>
 
         {/* Separate accessible labels for both <select> controls */}
         <fieldset className="block">
@@ -375,6 +408,32 @@ export function QuickQuoteForm({
           </div>
         </fieldset>
 
+        <label className="block sm:col-span-2">
+          <span className="mb-1.5 block text-[10px] font-semibold tracking-[0.16em] text-[#A6978C] uppercase">
+            {copy.stopsLabel}
+          </span>
+          <input
+            type="text"
+            value={stops}
+            onChange={(e) => { setStops(e.target.value); clearError(); }}
+            placeholder={copy.stopsPlaceholder}
+            className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm text-[#FAF3EC] placeholder-[#A09084] outline-none transition focus:border-[#E28F6E]"
+          />
+        </label>
+
+        <label className="block sm:col-span-2">
+          <span className="mb-1.5 block text-[10px] font-semibold tracking-[0.16em] text-[#A6978C] uppercase">
+            {copy.luggageLabel}
+          </span>
+          <input
+            type="text"
+            value={luggage}
+            onChange={(e) => { setLuggage(e.target.value); clearError(); }}
+            placeholder={copy.luggagePlaceholder}
+            className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm text-[#FAF3EC] placeholder-[#A09084] outline-none transition focus:border-[#E28F6E]"
+          />
+        </label>
+
         {vehicle === 'other' && (
           <label className="block sm:col-span-2">
             <span className="mb-1.5 block text-[10px] font-semibold tracking-[0.16em] text-[#A6978C] uppercase">
@@ -409,9 +468,7 @@ export function QuickQuoteForm({
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
             <div>
               <p className="font-semibold text-white">{copy.readyTitle}</p>
-              {popupBlocked && (
-                <p className="mt-1 text-emerald-200/90">{copy.popupBlockedNote}</p>
-              )}
+              <p className="mt-1 text-emerald-200/90">{copy.sendInstruction}</p>
               <a
                 href={submittedUrl}
                 target="_blank"

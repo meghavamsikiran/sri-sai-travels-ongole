@@ -45,6 +45,7 @@ export function StaticInfoPage({
   const info = copy.pages[slug];
   const seo = copy.seo.pages[slug];
   const [gallerySection, setGallerySection] = useState<GallerySectionKey>('srisailam');
+  const [galleryVisibleCount, setGalleryVisibleCount] = useState(12);
 
   useEffect(() => {
     const canonical = `${SITE_URL}${slug}`;
@@ -168,43 +169,54 @@ export function StaticInfoPage({
 
         {slug === '/gallery' && (
           <>
-            <div className="mt-8 flex flex-wrap items-center gap-2">
+            <div className="no-scrollbar mt-8 flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
               {SECTION_GALLERIES.map((sec) => {
                 const active = gallerySection === sec.key;
+                const count = getGallerySection(sec.key).photos.length;
                 return (
                   <button
                     key={sec.key}
                     type="button"
                     aria-pressed={active}
-                    onClick={() => setGallerySection(sec.key)}
-                    className={`cursor-pointer whitespace-nowrap rounded-full px-4 py-2 text-[11px] font-semibold tracking-[0.12em] uppercase transition ${
+                    onClick={() => {
+                      setGallerySection(sec.key);
+                      setGalleryVisibleCount(12);
+                    }}
+                    className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-[11px] font-semibold tracking-[0.12em] uppercase transition ${
                       active
                         ? 'bg-[#E28F6E] text-[#120D0B]'
                         : 'border border-white/15 bg-white/[0.03] text-[#D6C9BE] hover:border-[#E28F6E]/45 hover:text-white'
                     }`}
                   >
-                    {sec.label[lang]}
+                    <span>{sec.label[lang]}</span>
+                    <span
+                      className={`tabular-nums text-[9.5px] ${
+                        active ? 'text-[#120D0B]/75' : 'text-[#A6978C]'
+                      }`}
+                    >
+                      {count}
+                    </span>
                   </button>
                 );
               })}
             </div>
 
             <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {activeSectionMeta.photos.map((item, idx) => (
+              {activeSectionMeta.photos.slice(0, galleryVisibleCount).map((item, idx) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => onOpenSectionLightbox(gallerySection, idx)}
-                  className="group relative cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-[#19120F] text-left transition hover:border-[#E28F6E]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E]"
+                  className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#19120F] text-left transition hover:border-[#E28F6E]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E]"
                 >
-                  <img
-                    src={item.src}
-                    alt={item.title[lang]}
-                    loading="lazy"
-                    className={`aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105 ${
-                      item.src.includes('driver-with-van') ? 'object-top' : 'object-center'
-                    }`}
-                  />
+                  <div className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-[#0E0A08]">
+                    <img
+                      src={item.src}
+                      alt={item.title[lang]}
+                      loading="lazy"
+                      className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
                   <div className="p-3.5">
                     <div className="text-[10px] font-semibold tracking-[0.16em] text-[#E28F6E] uppercase">
                       {activeSectionMeta.label[lang]}
@@ -215,6 +227,30 @@ export function StaticInfoPage({
                   </div>
                 </button>
               ))}
+            </div>
+
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <span className="tabular-nums text-[11px] font-medium tracking-[0.16em] text-[#A6978C] uppercase">
+                {t.album.showing(
+                  Math.min(galleryVisibleCount, activeSectionMeta.photos.length),
+                  activeSectionMeta.photos.length
+                )}
+              </span>
+              {activeSectionMeta.photos.length > 12 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setGalleryVisibleCount((c) =>
+                      c < activeSectionMeta.photos.length ? c + 12 : 12
+                    )
+                  }
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#E28F6E]/55 bg-[#E28F6E]/10 px-6 py-2.5 text-[11px] font-semibold tracking-[0.14em] text-[#F4C9B6] uppercase transition hover:bg-[#E28F6E] hover:text-[#120D0B]"
+                >
+                  {galleryVisibleCount < activeSectionMeta.photos.length
+                    ? t.album.loadMore
+                    : t.album.showLess}
+                </button>
+              )}
             </div>
           </>
         )}

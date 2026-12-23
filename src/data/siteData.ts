@@ -26,31 +26,29 @@ export const mapsDirUrl = (destination: string, waypoints?: string[]) => {
   }
   return `https://www.google.com/maps/dir/?${params.toString()}`;
 };
+
+/** Mobile Google Maps URLs support only three waypoints. Keep the first three
+ * primary stops so mobile users still get a valid multi-stop route instead of
+ * losing the headline destination. */
+export const mapsDeviceUrl = (url: string) => {
+  if (typeof window === 'undefined') return url;
+  const isMobileBrowser = window.innerWidth < 768 || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (!isMobileBrowser) return url;
+  const parsed = new URL(url);
+  const waypoints = parsed.searchParams.get('waypoints');
+  if (waypoints) {
+    const stops = waypoints.split('|');
+    if (stops.length > 3) {
+      parsed.searchParams.set('waypoints', stops.slice(0, 3).join('|'));
+    }
+  }
+  return parsed.toString();
+};
 export const FACEBOOK_URL = 'https://www.facebook.com/share/1EHuekWWnj/';
 export const INSTAGRAM_URL = 'https://www.instagram.com/srisaitravelsongole';
 
 export const waUrl = (message: string) =>
   `${WHATSAPP_BASE}${encodeURIComponent(message)}`;
-
-/**
- * Opens Google's review page in a centered popup window over the current page
- * (Google blocks iframe embedding via X-Frame-Options). Falls back to normal link if blocked.
- */
-export const openReviewPopup = (
-  e: { preventDefault: () => void },
-  url = GOOGLE_REVIEW_URL
-) => {
-  const width = 620;
-  const height = 740;
-  const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - width) / 2));
-  const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - height) / 2));
-  const features = `popup=yes,width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener,noreferrer`;
-  const win = window.open(url, 'sst_google_review', features);
-  if (win) {
-    e.preventDefault();
-    win.focus?.();
-  }
-};
 
 export type TripCategory = 'All' | 'Pilgrimage' | 'All-India' | 'Events' | 'Transfers';
 

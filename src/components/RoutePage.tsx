@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { ArrowRight, Check, Clock, MapPin, Phone, Route } from 'lucide-react';
-import { JOURNEYS, PHONE_LINK, waUrl } from '../data/siteData';
+import { JOURNEYS, PHONE_LINK, mapsDeviceUrl, waUrl } from '../data/siteData';
 import { ROUTE_GUIDES, SITE_URL, type RouteGuide } from '../data/routes';
 import { COPY, type Lang } from '../data/translations';
 import { BOOKING_DETAILS, UI_COPY } from '../data/uiCopy';
@@ -117,7 +117,7 @@ export function RoutePage({ route, lang, onNavigate }: RoutePageProps) {
             </a>
             {mapsDirectionsUrl && (
               <a
-                href={mapsDirectionsUrl}
+                href={mapsDeviceUrl(mapsDirectionsUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={ui.aria.openDirectionsFor(route.title[lang])}

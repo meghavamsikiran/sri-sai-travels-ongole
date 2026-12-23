@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Check, MapPin, Phone, X } from 'lucide-react';
-import { PHONE_LINK, waUrl } from '../data/siteData';
+import { PHONE_LINK, mapsDeviceUrl, waUrl } from '../data/siteData';
 import { COPY, type Lang } from '../data/translations';
 import { UI_COPY } from '../data/uiCopy';
 import { trackEvent } from '../utils/track';
@@ -178,20 +178,18 @@ export function GalleryLightbox({
             <div
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
-              className="relative aspect-[4/3] w-full touch-pan-y overflow-hidden rounded-2xl border border-white/10 bg-[#19120F] md:col-span-8"
+              className="relative flex aspect-[4/3] max-h-[68svh] w-full touch-pan-y items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#0B0807] md:col-span-8"
             >
               <AnimatePresence mode="wait">
                 <motion.img
                   key={current.id}
                   src={current.src}
                   alt={current.title}
-                  initial={{ opacity: 0, scale: 1.02 }}
+                  initial={{ opacity: 0, scale: 0.99 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.22 }}
-                  className={`h-full w-full object-cover ${
-                    current.src.includes('driver-with-van') ? 'object-top' : 'object-center'
-                  }`}
+                  className="h-full w-full object-contain"
                 />
               </AnimatePresence>
 
@@ -264,7 +262,7 @@ export function GalleryLightbox({
                 </a>
                 {current.mapsRouteUrl && (
                   <a
-                    href={current.mapsRouteUrl}
+                    href={mapsDeviceUrl(current.mapsRouteUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={aria.openDirectionsFor(current.title)}

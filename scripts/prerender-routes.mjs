@@ -1,5 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import React from 'react';
+import { renderToString } from 'react-dom/server';
+import { createServer } from 'vite';
 
 /**
  * Generates static crawlable HTML entry points for every dedicated SEO route
@@ -71,7 +74,7 @@ const ROUTES = [
     name: 'Book Now',
     title: 'Book a Ride — Sri Sai Travels Ongole',
     description:
-      'Choose your date, destination, vehicle, and guests for an instant WhatsApp quote from Sri Sai Travels Ongole.',
+      'Share your date, destination, vehicle and guest count to ask Sri Sai Travels Ongole for a quote on WhatsApp.',
     heading: 'Book Your Tempo or Car',
   },
   {
@@ -108,11 +111,17 @@ const ROUTES = [
   },
 ];
 
+const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
+const [{ RoutePage }, { StaticInfoPage }, { ROUTE_GUIDES }] = await Promise.all([
+  vite.ssrLoadModule('/src/components/RoutePage.tsx'),
+  vite.ssrLoadModule('/src/components/StaticInfoPage.tsx'),
+  vite.ssrLoadModule('/src/data/routes.ts'),
+]);
+
 for (const route of ROUTES) {
   const url = `${SITE_URL}/${route.slug}`;
   const title = escHtml(route.title);
   const desc = escHtml(route.description);
-  const heading = escHtml(route.heading);
 
   // Build sub-page JSON-LD without homepage-only FAQPage, adding BreadcrumbList
   const routeSchema = {
@@ -140,6 +149,17 @@ for (const route of ROUTES) {
   };
 
   let html = template;
+  html = html.replace(/    <link rel="preload" as="image"[^>]*\/>\n/g, '');
+  const routeGuide = ROUTE_GUIDES.find((item) => item.slug === route.slug);
+  const body = routeGuide
+    ? renderToString(React.createElement(RoutePage, { route: routeGuide, lang: 'en', onNavigate: () => {} }))
+    : renderToString(React.createElement(StaticInfoPage, {
+        slug: `/${route.slug}`,
+        lang: 'en',
+        onNavigate: () => {},
+        onOpenSectionLightbox: () => {},
+      }));
+  html = replaceOrThrow(html, /<div id="root"><\/div>/, `<div id="root">${body}</div>`, 'route body');
   html = replaceOrThrow(html, /<title>.*?<\/title>/s, `<title>${title}</title>`, 'title');
   html = replaceOrThrow(
     html,
@@ -147,6 +167,7 @@ for (const route of ROUTES) {
     `<meta name="description" content="${desc}" />`,
     'meta description'
   );
+  html = html.replace(/    <noscript>[\s\S]*?<\/noscript>\n/, '');
   html = replaceOrThrow(
     html,
     /<link rel="canonical" href="[^"]*" \/>/,
@@ -189,15 +210,10 @@ for (const route of ROUTES) {
     `<script type="application/ld+json">\n      ${JSON.stringify(routeSchema, null, 2).replace(/\n/g, '\n      ')}\n    </script>`,
     'JSON-LD'
   );
-  html = replaceOrThrow(
-    html,
-    /<h1>Sri Sai Travels Ongole — AC Tempo Traveller &amp; Chauffeur-Driven Cars<\/h1>\s*<p>[\s\S]*?<\/p>/,
-    `<h1>${heading}</h1>\n        <p>${desc}</p>\n        <p><a href="/" style="color:#E28F6E">Home</a> · <a href="/services" style="color:#E28F6E">Services</a> · <a href="/gallery" style="color:#E28F6E">Gallery</a> · <a href="/book" style="color:#E28F6E">Book Now</a> · <a href="/contact" style="color:#E28F6E">Contact</a></p>`,
-    'noscript heading'
-  );
 
   const outDir = path.join(distDir, route.slug);
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
   console.log(`Prerendered SEO route: /${route.slug}/index.html`);
 }
+await vite.close();

@@ -20,6 +20,7 @@ export function SearchModal({ open, onClose, lang, onSelectPlace }: SearchModalP
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
 
@@ -56,6 +57,23 @@ export function SearchModal({ open, onClose, lang, onSelectPlace }: SearchModalP
       if (e.key === 'Escape') {
         e.preventDefault();
         onClose();
+      } else if (e.key === 'Tab' && dialogRef.current) {
+        const focusables = [...dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]):not([tabindex="-1"]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )];
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        } else if (!dialogRef.current.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -106,6 +124,7 @@ export function SearchModal({ open, onClose, lang, onSelectPlace }: SearchModalP
     <AnimatePresence>
       {open && (
         <div
+          ref={dialogRef}
           className="fixed inset-0 z-[90] flex items-start justify-center px-3 pt-16 pb-6 sm:px-6 sm:pt-24"
           role="dialog"
           aria-modal="true"
@@ -114,6 +133,7 @@ export function SearchModal({ open, onClose, lang, onSelectPlace }: SearchModalP
           {/* Backdrop */}
           <motion.button
             type="button"
+            tabIndex={-1}
             aria-label={ui.search.closeLabel}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

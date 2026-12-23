@@ -6,7 +6,6 @@ import {
   GOOGLE_REVIEW_URL,
   INSTAGRAM_URL,
   MAPS_COORDS_URL,
-  openReviewPopup,
   PHONE_DISPLAY,
   PHONE_LINK,
 } from '../data/siteData';
@@ -169,10 +168,7 @@ export function SiteFooter({
                 href={GOOGLE_REVIEW_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(e) => {
-                  trackEvent('review_click', 'footer_write');
-                  openReviewPopup(e);
-                }}
+                onClick={() => trackEvent('review_click', 'footer_write')}
                 className="inline-block text-[#D6C9BE] transition hover:text-[#E28F6E]"
               >
                 {f.writeReview}

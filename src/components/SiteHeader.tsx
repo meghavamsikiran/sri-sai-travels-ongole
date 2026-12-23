@@ -200,13 +200,12 @@ export function SiteHeader({
               handleGo('/');
             }
           }}
-          aria-label={isHome ? t.brandName : ui.aria.backToHome}
           className="group flex min-w-0 shrink items-center gap-2 sm:gap-2.5"
         >
           <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E28F6E]/60 p-[2px] transition group-hover:border-[#F4C9B6] sm:h-10 sm:w-10">
             <img
               src="/images/logo.webp"
-              alt={t.brandName}
+              alt=""
               width={40}
               height={40}
               className="h-full w-full rounded-full object-cover"
@@ -420,7 +419,7 @@ export function SiteHeader({
                 key={opt.code}
                 type="button"
                 lang={opt.code}
-                aria-label={opt.label}
+                aria-label={`${opt.short} — ${opt.label}`}
                 aria-pressed={lang === opt.code}
                 onClick={() => handleLangChange(opt.code)}
                 className={`cursor-pointer rounded-full px-2 py-1 text-[10px] font-semibold transition xl:px-2.5 ${

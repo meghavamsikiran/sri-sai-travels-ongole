@@ -155,6 +155,11 @@ export const UI_COPY: Record<
       defaultDest: string;
       destSuggestions: string[];
       dateLabel: string;
+      returnDateLabel: string;
+      stopsLabel: string;
+      stopsPlaceholder: string;
+      luggageLabel: string;
+      luggagePlaceholder: string;
       today: string;
       tomorrow: string;
       vehicleGuestsLabel: string;
@@ -174,9 +179,10 @@ export const UI_COPY: Record<
       errPhone: string;
       errDest: string;
       errDate: string;
+      errReturnDate: string;
       readyTitle: string;
       openWhatsapp: string;
-      popupBlockedNote: string;
+      sendInstruction: string;
       waLabels: {
         greeting: string;
         heading: string;
@@ -185,6 +191,9 @@ export const UI_COPY: Record<
         pickup: string;
         destination: string;
         date: string;
+        returnDate: string;
+        stops: string;
+        luggage: string;
         vehicle: string;
         passengers: string;
       };
@@ -216,7 +225,7 @@ export const UI_COPY: Record<
         },
         '/book': {
           title: 'Book a Ride — Sri Sai Travels Ongole',
-          desc: 'Choose your date, destination, vehicle, and guests for an instant WhatsApp quote from Sri Sai Travels Ongole.',
+          desc: 'Share your date, destination, vehicle and guest count to ask Sri Sai Travels Ongole for a quote on WhatsApp.',
         },
       },
     },
@@ -362,10 +371,10 @@ export const UI_COPY: Record<
           'Speak directly with Vasu on +91 94925 49639 or send your trip details on WhatsApp for transparent per-km rates.',
       },
       '/book': {
-        eyebrow: 'Online Trip Quote · Instant WhatsApp',
+        eyebrow: 'Online Trip Inquiry · WhatsApp',
         title: 'Book Your Tempo or Car',
         subtitle:
-          'Select your travel date, destination, vehicle, and guest count — your quote request goes straight to our WhatsApp desk.',
+          'Enter your trip details, then open WhatsApp and press Send to ask our owner for a quote.',
       },
       aboutCards: [
         {
@@ -400,7 +409,7 @@ export const UI_COPY: Record<
       viewOnMaps: 'View on Google Maps ↗',
     },
     form: {
-      eyebrow: 'Instant WhatsApp Quote',
+      eyebrow: 'WhatsApp Trip Inquiry',
       title: 'Request Your Trip Fare',
       badge: '24/7 Direct Owner Desk',
       nameLabel: 'Your Name *',
@@ -424,7 +433,12 @@ export const UI_COPY: Record<
         'Bengaluru Airport (BLR) / Mysuru → Coorg → Udupi → Gokarna → Sringeri',
         'Puducherry → Nagore → Nagapattinam → Velankanni',
       ],
-      dateLabel: 'Travel Date',
+      dateLabel: 'Travel Date *',
+      returnDateLabel: 'Return Date (if applicable)',
+      stopsLabel: 'Planned Stops (optional)',
+      stopsPlaceholder: 'e.g. Srisailam, Mahanandi, Yaganti',
+      luggageLabel: 'Luggage (optional)',
+      luggagePlaceholder: 'e.g. 5 large suitcases and 3 small bags',
       today: 'Today',
       tomorrow: 'Tomorrow',
       vehicleGuestsLabel: 'Vehicle & Guests',
@@ -435,18 +449,19 @@ export const UI_COPY: Record<
         innova: 'Innova Crysta',
         ertiga: 'Maruti Ertiga',
         etios: 'Toyota Etios',
-        other: 'Other Car',
+        other: 'Other Vehicle (ask availability)',
       },
       guestOne: '1 Guest',
       guestMany: (n) => `${n} Guests`,
-      submit: 'Send Quote on WhatsApp',
+      submit: 'Continue in WhatsApp',
       errName: 'Please enter your name.',
       errPhone: 'Please enter a valid 10-digit Indian mobile number.',
       errDest: 'Please enter your destination.',
       errDate: 'Please choose today or a future travel date.',
-      readyTitle: 'Your WhatsApp quote message is ready.',
+      errReturnDate: 'Return date must be on or after the travel date.',
+      readyTitle: 'Your WhatsApp request is ready.',
       openWhatsapp: 'Open WhatsApp Now',
-      popupBlockedNote: 'If WhatsApp did not open automatically, tap the button below.',
+      sendInstruction: 'Press Send in WhatsApp to contact us. Your request is not sent yet.',
       waLabels: {
         greeting: 'Om Sai Ram 🙏',
         heading: '*New Trip Quote Request — Sri Sai Travels*',
@@ -455,6 +470,9 @@ export const UI_COPY: Record<
         pickup: 'Pickup',
         destination: 'Destination',
         date: 'Travel Date',
+        returnDate: 'Return Date',
+        stops: 'Planned Stops',
+        luggage: 'Luggage',
         vehicle: 'Vehicle',
         passengers: 'Passengers',
       },
@@ -484,8 +502,8 @@ export const UI_COPY: Record<
           desc: '24/7 బుకింగ్ డెస్క్ +91 94925 49639 లేదా వాట్సాప్‌లో టెంపో & కార్ల ధరలను తెలుసుకోండి.',
         },
         '/book': {
-          title: 'బుక్ చేయండి | తక్షణ వాట్సాప్ కొటేషన్ — శ్రీ సాయి ట్రావెల్స్',
-          desc: 'మీ తేదీ, గమ్యస్థానం & వాహనం ఎంచుకుని వాట్సాప్‌లో వెంటనే ధర తెలుసుకోండి.',
+          title: 'ప్రయాణ ధర అడగండి | శ్రీ సాయి ట్రావెల్స్',
+          desc: 'మీ ప్రయాణ వివరాలను నమోదు చేసి వాట్సాప్‌లో Send నొక్కి ధర అడగండి.',
         },
       },
     },
@@ -631,10 +649,10 @@ export const UI_COPY: Record<
           'స్పష్టమైన కిలోమీటర్ ధరల కోసం నేరుగా వాసు గారికి +91 94925 49639 లో కాల్ చేయండి లేదా వాట్సాప్‌లో వివరాలు పంపండి.',
       },
       '/book': {
-        eyebrow: 'ఆన్‌లైన్ కొటేషన్ · తక్షణ వాట్సాప్',
+        eyebrow: 'ఆన్‌లైన్ ప్రయాణ వివరాలు · వాట్సాప్',
         title: 'మీ టెంపో లేదా కారును బుక్ చేయండి',
         subtitle:
-          'మీ ప్రయాణ తేదీ, గమ్యస్థానం, వాహనం మరియు సభ్యుల సంఖ్యను ఎంచుకోండి — మీ విజ్ఞప్తి నేరుగా మా వాట్సాప్‌కు వస్తుంది.',
+          'ప్రయాణ వివరాలను నమోదు చేసి వాట్సాప్ తెరిచి Send నొక్కండి. అప్పుడే మీ విజ్ఞప్తి మాకు చేరుతుంది.',
       },
       aboutCards: [
         {
@@ -669,7 +687,7 @@ export const UI_COPY: Record<
       viewOnMaps: 'గూగుల్ మ్యాప్స్‌లో చూడండి ↗',
     },
     form: {
-      eyebrow: 'తక్షణ వాట్సాప్ కొటేషన్',
+      eyebrow: 'వాట్సాప్ ప్రయాణ వివరాలు',
       title: 'మీ ప్రయాణ ధరను తెలుసుకోండి',
       badge: '24/7 డైరెక్ట్ ఓనర్ డెస్క్',
       nameLabel: 'మీ పేరు *',
@@ -693,7 +711,12 @@ export const UI_COPY: Record<
         'బెంగళూరు ఎయిర్‌పోర్ట్ (BLR) / మైసూరు → కూర్గ్ → ఉడుపి → గోకర్ణ → శృంగేరి',
         'పుదుచ్చేరి → నాగూర్ → నాగపట్నం → వేలాంకణ్ణి',
       ],
-      dateLabel: 'ప్రయాణ తేదీ',
+      dateLabel: 'ప్రయాణ తేదీ *',
+      returnDateLabel: 'తిరుగు తేదీ (ఉంటే)',
+      stopsLabel: 'మధ్యలో ఆగే ప్రదేశాలు (ఐచ్ఛికం)',
+      stopsPlaceholder: 'ఉదా: శ్రీశైలం, మహానంది, యాగంటి',
+      luggageLabel: 'సామాను (ఐచ్ఛికం)',
+      luggagePlaceholder: 'ఉదా: 5 పెద్ద సూట్‌కేసులు, 3 చిన్న బ్యాగులు',
       today: 'ఈరోజు',
       tomorrow: 'రేపు',
       vehicleGuestsLabel: 'వాహనం & ప్రయాణికులు',
@@ -704,18 +727,19 @@ export const UI_COPY: Record<
         innova: 'ఇన్నోవా క్రిస్టా',
         ertiga: 'మారుతి ఎర్టిగా',
         etios: 'టయోటా ఇటియోస్',
-        other: 'ఇతర కారు',
+        other: 'ఇతర వాహనం (లభ్యత అడగండి)',
       },
       guestOne: '1 వ్యక్తి',
       guestMany: (n) => `${n} మంది`,
-      submit: 'వాట్సాప్‌లో కొటేషన్ పంపండి',
+      submit: 'వాట్సాప్‌లో కొనసాగండి',
       errName: 'దయచేసి మీ పేరును నమోదు చేయండి.',
       errPhone: 'దయచేసి సరైన 10-అంకెల భారతీయ మొబైల్ నంబర్ నమోదు చేయండి.',
       errDest: 'దయచేసి గమ్యస్థానాన్ని నమోదు చేయండి.',
       errDate: 'దయచేసి ఈరోజు లేదా భవిష్యత్ తేదీని ఎంచుకోండి.',
-      readyTitle: 'మీ వాట్సాప్ కొటేషన్ సందేశం సిద్ధమైంది.',
+      errReturnDate: 'తిరుగు తేదీ ప్రయాణ తేదీకి ముందు ఉండకూడదు.',
+      readyTitle: 'మీ వాట్సాప్ సందేశం సిద్ధమైంది.',
       openWhatsapp: 'ఇప్పుడే వాట్సాప్ తెరవండి',
-      popupBlockedNote: 'వాట్సాప్ ఆటోమేటిక్‌గా తెరుచుకోకపోతే, కింది బటన్ నొక్కండి.',
+      sendInstruction: 'మమ్మల్ని సంప్రదించడానికి వాట్సాప్‌లో Send నొక్కండి. సందేశం ఇంకా పంపబడలేదు.',
       waLabels: {
         greeting: 'ఓం సాయి రామ్ 🙏',
         heading: '*కొత్త ప్రయాణ ధర విజ్ఞప్తి — శ్రీ సాయి ట్రావెల్స్*',
@@ -724,6 +748,9 @@ export const UI_COPY: Record<
         pickup: 'పికప్',
         destination: 'గమ్యస్థానం',
         date: 'ప్రయాణ తేదీ',
+        returnDate: 'తిరుగు తేదీ',
+        stops: 'ఆగే ప్రదేశాలు',
+        luggage: 'సామాను',
         vehicle: 'వాహనం',
         passengers: 'ప్రయాణికులు',
       },
@@ -753,8 +780,8 @@ export const UI_COPY: Record<
           desc: '24/7 बुकिंग डेस्क +91 94925 49639 या व्हाट्सएप पर टेम्पो व कार का किराया जानें।',
         },
         '/book': {
-          title: 'बुक करें | तुरंत व्हाट्सएप कोटेशन — श्री साईं ट्रैवल्स',
-          desc: 'तारीख, गंतव्य व वाहन चुनें और व्हाट्सएप पर तुरंत किराया पाएँ।',
+          title: 'यात्रा का किराया पूछें | श्री साईं ट्रैवल्स',
+          desc: 'यात्रा विवरण भरें और व्हाट्सएप में Send दबाकर किराया पूछें।',
         },
       },
     },
@@ -900,10 +927,10 @@ export const UI_COPY: Record<
           'सही प्रति-किमी किराए के लिए सीधे वासु से +91 94925 49639 पर बात करें या व्हाट्सएप पर यात्रा विवरण भेजें।',
       },
       '/book': {
-        eyebrow: 'ऑनलाइन कोटेशन · तुरंत व्हाट्सएप',
+        eyebrow: 'ऑनलाइन यात्रा अनुरोध · व्हाट्सएप',
         title: 'अपना टेम्पो या कार बुक करें',
         subtitle:
-          'यात्रा की तारीख, गंतव्य, वाहन और यात्रियों की संख्या चुनें — आपका अनुरोध सीधे हमारे व्हाट्सएप डेस्क पर जाएगा।',
+          'यात्रा विवरण भरें, व्हाट्सएप खोलें और Send दबाएँ। तभी आपका अनुरोध हम तक पहुँचेगा।',
       },
       aboutCards: [
         {
@@ -938,7 +965,7 @@ export const UI_COPY: Record<
       viewOnMaps: 'गूगल मैप्स पर देखें ↗',
     },
     form: {
-      eyebrow: 'तुरंत व्हाट्सएप कोटेशन',
+      eyebrow: 'व्हाट्सएप यात्रा अनुरोध',
       title: 'अपनी यात्रा का किराया जानें',
       badge: '24/7 सीधा बुकिंग डेस्क',
       nameLabel: 'आपका नाम *',
@@ -962,7 +989,12 @@ export const UI_COPY: Record<
         'बेंगलुरु एयरपोर्ट (BLR) / मैसूर → कूर्ग → उडुपी → गोकर्ण → श्रृंगेरी',
         'पुडुचेरी → नागोर → नागपट्टिनम → वेलंकन्नी',
       ],
-      dateLabel: 'यात्रा की तारीख',
+      dateLabel: 'यात्रा की तारीख *',
+      returnDateLabel: 'वापसी की तारीख (यदि लागू हो)',
+      stopsLabel: 'रास्ते के पड़ाव (वैकल्पिक)',
+      stopsPlaceholder: 'उदा: श्रीशैलम, महानंदी, यागंती',
+      luggageLabel: 'सामान (वैकल्पिक)',
+      luggagePlaceholder: 'उदा: 5 बड़े सूटकेस और 3 छोटे बैग',
       today: 'आज',
       tomorrow: 'कल',
       vehicleGuestsLabel: 'वाहन व यात्री',
@@ -973,18 +1005,19 @@ export const UI_COPY: Record<
         innova: 'इनोवा क्रिस्टा',
         ertiga: 'मारुति अर्टिगा',
         etios: 'टोयोटा इटियोस',
-        other: 'अन्य कार',
+        other: 'अन्य वाहन (उपलब्धता पूछें)',
       },
       guestOne: '1 यात्री',
       guestMany: (n) => `${n} यात्री`,
-      submit: 'व्हाट्सएप पर कोटेशन भेजें',
+      submit: 'व्हाट्सएप पर जारी रखें',
       errName: 'कृपया अपना नाम दर्ज करें।',
       errPhone: 'कृपया सही 10 अंकों का भारतीय मोबाइल नंबर दर्ज करें।',
       errDest: 'कृपया गंतव्य दर्ज करें।',
       errDate: 'कृपया आज या आने वाली तारीख चुनें।',
-      readyTitle: 'आपका व्हाट्सएप कोटेशन संदेश तैयार है।',
+      errReturnDate: 'वापसी की तारीख यात्रा की तारीख से पहले नहीं हो सकती।',
+      readyTitle: 'आपका व्हाट्सएप अनुरोध तैयार है।',
       openWhatsapp: 'अभी व्हाट्सएप खोलें',
-      popupBlockedNote: 'यदि व्हाट्सएप अपने आप नहीं खुला, तो नीचे दिए गए बटन पर टैप करें।',
+      sendInstruction: 'हमसे संपर्क करने के लिए व्हाट्सएप में Send दबाएँ। अनुरोध अभी भेजा नहीं गया है।',
       waLabels: {
         greeting: 'ॐ साईं राम 🙏',
         heading: '*नई यात्रा किराया पूछताछ — श्री साईं ट्रैवल्स*',
@@ -993,6 +1026,9 @@ export const UI_COPY: Record<
         pickup: 'पिकअप',
         destination: 'गंतव्य',
         date: 'यात्रा की तारीख',
+        returnDate: 'वापसी की तारीख',
+        stops: 'पड़ाव',
+        luggage: 'सामान',
         vehicle: 'वाहन',
         passengers: 'यात्री',
       },
@@ -1023,7 +1059,7 @@ export const UI_COPY: Record<
         },
         '/book': {
           title: 'முன்பதிவு செய்க — ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல்',
-          desc: 'பயணத் தேதி, இடம் & வாகனம் தேர்ந்தெடுத்து வாட்ஸ்அப்பில் உடனடியாக கட்டணம் பெறுங்கள்.',
+          desc: 'பயண விவரங்களை நிரப்பி வாட்ஸ்அப்பில் Send அழுத்திக் கட்டணம் கேளுங்கள்.',
         },
       },
     },
@@ -1169,10 +1205,10 @@ export const UI_COPY: Record<
           'தெளிவான கட்டணத்திற்கு நேரடியாக வாசு அவர்களை +91 94925 49639 என்ற எண்ணில் அழைக்கவும் அல்லது வாட்ஸ்அப் அனுப்பவும்.',
       },
       '/book': {
-        eyebrow: 'ஆன்லைன் கோட் · உடனடி வாட்ஸ்அப்',
+        eyebrow: 'ஆன்லைன் பயணக் கோரிக்கை · வாட்ஸ்அப்',
         title: 'டெம்போ அல்லது கார் முன்பதிவு செய்யுங்கள்',
         subtitle:
-          'பயணத் தேதி, இடம், வாகனம் & எண்ணிக்கையைத் தேர்ந்தெடுக்கவும் — உங்கள் கோரிக்கை நேரடியாக வாட்ஸ்அப்பிற்குச் செல்லும்.',
+          'பயண விவரங்களை நிரப்பி வாட்ஸ்அப்பைத் திறந்து Send அழுத்தவும். அப்போதுதான் கோரிக்கை எங்களிடம் வரும்.',
       },
       aboutCards: [
         {
@@ -1207,7 +1243,7 @@ export const UI_COPY: Record<
       viewOnMaps: 'கூகுள் மேப்ஸில் பார்க்க ↗',
     },
     form: {
-      eyebrow: 'உடனடி வாட்ஸ்அப் விலை',
+      eyebrow: 'வாட்ஸ்அப் பயணக் கோரிக்கை',
       title: 'பயணக் கட்டணத்தைக் கேளுங்கள்',
       badge: '24/7 நேரடி முன்பதிவு',
       nameLabel: 'உங்கள் பெயர் *',
@@ -1231,7 +1267,12 @@ export const UI_COPY: Record<
         'பெங்களூரு விமான நிலையம் (BLR) / மைசூர் → கூர்க் → உடுப்பி → கோகர்ணா → சிருங்கேரி',
         'புதுச்சேரி → நாகூர் → நாகப்பட்டினம் → வேளாங்கண்ணி',
       ],
-      dateLabel: 'பயணத் தேதி',
+      dateLabel: 'பயணத் தேதி *',
+      returnDateLabel: 'திரும்பும் தேதி (இருந்தால்)',
+      stopsLabel: 'வழியில் நிறுத்தங்கள் (விருப்பம்)',
+      stopsPlaceholder: 'உதா: ஸ்ரீசைலம், மகாநந்தி, யாகந்தி',
+      luggageLabel: 'பைகள் (விருப்பம்)',
+      luggagePlaceholder: 'உதா: 5 பெரிய பெட்டிகள், 3 சிறிய பைகள்',
       today: 'இன்று',
       tomorrow: 'நாளை',
       vehicleGuestsLabel: 'வாகனம் & பயணிகள்',
@@ -1242,18 +1283,19 @@ export const UI_COPY: Record<
         innova: 'இன்னோவா கிரிஸ்டா',
         ertiga: 'மாருதி எர்டிகா',
         etios: 'டொயோட்டா எட்டியோஸ்',
-        other: 'மற்ற கார்',
+        other: 'மற்ற வாகனம் (இருப்பைக் கேளுங்கள்)',
       },
       guestOne: '1 பயணி',
       guestMany: (n) => `${n} பயணிகள்`,
-      submit: 'வாட்ஸ்அப்பில் அனுப்பு',
+      submit: 'வாட்ஸ்அப்பில் தொடரவும்',
       errName: 'தயவுசெய்து உங்கள் பெயரை உள்ளிடவும்.',
       errPhone: 'சரியான 10 இலக்க இந்திய மொபைல் எண்ணை உள்ளிடவும்.',
       errDest: 'தயவுசெய்து செல்லும் இடத்தை உள்ளிடவும்.',
       errDate: 'இன்றைய அல்லது வருங்காலத் தேதியைத் தேர்ந்தெடுக்கவும்.',
+      errReturnDate: 'திரும்பும் தேதி பயணத் தேதிக்கு முன் இருக்கக்கூடாது.',
       readyTitle: 'உங்கள் வாட்ஸ்அப் செய்தி தயார்.',
       openWhatsapp: 'வாட்ஸ்அப்பைத் திற',
-      popupBlockedNote: 'வாட்ஸ்அப் தானாகத் திறக்கவில்லை எனில் கீழே உள்ள பொத்தானைத் தட்டவும்.',
+      sendInstruction: 'எங்களைத் தொடர்புகொள்ள வாட்ஸ்அப்பில் Send அழுத்தவும். கோரிக்கை இன்னும் அனுப்பப்படவில்லை.',
       waLabels: {
         greeting: 'ஓம் சாய் ராம் 🙏',
         heading: '*புதிய பயணக் கட்டண விசாரணை — ஸ்ரீ சாய் டிராவல்ஸ்*',
@@ -1262,6 +1304,9 @@ export const UI_COPY: Record<
         pickup: 'பிக்கப் இடம்',
         destination: 'செல்லும் இடம்',
         date: 'பயணத் தேதி',
+        returnDate: 'திரும்பும் தேதி',
+        stops: 'நிறுத்தங்கள்',
+        luggage: 'பைகள்',
         vehicle: 'வாகனம்',
         passengers: 'பயணிகள்',
       },

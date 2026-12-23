@@ -6,14 +6,25 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
       "has": [
         {
           "type": "host",
           "value": "www.srisaitravelsongole.com"
         }
       ],
-      "destination": "https://srisaitravelsongole.com/:path*",
+      "destination": "https://srisaitravelsongole.com/",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.srisaitravelsongole.com"
+        }
+      ],
+      "destination": "https://srisaitravelsongole.com/$1",
       "permanent": true
     }
   ],

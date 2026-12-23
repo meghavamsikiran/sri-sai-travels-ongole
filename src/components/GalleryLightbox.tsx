@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Check, MapPin, Phone, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, MapPin, Navigation, Phone, X } from 'lucide-react';
 import { PHONE_LINK, waUrl } from '../data/siteData';
 import { COPY, type Lang } from '../data/translations';
 import { UI_COPY } from '../data/uiCopy';
@@ -16,6 +16,7 @@ export interface AlbumPhoto {
   extraCategories?: string[];
   categoryLabel?: string;
   highlights?: string[];
+  mapsRouteUrl?: string;
 }
 
 interface GalleryLightboxProps {
@@ -261,6 +262,18 @@ export function GalleryLightbox({
                   <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
                   <span>{t.whatsappQuote}</span>
                 </a>
+                {current.mapsRouteUrl && (
+                  <a
+                    href={current.mapsRouteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={aria.openDirectionsFor(current.title)}
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E28F6E]/40 bg-[#E28F6E]/10 px-5 py-2.5 text-xs font-semibold tracking-[0.12em] text-[#F4C9B6] uppercase transition hover:border-[#E28F6E] hover:bg-[#E28F6E]/20"
+                  >
+                    <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{aria.routeDirections}</span>
+                  </a>
+                )}
               </div>
             </div>
           </div>

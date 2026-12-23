@@ -16,6 +16,7 @@ import {
   Compass,
   Images,
   MapPin,
+  Navigation,
   Phone,
   ShieldCheck,
   Star,
@@ -951,10 +952,25 @@ export default function App() {
 
                       <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#1C1512]/10 pt-4 text-xs font-medium text-[#4F3F38]">
                         <span className="truncate">{jt?.vehicle ?? trip.vehicle}</span>
-                        <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#1C1512] transition group-hover:text-[#9C2400]">
-                          {t.explore}
-                          <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" aria-hidden="true" />
-                        </span>
+                        <div className="flex shrink-0 items-center gap-2.5">
+                          {trip.mapsRouteUrl && (
+                            <a
+                              href={trip.mapsRouteUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              aria-label={ui.aria.openDirectionsFor(jt?.title ?? trip.title)}
+                              title={ui.aria.routeDirections}
+                              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#1C1512]/15 bg-[#F6EFE7] text-[#9C2400] transition hover:border-[#9C2400] hover:bg-[#9C2400] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9C2400]"
+                            >
+                              <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
+                            </a>
+                          )}
+                          <span className="inline-flex items-center gap-1 font-semibold text-[#1C1512] transition group-hover:text-[#9C2400]">
+                            {t.explore}
+                            <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" aria-hidden="true" />
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </motion.article>

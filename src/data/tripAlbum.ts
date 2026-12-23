@@ -80,6 +80,7 @@ const JOURNEY_PHOTOS: AlbumPhoto[] = JOURNEYS.map((j) => ({
   category: j.category,
   extraCategories: j.extraCategories,
   highlights: j.highlights,
+  mapsRouteUrl: j.mapsRouteUrl,
 }));
 
 export const ALL_ALBUM_PHOTOS: AlbumPhoto[] = [

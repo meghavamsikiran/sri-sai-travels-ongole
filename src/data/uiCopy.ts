@@ -34,6 +34,8 @@ export const UI_COPY: Record<
       heroMobileAlt: string;
       ownerAlt: string;
       ctaHighwayAlt: string;
+      routeDirections: string;
+      openDirectionsFor: (title: string) => string;
     };
     search: {
       openLabel: string;
@@ -240,6 +242,8 @@ export const UI_COPY: Record<
       heroMobileAlt: 'Sri Sai Travels AC Force Tempo Traveller',
       ownerAlt: 'Vasu — Proprietor and Lead Driver, Sri Sai Travels Ongole',
       ctaHighwayAlt: 'Scenic South Indian ghat highway leading toward a hilltop temple at dusk',
+      routeDirections: 'Route Directions',
+      openDirectionsFor: (title) => `Open Google Maps route directions for ${title}`,
     },
     search: {
       openLabel: 'Search places & destinations',
@@ -507,6 +511,8 @@ export const UI_COPY: Record<
       heroMobileAlt: 'శ్రీ సాయి ట్రావెల్స్ ఏసీ ఫోర్స్ టెంపో ట్రావెలర్',
       ownerAlt: 'వాసు — శ్రీ సాయి ట్రావెల్స్ ఒంగోలు యజమాని & డ్రైవర్',
       ctaHighwayAlt: 'సాయంత్రం వేళ కొండ ఆలయం వైపు వెళ్లే దక్షిణ భారత ఘాట్ రోడ్డు',
+      routeDirections: 'రూట్ మ్యాప్ దిశలు',
+      openDirectionsFor: (title) => `${title} కోసం గూగుల్ మ్యాప్స్ రూట్ దిశలు తెరవండి`,
     },
     search: {
       openLabel: 'ప్రదేశాలను శోధించండి',
@@ -774,6 +780,8 @@ export const UI_COPY: Record<
       heroMobileAlt: 'श्री साईं ट्रैवल्स एसी फोर्स टेम्पो ट्रैवलर',
       ownerAlt: 'वासु — श्री साईं ट्रैवल्स ओंगोल स्वामी व प्रमुख ड्राइवर',
       ctaHighwayAlt: 'शाम के समय पहाड़ी मंदिर की ओर जाती दक्षिण भारत की घाट सड़क',
+      routeDirections: 'रूट दिशा-निर्देश',
+      openDirectionsFor: (title) => `${title} के लिए गूगल मैप्स रूट खोलें`,
     },
     search: {
       openLabel: 'जगहें खोजें',
@@ -1041,6 +1049,8 @@ export const UI_COPY: Record<
       heroMobileAlt: 'ஸ்ரீ சாய் டிராவல்ஸ் ஏசி போர்ஸ் டெம்போ டிராவலர்',
       ownerAlt: 'வாசு — ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல் உரிமையாளர் மற்றும் ஓட்டுநர்',
       ctaHighwayAlt: 'மாலை நேரத்தில் மலைக் கோவிலுக்குச் செல்லும் தென்னிந்திய நெடுஞ்சாலை',
+      routeDirections: 'வழி வரைபடம்',
+      openDirectionsFor: (title) => `${title}க்கான கூகுள் மேப்ஸ் வழியைத் திறக்கவும்`,
     },
     search: {
       openLabel: 'இடங்களைத் தேடுங்கள்',

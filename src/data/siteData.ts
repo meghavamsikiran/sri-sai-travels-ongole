@@ -9,6 +9,23 @@ export const GOOGLE_MAPS_PLACE_URL =
 export const MAPS_COORDS_URL = 'https://maps.google.com/?q=15.492883,80.047844';
 export const MAPS_EMBED_URL =
   'https://maps.google.com/maps?q=15.492883,80.047844&z=16&output=embed';
+
+/**
+ * Builds an official Google Maps Directions link starting from Ongole
+ * (15.492883,80.047844) passing through the listed waypoints in travel order.
+ */
+export const mapsDirUrl = (destination: string, waypoints?: string[]) => {
+  const params = new URLSearchParams({
+    api: '1',
+    origin: '15.492883,80.047844',
+    destination,
+    travelmode: 'driving',
+  });
+  if (waypoints && waypoints.length > 0) {
+    params.set('waypoints', waypoints.join('|'));
+  }
+  return `https://www.google.com/maps/dir/?${params.toString()}`;
+};
 export const FACEBOOK_URL = 'https://www.facebook.com/share/1EHuekWWnj/';
 export const INSTAGRAM_URL = 'https://www.instagram.com/srisaitravelsongole';
 
@@ -49,6 +66,7 @@ export interface Journey {
   img: string;
   caption: string;
   highlights: string[];
+  mapsRouteUrl?: string;
   featured?: boolean;
 }
 
@@ -86,6 +104,14 @@ export const JOURNEYS: Journey[] = [
       '4. Yaganti & 5. Mahanandi',
       '6. Ahobilam & 7. Brahmamgari Matham',
     ],
+    mapsRouteUrl: mapsDirUrl('Brahmamgari Matham, Andhra Pradesh', [
+      'Srisailam Temple, Andhra Pradesh',
+      'Jogulamba Shakti Peetham, Alampur',
+      'Mantralayam Raghavendra Swamy Temple',
+      'Yaganti Temple, Andhra Pradesh',
+      'Mahanandi Temple, Andhra Pradesh',
+      'Ahobilam Temple, Andhra Pradesh',
+    ]),
     featured: true,
   },
   {
@@ -105,6 +131,10 @@ export const JOURNEYS: Journey[] = [
       '3. Talakona Forest & Waterfalls',
       'Smooth Overnight AC Journey',
     ],
+    mapsRouteUrl: mapsDirUrl('Talakona Waterfalls, Andhra Pradesh', [
+      'Padmavathi Ammavari Temple, Tiruchanur',
+      'Tirumala Venkateswara Temple, Andhra Pradesh',
+    ]),
   },
   {
     id: 3,
@@ -123,6 +153,10 @@ export const JOURNEYS: Journey[] = [
       '3. Penuganchiprolu Lakshmi Tirupathamma Temple',
       'Same-Day Comfortable Return',
     ],
+    mapsRouteUrl: mapsDirUrl('Penuganchiprolu Lakshmi Tirupathamma Temple', [
+      'Amaralingeswara Temple, Amaravathi',
+      'Kanaka Durga Temple, Vijayawada',
+    ]),
   },
   {
     id: 4,
@@ -141,6 +175,12 @@ export const JOURNEYS: Journey[] = [
       '3. Draksharamam & 4. Pithapuram Datta Peetham',
       '5. Annavaram Satyanarayana Swamy Temple',
     ],
+    mapsRouteUrl: mapsDirUrl('Annavaram Satyanarayana Swamy Temple', [
+      'Dwaraka Tirumala Temple, Andhra Pradesh',
+      'Vadapalli Venkateswara Swamy Temple',
+      'Draksharamam Bhimeswara Temple',
+      'Pithapuram Datta Peetham, Andhra Pradesh',
+    ]),
   },
   {
     id: 5,
@@ -159,6 +199,15 @@ export const JOURNEYS: Journey[] = [
       '6. Kanyakumari (Sunrise & Triveni Sangam)',
       '7. Madurai Meenakshi → 8. Palani',
     ],
+    mapsRouteUrl: mapsDirUrl('Palani Murugan Temple, Tamil Nadu', [
+      'Kanchipuram, Tamil Nadu',
+      'Sripuram Golden Temple, Vellore',
+      'Arunachaleswarar Temple, Tiruvannamalai',
+      'Chidambaram Nataraja Temple',
+      'Rameswaram Temple, Tamil Nadu',
+      'Kanyakumari, Tamil Nadu',
+      'Meenakshi Amman Temple, Madurai',
+    ]),
   },
   {
     id: 6,
@@ -177,6 +226,14 @@ export const JOURNEYS: Journey[] = [
       '5. Alleppey (Alappuzha) Backwaters → 6. Varkala',
       '7. Anantha Padmanabhaswamy (Thiruvananthapuram)',
     ],
+    mapsRouteUrl: mapsDirUrl('Padmanabhaswamy Temple, Thiruvananthapuram', [
+      'Wayanad, Kerala',
+      'Guruvayur Temple, Thrissur',
+      'Munnar, Kerala',
+      'Thekkady, Kerala',
+      'Alappuzha, Kerala',
+      'Varkala, Kerala',
+    ]),
   },
   {
     id: 7,
@@ -195,6 +252,7 @@ export const JOURNEYS: Journey[] = [
       'AC Cars & 12+1 Seater Tempo Available',
       'Hyderabad Sightseeing Available on Request',
     ],
+    mapsRouteUrl: mapsDirUrl('Rajiv Gandhi International Airport, Shamshabad, Hyderabad'),
   },
   {
     id: 8,
@@ -213,6 +271,17 @@ export const JOURNEYS: Journey[] = [
       '5. Mangaluru → 6. Udupi → 7. Murudeshwar',
       '8. Gokarna → 9. Dandeli → 10. Sringeri Peetham',
     ],
+    mapsRouteUrl: mapsDirUrl('Sringeri Sharada Peetham, Karnataka', [
+      'Mysuru, Karnataka',
+      'Madikeri, Coorg, Karnataka',
+      'Kukke Subrahmanya Temple, Karnataka',
+      'Dharmasthala Temple, Karnataka',
+      'Mangaluru, Karnataka',
+      'Udupi Sri Krishna Temple, Karnataka',
+      'Murudeshwar Temple, Karnataka',
+      'Gokarna, Karnataka',
+      'Dandeli, Karnataka',
+    ]),
   },
   {
     id: 9,
@@ -232,6 +301,11 @@ export const JOURNEYS: Journey[] = [
       '3. Nagapattinam Coastal Heritage',
       '4. Velankanni Shrine',
     ],
+    mapsRouteUrl: mapsDirUrl('Velankanni Shrine, Tamil Nadu', [
+      'Puducherry',
+      'Nagore Dargah, Tamil Nadu',
+      'Nagapattinam, Tamil Nadu',
+    ]),
   },
   {
     id: 10,

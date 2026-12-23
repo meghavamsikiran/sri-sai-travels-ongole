@@ -253,6 +253,22 @@ export default function App() {
 
   const scrollToSection = (sectionId: string) => {
     setMobileMenuOpen(false);
+    if (pathname !== '/') {
+      window.history.pushState({}, '', `/#${sectionId}`);
+      setPathname('/');
+      window.setTimeout(() => {
+        const target = document.getElementById(sectionId);
+        if (target) {
+          const header = document.querySelector('header');
+          const headerH =
+            header?.firstElementChild?.getBoundingClientRect().height ??
+            (window.innerWidth >= 640 ? 68 : 60);
+          const y = target.getBoundingClientRect().top + window.scrollY - headerH;
+          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        }
+      }, 120);
+      return;
+    }
     // Always measure the fixed top bar row only — never the expanding/closing mobile dropdown!
     window.requestAnimationFrame(() => {
       const target = document.getElementById(sectionId);
@@ -1434,31 +1450,43 @@ export default function App() {
           </div>
         </div>
 
-        {/* Social Media & Location Links */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-[11px] font-semibold tracking-[0.14em] uppercase">
+        {/* Social Media & Location Icon Buttons */}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
           <a
             href="https://www.facebook.com/share/1EHuekWWnj/"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[#CFC7BA] transition hover:border-[#D4AF6A]/60 hover:text-[#F3DFB3]"
+            aria-label="Sri Sai Travels on Facebook"
+            title="Facebook"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#CFC7BA] transition hover:border-[#D4AF6A] hover:bg-[#D4AF6A]/15 hover:text-[#F3DFB3]"
           >
-            Facebook
+            <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+            </svg>
           </a>
           <a
             href="https://www.instagram.com/srisaitravelsongole?utm_source=qr&avpt=MTlkd2NzZmc3d3RiOQ=="
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[#CFC7BA] transition hover:border-[#D4AF6A]/60 hover:text-[#F3DFB3]"
+            aria-label="Sri Sai Travels on Instagram"
+            title="Instagram"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#CFC7BA] transition hover:border-[#D4AF6A] hover:bg-[#D4AF6A]/15 hover:text-[#F3DFB3]"
           >
-            Instagram
+            <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.95 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z" />
+            </svg>
           </a>
           <a
             href="https://maps.app.goo.gl/8mPSNRG7xZr2MX8x5"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[#CFC7BA] transition hover:border-[#D4AF6A]/60 hover:text-[#F3DFB3]"
+            aria-label="Sri Sai Travels on Google Maps"
+            title="Google Maps Location"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#CFC7BA] transition hover:border-[#D4AF6A] hover:bg-[#D4AF6A]/15 hover:text-[#F3DFB3]"
           >
-            Google Maps
+            <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
+            </svg>
           </a>
         </div>
 

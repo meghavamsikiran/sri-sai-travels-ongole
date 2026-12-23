@@ -395,10 +395,17 @@ export default function App() {
                       ],
                     },
                     {
-                      region: 'Tamil Nadu & All-India',
+                      region: 'Tamil Nadu',
                       items: [
                         { label: 'Arunachalam, Kanchipuram & Vellore', slug: '/all-india-tempo-traveller-ongole' },
+                      ],
+                    },
+                    {
+                      region: 'All India',
+                      items: [
+                        { label: 'All-India 12+1 Tempo Permits', slug: '/all-india-tempo-traveller-ongole' },
                         { label: 'Kerala, Shirdi & Varanasi Tours', slug: '/all-india-tempo-traveller-ongole' },
+                        { label: 'Custom Family & Pilgrimage Tours', slug: '/all-india-tempo-traveller-ongole' },
                       ],
                     },
                   ].map((group) => (

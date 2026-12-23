@@ -19,6 +19,41 @@ const escHtml = (str) =>
 
 const ROUTES = [
   {
+    slug: 'about',
+    title: 'About Sri Sai Travels Ongole | 30+ Years Experience',
+    description:
+      'Three decades of calm, punctual pilgrimage and family travel from Ongole across Andhra Pradesh, Telangana, Tamil Nadu & All-India. Direct owner desk: 094925 49639.',
+    heading: 'About Sri Sai Travels, Ongole',
+  },
+  {
+    slug: 'services',
+    title: 'Services | 12+1 Tempo Traveller & AC Cars — Sri Sai Travels Ongole',
+    description:
+      '24/7 chauffeur-driven 12+1 Seater AC Force Tempo Travellers with LED TV and Innova Crysta, Ertiga & Etios cars from Ongole.',
+    heading: 'Tempo Travellers, AC Cars & Airport Transfers',
+  },
+  {
+    slug: 'gallery',
+    title: 'Client Trips & Fleet Album | Sri Sai Travels Ongole',
+    description:
+      'Browse real family trips, pilgrimage tours, and our 12+1 Seater AC Force Tempo Traveller fleet from Ongole.',
+    heading: 'Real Journeys From Ongole',
+  },
+  {
+    slug: 'contact',
+    title: 'Contact Us | Sri Sai Travels Ongole — 24/7 Direct Booking Desk',
+    description:
+      'Contact Sri Sai Travels Ongole on +91 94925 49639 or send a WhatsApp quote request for Tempo Travellers and AC cars.',
+    heading: 'Direct Owner Booking Desk',
+  },
+  {
+    slug: 'book',
+    title: 'Book Now | Instant WhatsApp Quote — Sri Sai Travels Ongole',
+    description:
+      'Select your travel date, destination, vehicle, and guest count for an instant WhatsApp quote from Sri Sai Travels Ongole.',
+    heading: 'Book Your Tempo or Car',
+  },
+  {
     slug: 'srisailam-tempo-traveller-ongole',
     title: 'Ongole to Srisailam Tempo Traveller | Mahanandi & Yaganti — Sri Sai Travels',
     description:

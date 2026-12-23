@@ -8,10 +8,6 @@ interface PreloaderProps {
   lang: Lang;
 }
 
-// Exact priority route order: Ongole → Srisailam → Tirupati → Vijayawada → Annavaram → Arunachalam
-const MILESTONE_INDICES = [0, 1, 2, 3, 4, 5];
-const MILESTONE_PCTS = [0, 0.2, 0.4, 0.6, 0.8, 1];
-
 /**
  * Cinema-Grade Departure Preloader:
  * Driven via Framer Motion MotionValues (zero per-frame React re-renders!)
@@ -26,9 +22,11 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
   const [stopIdx, setStopIdx] = useState(0);
 
   const t = COPY[lang];
-  const milestones = MILESTONE_INDICES.map((stopIndex, idx) => ({
-    name: t.highway.stops[stopIndex] ?? '',
-    pct: MILESTONE_PCTS[idx] ?? 0,
+  // Show ALL stops from the Route Atlas in priority order (never leave out Kerala, Hyderabad, Bengaluru, Pondicherry)
+  const totalStops = t.highway.stops.length;
+  const milestones = t.highway.stops.map((name, idx) => ({
+    name,
+    pct: totalStops > 1 ? idx / (totalStops - 1) : 0,
   }));
 
   const progress = useMotionValue(0);
@@ -62,10 +60,10 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
       const roadW = roadRef.current?.clientWidth ?? Math.min(820, window.innerWidth - 48);
       const isMobile = window.innerWidth < 640;
       const vanW = isMobile ? 112 : 210;
-      const startX = Math.max(isMobile ? 4 : 2, roadW * 0.1 - vanW / 2);
+      const startX = Math.max(isMobile ? 4 : 2, roadW * 0.05 - vanW / 2);
       const endX = Math.min(
         Math.max(startX, roadW - vanW - (isMobile ? 10 : 8)),
-        roadW * 0.9 - vanW / 2
+        roadW * 0.95 - vanW / 2
       );
       setRoadMetrics({ startX, endX });
     };
@@ -81,11 +79,12 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
     window.addEventListener('keydown', onKeyDown);
 
     let lastIdx = 0;
+    const maxIdx = Math.max(0, t.highway.stops.length - 1);
     const unsub = progress.on('change', (v) => {
       if (pctRef.current) {
         pctRef.current.textContent = `${Math.round(v * 100)}%`;
       }
-      const nextIdx = MILESTONE_PCTS.reduce((acc, p, i) => (v >= p - 0.08 ? i : acc), 0);
+      const nextIdx = Math.min(maxIdx, Math.round(v * maxIdx));
       if (nextIdx !== lastIdx) {
         lastIdx = nextIdx;
         setStopIdx(nextIdx);
@@ -93,7 +92,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
     });
 
     const controls = animate(progress, 1, {
-      duration: 2.2,
+      duration: 2.6,
       ease: [0.45, 0, 0.55, 1],
       onComplete: () => {
         finishTimerRef.current = window.setTimeout(() => {
@@ -234,7 +233,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
           </div>
 
           {/* Trailing illuminated gold ribbon */}
-          <div className="pointer-events-none absolute right-[10%] bottom-0 left-[10%] z-20 h-[1.5px] bg-white/14 sm:h-[2px]">
+          <div className="pointer-events-none absolute right-[5%] bottom-0 left-[5%] z-20 h-[1.5px] bg-white/14 sm:h-[2px]">
             <motion.div
               className="gpu-layer h-full w-full origin-left bg-gradient-to-r from-[#B54524] via-[#E28F6E] to-[#FDE4D8] shadow-[0_0_12px_rgba(226,143,110,0.75)]"
               style={{ scaleX: ribbonScaleX }}
@@ -253,11 +252,11 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
           </motion.div>
         </div>
 
-        <div className="mt-2.5 grid grid-cols-6 text-center">
+        <div className="mt-2.5 grid grid-cols-5 gap-y-2 px-1 text-center sm:grid-cols-10 sm:gap-y-0 sm:px-2">
           {milestones.map((m, i) => {
             const reached = i <= stopIdx;
             return (
-              <div key={m.name} className="flex flex-col items-center gap-1.5">
+              <div key={m.name} className="flex flex-col items-center gap-1">
                 <span
                   className={`h-1.5 w-1.5 rounded-full transition-all duration-300 ${
                     i === stopIdx
@@ -268,7 +267,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
                   }`}
                 />
                 <span
-                  className={`max-w-full px-0.5 leading-tight text-[8.5px] font-semibold tracking-[0.04em] uppercase transition-colors sm:text-[10px] sm:tracking-[0.12em] ${
+                  className={`max-w-full truncate px-0.5 leading-tight text-[8.5px] font-semibold tracking-[0.03em] uppercase transition-colors sm:text-[9.5px] sm:tracking-[0.08em] ${
                     reached ? 'text-[#F4C9B6]' : 'text-[#A09084]'
                   }`}
                 >

@@ -61,8 +61,7 @@ export interface SiteCopy {
   galleryTitleAccent: string;
   galleryDesc: string;
   showFewer: string;
-  viewMorePrefix: string;
-  viewMoreSuffix: string;
+  viewMore: (count: number) => string;
   categories: Record<string, string>;
   journeys: Record<number, JourneyTranslation>;
   highway: {
@@ -71,6 +70,7 @@ export interface SiteCopy {
     titleAccent: string;
     approaching: string;
     odometer: string;
+    kmUnit: string;
     stops: string[];
     stopSubtitles: string[];
     stopDurations: string[];
@@ -111,6 +111,7 @@ export interface SiteCopy {
     titleAccent: string;
     titleEnd: string;
     verifiedGoogle: string;
+    readReviews: string;
     writeReview: string;
     ownerBadge: string;
     ownerEyebrow: string;
@@ -119,7 +120,6 @@ export interface SiteCopy {
     ownerTitleEnd: string;
     ownerDesc: string;
     ownerChips: string[];
-    tip: string;
   };
   cta: {
     badge: string;
@@ -127,17 +127,16 @@ export interface SiteCopy {
     titleAccent: string;
     desc: string;
   };
-  footer: {
-    location: string;
-    googleReviews: string;
-    copyright: string;
-  };
   waMessages: {
     general: string;
     fleet: (name: string) => string;
     owner: string;
     photo: (title: string) => string;
   };
+  preloaderLocation: string;
+  preloaderTrust: string;
+  preloaderWelcome: string;
+  preloaderCity: string;
   preloaderSub: string;
   preloaderSkip: string;
 }
@@ -182,8 +181,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     galleryDesc:
       'Every destination below reflects our real Andhra Pradesh, South India, and All-India routes. Tap any journey to inspect highlights and inquire instantly.',
     showFewer: 'Show Fewer Journeys',
-    viewMorePrefix: 'View More Journeys',
-    viewMoreSuffix: 'More',
+    viewMore: (count) => `View ${count} More ${count === 1 ? 'Journey' : 'Journeys'}`,
     categories: {
       All: 'All',
       Pilgrimage: 'Pilgrimage',
@@ -214,7 +212,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         title: 'Vijayawada Kanaka Durga Temple',
         route: 'Ongole → Indrakeeladri & Amaravati',
         duration: 'Same-Day Return',
-        vehicle: '12-Seater AC Tempo & Cars',
+        vehicle: '12+1 Seater AC Tempo & Cars',
         caption:
           'Direct morning-to-evening darshan trips along the Krishna River with spotless vehicles and courteous service.',
       },
@@ -265,6 +263,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       titleAccent: 'Every Corner of India.',
       approaching: 'Active Chapter',
       odometer: 'Route Distance',
+      kmUnit: 'KM',
       stops: ['Ongole', 'Vijayawada', 'Srisailam', 'Tirupati', 'Arunachalam', 'All India'],
       stopSubtitles: [
         'Pickup from Railway Station, Bus Stand, or anywhere in Ongole with 12+1 Seater AC Force Tempo Travellers and AC cars.',
@@ -288,7 +287,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       steps: [
         {
           title: 'Tell Us Your Route & Group Size',
-          desc: 'Call or message on WhatsApp with your destination, travel dates, and guest count — from 4 to 12 travellers.',
+          desc: 'Call or message on WhatsApp with your destination, travel dates, and guest count — from 1 to 12 travellers.',
         },
         {
           title: 'Spotless Vehicle Assigned Instantly',
@@ -309,7 +308,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       photosWord: 'Photos',
       titleStart: 'Client Trips &',
       titleAccent: 'Fleet Album.',
-      desc: 'Built to grow with every pilgrimage and family tour — tap any photo to launch the full album filmstrip viewer with swipe and keyboard controls.',
+      desc: 'Explore photos from our pilgrimage tours, family holidays, and flagship fleet — tap any photo to open the fullscreen viewer with swipe and keyboard controls.',
       showing: (shown, total) => `Showing ${shown} of ${total} Photos`,
       loadMore: 'Load More Photos',
       showLess: 'Show Less',
@@ -340,7 +339,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         'tempo-interior': {
           label: 'Luxury Cabin',
-          capacity: '12+1 Guests',
+          capacity: '12 Guests + Driver',
           tagline: 'Spotless Two-Tone Leatherette Interiors',
           description:
             'Step inside a calm, spotless cabin designed for effortless multi-day travel. Cushioned cognac-and-cream reclining seats, pleated privacy curtains, overhead storage racks, and gentle suspension for ghat roads.',
@@ -374,10 +373,11 @@ export const COPY: Record<Lang, SiteCopy> = {
     },
     reviews: {
       eyebrow: 'Voices From The Road',
-      titleStart: 'See What Our',
-      titleAccent: 'Customers',
-      titleEnd: 'Say.',
-      verifiedGoogle: 'Verified on Google Maps',
+      titleStart: 'Trusted by Families',
+      titleAccent: 'Across',
+      titleEnd: 'Ongole.',
+      verifiedGoogle: 'Rated on Google Maps',
+      readReviews: 'Read Reviews',
       writeReview: 'Write a Review',
       ownerBadge: 'Verified Owner & Fleet',
       ownerEyebrow: 'Meet Your Host & Lead Chauffeur',
@@ -392,19 +392,12 @@ export const COPY: Record<Lang, SiteCopy> = {
         'Real Vehicle — AP16 TQ 1010',
         'Zero Hidden Charges',
       ],
-      tip: 'First time posting a Google review? If Google shows a quick info tooltip, simply tap anywhere on the review box to select 5 stars and post.',
     },
     cta: {
       badge: 'Open 24 Hours · Ongole to All-India',
       titleStart: 'Wherever Your Heart Travels,',
       titleAccent: 'We Take You There.',
       desc: 'Speak directly with our Ongole office for honest rates, instant Tempo Traveller & car availability, and custom All-India itineraries.',
-    },
-    footer: {
-      location: 'Ongole, Prakasam District, Andhra Pradesh · Open 24 Hours',
-      googleReviews: 'Google Reviews',
-      copyright:
-        'Sri Sai Travels, Ongole · 12+1 Seater AC Tempo Travellers · AC Cars · All-India Tour Permits',
     },
     waMessages: {
       general:
@@ -416,6 +409,10 @@ export const COPY: Record<Lang, SiteCopy> = {
       photo: (title) =>
         `Hello Sri Sai Travels, I saw "${title}" in your trip gallery and would like a quote.`,
     },
+    preloaderLocation: 'Ongole · Andhra Pradesh',
+    preloaderTrust: '30+ Years Trusted',
+    preloaderWelcome: 'Welcome to',
+    preloaderCity: 'Ongole',
     preloaderSub: 'AC Tempo Travellers & Cars Across India',
     preloaderSkip: 'Tap anywhere to skip',
   },
@@ -459,8 +456,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     galleryDesc:
       'ఆంధ్రప్రదేశ్, దక్షిణ భారతదేశం మరియు ఆల్-ఇండియా రూట్లలో మా వాహనాలు నడుస్తున్నాయి. వివరాలు చూడటానికి ఏదైనా యాత్రపై క్లిక్ చేయండి.',
     showFewer: 'తక్కువ యాత్రలు చూపించు',
-    viewMorePrefix: 'మరిన్ని యాత్రలు చూడండి',
-    viewMoreSuffix: 'మరిన్ని',
+    viewMore: (count) => `మరో ${count} యాత్రలు చూడండి`,
     categories: {
       All: 'అన్నీ',
       Pilgrimage: 'పుణ్యక్షేత్రాలు',
@@ -503,7 +499,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         title: 'విజయవాడ కనకదుర్గమ్మ ఆలయం',
         route: 'ఒంగోలు → ఇంద్రకీలాద్రి & అమరావతి',
         duration: 'ఒకే రోజులో తిరిగి రాక',
-        vehicle: '12-సీటర్ ఏసీ టెంపో & కార్లు',
+        vehicle: '12+1 సీటర్ ఏసీ టెంపో & కార్లు',
         caption:
           'కృష్ణా నది తీరాన దుర్గమ్మ దర్శనం కోసం శుభ్రమైన వాహనాలతో ఉదయం వెళ్లి సాయంత్రం తిరిగి వచ్చే సేవ.',
         highlights: [
@@ -590,6 +586,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       titleAccent: 'భారతదేశం నలుమూలలకు.',
       approaching: 'ప్రస్తుత గమ్యం',
       odometer: 'ప్రయాణ దూరం',
+      kmUnit: 'కి.మీ',
       stops: ['ఒంగోలు', 'విజయవాడ', 'శ్రీశైలం', 'తిరుపతి', 'అరుణాచలం', 'ఆల్ ఇండియా'],
       stopSubtitles: [
         '12+1-సీటర్ ఏసీ ఫోర్స్ టెంపో ట్రావెలర్లు మరియు ఏసీ కార్లతో రైల్వే స్టేషన్, బస్‌స్టాండ్ లేదా ఒంగోలులో ఎక్కడి నుండైనా తక్షణ సేవ.',
@@ -613,7 +610,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       steps: [
         {
           title: 'మీ రూట్ & ప్రయాణికుల సంఖ్య చెప్పండి',
-          desc: '4 నుండి 12 మంది వరకు ఎక్కడికి, ఏ తేదీల్లో వెళ్లాలనుకుంటున్నారో కాల్ లేదా వాట్సాప్‌లో తెలియజేయండి.',
+          desc: '1 నుండి 12 మంది వరకు ఎక్కడికి, ఏ తేదీల్లో వెళ్లాలనుకుంటున్నారో కాల్ లేదా వాట్సాప్‌లో తెలియజేయండి.',
         },
         {
           title: 'శుభ్రమైన వాహనం & స్పష్టమైన ధర',
@@ -634,7 +631,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       photosWord: 'ఫోటోలు',
       titleStart: 'కస్టమర్ ట్రిప్స్ &',
       titleAccent: 'వాహనాల ఆల్బమ్.',
-      desc: 'ప్రతి కొత్త ట్రిప్ ఫోటోలు ఇక్కడ చేరుతుంటాయి — పెద్దగా చూడటానికి ఏదైనా ఫోటోపై క్లిక్ చేయండి.',
+      desc: 'మా తీర్థయాత్రలు, కుటుంబ విహారయాత్రలు మరియు వాహనాల ఫోటోలను చూడండి — పెద్దగా చూడటానికి ఏదైనా ఫోటోపై ట్యాప్ చేయండి.',
       showing: (shown, total) => `${total} లో ${shown} ఫోటోలు చూపిస్తున్నాము`,
       loadMore: 'మరిన్ని ఫోటోలు చూడండి',
       showLess: 'తక్కువ ఫోటోలు చూపించు',
@@ -665,7 +662,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         'tempo-interior': {
           label: 'లగ్జరీ క్యాబిన్',
-          capacity: '12+1 మంది',
+          capacity: '12 మంది + డ్రైవర్',
           tagline: 'శుభ్రమైన లెదరెట్ ఇంటీరియర్ సీట్లు',
           description:
             'దూర ప్రయాణాలకు అలసట లేకుండా మెత్తని పుష్-బ్యాక్ సీట్లు, శుభ్రమైన కర్టన్లు మరియు పెద్దల సౌకర్యం కోసం సులభమైన ఎంట్రీ స్టెప్.',
@@ -698,11 +695,12 @@ export const COPY: Record<Lang, SiteCopy> = {
       },
     },
     reviews: {
-      eyebrow: 'కస్టమర్ల మాటల్లో',
-      titleStart: 'మా ప్రయాణికుల',
-      titleAccent: 'అభిప్రాయాలు',
-      titleEnd: 'చూడండి.',
-      verifiedGoogle: 'గూగుల్ మ్యాప్స్ వెరిఫైడ్',
+      eyebrow: 'కస్టమర్ల నమ్మకం',
+      titleStart: 'ఒంగోలు కుటుంబాల',
+      titleAccent: 'నమ్మకమైన',
+      titleEnd: 'ప్రయాణ సేవ.',
+      verifiedGoogle: 'గూగుల్ మ్యాప్స్ రేటింగ్',
+      readReviews: 'రివ్యూలు చదవండి',
       writeReview: 'రివ్యూ రాయండి',
       ownerBadge: 'వెరిఫైడ్ ఓనర్ & వాహనం',
       ownerEyebrow: 'యజమాని & ప్రధాన డ్రైవర్',
@@ -717,19 +715,12 @@ export const COPY: Record<Lang, SiteCopy> = {
         'అసలైన వాహనం — AP16 TQ 1010',
         'దాచిన ఛార్జీలు లేవు',
       ],
-      tip: 'మొదటిసారి గూగుల్ రివ్యూ ఇస్తున్నారా? చిన్న సమాచారం బాక్స్ కనిపిస్తే దాని బయట ట్యాప్ చేసి 5 స్టార్స్ ఇచ్చి పోస్ట్ చేయండి.',
     },
     cta: {
       badge: '24 గంటలూ అందుబాటులో · ఒంగోలు నుండి ఆల్-ఇండియా',
       titleStart: 'మీరు ఎక్కడికి వెళ్లాలనుకున్నా,',
       titleAccent: 'మేము సురక్షితంగా చేరుస్తాము.',
       desc: 'తక్కువ ధర, తక్షణ టెంపో & కారు లభ్యత కోసం మా ఒంగోలు ఆఫీసుతో నేరుగా మాట్లాడండి.',
-    },
-    footer: {
-      location: 'ఒంగోలు, ప్రకాశం జిల్లా, ఆంధ్రప్రదేశ్ · 24 గంటలూ తెరిచి ఉంటుంది',
-      googleReviews: 'గూగుల్ రివ్యూస్',
-      copyright:
-        'శ్రీ సాయి ట్రావెల్స్, ఒంగోలు · 12+1-సీటర్ ఏసీ టెంపో ట్రావెలర్లు · ఏసీ కార్లు · ఆల్-ఇండియా పర్మిట్లు',
     },
     waMessages: {
       general:
@@ -741,6 +732,10 @@ export const COPY: Record<Lang, SiteCopy> = {
       photo: (title) =>
         `నమస్కారం శ్రీ సాయి ట్రావెల్స్, మీ గ్యాలరీలో "${title}" చూశాను, ధర వివరాలు చెప్పండి.`,
     },
+    preloaderLocation: 'ఒంగోలు · ఆంధ్రప్రదేశ్',
+    preloaderTrust: '30+ ఏళ్ల నమ్మకం',
+    preloaderWelcome: 'స్వాగతం',
+    preloaderCity: 'ఒంగోలు',
     preloaderSub: 'భారతదేశం అంతటా ఏసీ టెంపో & కారు సేవలు',
     preloaderSkip: 'స్కిప్ చేయడానికి ఎక్కడైనా ట్యాప్ చేయండి',
   },
@@ -784,8 +779,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     galleryDesc:
       'आंध्र प्रदेश, दक्षिण भारत और ऑल-इंडिया रूट्स की वास्तविक यात्राएँ। पूरी जानकारी और रेट के लिए किसी भी यात्रा पर टैप करें।',
     showFewer: 'कम यात्राएँ दिखाएँ',
-    viewMorePrefix: 'और यात्राएँ देखें',
-    viewMoreSuffix: 'और',
+    viewMore: (count) => `${count} और यात्राएँ देखें`,
     categories: {
       All: 'सभी',
       Pilgrimage: 'तीर्थयात्रा',
@@ -828,7 +822,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         title: 'विजयवाड़ा कनकदुर्गा मंदिर',
         route: 'ओंगोल → इंद्रकीलाद्री व अमरावती',
         duration: 'उसी दिन वापसी',
-        vehicle: '12-सीटर एसी टेम्पो व कारें',
+        vehicle: '12+1 सीटर एसी टेम्पो व कारें',
         caption:
           'कृष्णा नदी किनारे कनकदुर्गा दर्शन के लिए साफ गाड़ियों के साथ सुबह जाना और शाम वापसी।',
         highlights: [
@@ -915,6 +909,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       titleAccent: 'पूरे भारत के हर कोने तक।',
       approaching: 'सक्रिय पड़ाव',
       odometer: 'यात्रा दूरी',
+      kmUnit: 'किमी',
       stops: ['ओंगोल', 'विजयवाड़ा', 'श्रीशैलम', 'तिरुपति', 'अरुणाचलम', 'ऑल इंडिया'],
       stopSubtitles: [
         '12+1 सीटर एसी फोर्स टेम्पो ट्रैवलर व एसी कारों के साथ रेलवे स्टेशन, बस-स्टैंड या ओंगोल में कहीं से भी तुरंत पिकअप।',
@@ -938,7 +933,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       steps: [
         {
           title: 'अपना रूट और यात्रियों की संख्या बताएँ',
-          desc: '4 से 12 यात्रियों के लिए कहाँ और किस तारीख को जाना है, कॉल या व्हाट्सएप पर बताएँ।',
+          desc: '1 से 12 यात्रियों के लिए कहाँ और किस तारीख को जाना है, कॉल या व्हाट्सएप पर बताएँ।',
         },
         {
           title: 'साफ गाड़ी और स्पष्ट किराया',
@@ -959,7 +954,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       photosWord: 'फोटो',
       titleStart: 'कस्टमर ट्रिप्स और',
       titleAccent: 'गाड़ियों का एल्बम।',
-      desc: 'हर नई यात्रा की तस्वीरें यहाँ जुड़ती रहती हैं — बड़ा देखने के लिए किसी भी फोटो पर टैप करें।',
+      desc: 'हमारी तीर्थयात्राओं, पारिवारिक टूर और गाड़ियों की तस्वीरें देखें — बड़ा देखने के लिए किसी भी फोटो पर टैप करें।',
       showing: (shown, total) => `${total} में से ${shown} फोटो दिख रहे हैं`,
       loadMore: 'और फोटो देखें',
       showLess: 'कम फोटो दिखाएँ',
@@ -990,7 +985,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         'tempo-interior': {
           label: 'लक्ज़री केबिन',
-          capacity: '12+1 सीटर',
+          capacity: '12 यात्री + ड्राइवर',
           tagline: 'साफ-सुथरा टू-टोन लेदर इंटीरियर',
           description:
             'लंबी यात्राओं के लिए आरामदायक रिक्लाइनिंग सीटें, प्राइवेसी पर्दे, ऊपर सामान रखने की जगह और बुजुर्गों के लिए आसान एंट्री।',
@@ -1023,11 +1018,12 @@ export const COPY: Record<Lang, SiteCopy> = {
       },
     },
     reviews: {
-      eyebrow: 'ग्राहकों की जुबानी',
-      titleStart: 'देखिए हमारे',
-      titleAccent: 'ग्राहक',
-      titleEnd: 'क्या कहते हैं।',
-      verifiedGoogle: 'गूगल मैप्स वेरिफाइड',
+      eyebrow: 'ग्राहकों का विश्वास',
+      titleStart: 'ओंगोल के परिवारों की',
+      titleAccent: 'भरोसेमंद',
+      titleEnd: 'यात्रा सेवा।',
+      verifiedGoogle: 'गूगल मैप्स रेटिंग',
+      readReviews: 'रिव्यू पढ़ें',
       writeReview: 'रिव्यू लिखें',
       ownerBadge: 'वेरिफाइड ओनर व गाड़ी',
       ownerEyebrow: 'मालिक व प्रमुख ड्राइवर',
@@ -1042,19 +1038,12 @@ export const COPY: Record<Lang, SiteCopy> = {
         'असली गाड़ी — AP16 TQ 1010',
         'कोई छिपा चार्ज नहीं',
       ],
-      tip: 'पहली बार गूगल रिव्यू दे रहे हैं? यदि छोटा जानकारी बॉक्स दिखे तो उसके बाहर टैप करके 5 स्टार चुनें और पोस्ट करें।',
     },
     cta: {
       badge: '24 घंटे उपलब्ध · ओंगोल से ऑल-इंडिया',
       titleStart: 'आप जहाँ भी जाना चाहें,',
       titleAccent: 'हम आपको सुरक्षित पहुँचाएँगे।',
       desc: 'सही किराया, तुरंत टेम्पो और कार उपलब्धता के लिए सीधे हमारे ओंगोल ऑफिस से बात करें।',
-    },
-    footer: {
-      location: 'ओंगोल, प्रकाशम जिला, आंध्र प्रदेश · 24 घंटे खुला',
-      googleReviews: 'गूगल रिव्यू',
-      copyright:
-        'श्री साईं ट्रैवल्स, ओंगोल · 12+1 सीटर एसी टेम्पो ट्रैवलर · एसी कारें · ऑल-इंडिया परमिट',
     },
     waMessages: {
       general:
@@ -1066,6 +1055,10 @@ export const COPY: Record<Lang, SiteCopy> = {
       photo: (title) =>
         `नमस्ते श्री साईं ट्रैवल्स, मैंने आपकी गैलरी में "${title}" देखा, कृपया रेट बताएँ।`,
     },
+    preloaderLocation: 'ओंगोल · आंध्र प्रदेश',
+    preloaderTrust: '30+ वर्षों का विश्वास',
+    preloaderWelcome: 'स्वागत है',
+    preloaderCity: 'ओंगोल',
     preloaderSub: 'पूरे भारत में एसी टेम्पो और कार सेवाएँ',
     preloaderSkip: 'स्किप करने के लिए कहीं भी टैप करें',
   },

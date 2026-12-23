@@ -4,13 +4,8 @@ import { Analytics } from '@vercel/analytics/react';
 import './index.css';
 import App from './App.tsx';
 
-if (typeof window !== 'undefined') {
-  if ('scrollRestoration' in window.history) {
-    window.history.scrollRestoration = 'manual';
-  }
-  if (!window.location.hash) {
-    window.scrollTo(0, 0);
-  }
+if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
+  window.history.scrollRestoration = 'manual';
 }
 
 createRoot(document.getElementById('root')!).render(

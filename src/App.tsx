@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AnimatePresence,
   motion,
+  useReducedMotion,
   useScroll,
   useSpring,
 } from 'framer-motion';
 import {
+  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Check,
@@ -14,17 +16,18 @@ import {
   Compass,
   Images,
   MapPin,
-  Menu,
   Phone,
   ShieldCheck,
   Star,
-  X,
 } from 'lucide-react';
 import {
   CATEGORIES,
   FLEET_OPTIONS,
+  GOOGLE_MAPS_PLACE_URL,
   GOOGLE_REVIEW_URL,
   JOURNEYS,
+  openReviewPopup,
+  PHONE_DISPLAY,
   PHONE_LINK,
   type Journey,
   type TripCategory,
@@ -33,28 +36,29 @@ import {
 import { ALL_ALBUM_PHOTOS, ALBUM_FILTERS } from './data/tripAlbum';
 import { COPY, LANG_OPTIONS, type Lang } from './data/translations';
 import { GOOGLE_LIVE_COPY, MOMENT_TRANSLATIONS, TRUST_CARDS } from './data/tripExtras';
-import { ROUTE_GUIDES } from './data/routes';
+import { ROUTE_GUIDES, SITE_URL } from './data/routes';
+import { UI_COPY } from './data/uiCopy';
 import { trackEvent } from './utils/track';
 import { GoogleGlyph, WhatsAppGlyph } from './components/Icons';
 import { Preloader } from './components/Preloader';
 import { JourneyTimeline } from './components/JourneyTimeline';
 import { ScrollHighway } from './components/ScrollHighway';
-import { GalleryLightbox } from './components/GalleryLightbox';
+import { GalleryLightbox, type AlbumPhoto } from './components/GalleryLightbox';
 import { LocalSeoFaq } from './components/LocalSeoFaq';
 import { RoutePage } from './components/RoutePage';
-import { StaticInfoPage, type StaticPageSlug } from './components/StaticInfoPage';
+import { StaticInfoPage, type StaticGalleryItem, type StaticPageSlug } from './components/StaticInfoPage';
 import { SiteFooter } from './components/SiteFooter';
-import { UI_COPY } from './data/uiCopy';
-
-const HOME_TITLE =
-  'Sri Sai Travels Ongole | Tempo Travels & Chauffeur-Driven Cars — Srisailam, Tirupati & All-India';
-const HOME_DESC =
-  'Sri Sai Travels Ongole — 30+ years trusted Tempo Travels & chauffeur-driven AC cars in Ongole. 12+1 Seater AC Force Tempo Travellers with LED TV and Innova/Ertiga/Etios cars for Srisailam, Mahanandi, Yaganti, Tirupati, Vijayawada, Hyderabad, airport transfers, weddings & All-India tours. Open 24/7. Call 094925 49639.';
-const SITE_ORIGIN = 'https://srisaitravelsongole.com';
+import { SiteHeader } from './components/SiteHeader';
 
 const INTRO_SEEN_KEY = 'sst_intro_seen';
+const STATIC_SLUGS: StaticPageSlug[] = ['/about', '/services', '/gallery', '/contact', '/book'];
+
+function normalizePath(raw: string): string {
+  return raw.replace(/\/+$/, '') || '/';
+}
 
 export default function App() {
+  const prefersReducedMotion = useReducedMotion();
   const [lang, setLang] = useState<Lang>(() => {
     try {
       const saved = window.localStorage.getItem('sst_lang');
@@ -65,6 +69,7 @@ export default function App() {
     return 'en';
   });
   const t = COPY[lang];
+  const ui = UI_COPY[lang];
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -75,67 +80,99 @@ export default function App() {
     }
   }, [lang]);
 
-  // Play intro animation once per browser session (instant 0ms load on repeat visits!)
   const [pathname, setPathname] = useState(() =>
-    typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') || '/' : '/'
+    typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/'
   );
+  const scrollPositionsRef = useRef<Map<string, number>>(new Map());
+  const [scrolled, setScrolled] = useState(false);
+  const [showMobileDock, setShowMobileDock] = useState(false);
+  const [hideDock, setHideDock] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeCat, setActiveCat] = useState<TripCategory>('All');
+  const [showAll, setShowAll] = useState(false);
+  const [activeFleetId, setActiveFleetId] = useState(FLEET_OPTIONS[0].id);
+  const [albumFilter, setAlbumFilter] = useState('All');
+  const [albumVisibleCount, setAlbumVisibleCount] = useState(8);
+  const [lightboxState, setLightboxState] = useState<{ photos: AlbumPhoto[]; index: number } | null>(null);
 
   useEffect(() => {
-    const onPop = () => setPathname(window.location.pathname.replace(/\/+$/, '') || '/');
+    const onPop = () => {
+      const next = normalizePath(window.location.pathname);
+      setMobileMenuOpen(false);
+      setLightboxState(null);
+      setPathname(next);
+      window.requestAnimationFrame(() => {
+        if (window.location.hash) {
+          const target = document.getElementById(window.location.hash.slice(1));
+          if (target) {
+            const headerH = window.innerWidth >= 640 ? 68 : 60;
+            window.scrollTo({
+              top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerH),
+              behavior: 'auto',
+            });
+            return;
+          }
+        }
+        const savedY = scrollPositionsRef.current.get(next) ?? 0;
+        window.scrollTo({ top: savedY, behavior: 'auto' });
+      });
+    };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
   const navigate = (nextPath: string) => {
-    const clean = nextPath.replace(/\/+$/, '') || '/';
+    const clean = normalizePath(nextPath);
+    scrollPositionsRef.current.set(pathname, window.scrollY);
     setMobileMenuOpen(false);
-    setLightboxIdx(null);
-    window.history.pushState({}, '', clean);
-    setPathname(clean);
+    setLightboxState(null);
+    if (clean !== pathname) {
+      window.history.pushState({}, '', clean);
+      setPathname(clean);
+    }
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
+  // Sync homepage SEO tags whenever on `/` or language changes
   useEffect(() => {
     if (pathname === '/') {
-      document.title = HOME_TITLE;
-      document
-        .querySelector('meta[name="description"]')
-        ?.setAttribute('content', HOME_DESC);
-      document
-        .querySelector('link[rel="canonical"]')
-        ?.setAttribute('href', `${SITE_ORIGIN}/`);
-      document
-        .querySelector('meta[property="og:title"]')
-        ?.setAttribute('content', HOME_TITLE);
-      document
-        .querySelector('meta[property="og:description"]')
-        ?.setAttribute('content', HOME_DESC);
-      document
-        .querySelector('meta[property="og:url"]')
-        ?.setAttribute('content', `${SITE_ORIGIN}/`);
-      document
-        .querySelector('meta[name="twitter:title"]')
-        ?.setAttribute('content', HOME_TITLE);
-      document
-        .querySelector('meta[name="twitter:description"]')
-        ?.setAttribute('content', HOME_DESC);
+      document.title = ui.seo.homeTitle;
+      document.querySelector('meta[name="description"]')?.setAttribute('content', ui.seo.homeDesc);
+      document.querySelector('link[rel="canonical"]')?.setAttribute('href', `${SITE_URL}/`);
+      document.querySelector('meta[property="og:title"]')?.setAttribute('content', ui.seo.homeTitle);
+      document.querySelector('meta[property="og:description"]')?.setAttribute('content', ui.seo.homeDesc);
+      document.querySelector('meta[property="og:url"]')?.setAttribute('content', `${SITE_URL}/`);
+      document.querySelector('meta[property="og:locale"]')?.setAttribute('content', ui.seo.ogLocale);
+      document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', ui.seo.homeTitle);
+      document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', ui.seo.homeDesc);
     }
-  }, [pathname]);
+  }, [pathname, ui.seo.homeTitle, ui.seo.homeDesc, ui.seo.ogLocale]);
 
   const activeRoute = ROUTE_GUIDES.find((r) => `/${r.slug}` === pathname) ?? null;
+  const isStaticPage = STATIC_SLUGS.includes(pathname as StaticPageSlug);
+  const isNotFound = pathname !== '/' && !activeRoute && !isStaticPage;
 
+  // Initialize preloader without side effects inside state initializer
   const [preloading, setPreloading] = useState(() => {
     try {
-      // Skip splash intro when landing directly on an SEO route page
-      if (window.location.pathname.replace(/\/+$/, '') !== '' && window.location.pathname !== '/') {
-        window.sessionStorage.setItem(INTRO_SEEN_KEY, '1');
-        return false;
-      }
+      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
+      if (normalizePath(window.location.pathname) !== '/') return false;
+      if (window.location.hash) return false;
       return window.sessionStorage.getItem(INTRO_SEEN_KEY) !== '1';
     } catch {
       return false;
     }
   });
+
+  useEffect(() => {
+    if (pathname !== '/' || window.location.hash) {
+      try {
+        window.sessionStorage.setItem(INTRO_SEEN_KEY, '1');
+      } catch {
+        // ignore storage errors
+      }
+    }
+  }, [pathname]);
 
   const markIntroDone = () => {
     try {
@@ -145,24 +182,29 @@ export default function App() {
     }
     setPreloading(false);
   };
-  const [scrolled, setScrolled] = useState(false);
-  const [showMobileDock, setShowMobileDock] = useState(false);
-  const [hideDockForAtlas, setHideDockForAtlas] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeCat, setActiveCat] = useState<TripCategory>('All');
-  const [showAll, setShowAll] = useState(false);
-  const [activeFleetId, setActiveFleetId] = useState(FLEET_OPTIONS[0].id);
-  const [albumFilter, setAlbumFilter] = useState('All');
-  const [albumVisibleCount, setAlbumVisibleCount] = useState(6);
-  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
-  const heroRef = useRef<HTMLElement>(null);
+  // Scroll directly to hash anchor on initial homepage load
+  useEffect(() => {
+    if (pathname === '/' && window.location.hash) {
+      const id = window.location.hash.slice(1);
+      const timer = window.setTimeout(() => {
+        const target = document.getElementById(id);
+        if (target) {
+          const headerH = window.innerWidth >= 640 ? 68 : 60;
+          window.scrollTo({
+            top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerH),
+            behavior: 'auto',
+          });
+        }
+      }, 120);
+      return () => window.clearTimeout(timer);
+    }
+  }, [pathname]);
 
-  // Page scroll progress hairline (single clean useScroll listener)
   const { scrollYProgress } = useScroll();
   const progressScale = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 30,
+    stiffness: prefersReducedMotion ? 1000 : 140,
+    damping: prefersReducedMotion ? 100 : 30,
     restDelta: 0.001,
   });
 
@@ -171,13 +213,21 @@ export default function App() {
       setScrolled(window.scrollY > 36);
       setShowMobileDock(window.scrollY > 380);
       const atlasEl = document.getElementById('route-atlas');
+      const footerEl = document.querySelector('footer');
+      let shouldHide = false;
       if (atlasEl) {
         const r = atlasEl.getBoundingClientRect();
-        // Hide bottom floating dock while the Route Atlas occupies the viewport bottom
-        setHideDockForAtlas(r.top < window.innerHeight * 0.45 && r.bottom > window.innerHeight * 0.85);
-      } else {
-        setHideDockForAtlas(false);
+        if (r.top < window.innerHeight * 0.92 && r.bottom > window.innerHeight * 0.12) {
+          shouldHide = true;
+        }
       }
+      if (footerEl) {
+        const fr = footerEl.getBoundingClientRect();
+        if (fr.top < window.innerHeight - 16) {
+          shouldHide = true;
+        }
+      }
+      setHideDock(shouldHide);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -205,35 +255,39 @@ export default function App() {
   const activeFleet =
     FLEET_OPTIONS.find((f) => f.id === activeFleetId) ?? FLEET_OPTIONS[0];
 
-  const localizedAlbumPhotos = ALL_ALBUM_PHOTOS.map((photo) => {
-    if (photo.id.startsWith('journey-')) {
-      const jId = Number(photo.id.replace('journey-', ''));
-      const jt = t.journeys[jId];
-      if (jt) {
+  const localizedAlbumPhotos = useMemo<AlbumPhoto[]>(
+    () =>
+      ALL_ALBUM_PHOTOS.map((photo) => {
+        if (photo.id.startsWith('journey-')) {
+          const jId = Number(photo.id.replace('journey-', ''));
+          const jt = t.journeys[jId];
+          if (jt) {
+            return {
+              ...photo,
+              title: jt.title,
+              subtitle: `${jt.route} · ${jt.duration}`,
+              highlights: jt.highlights ?? photo.highlights,
+              categoryLabel: t.categories[photo.category] ?? photo.category,
+            };
+          }
+        }
+        const mt = MOMENT_TRANSLATIONS[lang]?.[photo.id];
+        if (mt) {
+          return {
+            ...photo,
+            title: mt.title,
+            subtitle: mt.subtitle,
+            highlights: mt.highlights,
+            categoryLabel: t.categories[photo.category] ?? photo.category,
+          };
+        }
         return {
           ...photo,
-          title: jt.title,
-          subtitle: `${jt.route} · ${jt.duration}`,
-          highlights: jt.highlights ?? photo.highlights,
           categoryLabel: t.categories[photo.category] ?? photo.category,
         };
-      }
-    }
-    const mt = MOMENT_TRANSLATIONS[lang]?.[photo.id];
-    if (mt) {
-      return {
-        ...photo,
-        title: mt.title,
-        subtitle: mt.subtitle,
-        highlights: mt.highlights,
-        categoryLabel: t.categories[photo.category] ?? photo.category,
-      };
-    }
-    return {
-      ...photo,
-      categoryLabel: t.categories[photo.category] ?? photo.category,
-    };
-  });
+      }),
+    [lang, t]
+  );
 
   const filteredAlbum =
     albumFilter === 'All'
@@ -243,19 +297,24 @@ export default function App() {
   const visibleAlbum = filteredAlbum.slice(0, albumVisibleCount);
 
   const openJourney = (journey: Journey) => {
-    setAlbumFilter('All');
     const idx = localizedAlbumPhotos.findIndex((p) => p.id === `journey-${journey.id}`);
-    if (idx !== -1) setLightboxIdx(idx);
+    if (idx !== -1) {
+      setLightboxState({ photos: localizedAlbumPhotos, index: idx });
+    }
   };
 
   const openAlbumPhoto = (photoId: string) => {
-    const idx = localizedAlbumPhotos.findIndex((p) => p.id === photoId);
-    if (idx !== -1) setLightboxIdx(idx);
+    const idx = filteredAlbum.findIndex((p) => p.id === photoId);
+    if (idx !== -1) {
+      setLightboxState({ photos: filteredAlbum, index: idx });
+    }
   };
 
   const scrollToSection = (sectionId: string) => {
     setMobileMenuOpen(false);
+    const behavior: ScrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
     if (pathname !== '/') {
+      scrollPositionsRef.current.set(pathname, window.scrollY);
       window.history.pushState({}, '', `/#${sectionId}`);
       setPathname('/');
       window.setTimeout(() => {
@@ -266,12 +325,11 @@ export default function App() {
             header?.firstElementChild?.getBoundingClientRect().height ??
             (window.innerWidth >= 640 ? 68 : 60);
           const y = target.getBoundingClientRect().top + window.scrollY - headerH;
-          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+          window.scrollTo({ top: Math.max(0, y), behavior });
         }
       }, 120);
       return;
     }
-    // Always measure the fixed top bar row only — never the expanding/closing mobile dropdown!
     window.requestAnimationFrame(() => {
       const target = document.getElementById(sectionId);
       if (target) {
@@ -287,59 +345,141 @@ export default function App() {
         const topOffset = Math.max(0, pt - 28);
         const y =
           target.getBoundingClientRect().top + window.scrollY - headerH + topOffset;
-        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        window.scrollTo({ top: Math.max(0, y), behavior });
       }
     });
   };
 
+  const sharedHeader = (
+    <SiteHeader
+      lang={lang}
+      onChangeLang={setLang}
+      pathname={pathname}
+      scrolled={scrolled}
+      onNavigate={navigate}
+      onScrollToSection={scrollToSection}
+      onSelectFleet={setActiveFleetId}
+      mobileMenuOpen={mobileMenuOpen}
+      setMobileMenuOpen={setMobileMenuOpen}
+    />
+  );
+
+  const mobileMenuBackdrop = (
+    <AnimatePresence>
+      {mobileMenuOpen && (
+        <motion.button
+          type="button"
+          aria-label={ui.aria.closeMenu}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 z-[45] cursor-default bg-black/60 lg:hidden"
+        />
+      )}
+    </AnimatePresence>
+  );
+
+  // Route Guides
   if (activeRoute) {
     return (
-      <RoutePage
-        route={activeRoute}
-        lang={lang}
-        onChangeLang={setLang}
-        onNavigate={navigate}
-      />
+      <div className="min-h-screen bg-[#0B0A08] text-[#F6F2EB] antialiased">
+        {sharedHeader}
+        <RoutePage route={activeRoute} lang={lang} onNavigate={navigate} />
+        {mobileMenuBackdrop}
+      </div>
     );
   }
 
-  const staticSlugs: StaticPageSlug[] = ['/about', '/services', '/gallery', '/contact', '/book'];
-  if (staticSlugs.includes(pathname as StaticPageSlug)) {
-    const staticGallery = localizedAlbumPhotos.map((p) => ({
+  // Static Info Pages
+  if (isStaticPage) {
+    const staticGallery: StaticGalleryItem[] = localizedAlbumPhotos.map((p) => ({
+      id: p.id,
       src: p.src,
       title: p.title,
-      category: p.categoryLabel,
+      category: p.category,
+      categoryLabel: p.categoryLabel ?? p.category,
     }));
+    const openStaticLightbox = (items: StaticGalleryItem[], idx: number) => {
+      const ids = new Set(items.map((it) => it.id));
+      const matched = localizedAlbumPhotos.filter((p) => ids.has(p.id));
+      setLightboxState({ photos: matched, index: idx });
+    };
     return (
-      <>
+      <div className="min-h-screen bg-[#0B0A08] text-[#F6F2EB] antialiased">
+        {sharedHeader}
         <StaticInfoPage
           slug={pathname as StaticPageSlug}
           lang={lang}
-          onChangeLang={setLang}
-          onBack={() => navigate('/')}
           onNavigate={navigate}
           galleryItems={staticGallery}
-          onOpenLightbox={(idx) => setLightboxIdx(idx)}
+          onOpenLightbox={openStaticLightbox}
         />
+        {mobileMenuBackdrop}
         <GalleryLightbox
-          photos={localizedAlbumPhotos}
-          activeIndex={lightboxIdx}
-          onChangeIndex={setLightboxIdx}
+          photos={lightboxState?.photos ?? []}
+          activeIndex={lightboxState?.index ?? null}
+          onChangeIndex={(next) =>
+            setLightboxState((prev) =>
+              next === null || !prev ? null : { ...prev, index: next }
+            )
+          }
           lang={lang}
         />
-      </>
+      </div>
+    );
+  }
+
+  // SPA Catch-All 404 Page
+  if (isNotFound) {
+    return (
+      <div className="flex min-h-screen flex-col bg-[#0B0A08] text-[#F6F2EB] antialiased">
+        {sharedHeader}
+        <main className="mx-auto flex flex-1 max-w-xl flex-col items-center justify-center px-6 pt-28 pb-20 text-center">
+          <div className="text-[11px] font-semibold tracking-[0.24em] text-[#D4AF6A] uppercase">
+            {ui.notFound.eyebrow}
+          </div>
+          <h1 className="font-display mt-3 text-4xl font-medium text-white sm:text-5xl">
+            {ui.notFound.title}
+          </h1>
+          <p className="mt-4 text-sm leading-relaxed text-[#CFC7BA] sm:text-base">
+            {ui.notFound.desc}
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/');
+              }}
+              className="inline-flex items-center gap-2 rounded-full bg-[#D4AF6A] px-7 py-3.5 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988]"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span>{ui.notFound.backHome}</span>
+            </a>
+            <a
+              href={PHONE_LINK}
+              onClick={() => trackEvent('call_click', 'not_found')}
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.06] px-7 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase transition hover:border-[#D4AF6A]/60"
+            >
+              <Phone className="h-4 w-4" />
+              <span>{PHONE_DISPLAY}</span>
+            </a>
+          </div>
+        </main>
+        <SiteFooter onNavigate={navigate} lang={lang} />
+        {mobileMenuBackdrop}
+      </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-[#0B0A08] text-[#F6F2EB] antialiased">
-      {/* Cinematic Force Tempo Highway Preloader (plays once per session) */}
-      {preloading && (
-        <Preloader
-          lang={lang}
-          onDone={markIntroDone}
-        />
-      )}
+      {/* AnimatePresence wraps Preloader so exit curtain slide plays cleanly */}
+      <AnimatePresence>
+        {preloading && <Preloader key="sst-preloader" lang={lang} onDone={markIntroDone} />}
+      </AnimatePresence>
 
       {/* Precision Scroll Progress Hairline */}
       <motion.div
@@ -347,298 +487,11 @@ export default function App() {
         className="gpu-layer fixed top-0 right-0 left-0 z-[70] h-[2px] origin-left bg-gradient-to-r from-[#8C6D34] via-[#D4AF6A] to-[#F3DFB3]"
       />
 
-      {/* Refined Glassmorphic Navigation */}
-      <header
-        className={`gpu-layer fixed top-0 right-0 left-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
-          scrolled
-            ? 'glass-nav border-b border-white/[0.08] bg-[#0B0A08]/88 shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
-            : 'border-b border-transparent bg-gradient-to-b from-[#0B0A08]/80 via-[#0B0A08]/35 to-transparent'
-        }`}
-      >
-        <div className="flex w-full items-center justify-between gap-2 px-3.5 py-3 sm:px-8 lg:px-12">
-          <a
-            href="#top"
-            onClick={(e) => {
-              e.preventDefault();
-              setMobileMenuOpen(false);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            className="group flex min-w-0 items-center gap-2.5 sm:gap-3"
-          >
-            <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D4AF6A]/60 p-[2px] transition group-hover:border-[#F3DFB3] sm:h-11 sm:w-11">
-              <img
-                src="/images/logo.webp"
-                alt="Sri Sai Travels"
-                className="h-full w-full rounded-full object-cover"
-              />
-            </div>
-            <div className="min-w-0 leading-tight">
-              <div className="truncate text-[12px] font-semibold tracking-[0.12em] text-[#F6F2EB] uppercase sm:text-sm sm:tracking-[0.14em]">
-                {t.brandName}
-              </div>
-              <div className="truncate text-[9px] font-medium tracking-[0.16em] text-[#D4AF6A] uppercase sm:text-[10px] sm:tracking-[0.2em]">
-                <span className="sm:hidden">{t.brandSubShort}</span>
-                <span className="hidden sm:inline">{t.brandSub}</span>
-              </div>
-            </div>
-          </a>
-
-          <nav className="hidden items-center gap-7 text-[11px] font-medium tracking-[0.18em] text-[#CFC7BA] uppercase lg:flex">
-            {[
-              [t.nav.journeys, 'gallery'],
-              [t.nav.fleet, 'fleet'],
-              [t.nav.howItWorks, 'experience'],
-              [t.nav.reviews, 'reviews'],
-            ].map(([label, id]) => (
-              <a
-                key={id}
-                href={`#${id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(id);
-                }}
-                className="relative py-1 transition hover:text-[#F3DFB3] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[1px] after:origin-left after:scale-x-0 after:bg-[#D4AF6A] after:transition-transform after:duration-300 hover:after:scale-x-100"
-              >
-                {label}
-              </a>
-            ))}
-
-            {/* Services Compact Nested Dropdown */}
-            <div className="group relative">
-              <button
-                type="button"
-                onClick={() => {
-                  (document.activeElement as HTMLElement | null)?.blur?.();
-                  navigate('/services');
-                }}
-                className="relative flex cursor-pointer items-center gap-1 py-1 transition hover:text-[#F3DFB3]"
-                aria-haspopup="true"
-              >
-                <span>{UI_COPY[lang].nav.services}</span>
-                <span className="text-[#D4AF6A] transition-transform duration-200 group-hover:rotate-45">+</span>
-              </button>
-              <div className="pointer-events-none invisible absolute top-full left-0 z-50 w-56 pt-2 opacity-0 transition-all duration-150 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
-                <div className="rounded-xl border border-[#D4AF6A]/25 bg-[#110F0C]/95 p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.8)] backdrop-blur-xl">
-                  {(
-                    [
-                      {
-                        region: UI_COPY[lang].nav.regions.ongole,
-                        href: '/services',
-                        items: [
-                          { label: UI_COPY[lang].nav.items.tempo12, section: 'fleet', fleetId: 'tempo-12' },
-                          { label: UI_COPY[lang].nav.items.airport, slug: '/vijayawada-hyderabad-car-tempo-ongole' },
-                          { label: UI_COPY[lang].nav.items.cars, section: 'fleet', fleetId: 'cars' },
-                          { label: UI_COPY[lang].nav.items.wedding, slug: '/gallery' },
-                        ],
-                      },
-                      {
-                        region: UI_COPY[lang].nav.regions.ap,
-                        href: '/srisailam-tempo-traveller-ongole',
-                        items: [
-                          { label: UI_COPY[lang].nav.items.srisailam, slug: '/srisailam-tempo-traveller-ongole' },
-                          { label: UI_COPY[lang].nav.items.tirupati, slug: '/tirupati-tempo-traveller-ongole' },
-                          { label: UI_COPY[lang].nav.items.vijayawada, slug: '/vijayawada-hyderabad-car-tempo-ongole' },
-                        ],
-                      },
-                      {
-                        region: UI_COPY[lang].nav.regions.tg,
-                        href: '/vijayawada-hyderabad-car-tempo-ongole',
-                        items: [
-                          { label: UI_COPY[lang].nav.items.hyderabad, slug: '/vijayawada-hyderabad-car-tempo-ongole' },
-                        ],
-                      },
-                      {
-                        region: UI_COPY[lang].nav.regions.tn,
-                        href: '/all-india-tempo-traveller-ongole',
-                        items: [
-                          { label: UI_COPY[lang].nav.items.arunachalam, slug: '/all-india-tempo-traveller-ongole' },
-                        ],
-                      },
-                      {
-                        region: UI_COPY[lang].nav.regions.india,
-                        href: '/all-india-tempo-traveller-ongole',
-                        items: [
-                          { label: UI_COPY[lang].nav.items.permits, slug: '/all-india-tempo-traveller-ongole' },
-                          { label: UI_COPY[lang].nav.items.kerala, slug: '/all-india-tempo-traveller-ongole' },
-                          { label: UI_COPY[lang].nav.items.custom, slug: '/book' },
-                        ],
-                      },
-                    ] as {
-                      region: string;
-                      href: string;
-                      items: { label: string; slug?: string; section?: string; fleetId?: string }[];
-                    }[]
-                  ).map((group) => (
-                    <div key={group.region} className="group/sub relative">
-                      <a
-                        href={group.href}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          (document.activeElement as HTMLElement | null)?.blur?.();
-                          navigate(group.href);
-                        }}
-                        className="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-[11px] font-medium tracking-[0.04em] text-[#E6DFD3] normal-case transition group-hover/sub:bg-[#D4AF6A]/15 group-hover/sub:text-[#F3DFB3]"
-                      >
-                        <span>{group.region}</span>
-                        <span className="text-[#D4AF6A]">+</span>
-                      </a>
-                      <div className="pointer-events-none invisible absolute top-0 left-full z-50 w-64 pl-1 opacity-0 transition-all duration-150 group-focus-within/sub:pointer-events-auto group-focus-within/sub:visible group-focus-within/sub:opacity-100 group-hover/sub:pointer-events-auto group-hover/sub:visible group-hover/sub:opacity-100">
-                        <div className="rounded-xl border border-[#D4AF6A]/25 bg-[#110F0C]/95 p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl">
-                          {group.items.map((item) => (
-                            <a
-                              key={item.label}
-                              href={item.slug ?? `#${item.section}`}
-                              onClick={(e) => {
-                                e.preventDefault();
-                                (document.activeElement as HTMLElement | null)?.blur?.();
-                                if (item.fleetId) {
-                                  setActiveFleetId(item.fleetId);
-                                }
-                                if (item.slug) {
-                                  navigate(item.slug);
-                                } else if (item.section) {
-                                  scrollToSection(item.section);
-                                }
-                              }}
-                              className="block rounded-lg px-3 py-2 text-[11px] font-medium tracking-[0.04em] text-[#E6DFD3] normal-case transition hover:bg-[#D4AF6A]/15 hover:text-[#F3DFB3]"
-                            >
-                              {item.label}
-                            </a>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <a
-              href="/book"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('/book');
-              }}
-              className="relative py-1 text-[#D4AF6A] transition hover:text-[#F3DFB3] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[1px] after:origin-left after:scale-x-0 after:bg-[#D4AF6A] after:transition-transform after:duration-300 hover:after:scale-x-100"
-            >
-              {UI_COPY[lang].nav.bookNow}
-            </a>
-          </nav>
-
-          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-            {/* Language Switcher Pill (Desktop: Full native names, Mobile: Compact inside menu + hero bar) */}
-            <div
-              className="hidden items-center rounded-full border border-white/15 bg-white/[0.05] p-0.5 md:flex"
-              role="group"
-              aria-label="Choose language"
-            >
-              {LANG_OPTIONS.map((opt) => (
-                <button
-                  key={opt.code}
-                  type="button"
-                  onClick={() => setLang(opt.code)}
-                  className={`cursor-pointer rounded-full px-2.5 py-1 text-[10px] font-semibold transition ${
-                    lang === opt.code
-                      ? 'bg-[#D4AF6A] text-[#0B0A08]'
-                      : 'text-[#CFC7BA] hover:text-white'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-
-            <a
-              href={PHONE_LINK}
-              onClick={() => trackEvent('call_click', 'navbar')}
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#D4AF6A]/70 bg-[#D4AF6A] px-3.5 py-2 text-[10px] font-bold tracking-[0.12em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3DFB3] sm:gap-2 sm:px-5 sm:py-2.5 sm:text-[11px] sm:tracking-[0.14em]"
-            >
-              <Phone className="h-3.5 w-3.5 shrink-0" />
-              <span>{t.callNow}</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((v) => !v)}
-              className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/50 text-white transition hover:border-[#D4AF6A]/70 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A] lg:hidden"
-              aria-label="Toggle navigation menu"
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Dropdown Navigation */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="glass-nav overflow-hidden border-t border-white/10 bg-[#0B0A08]/95 lg:hidden"
-            >
-              <div className="flex flex-col px-5 py-3 text-xs font-medium tracking-[0.16em] text-[#E6DFD3] uppercase">
-                {/* Mobile Language Switcher */}
-                <div className="mb-2 flex items-center gap-2 border-b border-white/[0.08] py-3">
-                  {LANG_OPTIONS.map((opt) => (
-                    <button
-                      key={opt.code}
-                      type="button"
-                      onClick={() => setLang(opt.code)}
-                      className={`flex-1 cursor-pointer rounded-full py-2 text-xs font-semibold normal-case transition ${
-                        lang === opt.code
-                          ? 'bg-[#D4AF6A] text-[#0B0A08]'
-                          : 'border border-white/15 bg-white/[0.04] text-[#CFC7BA]'
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
-                {[
-                  [t.nav.journeys, 'gallery'],
-                  [t.nav.fleet, 'fleet'],
-                  [t.nav.album, 'moments'],
-                  [t.nav.howItWorks, 'experience'],
-                  [t.nav.reviews, 'reviews'],
-                ].map(([label, id]) => (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => scrollToSection(id)}
-                    className="flex w-full cursor-pointer items-center justify-between border-b border-white/[0.07] py-4 text-left transition active:bg-white/[0.05] hover:text-[#D4AF6A] last:border-b-0"
-                  >
-                    <span>{label}</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#D4AF6A]/70" />
-                  </button>
-                ))}
-                <button
-                  type="button"
-                  onClick={() => navigate('/services')}
-                  className="flex w-full cursor-pointer items-center justify-between border-b border-white/[0.07] py-4 text-left transition active:bg-white/[0.05] hover:text-[#D4AF6A]"
-                >
-                  <span>{UI_COPY[lang].nav.services}</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#D4AF6A]/70" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigate('/book')}
-                  className="flex w-full cursor-pointer items-center justify-between py-4 text-left font-semibold text-[#D4AF6A] transition active:bg-white/[0.05] hover:text-[#F3DFB3]"
-                >
-                  <span>{UI_COPY[lang].nav.bookNow}</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#D4AF6A]" />
-                </button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </header>
+      {sharedHeader}
 
       {/* Full-Bleed Cinematic Hero Section */}
       <section
         id="top"
-        ref={heroRef}
         className="relative flex flex-col overflow-hidden bg-[#0B0A08] md:min-h-[100svh] md:justify-end"
       >
         {/* MOBILE: Dedicated unblocked hero photo showing "SRI SAI TRAVELS" stickering cleanly */}
@@ -647,24 +500,27 @@ export default function App() {
             <img
               src="/images/hero-mobile-card.webp"
               alt="Sri Sai Travels AC Force Tempo Traveller"
+              loading="lazy"
               className="h-full w-full object-cover object-center"
             />
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B0A08] via-[#0B0A08]/45 to-transparent" />
-            <div className="absolute top-3.5 left-4 inline-flex items-center gap-1.5 rounded-full border border-[#D4AF6A]/45 bg-black/75 px-3 py-1 text-[10px] font-medium tracking-[0.16em] text-[#F3DFB3] uppercase">
+            <div className="absolute top-3.5 left-4 inline-flex items-center gap-1.5 rounded-full border border-[#D4AF6A]/45 bg-black/80 px-3 py-1 text-[10px] font-medium tracking-[0.16em] text-[#F3DFB3] uppercase">
               <Star className="h-3 w-3 fill-[#D4AF6A] text-[#D4AF6A]" />
               <span>{t.mobileBadge}</span>
             </div>
-            {/* Instant Mobile Language Pill right on the hero edge for 1-tap discoverability */}
+            {/* Instant Mobile Language Pill */}
             <div
-              className="absolute top-3.5 right-3.5 flex items-center rounded-full border border-white/20 bg-black/75 p-0.5"
+              className="absolute top-3.5 right-3.5 flex items-center rounded-full border border-white/20 bg-black/80 p-0.5"
               role="group"
-              aria-label="Choose language"
+              aria-label={ui.aria.chooseLanguage}
             >
               {LANG_OPTIONS.map((opt) => (
                 <button
                   key={opt.code}
                   type="button"
+                  lang={opt.code}
                   aria-label={opt.label}
+                  aria-pressed={lang === opt.code}
                   onClick={() => setLang(opt.code)}
                   className={`cursor-pointer rounded-full px-2 py-1 text-[10px] font-bold transition ${
                     lang === opt.code
@@ -679,25 +535,25 @@ export default function App() {
           </div>
         </div>
 
-        {/* DESKTOP: Full-bleed static ghat highway hero photo (framed so Tempo wheels stay clearly visible above marquee) */}
+        {/* DESKTOP: Full-bleed static ghat highway hero photo */}
         <div className="pointer-events-none absolute inset-x-0 top-0 hidden md:bottom-[175px] md:block">
           <img
             src="/images/hero-desktop.webp"
             alt="Sri Sai Travels Force Tempo Traveller on Nallamala Ghat Highway"
-            className="h-full w-full object-cover object-[68%_82%]"
+            className="h-full w-full object-cover object-[72%_78%]"
           />
         </div>
 
-        {/* Desktop atmospheric gradient masks for razor-sharp serif legibility */}
+        {/* Desktop atmospheric gradient masks */}
         <div className="pointer-events-none absolute inset-x-0 top-0 hidden bg-gradient-to-r from-[#0B0A08]/95 via-[#0B0A08]/60 to-[#0B0A08]/10 md:bottom-[175px] md:block" />
         <div className="pointer-events-none absolute inset-x-0 top-0 hidden bg-gradient-to-t from-[#0B0A08] via-transparent to-[#0B0A08]/45 md:bottom-[175px] md:block" />
 
         {/* Hero Typography & Actions */}
         <div className="relative z-10 w-full px-5 pt-4 pb-10 sm:px-8 md:pt-32 md:pb-10 lg:px-12">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: preloading ? 0.1 : 0, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.7, delay: preloading ? 0.1 : 0, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-2xl"
           >
             <div className="mb-4 flex items-center gap-3">
@@ -721,10 +577,10 @@ export default function App() {
               {t.heroDescSuffix}
             </p>
 
-            {/* Refined Action Row — Zero phone numbers displayed on buttons */}
+            {/* Refined Action Row */}
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <motion.a
-                whileHover={{ y: -2 }}
+                whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 href={PHONE_LINK}
                 onClick={() => trackEvent('call_click', 'hero')}
@@ -735,13 +591,13 @@ export default function App() {
               </motion.a>
 
               <motion.a
-                whileHover={{ y: -2 }}
+                whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 href={waUrl(t.waMessages.general)}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('whatsapp_click', 'hero')}
-                className="glass-nav inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/[0.08] px-7 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase transition hover:border-[#25D366]/60 hover:bg-white/[0.14]"
+                className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/[0.1] px-7 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-sm transition hover:border-[#25D366]/65 hover:bg-white/[0.18]"
               >
                 <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
                 <span>{t.whatsapp}</span>
@@ -762,13 +618,13 @@ export default function App() {
           </motion.div>
         </div>
 
-        {/* Full-Bleed Continuous Destination Marquee Strip (solid translucent, zero backdrop-blur flicker) */}
-        <div className="relative z-10 w-full border-t border-white/[0.08] bg-[#0B0A08]/88 pt-5 pb-7">
+        {/* Full-Bleed Continuous Destination Marquee Strip */}
+        <div className="relative z-10 w-full border-t border-white/[0.08] bg-[#0B0A08]/92 pt-5 pb-7">
           <div className="mb-3.5 flex items-center justify-between px-5 sm:px-8 lg:px-12">
             <span className="text-[10px] font-semibold tracking-[0.24em] text-[#A69C8E] uppercase">
               {t.marqueeLabel}
             </span>
-            <span className="hidden text-[10px] tracking-[0.2em] text-[#7D7469] uppercase sm:inline">
+            <span className="hidden text-[10px] tracking-[0.2em] text-[#A69C8E] uppercase sm:inline">
               {t.marqueeHint}
             </span>
           </div>
@@ -776,32 +632,36 @@ export default function App() {
           <div className="w-full overflow-hidden">
             <div className="animate-marquee-slow gap-4 pl-4 sm:gap-5 sm:pl-8">
               {[...JOURNEYS, ...JOURNEYS].map((item, idx) => {
+                const isClone = idx >= JOURNEYS.length;
                 const jt = t.journeys[item.id];
                 return (
-                <button
-                  key={`${item.id}-${idx}`}
-                  type="button"
-                  onClick={() => openJourney(item)}
-                  className="group relative aspect-[16/10] w-[265px] shrink-0 cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-[#141210] text-left transition duration-500 hover:border-[#D4AF6A]/60 sm:w-[320px]"
-                >
-                  <img
-                    src={item.img}
-                    alt={jt?.title ?? item.title}
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
-                  <span className="font-display tabular-nums absolute top-2.5 right-3 text-lg font-medium text-white/75">
-                    {item.code}
-                  </span>
-                  <div className="absolute inset-x-3.5 bottom-3">
-                    <div className="text-[10px] font-semibold tracking-[0.18em] text-[#D4AF6A] uppercase">
-                      {t.categories[item.category] ?? item.category}
+                  <button
+                    key={`${item.id}-${idx}`}
+                    type="button"
+                    aria-hidden={isClone || undefined}
+                    tabIndex={isClone ? -1 : 0}
+                    onClick={() => openJourney(item)}
+                    className="group relative aspect-[16/10] w-[265px] shrink-0 cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-[#141210] text-left transition duration-500 hover:border-[#D4AF6A]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A] sm:w-[320px]"
+                  >
+                    <img
+                      src={item.img}
+                      alt={isClone ? '' : (jt?.title ?? item.title)}
+                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/35" />
+                    <div className="pointer-events-none absolute top-0 right-0 h-16 w-20 bg-[radial-gradient(circle_at_top_right,rgba(0,0,0,0.72),transparent_72%)]" />
+                    <span className="font-display tabular-nums absolute top-2.5 right-3 text-lg font-medium text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
+                      {item.code}
+                    </span>
+                    <div className="absolute inset-x-3.5 bottom-3">
+                      <div className="text-[10px] font-semibold tracking-[0.18em] text-[#D4AF6A] uppercase">
+                        {t.categories[item.category] ?? item.category}
+                      </div>
+                      <div className="mt-0.5 line-clamp-1 text-sm font-semibold text-white">
+                        {jt?.title ?? item.title}
+                      </div>
                     </div>
-                    <div className="mt-0.5 line-clamp-1 text-sm font-semibold text-white">
-                      {jt?.title ?? item.title}
-                    </div>
-                  </div>
-                </button>
+                  </button>
                 );
               })}
             </div>
@@ -815,14 +675,21 @@ export default function App() {
           {t.stats.map((stat, i) => (
             <motion.div
               key={stat.label}
-              initial={{ opacity: 0, y: 14 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: i * 0.06 }}
               className="px-5 py-7 text-center sm:py-9"
             >
-              <div className="font-display tabular-nums text-3xl font-medium text-[#F3DFB3] sm:text-4xl">
-                {stat.value}
+              <div className="font-display tabular-nums flex items-center justify-center gap-1.5 text-3xl font-medium text-[#F3DFB3] sm:text-4xl">
+                {stat.value.includes('★') ? (
+                  <>
+                    <span>{stat.value.replace('★', '').trim()}</span>
+                    <Star className="h-5 w-5 fill-[#D4AF6A] text-[#D4AF6A] sm:h-6 sm:w-6" aria-hidden="true" />
+                  </>
+                ) : (
+                  stat.value
+                )}
               </div>
               <div className="mt-1.5 text-[10px] font-semibold tracking-[0.2em] text-[#A69C8E] uppercase sm:text-[11px]">
                 {stat.label}
@@ -842,15 +709,15 @@ export default function App() {
           <div className="flex flex-col justify-between gap-8 border-b border-[#181512]/12 pb-8 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <div className="flex items-center gap-3">
-                <span className="h-[1px] w-8 bg-[#9A7432]" />
-                <span className="text-[11px] font-semibold tracking-[0.24em] text-[#8E692A] uppercase">
+                <span className="h-[1px] w-8 bg-[#7A591F]" />
+                <span className="text-[11px] font-semibold tracking-[0.24em] text-[#7A591F] uppercase">
                   {t.galleryEyebrow}
                 </span>
               </div>
               <h2 className="font-display mt-4 text-4xl leading-[1.06] font-medium text-[#181512] sm:text-5xl lg:text-6xl">
-                {t.galleryTitleStart} <em className="text-[#8E692A] italic">{t.galleryTitleAccent}</em>
+                {t.galleryTitleStart} <em className="text-[#7A591F] italic">{t.galleryTitleAccent}</em>
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#625A50] sm:text-[15px]">
+              <p className="mt-3 text-sm leading-relaxed text-[#5E564C] sm:text-[15px]">
                 {t.galleryDesc}
               </p>
             </div>
@@ -862,6 +729,7 @@ export default function App() {
                   <button
                     key={cat}
                     type="button"
+                    aria-pressed={isActive}
                     onClick={() => {
                       setActiveCat(cat);
                       setShowAll(false);
@@ -869,7 +737,7 @@ export default function App() {
                     className={`relative shrink-0 cursor-pointer px-4 py-2.5 text-[11px] font-semibold tracking-[0.16em] uppercase transition ${
                       isActive
                         ? 'text-[#181512]'
-                        : 'text-[#7A7165] hover:text-[#181512]'
+                        : 'text-[#5E564C] hover:text-[#181512]'
                     }`}
                   >
                     {t.categories[cat] ?? cat}
@@ -877,7 +745,7 @@ export default function App() {
                       <motion.span
                         layoutId="galleryActiveTab"
                         transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                        className="absolute right-2 bottom-0 left-2 h-[2px] bg-[#9A7432]"
+                        className="absolute right-2 bottom-0 left-2 h-[2px] bg-[#7A591F]"
                       />
                     )}
                   </button>
@@ -886,8 +754,8 @@ export default function App() {
             </div>
           </div>
 
-          {/* Asymmetric Editorial Gallery Grid */}
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+          {/* Balanced Editorial Gallery Grid (Card 01 spans full width as horizontal feature -> ZERO empty white void!) */}
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 lg:gap-7">
             <AnimatePresence mode="popLayout">
               {visibleJourneys.map((trip, idx) => {
                 const isHeroFeature = activeCat === 'All' && idx === 0;
@@ -895,20 +763,30 @@ export default function App() {
                 return (
                   <motion.article
                     key={trip.id}
-                    initial={{ opacity: 0, y: 18 }}
+                    role="button"
+                    tabIndex={0}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                     onClick={() => openJourney(trip)}
-                    className={`group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#181512]/10 bg-white shadow-[0_6px_28px_rgba(24,21,18,0.06)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(24,21,18,0.14)] ${
-                      isHeroFeature ? 'sm:col-span-2 lg:col-span-2' : ''
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openJourney(trip);
+                      }
+                    }}
+                    className={`group flex cursor-pointer overflow-hidden rounded-2xl border border-[#181512]/10 bg-white shadow-[0_6px_28px_rgba(24,21,18,0.06)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(24,21,18,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A591F] ${
+                      isHeroFeature
+                        ? 'flex-col sm:col-span-2 lg:flex-row xl:col-span-4'
+                        : 'flex-col'
                     }`}
                   >
                     <div
                       className={`relative overflow-hidden bg-[#E7E0D4] ${
                         isHeroFeature
-                          ? 'aspect-[16/10] sm:aspect-[16/9]'
-                          : 'aspect-[4/3]'
+                          ? 'aspect-[16/10] w-full lg:w-[56%] lg:aspect-auto lg:min-h-[340px]'
+                          : 'aspect-[4/3] w-full'
                       }`}
                     >
                       <img
@@ -920,29 +798,38 @@ export default function App() {
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-60 transition group-hover:opacity-80" />
 
                       <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1 text-[10px] font-semibold tracking-[0.16em] text-[#181512] uppercase shadow-sm">
-                        <span>{trip.code}</span>
-                        <span className="h-1 w-1 rounded-full bg-[#9A7432]" />
+                        <span className="tabular-nums">{trip.code}</span>
+                        <span className="h-1 w-1 rounded-full bg-[#7A591F]" />
                         <span>{t.categories[trip.category] ?? trip.category}</span>
                       </div>
 
-                      <div className="absolute right-4 bottom-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/92 text-[#181512] shadow-md transition duration-300 group-hover:scale-110 group-hover:bg-[#181512] group-hover:text-[#F3DFB3]">
-                        <ArrowUpRight className="h-4 w-4" />
+                      <div className="absolute right-4 bottom-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-[#181512] shadow-md transition duration-300 group-hover:scale-110 group-hover:bg-[#181512] group-hover:text-[#F3DFB3]">
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </div>
                     </div>
 
-                    <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                    <div
+                      className={`flex flex-1 flex-col justify-between p-6 ${
+                        isHeroFeature ? 'lg:p-10' : 'sm:p-6'
+                      }`}
+                    >
                       <div>
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium tracking-[0.1em] text-[#8E692A] uppercase">
-                          <span className="inline-flex items-center gap-1.5">
-                            <MapPin className="h-3.5 w-3.5" />
-                            {jt?.route ?? trip.route}
+                        {/* Aligned two-line-safe metadata stack so sibling card titles always sit level */}
+                        <div className="flex flex-col gap-1 text-[11px] font-medium tracking-[0.08em] text-[#7A591F] uppercase">
+                          <span className="inline-flex items-center gap-1.5 truncate">
+                            <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            <span className="truncate">{jt?.route ?? trip.route}</span>
                           </span>
-                          <span className="inline-flex items-center gap-1 text-[#6E6559]">
-                            <Clock className="h-3 w-3" />
-                            {jt?.duration ?? trip.duration}
+                          <span className="inline-flex items-center gap-1 text-[#5E564C]">
+                            <Clock className="h-3 w-3 shrink-0" aria-hidden="true" />
+                            <span>{jt?.duration ?? trip.duration}</span>
                           </span>
                         </div>
-                        <h3 className="font-display mt-2.5 text-2xl font-semibold leading-tight text-[#181512] sm:text-[28px]">
+                        <h3
+                          className={`font-display mt-3 font-semibold leading-tight text-[#181512] ${
+                            isHeroFeature ? 'text-3xl sm:text-4xl' : 'text-2xl'
+                          }`}
+                        >
                           {jt?.title ?? trip.title}
                         </h3>
                         <p className="mt-2.5 text-sm leading-relaxed text-[#5E564C]">
@@ -950,11 +837,11 @@ export default function App() {
                         </p>
                       </div>
 
-                      <div className="mt-5 flex items-center justify-between border-t border-[#181512]/10 pt-4 text-xs font-medium text-[#4A433B]">
-                        <span>{jt?.vehicle ?? trip.vehicle}</span>
-                        <span className="inline-flex items-center gap-1 font-semibold text-[#181512] transition group-hover:text-[#8E692A]">
+                      <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#181512]/10 pt-4 text-xs font-medium text-[#4A433B]">
+                        <span className="truncate">{jt?.vehicle ?? trip.vehicle}</span>
+                        <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#181512] transition group-hover:text-[#7A591F]">
                           {t.explore}
-                          <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+                          <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" aria-hidden="true" />
                         </span>
                       </div>
                     </div>
@@ -964,11 +851,11 @@ export default function App() {
             </AnimatePresence>
           </div>
 
-          {/* Animated View More Toggle */}
+          {/* Animated View More Toggle (clean grammar: "View 3 More Journeys") */}
           {filteredJourneys.length > (activeCat === 'All' ? 5 : 6) && (
             <div className="mt-12 text-center">
               <motion.button
-                whileHover={{ y: -2 }}
+                whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 type="button"
                 onClick={() => setShowAll((v) => !v)}
@@ -977,9 +864,7 @@ export default function App() {
                 <span>
                   {showAll
                     ? t.showFewer
-                    : `${t.viewMorePrefix} (${
-                        filteredJourneys.length - (activeCat === 'All' ? 5 : 6)
-                      } ${t.viewMoreSuffix})`}
+                    : t.viewMore(filteredJourneys.length - (activeCat === 'All' ? 5 : 6))}
                 </span>
                 <ChevronDown
                   className={`h-4 w-4 transition-transform duration-300 ${
@@ -1000,18 +885,18 @@ export default function App() {
         <JourneyTimeline lang={lang} />
       </div>
 
-      {/* Scalable Client Trip Moments Vault (Built for 10 / 20 / 30 / 100+ Photos!) */}
+      {/* Scalable Client Trip Moments Vault */}
       <section
         id="moments"
         className="border-t border-white/[0.08] bg-[#110F0C] py-20 sm:py-28"
       >
         <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
-          <div className="flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 lg:flex-row lg:items-end">
+          <div className="flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 xl:flex-row xl:items-end">
             <div>
               <div className="flex items-center gap-3">
                 <span className="h-[1px] w-8 bg-[#D4AF6A]" />
                 <span className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] text-[#D4AF6A] uppercase">
-                  <Images className="h-3.5 w-3.5" />
+                  <Images className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{t.album.eyebrowPrefix} · {localizedAlbumPhotos.length} {t.album.photosWord}</span>
                 </span>
               </div>
@@ -1023,18 +908,19 @@ export default function App() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 xl:flex-nowrap">
               {ALBUM_FILTERS.map((cat) => {
                 const active = albumFilter === cat;
                 return (
                   <button
                     key={cat}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => {
                       setAlbumFilter(cat);
-                      setAlbumVisibleCount(6);
+                      setAlbumVisibleCount(8);
                     }}
-                    className={`cursor-pointer rounded-full px-4 py-2 text-[11px] font-semibold tracking-[0.14em] uppercase transition ${
+                    className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3.5 py-2 text-[10.5px] font-semibold tracking-[0.12em] uppercase transition ${
                       active
                         ? 'bg-[#D4AF6A] text-[#0B0A08]'
                         : 'border border-white/15 bg-white/[0.03] text-[#CFC7BA] hover:border-[#D4AF6A]/45 hover:text-white'
@@ -1047,19 +933,19 @@ export default function App() {
             </div>
           </div>
 
-          {/* Responsive Photo Wall Grid */}
+          {/* Responsive Photo Wall Grid (8 initially fills 2 full 4-col rows on desktop!) */}
           <div className="mt-9 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
             <AnimatePresence mode="popLayout">
               {visibleAlbum.map((photo, idx) => (
                 <motion.button
                   key={photo.id}
                   type="button"
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.28, delay: (idx % 6) * 0.03 }}
+                  transition={{ duration: 0.25, delay: (idx % 8) * 0.025 }}
                   onClick={() => openAlbumPhoto(photo.id)}
-                  className="group relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-[#181512] text-left transition hover:border-[#D4AF6A]/65"
+                  className="group relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-[#181512] text-left transition hover:border-[#D4AF6A]/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A]"
                 >
                   <img
                     src={photo.src}
@@ -1081,20 +967,20 @@ export default function App() {
             </AnimatePresence>
           </div>
 
-          {/* Pagination Controls (Scales Cleanly to 30+ / 100+ Photos) */}
+          {/* Pagination Controls */}
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <span className="tabular-nums text-[11px] font-medium tracking-[0.16em] text-[#8A8073] uppercase">
+            <span className="tabular-nums text-[11px] font-medium tracking-[0.16em] text-[#A69C8E] uppercase">
               {t.album.showing(visibleAlbum.length, filteredAlbum.length)}
             </span>
 
-            {filteredAlbum.length > 6 && (
+            {filteredAlbum.length > 8 && (
               <button
                 type="button"
                 onClick={() => {
                   if (visibleAlbum.length < filteredAlbum.length) {
-                    setAlbumVisibleCount((c) => c + 6);
+                    setAlbumVisibleCount((c) => c + 8);
                   } else {
-                    setAlbumVisibleCount(6);
+                    setAlbumVisibleCount(8);
                     scrollToSection('moments');
                   }
                 }}
@@ -1116,15 +1002,13 @@ export default function App() {
             <button
               type="button"
               onClick={() => {
-                const firstId = filteredAlbum[0]?.id;
-                const targetIdx = firstId
-                  ? localizedAlbumPhotos.findIndex((p) => p.id === firstId)
-                  : 0;
-                setLightboxIdx(targetIdx >= 0 ? targetIdx : 0);
+                if (filteredAlbum.length > 0) {
+                  setLightboxState({ photos: filteredAlbum, index: 0 });
+                }
               }}
               className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-6 py-2.5 text-[11px] font-semibold tracking-[0.14em] text-white uppercase transition hover:border-[#D4AF6A]/60"
             >
-              <Images className="h-3.5 w-3.5 text-[#D4AF6A]" />
+              <Images className="h-3.5 w-3.5 text-[#D4AF6A]" aria-hidden="true" />
               <span>{t.album.openFilmstrip}</span>
             </button>
           </div>
@@ -1159,6 +1043,7 @@ export default function App() {
                   <button
                     key={fleet.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => setActiveFleetId(fleet.id)}
                     className={`relative cursor-pointer rounded-full px-5 py-2.5 text-[11px] font-semibold tracking-[0.14em] uppercase transition ${
                       active
@@ -1177,78 +1062,80 @@ export default function App() {
             {(() => {
               const ft = t.fleet.items[activeFleet.id];
               return (
-            <motion.div
-              key={activeFleet.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-10 grid items-center gap-8 overflow-hidden rounded-3xl border border-[#D4AF6A]/18 bg-[#12100D] lg:grid-cols-12"
-            >
-              <div className="relative aspect-[4/3] w-full overflow-hidden lg:col-span-7 lg:aspect-[16/10.5]">
-                <img
-                  src={activeFleet.image}
-                  alt={ft?.label ?? activeFleet.label}
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#12100D]/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#12100D]/40" />
-                <span className="absolute top-5 left-5 rounded-full border border-[#D4AF6A]/50 bg-black/78 px-4 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-[#F3DFB3] uppercase">
-                  {ft?.capacity ?? activeFleet.capacity}
-                </span>
-              </div>
+                <motion.div
+                  key={activeFleet.id}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  className="mt-10 grid items-center gap-8 overflow-hidden rounded-3xl border border-[#D4AF6A]/18 bg-[#12100D] lg:grid-cols-12"
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden lg:col-span-7 lg:aspect-[16/10.5]">
+                    <img
+                      src={activeFleet.image}
+                      alt={ft?.label ?? activeFleet.label}
+                      className={`h-full w-full object-cover ${
+                        activeFleet.id === 'tempo-12' ? 'object-right' : 'object-center'
+                      }`}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#12100D]/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#12100D]/40" />
+                    <span className="absolute top-5 left-5 rounded-full border border-[#D4AF6A]/50 bg-black/80 px-4 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-[#F3DFB3] uppercase">
+                      {ft?.capacity ?? activeFleet.capacity}
+                    </span>
+                  </div>
 
-              <div className="p-7 sm:p-10 lg:col-span-5 lg:p-12">
-                <div className="text-[11px] font-semibold tracking-[0.18em] text-[#D4AF6A] uppercase">
-                  {ft?.tagline ?? activeFleet.tagline}
-                </div>
-                <h3 className="font-display mt-3 text-3xl font-medium text-[#F6F2EB] sm:text-4xl">
-                  {ft?.label ?? activeFleet.label}
-                </h3>
-                <p className="mt-4 text-sm leading-relaxed text-[#B2A89A] sm:text-[15px]">
-                  {ft?.description ?? activeFleet.description}
-                </p>
+                  <div className="p-7 sm:p-10 lg:col-span-5 lg:p-12">
+                    <div className="text-[11px] font-semibold tracking-[0.18em] text-[#D4AF6A] uppercase">
+                      {ft?.tagline ?? activeFleet.tagline}
+                    </div>
+                    <h3 className="font-display mt-3 text-3xl font-medium text-[#F6F2EB] sm:text-4xl">
+                      {ft?.label ?? activeFleet.label}
+                    </h3>
+                    <p className="mt-4 text-sm leading-relaxed text-[#B2A89A] sm:text-[15px]">
+                      {ft?.description ?? activeFleet.description}
+                    </p>
 
-                <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
-                  {(ft?.specs ?? activeFleet.specs).map((spec) => (
-                    <li
-                      key={spec}
-                      className="flex items-center gap-2.5 text-xs font-medium text-[#E5DDD0]"
-                    >
-                      <span className="flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border border-[#D4AF6A]/45 bg-[#D4AF6A]/10 text-[#D4AF6A]">
-                        <Check className="h-2.5 w-2.5" />
-                      </span>
-                      <span>{spec}</span>
-                    </li>
-                  ))}
-                </ul>
+                    <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+                      {(ft?.specs ?? activeFleet.specs).map((spec) => (
+                        <li
+                          key={spec}
+                          className="flex items-center gap-2.5 text-xs font-medium text-[#E5DDD0]"
+                        >
+                          <span className="flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border border-[#D4AF6A]/45 bg-[#D4AF6A]/10 text-[#D4AF6A]">
+                            <Check className="h-2.5 w-2.5" aria-hidden="true" />
+                          </span>
+                          <span>{spec}</span>
+                        </li>
+                      ))}
+                    </ul>
 
-                <div className="mt-6 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-xs text-[#B2A89A]">
-                  <span className="font-semibold text-[#D4AF6A]">{t.fleet.idealForLabel}: </span>
-                  {ft?.idealFor ?? activeFleet.idealFor}
-                </div>
+                    <div className="mt-6 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-xs text-[#B2A89A]">
+                      <span className="font-semibold text-[#D4AF6A]">{t.fleet.idealForLabel}: </span>
+                      {ft?.idealFor ?? activeFleet.idealFor}
+                    </div>
 
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <a
-                    href={PHONE_LINK}
-                    onClick={() => trackEvent('call_click', `fleet_${activeFleet.id}`)}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#D4AF6A] px-6 py-3 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988]"
-                  >
-                    <Phone className="h-3.5 w-3.5" />
-                    <span>{t.callNow}</span>
-                  </a>
-                  <a
-                    href={waUrl(t.waMessages.fleet(ft?.label ?? activeFleet.label))}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent('whatsapp_click', `fleet_${activeFleet.id}`)}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.05] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase transition hover:border-[#25D366]/60 hover:bg-white/[0.1]"
-                  >
-                    <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
-                    <span>{t.whatsapp}</span>
-                  </a>
-                </div>
-              </div>
-            </motion.div>
+                    <div className="mt-8 flex flex-wrap gap-3">
+                      <a
+                        href={PHONE_LINK}
+                        onClick={() => trackEvent('call_click', `fleet_${activeFleet.id}`)}
+                        className="inline-flex items-center gap-2 rounded-full bg-[#D4AF6A] px-6 py-3 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988]"
+                      >
+                        <Phone className="h-3.5 w-3.5" />
+                        <span>{t.callNow}</span>
+                      </a>
+                      <a
+                        href={waUrl(t.waMessages.fleet(ft?.label ?? activeFleet.label))}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => trackEvent('whatsapp_click', `fleet_${activeFleet.id}`)}
+                        className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.05] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase transition hover:border-[#25D366]/60 hover:bg-white/[0.1]"
+                      >
+                        <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
+                        <span>{t.whatsapp}</span>
+                      </a>
+                    </div>
+                  </div>
+                </motion.div>
               );
             })()}
           </AnimatePresence>
@@ -1261,41 +1148,62 @@ export default function App() {
           <div className="flex flex-col justify-between gap-8 border-b border-[#181512]/12 pb-8 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <div className="flex items-center gap-3">
-                <span className="h-[1px] w-8 bg-[#9A7432]" />
-                <span className="text-[11px] font-semibold tracking-[0.24em] text-[#8E692A] uppercase">
+                <span className="h-[1px] w-8 bg-[#7A591F]" />
+                <span className="text-[11px] font-semibold tracking-[0.24em] text-[#7A591F] uppercase">
                   {t.reviews.eyebrow}
                 </span>
               </div>
               <h2 className="font-display mt-4 text-4xl leading-[1.06] font-medium text-[#181512] sm:text-5xl">
-                {t.reviews.titleStart} <em className="text-[#8E692A] italic">{t.reviews.titleAccent}</em> {t.reviews.titleEnd}
+                {t.reviews.titleStart} <em className="text-[#7A591F] italic">{t.reviews.titleAccent}</em> {t.reviews.titleEnd}
               </h2>
             </div>
 
-            <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-              <div className="flex items-center gap-3 rounded-2xl border border-[#181512]/10 bg-white px-5 py-3 shadow-sm">
+            <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <a
+                href={GOOGLE_MAPS_PLACE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('review_click', 'reviews_badge_listing')}
+                className="flex items-center gap-3 rounded-2xl border border-[#181512]/12 bg-white px-5 py-3 shadow-sm transition hover:border-[#7A591F]/50"
+              >
                 <GoogleGlyph className="h-6 w-6" />
                 <div>
                   <div className="flex items-center gap-1.5">
                     <span className="tabular-nums text-base font-bold text-[#181512]">5.0</span>
-                    <div className="flex gap-0.5">
+                    <div className="flex gap-0.5" aria-hidden="true">
                       {[...Array(5)].map((_, i) => (
                         <Star key={i} className="h-3.5 w-3.5 fill-[#D49B2A] text-[#D49B2A]" />
                       ))}
                     </div>
                   </div>
-                  <div className="text-[10px] font-semibold tracking-[0.14em] text-[#6E6559] uppercase">
+                  <div className="text-[10px] font-semibold tracking-[0.14em] text-[#5E564C] uppercase">
                     {t.reviews.verifiedGoogle}
                   </div>
                 </div>
-              </div>
+              </a>
+
+              <a
+                href={GOOGLE_MAPS_PLACE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('review_click', 'reviews_header_read')}
+                className="inline-flex items-center gap-2 rounded-full border border-[#181512]/25 bg-white px-5 py-3.5 text-xs font-semibold tracking-[0.12em] text-[#181512] uppercase transition hover:border-[#7A591F]"
+              >
+                <span>{t.reviews.readReviews}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
 
               <a
                 href={GOOGLE_REVIEW_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(e) => {
+                  trackEvent('review_click', 'reviews_header_write');
+                  openReviewPopup(e);
+                }}
                 className="inline-flex items-center gap-2 rounded-full bg-[#181512] px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#F4EFE6] uppercase transition hover:bg-[#2F2923]"
               >
-                <Star className="h-3.5 w-3.5 fill-[#D4AF6A] text-[#D4AF6A]" />
+                <Star className="h-3.5 w-3.5 fill-[#D4AF6A] text-[#D4AF6A]" aria-hidden="true" />
                 <span>{t.reviews.writeReview}</span>
               </a>
             </div>
@@ -1303,43 +1211,45 @@ export default function App() {
 
           {/* Authentic Proprietor & Lead Driver Trust Feature */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="mt-10 grid overflow-hidden rounded-3xl border border-[#181512]/10 bg-white shadow-[0_10px_36px_rgba(24,21,18,0.07)] lg:grid-cols-12"
           >
             <div className="relative aspect-[16/14] w-full overflow-hidden bg-[#E7E0D4] sm:aspect-[16/10] lg:col-span-5 lg:aspect-auto lg:min-h-[340px]">
               <img
                 src="/images/driver-with-van.webp"
                 alt="Vasu — Proprietor and Lead Driver, Sri Sai Travels Ongole"
+                loading="lazy"
                 className="h-full w-full object-cover object-top"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
               <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.16em] text-[#181512] uppercase shadow-sm">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-700" />
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
                 <span>{t.reviews.ownerBadge}</span>
               </div>
             </div>
 
             <div className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-7">
-              <div className="text-[11px] font-semibold tracking-[0.22em] text-[#8E692A] uppercase">
+              <div className="text-[11px] font-semibold tracking-[0.22em] text-[#7A591F] uppercase">
                 {t.reviews.ownerEyebrow}
               </div>
               <h3 className="font-display mt-2 text-3xl font-medium leading-tight text-[#181512] sm:text-4xl">
-                {t.reviews.ownerTitleStart} <em className="text-[#8E692A] italic">{t.reviews.ownerTitleAccent}</em> {t.reviews.ownerTitleEnd}
+                {t.reviews.ownerTitleStart} <em className="text-[#7A591F] italic">{t.reviews.ownerTitleAccent}</em> {t.reviews.ownerTitleEnd}
               </h3>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5A5248] sm:text-[15px]">
                 {t.reviews.ownerDesc}
               </p>
 
-              <div className="mt-6 flex flex-wrap gap-2.5">
+              {/* Balanced 2x2 grid (zero orphan chip!) */}
+              <div className="mt-6 grid max-w-xl grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {t.reviews.ownerChips.map((badge) => (
                   <span
                     key={badge}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#181512]/10 bg-[#F4EFE6] px-3.5 py-1.5 text-[11px] font-medium text-[#3E372F]"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#181512]/10 bg-[#F4EFE6] px-3.5 py-2 text-[11px] font-medium text-[#3E372F]"
                   >
-                    <Check className="h-3 w-3 text-[#8E692A]" />
+                    <Check className="h-3.5 w-3.5 shrink-0 text-[#7A591F]" aria-hidden="true" />
                     <span>{badge}</span>
                   </span>
                 ))}
@@ -1368,19 +1278,19 @@ export default function App() {
             </div>
           </motion.div>
 
-          {/* Honest Service Trust Pillars (Zero fabricated reviewer names!) */}
+          {/* Honest Service Trust Pillars */}
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {TRUST_CARDS[lang].map((card, i) => (
               <motion.article
                 key={card.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: i * 0.08 }}
                 className="flex flex-col justify-between rounded-2xl border border-[#181512]/10 bg-white p-7 shadow-[0_6px_26px_rgba(24,21,18,0.05)]"
               >
                 <div>
-                  <span className="rounded-full bg-[#F4EFE6] px-3 py-1 text-[10px] font-semibold tracking-[0.14em] text-[#8E692A] uppercase">
+                  <span className="rounded-full bg-[#F4EFE6] px-3 py-1 text-[10px] font-semibold tracking-[0.14em] text-[#7A591F] uppercase">
                     {card.tag}
                   </span>
                   <h3 className="font-display mt-4 text-2xl leading-snug font-semibold text-[#181512]">
@@ -1391,14 +1301,14 @@ export default function App() {
                   </p>
                 </div>
                 <div className="mt-5 flex items-center gap-2 border-t border-[#181512]/8 pt-4 text-xs font-medium text-[#3E372F]">
-                  <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-700" />
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
                   <span>{card.meta}</span>
                 </div>
               </motion.article>
             ))}
           </div>
 
-          {/* Live Google Maps Reviews Banner */}
+          {/* Live Google Maps Listing & Review Banner */}
           <div className="mt-6 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#181512]/12 bg-[#181512] p-6 text-[#F4EFE6] sm:flex-row sm:items-center sm:p-8">
             <div className="flex items-start gap-4">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white">
@@ -1417,21 +1327,36 @@ export default function App() {
               </div>
             </div>
 
-            <a
-              href={GOOGLE_REVIEW_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent('review_click', 'google_banner')}
-              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[#D4AF6A] px-6 py-3 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3DFB3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#181512]"
-            >
-              <Star className="h-3.5 w-3.5 fill-[#0B0A08]" />
-              <span>{GOOGLE_LIVE_COPY[lang].cta}</span>
-            </a>
+            <div className="flex flex-wrap gap-2.5">
+              <a
+                href={GOOGLE_MAPS_PLACE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('review_click', 'google_banner_listing')}
+                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/25 bg-white/[0.06] px-5 py-3 text-xs font-semibold tracking-[0.12em] text-white uppercase transition hover:border-[#D4AF6A]/60"
+              >
+                <span>{GOOGLE_LIVE_COPY[lang].readCta}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={GOOGLE_REVIEW_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => {
+                  trackEvent('review_click', 'google_banner_write');
+                  openReviewPopup(e);
+                }}
+                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[#D4AF6A] px-6 py-3 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3DFB3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#181512]"
+              >
+                <Star className="h-3.5 w-3.5 fill-[#0B0A08]" aria-hidden="true" />
+                <span>{GOOGLE_LIVE_COPY[lang].cta}</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Local SEO FAQ Accordion (Matches FAQPage JSON-LD Schema) */}
+      {/* Local SEO FAQ Accordion (Matches FAQPage JSON-LD Schema on /) */}
       <LocalSeoFaq lang={lang} />
 
       {/* Grand Finale Full-Bleed Atmospheric CTA */}
@@ -1445,8 +1370,8 @@ export default function App() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#0B0A08]/80 via-[#0B0A08]/60 to-[#0B0A08]" />
 
         <div className="relative z-10 mx-auto max-w-3xl px-5 text-center sm:px-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF6A]/45 bg-black/70 px-4 py-1.5 text-[10px] font-semibold tracking-[0.2em] text-[#F3DFB3] uppercase">
-            <Compass className="h-3.5 w-3.5 text-[#D4AF6A]" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF6A]/45 bg-black/75 px-4 py-1.5 text-[10px] font-semibold tracking-[0.2em] text-[#F3DFB3] uppercase">
+            <Compass className="h-3.5 w-3.5 text-[#D4AF6A]" aria-hidden="true" />
             <span>{t.cta.badge}</span>
           </div>
 
@@ -1460,7 +1385,7 @@ export default function App() {
 
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
             <motion.a
-              whileHover={{ y: -2 }}
+              whileHover={prefersReducedMotion ? undefined : { y: -2 }}
               whileTap={{ scale: 0.98 }}
               href={PHONE_LINK}
               onClick={() => trackEvent('call_click', 'cta_finale')}
@@ -1470,13 +1395,13 @@ export default function App() {
               <span>{t.callNow}</span>
             </motion.a>
             <motion.a
-              whileHover={{ y: -2 }}
+              whileHover={prefersReducedMotion ? undefined : { y: -2 }}
               whileTap={{ scale: 0.98 }}
               href={waUrl(t.waMessages.general)}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent('whatsapp_click', 'cta_finale')}
-              className="glass-nav inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/[0.1] px-8 py-4 text-xs font-semibold tracking-[0.14em] text-white uppercase transition hover:border-[#25D366]/60 hover:bg-white/[0.16]"
+              className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/[0.12] px-8 py-4 text-xs font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-sm transition hover:border-[#25D366]/65 hover:bg-white/[0.2]"
             >
               <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
               <span>{t.whatsapp}</span>
@@ -1486,33 +1411,19 @@ export default function App() {
       </section>
 
       {/* Refined 4-Column Editorial Footer */}
-      <SiteFooter onNavigate={navigate} lang={lang} bottomPaddingClass="pb-28 md:pb-24" />
+      <SiteFooter onNavigate={navigate} lang={lang} bottomPaddingClass="pb-24 md:pb-16" />
 
-      {/* Click-outside backdrop to dismiss mobile navigation menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.button
-            type="button"
-            aria-label="Close navigation menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => setMobileMenuOpen(false)}
-            className="fixed inset-0 z-[45] cursor-default bg-black/60 lg:hidden"
-          />
-        )}
-      </AnimatePresence>
+      {mobileMenuBackdrop}
 
-      {/* Precision Floating Action Dock (reveals cleanly on scroll; auto-hides over Route Atlas & open mobile menu) */}
+      {/* Floating Action Dock (auto-hides on Route Atlas, footer, and open mobile menu) */}
       <div
         className={`bottom-safe fixed right-4 left-4 z-40 flex items-center justify-center transition-all duration-300 md:right-6 md:left-auto ${
-          hideDockForAtlas || !showMobileDock || mobileMenuOpen
-            ? 'translate-y-16 opacity-0 pointer-events-none'
-            : 'translate-y-0 opacity-100 pointer-events-auto'
+          hideDock || !showMobileDock || mobileMenuOpen
+            ? 'pointer-events-none translate-y-16 opacity-0'
+            : 'pointer-events-auto translate-y-0 opacity-100'
         }`}
       >
-        <div className="glass-nav flex w-full max-w-sm items-center gap-2 rounded-full border border-[#D4AF6A]/35 bg-[#110F0C]/90 p-1.5 shadow-[0_18px_48px_rgba(0,0,0,0.65)] md:w-auto">
+        <div className="glass-nav flex w-full max-w-sm items-center gap-2 rounded-full border border-[#D4AF6A]/35 bg-[#110F0C]/92 p-1.5 shadow-[0_18px_48px_rgba(0,0,0,0.65)] md:w-auto">
           <a
             href={waUrl(t.waMessages.general)}
             target="_blank"
@@ -1534,11 +1445,15 @@ export default function App() {
         </div>
       </div>
 
-      {/* Scalable Lightroom-Style Fullscreen Gallery Filmstrip Lightbox */}
+      {/* Accessible Fullscreen Gallery Filmstrip Lightbox */}
       <GalleryLightbox
-        photos={localizedAlbumPhotos}
-        activeIndex={lightboxIdx}
-        onChangeIndex={setLightboxIdx}
+        photos={lightboxState?.photos ?? []}
+        activeIndex={lightboxState?.index ?? null}
+        onChangeIndex={(next) =>
+          setLightboxState((prev) =>
+            next === null || !prev ? null : { ...prev, index: next }
+          )
+        }
         lang={lang}
       />
     </div>

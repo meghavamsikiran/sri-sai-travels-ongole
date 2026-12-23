@@ -11,3 +11,4 @@ Every future edit in this repository **must** follow these guardrails (enforced 
 4. **Exact Location Coordinates:** **`15.492883, 80.047844`** (`https://maps.google.com/?q=15.492883,80.047844`). Do not revert to `15.5057, 80.0499` or `maps.app.goo.gl`.
 5. **Routes & Prerendering:** Every page path added in `App.tsx` must also be added to `scripts/prerender-routes.mjs` and `public/sitemap.xml` so direct refreshes return `200 OK`.
 6. **Before Pushing:** Always pass `npm run lint && npm run build`.
+

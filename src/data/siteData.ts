@@ -1,9 +1,39 @@
+export const PHONE_DISPLAY = '+91 94925 49639';
 export const PHONE_LINK = 'tel:+919492549639';
+export const EMAIL_DISPLAY = 'srisaitravelsongole@gmail.com';
+export const EMAIL_LINK = 'mailto:srisaitravelsongole@gmail.com';
 export const WHATSAPP_BASE = 'https://wa.me/919492549639?text=';
 export const GOOGLE_REVIEW_URL = 'https://g.page/r/CYo-sNavqnu4EBM/review';
+export const GOOGLE_MAPS_PLACE_URL =
+  'https://www.google.com/maps/place//data=!4m2!3m1!1s0xb3b00179b74678b:0xb87baaafd6b03e8a';
+export const MAPS_COORDS_URL = 'https://maps.google.com/?q=15.492883,80.047844';
+export const MAPS_EMBED_URL =
+  'https://maps.google.com/maps?q=15.492883,80.047844&z=16&output=embed';
+export const FACEBOOK_URL = 'https://www.facebook.com/share/1EHuekWWnj/';
+export const INSTAGRAM_URL = 'https://www.instagram.com/srisaitravelsongole';
 
 export const waUrl = (message: string) =>
   `${WHATSAPP_BASE}${encodeURIComponent(message)}`;
+
+/**
+ * Opens Google's review page in a centered popup window over the current page
+ * (Google blocks iframe embedding via X-Frame-Options). Falls back to normal link if blocked.
+ */
+export const openReviewPopup = (
+  e: { preventDefault: () => void },
+  url = GOOGLE_REVIEW_URL
+) => {
+  const width = 620;
+  const height = 740;
+  const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - width) / 2));
+  const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - height) / 2));
+  const features = `popup=yes,width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener,noreferrer`;
+  const win = window.open(url, 'sst_google_review', features);
+  if (win) {
+    e.preventDefault();
+    win.focus?.();
+  }
+};
 
 export type TripCategory = 'All' | 'Pilgrimage' | 'All-India' | 'Events' | 'Transfers';
 
@@ -73,7 +103,7 @@ export const JOURNEYS: Journey[] = [
     title: 'Vijayawada Kanaka Durga Temple',
     route: 'Ongole → Indrakeeladri & Amaravati',
     duration: 'Same-Day Return',
-    vehicle: '12-Seater AC Tempo & Cars',
+    vehicle: '12+1 Seater AC Tempo & Cars',
     category: 'Pilgrimage',
     img: '/images/dest-vijayawada.webp',
     caption:
@@ -210,7 +240,7 @@ export const FLEET_OPTIONS: FleetOption[] = [
   {
     id: 'tempo-interior',
     label: 'Luxury Cabin',
-    capacity: '12+1 Guests',
+    capacity: '12 Guests + Driver',
     tagline: 'Spotless Two-Tone Leatherette Interiors',
     description:
       'Step inside a calm, spotless cabin designed for effortless multi-day travel. Cushioned cognac-and-cream reclining seats, pleated privacy curtains, overhead storage racks, and gentle suspension for ghat roads.',

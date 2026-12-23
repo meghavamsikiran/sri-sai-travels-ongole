@@ -1,45 +1,39 @@
-import { useEffect } from 'react';
-import { ArrowLeft, ArrowUpRight, Car, HeartHandshake, MapPin, Phone, ShieldCheck, Star, Users } from 'lucide-react';
-import { ROUTE_GUIDES } from '../data/routes';
-import { LANG_OPTIONS, type Lang } from '../data/translations';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Car, HeartHandshake, Mail, MapPin, Phone, ShieldCheck, Star, Users } from 'lucide-react';
+import { ROUTE_GUIDES, SITE_URL } from '../data/routes';
+import {
+  EMAIL_DISPLAY,
+  EMAIL_LINK,
+  MAPS_COORDS_URL,
+  MAPS_EMBED_URL,
+  PHONE_DISPLAY,
+  PHONE_LINK,
+  waUrl,
+} from '../data/siteData';
+import { COPY, type Lang } from '../data/translations';
 import { UI_COPY } from '../data/uiCopy';
+import { trackEvent } from '../utils/track';
+import { WhatsAppGlyph } from './Icons';
 import { QuickQuoteForm } from './QuickQuoteForm';
 import { SiteFooter } from './SiteFooter';
 
 export type StaticPageSlug = '/about' | '/services' | '/gallery' | '/contact' | '/book';
 
+export interface StaticGalleryItem {
+  id: string;
+  src: string;
+  title: string;
+  category: string;
+  categoryLabel: string;
+}
+
 interface StaticInfoPageProps {
   slug: StaticPageSlug;
   lang: Lang;
-  onChangeLang: (lang: Lang) => void;
-  onBack: () => void;
   onNavigate: (path: string) => void;
-  galleryItems: { src: string; title: string; category: string }[];
-  onOpenLightbox: (index: number) => void;
+  galleryItems: StaticGalleryItem[];
+  onOpenLightbox: (items: StaticGalleryItem[], index: number) => void;
 }
-
-const SEO_META: Record<StaticPageSlug, { title: string; desc: string }> = {
-  '/about': {
-    title: 'About Sri Sai Travels Ongole | 30+ Years Experience',
-    desc: 'Three decades of calm, punctual pilgrimage and family travel from Ongole across Andhra Pradesh, Telangana, Tamil Nadu & All-India. Direct owner desk: 094925 49639.',
-  },
-  '/services': {
-    title: 'Services | 12+1 Tempo Traveller & AC Cars — Sri Sai Travels Ongole',
-    desc: '24/7 chauffeur-driven 12+1 Seater AC Force Tempo Travellers with LED TV and Innova Crysta, Ertiga & Etios cars from Ongole.',
-  },
-  '/gallery': {
-    title: 'Client Trips & Fleet Album | Sri Sai Travels Ongole',
-    desc: 'Browse real family trips, pilgrimage tours, and our 12+1 Seater AC Force Tempo Traveller fleet from Ongole.',
-  },
-  '/contact': {
-    title: 'Contact Us | Sri Sai Travels Ongole — 24/7 Direct Booking Desk',
-    desc: 'Contact Sri Sai Travels Ongole on +91 94925 49639 or send a WhatsApp quote request for Tempo Travellers and AC cars.',
-  },
-  '/book': {
-    title: 'Book Now | Instant WhatsApp Quote — Sri Sai Travels Ongole',
-    desc: 'Select your travel date, destination, vehicle, and guest count for an instant WhatsApp quote from Sri Sai Travels Ongole.',
-  },
-};
 
 const ABOUT_ICONS = [ShieldCheck, Star, MapPin];
 const SERVICE_ICONS = [Users, Car, HeartHandshake];
@@ -47,107 +41,76 @@ const SERVICE_ICONS = [Users, Car, HeartHandshake];
 export function StaticInfoPage({
   slug,
   lang,
-  onChangeLang,
-  onBack,
   onNavigate,
   galleryItems,
   onOpenLightbox,
 }: StaticInfoPageProps) {
+  const t = COPY[lang];
   const copy = UI_COPY[lang];
   const info = copy.pages[slug];
-  const seo = SEO_META[slug];
+  const seo = copy.seo.pages[slug];
+  const [galleryFilter, setGalleryFilter] = useState('All');
 
   useEffect(() => {
+    const canonical = `${SITE_URL}${slug}`;
     document.title = seo.title;
-    const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', seo.desc);
-  }, [seo.title, seo.desc]);
+    document.querySelector('meta[name="description"]')?.setAttribute('content', seo.desc);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', seo.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', seo.desc);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonical);
+    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', copy.seo.ogLocale);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', seo.title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', seo.desc);
+  }, [slug, seo.title, seo.desc, copy.seo.ogLocale]);
 
   const go = (path: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     onNavigate(path);
   };
 
+  const galleryCategories = ['All', ...new Set(galleryItems.map((i) => i.category))];
+  const filteredGallery =
+    galleryFilter === 'All'
+      ? galleryItems
+      : galleryItems.filter((i) => i.category === galleryFilter);
+
   return (
-    <div className="min-h-screen bg-[#0B0A08] text-[#F6F2EB]">
-      {/* Top Bar */}
-      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0B0A08]/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-8 sm:py-4">
-          <button
-            type="button"
-            onClick={onBack}
-            className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 text-xs font-semibold tracking-[0.12em] text-[#D4AF6A] uppercase transition hover:text-[#F3DFB3]"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span>{copy.nav.home}</span>
-          </button>
-
-          <nav className="hidden items-center gap-5 text-[11px] font-medium tracking-[0.12em] text-[#CFC7BA] uppercase lg:flex">
-            {(
-              [
-                [copy.nav.about, '/about'],
-                [copy.nav.services, '/services'],
-                [copy.nav.gallery, '/gallery'],
-                [copy.nav.contact, '/contact'],
-                [copy.nav.bookNow, '/book'],
-              ] as [string, string][]
-            ).map(([label, path]) => (
-              <a
-                key={path}
-                href={path}
-                onClick={go(path)}
-                className={`whitespace-nowrap transition hover:text-[#F3DFB3] ${
-                  slug === path ? 'text-[#D4AF6A]' : ''
-                }`}
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="flex shrink-0 items-center gap-2">
-            <div
-              className="flex items-center rounded-full border border-white/15 bg-white/[0.05] p-0.5"
-              role="group"
-              aria-label="Choose language"
-            >
-              {LANG_OPTIONS.map((opt) => (
-                <button
-                  key={opt.code}
-                  type="button"
-                  onClick={() => onChangeLang(opt.code)}
-                  className={`cursor-pointer rounded-full px-2 py-1 text-[10px] font-semibold transition sm:px-2.5 ${
-                    lang === opt.code
-                      ? 'bg-[#D4AF6A] text-[#0B0A08]'
-                      : 'text-[#CFC7BA] hover:text-white'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-
-            <a
-              href="tel:+919492549639"
-              className="hidden items-center gap-1.5 rounded-full bg-[#D4AF6A] px-4 py-2 text-[11px] font-semibold tracking-[0.12em] text-[#0B0A08] uppercase transition hover:bg-[#E5C687] sm:inline-flex"
-            >
-              <Phone className="h-3.5 w-3.5" />
-              <span>094925 49639</span>
-            </a>
-          </div>
-        </div>
-      </header>
-
+    <div className="min-h-screen bg-[#0B0A08] pt-16 text-[#F6F2EB] sm:pt-[68px]">
       <main className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
         <p className="text-[11px] font-semibold tracking-[0.22em] text-[#D4AF6A] uppercase">
           {info.eyebrow}
         </p>
-        <h1 className="mt-3 font-serif text-3xl text-[#F6F2EB] sm:text-5xl">
+        <h1 className="font-display mt-3 text-4xl leading-[1.08] font-medium text-[#F6F2EB] sm:text-5xl">
           {info.title}
         </h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#CFC7BA] sm:text-base">
           {info.subtitle}
         </p>
+
+        {/* Consistent Call + WhatsApp Action Bar across every sub-page */}
+        {slug !== '/book' && slug !== '/contact' && (
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a
+              href={PHONE_LINK}
+              onClick={() => trackEvent('call_click', `page_${slug.slice(1)}_hero`)}
+              className="inline-flex items-center gap-2 rounded-full bg-[#D4AF6A] px-6 py-3 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988]"
+            >
+              <Phone className="h-3.5 w-3.5" />
+              <span>{t.callNow}</span>
+            </a>
+            <a
+              href={waUrl(t.waMessages.general)}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent('whatsapp_click', `page_${slug.slice(1)}_hero`)}
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.06] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase transition hover:border-[#25D366]/60"
+            >
+              <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
+              <span>{t.whatsappQuote}</span>
+            </a>
+          </div>
+        )}
 
         {slug === '/about' && (
           <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -158,7 +121,7 @@ export function StaticInfoPage({
                   key={card.title}
                   className="rounded-3xl border border-white/10 bg-[#12100D] p-6"
                 >
-                  <Icon className="h-6 w-6 text-[#D4AF6A]" />
+                  <Icon className="h-6 w-6 text-[#D4AF6A]" aria-hidden="true" />
                   <h2 className="mt-4 font-serif text-xl text-[#F6F2EB]">{card.title}</h2>
                   <p className="mt-2 text-sm leading-relaxed text-[#A69C8E]">{card.desc}</p>
                 </div>
@@ -177,7 +140,7 @@ export function StaticInfoPage({
                     key={svc.title}
                     className="rounded-3xl border border-[#D4AF6A]/20 bg-[#12100D] p-6"
                   >
-                    <Icon className="h-6 w-6 text-[#D4AF6A]" />
+                    <Icon className="h-6 w-6 text-[#D4AF6A]" aria-hidden="true" />
                     <h2 className="mt-4 font-serif text-xl text-[#F6F2EB]">{svc.title}</h2>
                     <p className="mt-2 text-sm leading-relaxed text-[#A69C8E]">{svc.desc}</p>
                   </div>
@@ -196,9 +159,9 @@ export function StaticInfoPage({
                   onClick={go(`/${route.slug}`)}
                   className="group rounded-3xl border border-white/10 bg-[#12100D] p-6 transition hover:border-[#D4AF6A]/50"
                 >
-                  <div className="flex items-center justify-between text-[11px] font-semibold tracking-[0.18em] text-[#D4AF6A] uppercase">
-                    <span>{route.distance}</span>
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-semibold tracking-[0.14em] text-[#D4AF6A] uppercase">
+                    <span>{route.distance[lang]}</span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
                   <h3 className="mt-3 font-serif text-2xl text-[#F6F2EB]">
                     {route.navLabel[lang]}
@@ -213,30 +176,54 @@ export function StaticInfoPage({
         )}
 
         {slug === '/gallery' && (
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {galleryItems.map((item, idx) => (
-              <button
-                key={item.src}
-                type="button"
-                onClick={() => onOpenLightbox(idx)}
-                className="group relative cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-[#12100D] text-left"
-              >
-                <img
-                  src={item.src}
-                  alt={item.title}
-                  className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105"
-                />
-                <div className="p-3.5">
-                  <div className="text-[10px] font-semibold tracking-[0.16em] text-[#D4AF6A] uppercase">
-                    {item.category}
+          <>
+            <div className="mt-8 flex flex-wrap items-center gap-2">
+              {galleryCategories.map((cat) => {
+                const active = galleryFilter === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setGalleryFilter(cat)}
+                    className={`cursor-pointer whitespace-nowrap rounded-full px-4 py-2 text-[11px] font-semibold tracking-[0.14em] uppercase transition ${
+                      active
+                        ? 'bg-[#D4AF6A] text-[#0B0A08]'
+                        : 'border border-white/15 bg-white/[0.03] text-[#CFC7BA] hover:border-[#D4AF6A]/45 hover:text-white'
+                    }`}
+                  >
+                    {t.categories[cat] ?? cat}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredGallery.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onOpenLightbox(filteredGallery, idx)}
+                  className="group relative cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-[#12100D] text-left transition hover:border-[#D4AF6A]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A]"
+                >
+                  <img
+                    src={item.src}
+                    alt={item.title}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <div className="p-3.5">
+                    <div className="text-[10px] font-semibold tracking-[0.16em] text-[#D4AF6A] uppercase">
+                      {item.categoryLabel}
+                    </div>
+                    <div className="mt-0.5 text-sm font-medium text-[#F6F2EB]">
+                      {item.title}
+                    </div>
                   </div>
-                  <div className="mt-0.5 text-sm font-medium text-[#F6F2EB]">
-                    {item.title}
-                  </div>
-                </div>
-              </button>
-            ))}
-          </div>
+                </button>
+              ))}
+            </div>
+          </>
         )}
 
         {slug === '/contact' && (
@@ -250,26 +237,44 @@ export function StaticInfoPage({
               </p>
               <div className="space-y-3 pt-2 text-sm">
                 <a
-                  href="tel:+919492549639"
+                  href={PHONE_LINK}
+                  onClick={() => trackEvent('call_click', 'contact_card')}
                   className="flex items-center gap-3 text-[#F3DFB3] hover:underline"
                 >
-                  <Phone className="h-4 w-4 text-[#D4AF6A]" />
-                  +91 94925 49639
+                  <Phone className="h-4 w-4 text-[#D4AF6A]" aria-hidden="true" />
+                  {PHONE_DISPLAY}
                 </a>
                 <a
-                  href="https://maps.google.com/?q=15.492883,80.047844"
+                  href={EMAIL_LINK}
+                  className="flex items-center gap-3 text-[#CFC7BA] hover:text-[#D4AF6A] hover:underline"
+                >
+                  <Mail className="h-4 w-4 text-[#D4AF6A]" aria-hidden="true" />
+                  {EMAIL_DISPLAY}
+                </a>
+                <a
+                  href={waUrl(t.waMessages.general)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('whatsapp_click', 'contact_card')}
+                  className="flex items-center gap-3 text-[#CFC7BA] hover:text-[#25D366]"
+                >
+                  <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
+                  {t.whatsappQuote}
+                </a>
+                <a
+                  href={MAPS_COORDS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 text-[#CFC7BA] hover:text-[#D4AF6A]"
                 >
-                  <MapPin className="h-4 w-4 text-[#D4AF6A]" />
+                  <MapPin className="h-4 w-4 text-[#D4AF6A]" aria-hidden="true" />
                   {copy.pages.viewOnMaps}
                 </a>
               </div>
               <div className="overflow-hidden rounded-2xl border border-white/10 pt-1">
                 <iframe
-                  title="Sri Sai Travels Ongole Location"
-                  src="https://maps.google.com/maps?q=15.492883,80.047844&z=16&output=embed"
+                  title={copy.aria.mapIframeTitle}
+                  src={MAPS_EMBED_URL}
                   className="h-60 w-full border-0"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

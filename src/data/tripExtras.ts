@@ -157,25 +157,31 @@ export const MOMENT_TRANSLATIONS: Record<
   },
 };
 
-export const GOOGLE_LIVE_COPY: Record<Lang, { badge: string; title: string; desc: string; cta: string; phoneLabel: string }> = {
+export const GOOGLE_LIVE_COPY: Record<
+  Lang,
+  { badge: string; title: string; desc: string; readCta: string; cta: string; phoneLabel: string }
+> = {
   en: {
-    badge: 'Google Reviews',
+    badge: 'Google Maps',
     title: 'Travelled With Us Recently?',
-    desc: 'Read genuine traveller feedback or share your trip experience on Google Maps.',
-    cta: 'Leave a Review',
+    desc: 'View our Google Maps listing to read customer feedback, or share your own trip review.',
+    readCta: 'View on Google',
+    cta: 'Write a Review',
     phoneLabel: 'Direct Booking Desk',
   },
   te: {
-    badge: 'గూగుల్ రివ్యూస్',
+    badge: 'గూగుల్ మ్యాప్స్',
     title: 'ఇటీవల మాతో ప్రయాణించారా?',
-    desc: 'గూగుల్ మ్యాప్స్‌లో మా ప్రయాణికుల అభిప్రాయాలను చూడండి లేదా మీ అనుభవాన్ని పంచుకోండి.',
-    cta: 'రివ్యూ ఇవ్వండి',
+    desc: 'గూగుల్ మ్యాప్స్‌లో మా లిస్టింగ్‌ను చూసి రివ్యూలు చదవండి లేదా మీ ప్రయాణ అనుభవాన్ని పంచుకోండి.',
+    readCta: 'గూగుల్‌లో చూడండి',
+    cta: 'రివ్యూ రాయండి',
     phoneLabel: 'నేరుగా బుకింగ్ నంబర్',
   },
   hi: {
-    badge: 'गूगल रिव्यू',
+    badge: 'गूगल मैप्स',
     title: 'क्या आपने हाल ही में हमारे साथ यात्रा की?',
-    desc: 'गूगल मैप्स पर यात्रियों की राय पढ़ें या अपना अनुभव साझा करें।',
+    desc: 'गूगल मैप्स पर हमारी लिस्टिंग देखें और रिव्यू पढ़ें, या अपना यात्रा अनुभव साझा करें।',
+    readCta: 'गूगल पर देखें',
     cta: 'रिव्यू लिखें',
     phoneLabel: 'सीधा बुकिंग नंबर',
   },

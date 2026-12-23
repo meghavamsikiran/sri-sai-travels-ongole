@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Check, MapPin, Phone, X } from 'lucide-react';
 import { PHONE_LINK, waUrl } from '../data/siteData';
 import { COPY, type Lang } from '../data/translations';
+import { UI_COPY } from '../data/uiCopy';
 import { trackEvent } from '../utils/track';
 import { WhatsAppGlyph } from './Icons';
 
@@ -24,9 +25,9 @@ interface GalleryLightboxProps {
 }
 
 /**
- * Scalable Lightroom-style fullscreen album lightbox:
- * smoothly handles 10, 30, 50 or 100+ client trip photos with
- * keyboard navigation, counter, and auto-scrolling thumbnail filmstrip.
+ * Accessible Lightroom-style fullscreen album lightbox:
+ * role="dialog", aria-modal="true", keyboard navigation, focus trap,
+ * focus restoration on close, touch swipe, and auto-scrolling thumbnail filmstrip.
  */
 export function GalleryLightbox({
   photos,
@@ -35,7 +36,11 @@ export function GalleryLightbox({
   lang,
 }: GalleryLightboxProps) {
   const t = COPY[lang];
+  const aria = UI_COPY[lang].aria;
   const thumbRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const prevFocusRef = useRef<HTMLElement | null>(null);
   const touchStartX = useRef<number | null>(null);
 
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -55,13 +60,50 @@ export function GalleryLightbox({
     }
   };
 
+  // Capture triggering element & focus close button on open; restore on close
+  useEffect(() => {
+    if (activeIndex === null) {
+      if (prevFocusRef.current) {
+        prevFocusRef.current.focus?.();
+        prevFocusRef.current = null;
+      }
+      return;
+    }
+    if (!prevFocusRef.current && document.activeElement instanceof HTMLElement) {
+      prevFocusRef.current = document.activeElement;
+    }
+    const focusTimer = window.setTimeout(() => {
+      closeBtnRef.current?.focus();
+    }, 20);
+    return () => window.clearTimeout(focusTimer);
+  }, [activeIndex !== null]); // eslint-disable-line react-hooks/exhaustive-deps
+
   useEffect(() => {
     if (activeIndex === null) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onChangeIndex(null);
+      if (e.key === 'Escape') {
+        onChangeIndex(null);
+        return;
+      }
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+        return;
+      }
       if (photos.length === 0) return;
       if (e.key === 'ArrowRight') {
         onChangeIndex((activeIndex + 1) % photos.length);
@@ -78,11 +120,13 @@ export function GalleryLightbox({
   }, [activeIndex, photos.length, onChangeIndex]);
 
   useEffect(() => {
-    thumbRef.current?.scrollIntoView({
-      behavior: 'smooth',
-      inline: 'center',
-      block: 'nearest',
-    });
+    if (activeIndex !== null) {
+      thumbRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        inline: 'center',
+        block: 'nearest',
+      });
+    }
   }, [activeIndex]);
 
   const current = activeIndex !== null ? photos[activeIndex] : null;
@@ -91,11 +135,15 @@ export function GalleryLightbox({
     <AnimatePresence>
       {current && activeIndex !== null && (
         <motion.div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label={current.title}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={() => onChangeIndex(null)}
-          className="fixed inset-0 z-[90] flex flex-col justify-between bg-[#060504]/94 p-3 backdrop-blur-lg sm:p-5"
+          className="fixed inset-0 z-[90] flex flex-col justify-between bg-[#060504]/95 p-3 backdrop-blur-lg sm:p-5"
         >
           {/* Top bar */}
           <div
@@ -107,16 +155,14 @@ export function GalleryLightbox({
                 {String(activeIndex + 1).padStart(2, '0')} /{' '}
                 {String(photos.length).padStart(2, '0')}
               </span>
-              <span className="hidden text-xs font-medium tracking-[0.18em] text-[#A69C8E] uppercase sm:inline">
-                {current.categoryLabel ?? current.category}
-              </span>
             </div>
 
             <button
+              ref={closeBtnRef}
               type="button"
               onClick={() => onChangeIndex(null)}
-              aria-label="Close gallery"
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/60 text-white transition hover:border-[#D4AF6A] hover:text-[#D4AF6A]"
+              aria-label={aria.closeGallery}
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/60 text-white transition hover:border-[#D4AF6A] hover:text-[#D4AF6A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -130,7 +176,7 @@ export function GalleryLightbox({
             <div
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
-              className="relative aspect-[4/3] w-full touch-pan-y overflow-hidden rounded-2xl border border-white/10 bg-black md:col-span-8 md:max-h-[62vh]"
+              className="relative aspect-[4/3] w-full touch-pan-y overflow-hidden rounded-2xl border border-white/10 bg-[#12100D] md:col-span-8"
             >
               <AnimatePresence mode="wait">
                 <motion.img
@@ -140,30 +186,36 @@ export function GalleryLightbox({
                   initial={{ opacity: 0, scale: 1.02 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.28 }}
-                  className="h-full w-full object-contain"
+                  transition={{ duration: 0.22 }}
+                  className={`h-full w-full object-cover ${
+                    current.src.includes('driver-with-van') ? 'object-top' : 'object-center'
+                  }`}
                 />
               </AnimatePresence>
 
               {/* Arrows */}
-              <button
-                type="button"
-                onClick={() =>
-                  onChangeIndex((activeIndex - 1 + photos.length) % photos.length)
-                }
-                aria-label="Previous photo"
-                className="absolute top-1/2 left-3 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/60 text-white backdrop-blur transition hover:border-[#D4AF6A] hover:text-[#D4AF6A]"
-              >
-                <ArrowLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onChangeIndex((activeIndex + 1) % photos.length)}
-                aria-label="Next photo"
-                className="absolute top-1/2 right-3 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/60 text-white backdrop-blur transition hover:border-[#D4AF6A] hover:text-[#D4AF6A]"
-              >
-                <ArrowRight className="h-4 w-4" />
-              </button>
+              {photos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onChangeIndex((activeIndex - 1 + photos.length) % photos.length)
+                    }
+                    aria-label={aria.prevPhoto}
+                    className="absolute top-1/2 left-3 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/65 text-white backdrop-blur transition hover:border-[#D4AF6A] hover:text-[#D4AF6A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A]"
+                  >
+                    <ArrowLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onChangeIndex((activeIndex + 1) % photos.length)}
+                    aria-label={aria.nextPhoto}
+                    className="absolute top-1/2 right-3 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/65 text-white backdrop-blur transition hover:border-[#D4AF6A] hover:text-[#D4AF6A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A]"
+                  >
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                </>
+              )}
             </div>
 
             <div className="flex flex-col justify-center rounded-2xl border border-white/10 bg-[#12100D] p-6 md:col-span-4">
@@ -212,40 +264,42 @@ export function GalleryLightbox({
             </div>
           </div>
 
-          {/* Scrollable Thumbnail Filmstrip (Scales Effortlessly to 30+ / 100+ Photos) */}
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="mx-auto w-full max-w-6xl pt-2 pb-safe"
-          >
-            <div className="no-scrollbar flex items-center gap-2.5 overflow-x-auto px-1 py-1">
-              {photos.map((photo, i) => {
-                const isActive = i === activeIndex;
-                return (
-                  <button
-                    key={photo.id}
-                    ref={isActive ? thumbRef : undefined}
-                    type="button"
-                    onClick={() => onChangeIndex(i)}
-                    aria-label={`View photo ${i + 1}: ${photo.title}`}
-                    className={`relative h-14 w-20 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 transition ${
-                      isActive
-                        ? 'scale-105 border-[#D4AF6A] opacity-100 shadow-[0_0_16px_rgba(212,175,106,0.45)]'
-                        : 'border-transparent opacity-50 hover:opacity-85'
-                    }`}
-                  >
-                    <img
-                      src={photo.src}
-                      alt={photo.title}
-                      className="h-full w-full object-cover"
-                    />
-                  </button>
-                );
-              })}
+          {/* Scrollable Thumbnail Filmstrip */}
+          {photos.length > 1 && (
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="mx-auto w-full max-w-6xl pt-2 pb-safe"
+            >
+              <div className="no-scrollbar flex items-center gap-2.5 overflow-x-auto px-1 py-1">
+                {photos.map((photo, i) => {
+                  const isActive = i === activeIndex;
+                  return (
+                    <button
+                      key={photo.id}
+                      ref={isActive ? thumbRef : undefined}
+                      type="button"
+                      onClick={() => onChangeIndex(i)}
+                      aria-label={aria.viewPhoto(i + 1, photo.title)}
+                      aria-current={isActive ? 'true' : undefined}
+                      className={`relative h-14 w-20 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A] ${
+                        isActive
+                          ? 'scale-105 border-[#D4AF6A] opacity-100 shadow-[0_0_16px_rgba(212,175,106,0.45)]'
+                          : 'border-transparent opacity-55 hover:opacity-90'
+                      }`}
+                    >
+                      <img
+                        src={photo.src}
+                        alt=""
+                        className="h-full w-full object-cover"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}
         </motion.div>
       )}
     </AnimatePresence>
   );
 }
-

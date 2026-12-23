@@ -1,0 +1,22 @@
+{
+  "name": "Sri Sai Travels Ongole",
+  "short_name": "Sri Sai Travels",
+  "description": "12+1 Seater AC Force Tempo Travellers & chauffeur-driven AC cars in Ongole for Srisailam, Tirupati, weddings, airport transfers & All-India tours.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0A08",
+  "theme_color": "#0B0A08",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/logo.jpg",
+      "sizes": "256x256",
+      "type": "image/jpeg"
+    }
+  ]
+}
+

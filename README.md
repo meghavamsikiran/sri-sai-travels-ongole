@@ -1,32 +1,20 @@
-# React + TypeScript + Vite
+# Sri Sai Travels Ongole — Web Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Production website for **Sri Sai Travels, Ongole** (`https://srisaitravelsongole.com`), built with React 19, TypeScript, Vite, Tailwind CSS v4, and Framer Motion.
 
-Currently, two official plugins are available:
+## Features
+- Full **English / Telugu / Hindi** localization via `Record<Lang, ...>` dictionaries (`src/data/translations.ts`, `src/data/uiCopy.ts`, `src/data/routes.ts`).
+- Dedicated prerendered SEO routes for `/about`, `/services`, `/gallery`, `/contact`, `/book`, and 4 flagship route guides.
+- Interactive scroll-driven Route Atlas, Journey Timeline, Gallery Lightbox with keyboard/touch support, and WhatsApp quote builder.
+- Automated build guardrails via `scripts/verify-site.mjs`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Commands
+- `npm run dev` — Start local Vite dev server.
+- `npm run lint` — Run Oxlint checks.
+- `npm run build` — Type-check (`tsc -b`), bundle with Vite, prerender all SEO routes, and run `scripts/verify-site.mjs`.
+- `npm run verify` — Run automated site verification checks against `src/`, `public/`, `scripts/`, and `dist/`.
 
-## React Compiler
+## Adding Client Trip Photos
+Drop `.jpg`, `.jpeg`, `.png`, or `.webp` files into `src/assets/trips/` and rebuild — Vite automatically includes them in the Client Trip Gallery.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+See [AGENTS.md](./AGENTS.md) for required copy, domain, localization, and routing conventions.

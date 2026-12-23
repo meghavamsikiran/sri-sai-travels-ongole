@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { animate, motion, useMotionValue, useTransform } from 'framer-motion';
 import { COPY, type Lang } from '../data/translations';
 import { LuxuryTempoRig } from './LuxuryTempoRig';
 
@@ -12,22 +12,29 @@ const MILESTONE_PCTS = [0, 0.2, 0.4, 0.6, 0.8, 1];
 
 /**
  * Cinema-Grade Departure Preloader:
- * Twilight ghat highway backdrop, circular brass emblem progress ring, and the
- * sculpted side-profile Sri Sai Travels Force Tempo Traveller cruising smoothly
- * across the dedicated dark asphalt strip from Ongole to All India.
+ * Driven via Framer Motion MotionValues (zero per-frame React re-renders!)
+ * and mounted inside parent <AnimatePresence> so the exit curtain slide plays cleanly.
  */
 export function Preloader({ onDone, lang }: PreloaderProps) {
-  const [visible, setVisible] = useState(true);
-  const [progress, setProgress] = useState(0);
   const roadRef = useRef<HTMLDivElement>(null);
   const doneRef = useRef(false);
   const finishTimerRef = useRef<number | null>(null);
+  const pctRef = useRef<HTMLSpanElement>(null);
   const [roadMetrics, setRoadMetrics] = useState({ startX: 16, endX: 520 });
+  const [stopIdx, setStopIdx] = useState(0);
+
   const t = COPY[lang];
   const milestones = t.highway.stops.map((name, idx) => ({
     name,
     pct: MILESTONE_PCTS[idx] ?? 0,
   }));
+
+  const progress = useMotionValue(0);
+  const circleOffset = useTransform(progress, [0, 1], [358, 0]);
+  const ribbonScaleX = progress;
+  const vanX = useTransform(progress, [0, 1], [roadMetrics.startX, roadMetrics.endX]);
+  const wheelAngle = useTransform(progress, [0, 1], [0, 1260]);
+  const dashX = useTransform(progress, [0, 1], [0, -190]);
 
   const finishIntro = () => {
     if (doneRef.current) return;
@@ -36,9 +43,17 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
       window.clearTimeout(finishTimerRef.current);
       finishTimerRef.current = null;
     }
-    setVisible(false);
     onDone();
   };
+
+  // Lock body scroll while preloader covers the viewport
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, []);
 
   useEffect(() => {
     const measure = () => {
@@ -58,38 +73,36 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
   }, []);
 
   useEffect(() => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      finishIntro();
-      return;
-    }
-
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') finishIntro();
     };
     window.addEventListener('keydown', onKeyDown);
 
-    const start = performance.now();
-    const duration = 1750;
-    let raf = 0;
+    let lastIdx = 0;
+    const unsub = progress.on('change', (v) => {
+      if (pctRef.current) {
+        pctRef.current.textContent = `${Math.round(v * 100)}%`;
+      }
+      const nextIdx = MILESTONE_PCTS.reduce((acc, p, i) => (v >= p - 0.08 ? i : acc), 0);
+      if (nextIdx !== lastIdx) {
+        lastIdx = nextIdx;
+        setStopIdx(nextIdx);
+      }
+    });
 
-    const tick = (now: number) => {
-      const raw = Math.min(1, (now - start) / duration);
-      const eased = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
-      setProgress(eased);
-      if (raw < 1) {
-        raf = requestAnimationFrame(tick);
-      } else {
+    const controls = animate(progress, 1, {
+      duration: 4.0,
+      ease: [0.45, 0, 0.55, 1],
+      onComplete: () => {
         finishTimerRef.current = window.setTimeout(() => {
           finishIntro();
-        }, 240);
-      }
-    };
-    raf = requestAnimationFrame(tick);
+        }, 350);
+      },
+    });
+
     return () => {
-      cancelAnimationFrame(raf);
+      controls.stop();
+      unsub();
       window.removeEventListener('keydown', onKeyDown);
       if (finishTimerRef.current !== null) {
         window.clearTimeout(finishTimerRef.current);
@@ -99,175 +112,184 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const stopIdx = milestones.reduce(
-    (acc, m, i) => (progress >= m.pct - 0.08 ? i : acc),
-    0
-  );
-
-  const vanX = roadMetrics.startX + (roadMetrics.endX - roadMetrics.startX) * progress;
-  const wheelAngle = progress * 1260;
-
   return (
-    <AnimatePresence>
-      {visible && (
+    <motion.div
+      key="preloader"
+      role="status"
+      aria-live="polite"
+      aria-label={t.brandName}
+      initial={{ y: 0 }}
+      exit={{ y: '-100%' }}
+      transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
+      onClick={finishIntro}
+      className="fixed inset-0 z-[100] flex cursor-pointer flex-col justify-between overflow-hidden bg-[#0B0A08] text-[#F6F2EB]"
+    >
+      {/* Full-Bleed Real Twilight Ghat Highway Backdrop */}
+      <motion.img
+        src="/images/cta-highway.webp"
+        alt=""
+        initial={{ scale: 1.09 }}
+        animate={{ scale: 1.01 }}
+        transition={{ duration: 2.0, ease: [0.22, 1, 0.36, 1] }}
+        className="gpu-layer pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0A08]/88 via-[#0B0A08]/58 to-[#0B0A08]" />
+
+      {/* Top Editorial Bar */}
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-6 pt-7 text-[10px] font-medium tracking-[0.24em] text-[#CFC7BA] uppercase sm:px-10 sm:pt-9">
+        <span>{t.preloaderLocation}</span>
+        <span className="tabular-nums text-[#D4AF6A]">{t.preloaderTrust}</span>
+      </div>
+
+      {/* Center Emblem + Brand Title (uses div, NOT duplicate h1!) */}
+      <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 text-center">
         <motion.div
-          key="preloader"
-          initial={{ y: 0 }}
-          exit={{ y: '-100%' }}
-          transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
-          onClick={finishIntro}
-          className="fixed inset-0 z-[100] flex cursor-pointer flex-col justify-between overflow-hidden bg-[#0B0A08] text-[#F6F2EB]"
-          aria-label="Loading Sri Sai Travels"
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mb-6 flex h-24 w-24 items-center justify-center sm:h-28 sm:w-28"
         >
-          {/* Full-Bleed Real Twilight Ghat Highway Backdrop with gentle zoom */}
-          <motion.img
-            src="/images/cta-highway.webp"
+          <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
+            <circle
+              cx="60"
+              cy="60"
+              r="57"
+              fill="none"
+              stroke="rgba(212,175,106,0.2)"
+              strokeWidth="1.2"
+            />
+            <motion.circle
+              cx="60"
+              cy="60"
+              r="57"
+              fill="none"
+              stroke="#D4AF6A"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeDasharray={358}
+              style={{ strokeDashoffset: circleOffset }}
+            />
+          </svg>
+          <img
+            src="/images/logo.webp"
             alt=""
-            initial={{ scale: 1.09 }}
-            animate={{ scale: 1.01 }}
-            transition={{ duration: 2.0, ease: [0.22, 1, 0.36, 1] }}
-            className="gpu-layer pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55"
+            width={92}
+            height={92}
+            className="h-[82%] w-[82%] rounded-full border border-[#D4AF6A]/45 object-cover shadow-[0_0_48px_rgba(212,175,106,0.28)]"
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0A08]/88 via-[#0B0A08]/58 to-[#0B0A08]" />
-
-          {/* Top Editorial Bar */}
-          <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-6 pt-7 text-[10px] font-medium tracking-[0.26em] text-[#CFC7BA] uppercase sm:px-10 sm:pt-9">
-            <span>Ongole · Andhra Pradesh</span>
-            <span className="tabular-nums text-[#D4AF6A]">30+ Years Trusted</span>
-          </div>
-
-          {/* Center Emblem + Brand Title */}
-          <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 text-center">
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="relative mb-6 flex h-24 w-24 items-center justify-center sm:h-28 sm:w-28"
-            >
-              <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full -rotate-90">
-                <circle
-                  cx="60"
-                  cy="60"
-                  r="57"
-                  fill="none"
-                  stroke="rgba(212,175,106,0.2)"
-                  strokeWidth="1.2"
-                />
-                <circle
-                  cx="60"
-                  cy="60"
-                  r="57"
-                  fill="none"
-                  stroke="#D4AF6A"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeDasharray={358}
-                  strokeDashoffset={358 - 358 * progress}
-                />
-              </svg>
-              <img
-                src="/images/logo.webp"
-                alt="Sri Sai Travels"
-                className="h-[82%] w-[82%] rounded-full border border-[#D4AF6A]/45 object-cover shadow-[0_0_48px_rgba(212,175,106,0.28)]"
-              />
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.08, duration: 0.45 }}
-              className="font-display text-5xl leading-none font-medium tracking-[0.02em] text-[#FBF8F3] sm:text-6xl"
-            >
-              Sri Sai <em className="text-[#D4AF6A] italic">Travels</em>
-            </motion.h1>
-
-            <p className="mt-3 text-[11px] font-medium tracking-[0.24em] text-[#CFC7BA] uppercase">
-              {t.preloaderSub}
-            </p>
-
-            <div className="mt-6 inline-flex items-center gap-3 rounded-full border border-[#D4AF6A]/35 bg-[#0B0A08]/80 px-4 py-1.5 text-[10px] font-semibold tracking-[0.22em] uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF6A] shadow-[0_0_10px_rgba(212,175,106,0.95)]" />
-              <span className="text-[#F3DFB3]">{milestones[stopIdx].name}</span>
-              <span className="text-white/25">|</span>
-              <span className="tabular-nums text-[#D4AF6A]">
-                {Math.round(progress * 100)}%
-              </span>
-            </div>
-          </div>
-
-          {/* Dedicated Asphalt Highway Track with Sculpted Running Tempo Traveller */}
-          <div className="relative z-10 w-full pb-8 sm:pb-10">
-            <div
-              ref={roadRef}
-              className="relative h-[66px] w-full overflow-x-clip sm:h-[112px]"
-            >
-              {/* Scrolling tarmac lane dashes cleanly along asphalt bottom plane */}
-              <div className="pointer-events-none absolute right-0 bottom-[3px] left-0 z-0 overflow-hidden sm:bottom-[5px]">
-                <div
-                  className="flex w-[180%] items-center gap-7 sm:gap-12"
-                  style={{ transform: `translate3d(${-progress * 190}px, 0, 0)` }}
-                >
-                  {[...Array(24)].map((_, i) => (
-                    <span
-                      key={i}
-                      className="h-[1px] w-6 shrink-0 rounded-full bg-[#E5DAC8]/16 sm:h-[1.5px] sm:w-10"
-                    />
-                  ))}
-                </div>
-              </div>
-
-              {/* Trailing illuminated gold ribbon */}
-              <div className="pointer-events-none absolute right-[10%] bottom-0 left-[10%] z-20 h-[1.5px] bg-white/14 sm:h-[2px]">
-                <div
-                  className="h-full origin-left bg-gradient-to-r from-[#8C6D34] via-[#D4AF6A] to-[#FFF0C4] shadow-[0_0_12px_rgba(212,175,106,0.75)]"
-                  style={{ width: `${progress * 100}%` }}
-                />
-              </div>
-
-              {/* Running Real Photorealistic Force Tempo Traveller */}
-              <div
-                className="gpu-layer pointer-events-none absolute bottom-[2px] left-0 z-10 sm:bottom-[3px]"
-                style={{ transform: `translate3d(${vanX}px, 0, 0)` }}
-              >
-                <LuxuryTempoRig
-                  wheelRotate={wheelAngle}
-                  className="w-[112px] sm:w-[210px]"
-                />
-              </div>
-            </div>
-
-            <div className="mt-2.5 grid grid-cols-6 text-center">
-              {milestones.map((m, i) => {
-                const reached = i <= stopIdx;
-                return (
-                  <div key={m.name} className="flex flex-col items-center gap-1.5">
-                    <span
-                      className={`h-1.5 w-1.5 rounded-full transition-all duration-300 ${
-                        i === stopIdx
-                          ? 'scale-125 bg-[#FFF0C4] shadow-[0_0_12px_rgba(212,175,106,1)]'
-                          : reached
-                            ? 'bg-[#D4AF6A]'
-                            : 'bg-white/20'
-                      }`}
-                    />
-                    <span
-                      className={`text-[9px] font-semibold tracking-[0.12em] uppercase transition-colors sm:text-[10px] ${
-                        reached ? 'text-[#F3DFB3]' : 'text-[#6F665B]'
-                      }`}
-                    >
-                      {m.name}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="mt-4 text-center text-[10px] tracking-[0.24em] text-[#8E8477] uppercase">
-              {t.preloaderSkip}
-            </div>
-          </div>
         </motion.div>
-      )}
-    </AnimatePresence>
+
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.08, duration: 0.45 }}
+          className="flex flex-col items-center"
+        >
+          <span className="text-[11px] font-semibold tracking-[0.28em] text-[#D4AF6A] uppercase sm:text-xs">
+            {t.preloaderWelcome}
+          </span>
+          <div className="font-display mt-2 text-5xl leading-none font-medium tracking-[0.02em] text-[#FBF8F3] sm:text-6xl">
+            {t.brandName}
+          </div>
+          <span className="mt-2 text-xs font-semibold tracking-[0.3em] text-[#F3DFB3] uppercase sm:text-sm">
+            {t.preloaderCity}
+          </span>
+        </motion.div>
+
+        <p className="mt-3 text-[11px] font-medium tracking-[0.22em] text-[#CFC7BA] uppercase">
+          {t.preloaderSub}
+        </p>
+
+        <div className="mt-6 inline-flex items-center gap-3 rounded-full border border-[#D4AF6A]/35 bg-[#0B0A08]/80 px-4 py-1.5 text-[10px] font-semibold tracking-[0.2em] uppercase">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF6A] shadow-[0_0_10px_rgba(212,175,106,0.95)]" />
+          <span className="text-[#F3DFB3]">{milestones[stopIdx].name}</span>
+          <span className="text-white/25">|</span>
+          <span ref={pctRef} className="tabular-nums text-[#D4AF6A]">
+            0%
+          </span>
+        </div>
+      </div>
+
+      {/* Dedicated Asphalt Highway Track with Sculpted Running Tempo Traveller */}
+      <div className="relative z-10 w-full pb-8 sm:pb-10">
+        <div
+          ref={roadRef}
+          className="relative h-[66px] w-full overflow-x-clip sm:h-[112px]"
+        >
+          {/* Scrolling tarmac lane dashes */}
+          <div className="pointer-events-none absolute right-0 bottom-[3px] left-0 z-0 overflow-hidden sm:bottom-[5px]">
+            <motion.div
+              className="gpu-layer flex w-[180%] items-center gap-7 sm:gap-12"
+              style={{ x: dashX }}
+            >
+              {[...Array(24)].map((_, i) => (
+                <span
+                  key={i}
+                  className="h-[1px] w-6 shrink-0 rounded-full bg-[#E5DAC8]/16 sm:h-[1.5px] sm:w-10"
+                />
+              ))}
+            </motion.div>
+          </div>
+
+          {/* Trailing illuminated gold ribbon */}
+          <div className="pointer-events-none absolute right-[10%] bottom-0 left-[10%] z-20 h-[1.5px] bg-white/14 sm:h-[2px]">
+            <motion.div
+              className="gpu-layer h-full w-full origin-left bg-gradient-to-r from-[#8C6D34] via-[#D4AF6A] to-[#FFF0C4] shadow-[0_0_12px_rgba(212,175,106,0.75)]"
+              style={{ scaleX: ribbonScaleX }}
+            />
+          </div>
+
+          {/* Running Force Tempo Traveller */}
+          <motion.div
+            className="gpu-layer pointer-events-none absolute bottom-[2px] left-0 z-10 sm:bottom-[3px]"
+            style={{ x: vanX }}
+          >
+            <LuxuryTempoRig
+              wheelRotate={wheelAngle}
+              className="w-[112px] sm:w-[210px]"
+            />
+          </motion.div>
+        </div>
+
+        <div className="mt-2.5 grid grid-cols-6 text-center">
+          {milestones.map((m, i) => {
+            const reached = i <= stopIdx;
+            return (
+              <div key={m.name} className="flex flex-col items-center gap-1.5">
+                <span
+                  className={`h-1.5 w-1.5 rounded-full transition-all duration-300 ${
+                    i === stopIdx
+                      ? 'scale-125 bg-[#FFF0C4] shadow-[0_0_12px_rgba(212,175,106,1)]'
+                      : reached
+                        ? 'bg-[#D4AF6A]'
+                        : 'bg-white/25'
+                  }`}
+                />
+                <span
+                  className={`text-[9.5px] font-semibold tracking-[0.08em] uppercase transition-colors sm:text-[10px] sm:tracking-[0.12em] ${
+                    reached ? 'text-[#F3DFB3]' : 'text-[#9E9589]'
+                  }`}
+                >
+                  {m.name}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="mt-4 text-center">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              finishIntro();
+            }}
+            className="cursor-pointer rounded-full px-4 py-1 text-[10px] font-medium tracking-[0.2em] text-[#A69C8E] uppercase transition hover:text-[#F3DFB3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A]"
+          >
+            {t.preloaderSkip}
+          </button>
+        </div>
+      </div>
+    </motion.div>
   );
 }

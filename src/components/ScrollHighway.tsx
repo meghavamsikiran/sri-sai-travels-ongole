@@ -17,6 +17,8 @@ import {
 } from 'lucide-react';
 import { COPY, type Lang } from '../data/translations';
 import { waUrl } from '../data/siteData';
+import { UI_COPY } from '../data/uiCopy';
+import { trackEvent } from '../utils/track';
 import { LuxuryTempoRig } from './LuxuryTempoRig';
 
 interface StopConfig {
@@ -70,8 +72,8 @@ const STOP_CONFIG: StopConfig[] = [
   },
   {
     code: '03',
-    kmValue: 180,
-    kmLabel: '~180 KM',
+    kmValue: 205,
+    kmLabel: '~205 KM',
     coords: '16.0736° N · 78.8687° E',
     img: '/images/dest-srisailam.webp',
     objectPos: '52% 40%',
@@ -177,20 +179,25 @@ const RADAR_LABELS: Record<
   },
 };
 
-/** Smooth plateau interpolation: holds exact stop KM while viewing each chapter, rolls between stops */
+function formatKmLabel(kmValue: number, kmUnit: string, isOrigin: boolean, isPlus: boolean): string {
+  if (isOrigin) return `0 ${kmUnit}`;
+  if (isPlus) return `${kmValue.toLocaleString('en-IN')}+ ${kmUnit}`;
+  return `~${kmValue.toLocaleString('en-IN')} ${kmUnit}`;
+}
+
+/** Smooth plateau interpolation synchronized with active stop */
 function interpolateKm(progress: number): { value: number; isPlus: boolean } {
   const clamped = Math.max(0, Math.min(1, progress));
   const segCount = STOP_CONFIG.length - 1;
   const scaled = clamped * segCount;
   const lower = Math.min(segCount - 1, Math.floor(scaled));
   const rawFrac = scaled - lower;
-  // Plateau on [0, 0.28] and [0.72, 1.0]; smoothstep rollout across middle band
-  const t = Math.max(0, Math.min(1, (rawFrac - 0.28) / 0.44));
+  const t = Math.max(0, Math.min(1, (rawFrac - 0.18) / 0.64));
   const eased = t * t * (3 - 2 * t);
   const a = STOP_CONFIG[lower].kmValue;
   const b = STOP_CONFIG[lower + 1].kmValue;
   const value = Math.round(a + (b - a) * eased);
-  return { value, isPlus: clamped >= 0.92 };
+  return { value, isPlus: clamped >= 0.9 };
 }
 
 interface ScrollHighwayProps {
@@ -210,11 +217,13 @@ export const ScrollHighway = memo(function ScrollHighway({
 }: ScrollHighwayProps) {
   const prefersReducedMotion = useReducedMotion();
   const t = COPY[lang].highway;
+  const aria = UI_COPY[lang].aria;
   const rLabel = RADAR_LABELS[lang];
   const waMsg = COPY[lang].waMessages.general;
 
   const stops = STOP_CONFIG.map((cfg, i) => ({
     ...cfg,
+    kmLabel: formatKmLabel(cfg.kmValue, t.kmUnit, i === 0, Boolean(cfg.plusSuffix)),
     coords: i === 5 ? rLabel.panIndia : cfg.coords,
     name: t.stops[i] ?? '',
     subtitle: t.stopSubtitles[i] ?? '',
@@ -261,48 +270,54 @@ export const ScrollHighway = memo(function ScrollHighway({
   });
 
   const smooth = useSpring(scrollYProgress, {
-    stiffness: 115,
-    damping: 30,
+    stiffness: prefersReducedMotion ? 1000 : 140,
+    damping: prefersReducedMotion ? 100 : 32,
     restDelta: 0.001,
   });
+  const driver = prefersReducedMotion ? scrollYProgress : smooth;
 
   // Leg-by-leg SVG pathLength animations synchronized with active chapters
-  const leg1 = useTransform(smooth, [0.02, 0.2], [0, 1]); // Ongole -> Vijayawada
-  const leg2 = useTransform(smooth, [0.2, 0.4], [0, 1]); // Ongole -> Srisailam
-  const leg3 = useTransform(smooth, [0.4, 0.6], [0, 1]); // Ongole -> Tirupati
-  const leg4 = useTransform(smooth, [0.6, 0.8], [0, 1]); // Tirupati -> Arunachalam
+  const leg1 = useTransform(driver, [0.02, 0.2], [0, 1]); // Ongole -> Vijayawada
+  const leg2 = useTransform(driver, [0.2, 0.4], [0, 1]); // Ongole -> Srisailam
+  const leg3 = useTransform(driver, [0.4, 0.6], [0, 1]); // Ongole -> Tirupati
+  const leg4 = useTransform(driver, [0.6, 0.8], [0, 1]); // Tirupati -> Arunachalam
   const legProgress = [null, leg1, leg2, leg3, leg4, null];
 
   // Subtle background vertical parallax (kept within scale bleed so edges never show)
   const bgY = useTransform(
-    smooth,
+    driver,
     [0, 1],
     prefersReducedMotion ? [0, 0] : [14, -14]
   );
-  const scrollCueOpacity = useTransform(smooth, [0, 0.14], [1, 0]);
-  const railScaleX = smooth;
+  const scrollCueOpacity = useTransform(driver, [0, 0.14], [1, 0]);
+  const railScaleX = driver;
 
   // Dedicated asphalt highway tempo rig animations (100% GPU-composited)
-  const vanX = useTransform(smooth, [0, 1], [roadMetrics.startX, roadMetrics.endX]);
-  const wheelRotate = useTransform(smooth, [0, 1], prefersReducedMotion ? [0, 0] : [0, 1620]);
-  const roadDashX = useTransform(smooth, [0, 1], prefersReducedMotion ? [0, 0] : [0, -240]);
-  const scrollVelocity = useVelocity(smooth);
+  const vanX = useTransform(driver, [0, 1], [roadMetrics.startX, roadMetrics.endX]);
+  const wheelRotate = useTransform(driver, [0, 1], prefersReducedMotion ? [0, 0] : [0, 1620]);
+  const roadDashX = useTransform(driver, [0, 1], prefersReducedMotion ? [0, 0] : [0, -240]);
+  const scrollVelocity = useVelocity(driver);
   const rawPitch = useTransform(scrollVelocity, [-1.8, 0, 1.8], [0.85, 0, -0.95]);
   const vanPitch = useSpring(rawPitch, { stiffness: 180, damping: 24 });
 
-  useMotionValueEvent(smooth, 'change', (latest) => {
+  useMotionValueEvent(driver, 'change', (latest) => {
     const clamped = Math.max(0, Math.min(1, latest));
-    const { value, isPlus } = interpolateKm(clamped);
+    const idx = Math.min(
+      stops.length - 1,
+      Math.round(clamped * (stops.length - 1))
+    );
+    const chapterCenter = stops.length > 1 ? idx / (stops.length - 1) : 0;
+    // Snap odometer display to exact chapter KM when settled near a chapter stop so badge & odometer always agree
+    const nearCenter = Math.abs(clamped - chapterCenter) < 0.045;
+    const { value, isPlus } = nearCenter
+      ? { value: STOP_CONFIG[idx].kmValue, isPlus: Boolean(STOP_CONFIG[idx].plusSuffix) }
+      : interpolateKm(clamped);
     if (kmRef.current) {
       kmRef.current.textContent = value.toLocaleString('en-IN');
     }
     if (plusRef.current) {
       plusRef.current.style.opacity = isPlus ? '1' : '0';
     }
-    const idx = Math.min(
-      stops.length - 1,
-      Math.round(clamped * (stops.length - 1))
-    );
     if (idx !== stopIdxRef.current) {
       stopIdxRef.current = idx;
       setActiveStop(idx);
@@ -320,7 +335,10 @@ export const ScrollHighway = memo(function ScrollHighway({
     const endY = absTop + rect.height - window.innerHeight;
     const ratio = stops.length > 1 ? clampedIdx / (stops.length - 1) : 0;
     const targetY = startY + ratio * Math.max(0, endY - startY);
-    window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+    window.scrollTo({
+      top: Math.max(0, targetY),
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
   };
 
   const current = stops[activeStop];
@@ -356,7 +374,7 @@ export const ScrollHighway = memo(function ScrollHighway({
                 <img
                   src={stop.img}
                   alt={stop.name}
-                  loading="eager"
+                  loading={isActive ? 'eager' : 'lazy'}
                   decoding="async"
                   style={{ objectPosition: stop.objectPos }}
                   className="h-full w-full object-cover"
@@ -416,7 +434,7 @@ export const ScrollHighway = memo(function ScrollHighway({
                   +
                 </span>
                 <span className="ml-1 text-[10px] font-sans font-semibold tracking-[0.12em] text-[#D4AF6A]">
-                  KM
+                  {t.kmUnit}
                 </span>
               </div>
             </div>
@@ -432,7 +450,7 @@ export const ScrollHighway = memo(function ScrollHighway({
                 key={`mob-${stop.img}`}
                 src={stop.img}
                 alt={stop.name}
-                loading="eager"
+                loading={isActive ? 'eager' : 'lazy'}
                 decoding="async"
                 initial={false}
                 animate={{
@@ -463,10 +481,10 @@ export const ScrollHighway = memo(function ScrollHighway({
             <AnimatePresence mode="wait">
               <motion.div
                 key={`${lang}-${current.code}`}
-                initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 18 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -14 }}
-                transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+                transition={{ duration: prefersReducedMotion ? 0 : 0.16, ease: [0.22, 1, 0.36, 1] }}
               >
                 <div className="flex items-baseline gap-3 sm:gap-4">
                   <span className="font-display tabular-nums text-5xl leading-none font-light text-[#D4AF6A]/90 sm:text-7xl lg:text-[84px]">
@@ -516,6 +534,7 @@ export const ScrollHighway = memo(function ScrollHighway({
                       href={waUrl(waMsg)}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackEvent('whatsapp_click', 'route_atlas')}
                       className="group inline-flex items-center gap-1.5 rounded-full border border-[#D4AF6A] bg-[#D4AF6A] px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988] sm:text-[11px]"
                     >
                       <span>{t.quoteAction}</span>
@@ -552,7 +571,7 @@ export const ScrollHighway = memo(function ScrollHighway({
               viewBox="0 0 360 320"
               className="h-auto w-full select-none"
               role="img"
-              aria-label="Route map from Ongole to Vijayawada, Srisailam, Tirupati and All India"
+              aria-label={aria.routeMap}
             >
               <defs>
                 <radialGradient id="ongolePulse" cx="50%" cy="50%" r="50%">
@@ -601,9 +620,9 @@ export const ScrollHighway = memo(function ScrollHighway({
                 x="284"
                 y="196"
                 textAnchor="middle"
-                fill="rgba(212,175,106,0.28)"
+                fill="rgba(212,175,106,0.52)"
                 fontSize={lang === 'en' ? '8.5' : '9'}
-                letterSpacing={lang === 'en' ? '3' : '0'}
+                letterSpacing={lang === 'en' ? '2.5' : '0'}
                 style={lang === 'en' ? { fontStyle: 'italic' } : undefined}
               >
                 {rLabel.bay}
@@ -736,10 +755,10 @@ export const ScrollHighway = memo(function ScrollHighway({
                   <g
                     key={`node-${stop.code}`}
                     onClick={() => scrollToMilestone(i)}
-                    className="cursor-pointer"
+                    className="cursor-pointer rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F3DFB3]"
                     role="button"
                     tabIndex={0}
-                    aria-label={`Jump to ${stop.name}`}
+                    aria-label={aria.jumpToStop(stop.name)}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
@@ -885,26 +904,26 @@ export const ScrollHighway = memo(function ScrollHighway({
                   key={stop.code}
                   type="button"
                   onClick={() => scrollToMilestone(i)}
-                  aria-label={`Jump to ${stop.name}`}
+                  aria-label={aria.jumpToStop(stop.name)}
                   aria-current={isActive ? 'step' : undefined}
-                  className={`group flex cursor-pointer flex-col items-center gap-0.5 rounded-lg px-0.5 py-1.5 transition sm:rounded-xl sm:px-2 sm:py-2 ${
+                  className={`group flex cursor-pointer flex-col items-center gap-0.5 rounded-lg px-0.5 py-1.5 transition sm:rounded-xl sm:px-2 sm:py-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF6A] ${
                     isActive
                       ? 'border border-[#D4AF6A]/25 bg-[#D4AF6A]/10'
                       : 'border border-transparent hover:bg-white/[0.04]'
                   }`}
                 >
                   <span
-                    className={`max-w-full truncate text-[7.5px] font-semibold tracking-[0.02em] uppercase transition-colors sm:text-[11px] sm:tracking-[0.12em] ${
+                    className={`max-w-full leading-tight text-[9.5px] font-semibold tracking-[0.02em] uppercase transition-colors sm:text-[11px] sm:tracking-[0.12em] ${
                       isActive
                         ? 'text-[#FBF8F3]'
                         : reached
                           ? 'text-[#CFC6B8]'
-                          : 'text-[#736A5F] group-hover:text-[#B5AB9C]'
+                          : 'text-[#9E9589] group-hover:text-[#CFC6B8]'
                     }`}
                   >
                     {stop.name}
                   </span>
-                  <span className="hidden text-[10px] text-[#8E8477] tabular-nums sm:inline">
+                  <span className="hidden text-[10px] text-[#9E9589] tabular-nums sm:inline">
                     {stop.kmLabel}
                   </span>
                 </button>

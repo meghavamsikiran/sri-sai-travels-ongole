@@ -3,6 +3,33 @@ import type { Lang } from './translations';
 export const UI_COPY: Record<
   Lang,
   {
+    seo: {
+      homeTitle: string;
+      homeDesc: string;
+      ogLocale: string;
+      pages: Record<
+        '/about' | '/services' | '/gallery' | '/contact' | '/book',
+        { title: string; desc: string }
+      >;
+    };
+    aria: {
+      chooseLanguage: string;
+      toggleMenu: string;
+      closeMenu: string;
+      backToHome: string;
+      closeGallery: string;
+      prevPhoto: string;
+      nextPhoto: string;
+      viewPhoto: (index: number, title: string) => string;
+      jumpToStop: (stop: string) => string;
+      routeMap: string;
+      facebook: string;
+      instagram: string;
+      googleMaps: string;
+      mapIframeTitle: string;
+      selectVehicle: string;
+      selectGuests: string;
+    };
     nav: {
       services: string;
       bookNow: string;
@@ -32,6 +59,16 @@ export const UI_COPY: Record<
         custom: string;
       };
     };
+    routePage: {
+      whatsIncluded: string;
+      otherRoutes: string;
+    };
+    notFound: {
+      eyebrow: string;
+      title: string;
+      desc: string;
+      backHome: string;
+    };
     footer: {
       brandName: string;
       brandSub: string;
@@ -50,7 +87,8 @@ export const UI_COPY: Record<
       routeAllIndia: string;
       address: string;
       hours: string;
-      googleReviews: string;
+      readReviews: string;
+      writeReview: string;
       bookNow: string;
       copyright: string;
       proprietor: string;
@@ -77,8 +115,11 @@ export const UI_COPY: Record<
       phonePlaceholder: string;
       pickupLabel: string;
       pickupPlaceholder: string;
+      defaultPickup: string;
       destLabel: string;
       destPlaceholder: string;
+      defaultDest: string;
+      destSuggestions: string[];
       dateLabel: string;
       today: string;
       tomorrow: string;
@@ -99,10 +140,59 @@ export const UI_COPY: Record<
       errPhone: string;
       errDest: string;
       errDate: string;
+      readyTitle: string;
+      openWhatsapp: string;
+      popupBlockedNote: string;
     };
   }
 > = {
   en: {
+    seo: {
+      homeTitle: 'Sri Sai Travels Ongole — Tempo Travels & AC Cars',
+      homeDesc:
+        '30+ years trusted Tempo Travels & AC cars in Ongole. 12+1 Seater Force Tempo Traveller & Innova/Ertiga/Etios for Srisailam, Tirupati & All-India. Call +91 94925 49639.',
+      ogLocale: 'en_IN',
+      pages: {
+        '/about': {
+          title: 'About Us — Sri Sai Travels Ongole',
+          desc: 'Three decades of punctual pilgrimage and family travel from Ongole across AP, Telangana & All-India. Call +91 94925 49639.',
+        },
+        '/services': {
+          title: 'Our Services — Sri Sai Travels Ongole',
+          desc: '24/7 chauffeur-driven 12+1 Seater AC Force Tempo Travellers with LED TV and Innova Crysta, Ertiga & Etios cars in Ongole.',
+        },
+        '/gallery': {
+          title: 'Fleet & Trip Gallery — Sri Sai Travels Ongole',
+          desc: 'Browse family trips, pilgrimage tours, and our 12+1 Seater AC Force Tempo Traveller fleet from Ongole.',
+        },
+        '/contact': {
+          title: 'Contact Us — Sri Sai Travels Ongole',
+          desc: 'Call +91 94925 49639 or WhatsApp Sri Sai Travels Ongole for 12+1 Seater AC Tempo Travellers and chauffeur-driven cars.',
+        },
+        '/book': {
+          title: 'Book a Ride — Sri Sai Travels Ongole',
+          desc: 'Choose your date, destination, vehicle, and guests for an instant WhatsApp quote from Sri Sai Travels Ongole.',
+        },
+      },
+    },
+    aria: {
+      chooseLanguage: 'Choose language',
+      toggleMenu: 'Toggle navigation menu',
+      closeMenu: 'Close navigation menu',
+      backToHome: 'Back to home',
+      closeGallery: 'Close gallery',
+      prevPhoto: 'Previous photo',
+      nextPhoto: 'Next photo',
+      viewPhoto: (index, title) => `View photo ${index}: ${title}`,
+      jumpToStop: (stop) => `Jump to ${stop}`,
+      routeMap: 'Route map from Ongole to Vijayawada, Srisailam, Tirupati and All India',
+      facebook: 'Sri Sai Travels on Facebook',
+      instagram: 'Sri Sai Travels on Instagram',
+      googleMaps: 'Sri Sai Travels on Google Maps',
+      mapIframeTitle: 'Sri Sai Travels Ongole Location Map',
+      selectVehicle: 'Select vehicle type',
+      selectGuests: 'Select number of passengers',
+    },
     nav: {
       services: 'Services',
       bookNow: 'Book Now',
@@ -119,7 +209,7 @@ export const UI_COPY: Record<
       },
       items: {
         tempo12: '12+1 AC Tempo Traveller',
-        airport: 'Airport Pickup & Drop (Hyderabad / Vijayawada)',
+        airport: 'Vijayawada & HYD Airport Transfers',
         cars: 'AC Cars (Innova / Ertiga / Etios)',
         wedding: 'Wedding & Group Shuttles',
         srisailam: 'Srisailam, Mahanandi & Yaganti',
@@ -131,6 +221,16 @@ export const UI_COPY: Record<
         kerala: 'Kerala, Shirdi & Varanasi Tours',
         custom: 'Custom Family & Pilgrimage Tours',
       },
+    },
+    routePage: {
+      whatsIncluded: 'What’s Included',
+      otherRoutes: 'Explore Other Route Guides',
+    },
+    notFound: {
+      eyebrow: '404 · Route Not Found',
+      title: 'This page took a wrong turn.',
+      desc: 'Return to Sri Sai Travels Ongole to explore our 12+1 Seater AC Tempo Travellers, AC cars, and pilgrimage tours.',
+      backHome: 'Back to Home',
     },
     footer: {
       brandName: 'Sri Sai Travels',
@@ -151,7 +251,8 @@ export const UI_COPY: Record<
       routeAllIndia: 'Arunachalam & All-India',
       address: 'Trunk Road, Ongole, Prakasam District, Andhra Pradesh 523001',
       hours: 'Open 24 Hours · 7 Days',
-      googleReviews: 'Google Reviews ↗',
+      readReviews: 'Google Maps Listing ↗',
+      writeReview: 'Write a Review ↗',
       bookNow: 'Book Now →',
       copyright: 'Sri Sai Travels, Ongole. All rights reserved.',
       proprietor: 'Proprietor: Vasu · Direct Owner Service',
@@ -229,8 +330,18 @@ export const UI_COPY: Record<
       phonePlaceholder: 'e.g. 98480 12345',
       pickupLabel: 'Pickup Location',
       pickupPlaceholder: 'Ongole / Railway Station / Bus Stand',
+      defaultPickup: 'Ongole',
       destLabel: 'Destination *',
       destPlaceholder: 'Type destination (e.g. Srisailam, Tirupati, Kerala)',
+      defaultDest: 'Srisailam / Mahanandi / Yaganti',
+      destSuggestions: [
+        'Srisailam / Mahanandi / Yaganti',
+        'Tirupati / Tirumala / Kanipakam',
+        'Vijayawada / Kanaka Durga',
+        'Hyderabad / RGIA Airport',
+        'Arunachalam / Tamil Nadu',
+        'Kerala / Shirdi / All-India Tour',
+      ],
       dateLabel: 'Travel Date',
       today: 'Today',
       tomorrow: 'Tomorrow',
@@ -242,18 +353,67 @@ export const UI_COPY: Record<
         innova: 'Innova Crysta',
         ertiga: 'Maruti Ertiga',
         etios: 'Toyota Etios',
-        other: 'Other / Custom Car',
+        other: 'Other Car',
       },
       guestOne: '1 Guest',
       guestMany: (n) => `${n} Guests`,
       submit: 'Send Quote on WhatsApp',
       errName: 'Please enter your name.',
-      errPhone: 'Please enter a valid 10-digit mobile number.',
+      errPhone: 'Please enter a valid 10-digit Indian mobile number.',
       errDest: 'Please enter your destination.',
       errDate: 'Please choose today or a future travel date.',
+      readyTitle: 'Your WhatsApp quote message is ready.',
+      openWhatsapp: 'Open WhatsApp Now',
+      popupBlockedNote: 'If WhatsApp did not open automatically, tap the button below.',
     },
   },
   te: {
+    seo: {
+      homeTitle: 'శ్రీ సాయి ట్రావెల్స్ ఒంగోలు | ఏసీ టెంపో & కార్లు',
+      homeDesc:
+        'ఒంగోలులో 30+ ఏళ్ల నమ్మకమైన 12+1 సీటర్ ఏసీ ఫోర్స్ టెంపో ట్రావెలర్లు & ఏసీ కార్లు. శ్రీశైలం, తిరుపతి, హైదరాబాద్ & ఆల్-ఇండియా టూర్లకు +91 94925 49639.',
+      ogLocale: 'te_IN',
+      pages: {
+        '/about': {
+          title: 'మా గురించి | శ్రీ సాయి ట్రావెల్స్ ఒంగోలు',
+          desc: 'ఒంగోలులో 30+ ఏళ్ల అనుభవంతో నమ్మకమైన కుటుంబ & పుణ్యక్షేత్ర ప్రయాణ సేవలు. కాల్: +91 94925 49639.',
+        },
+        '/services': {
+          title: 'సేవలు | 12+1 టెంపో & ఏసీ కార్లు — శ్రీ సాయి ట్రావెల్స్',
+          desc: '24/7 డ్రైవర్‌తో కూడిన 12+1 సీటర్ ఏసీ ఫోర్స్ టెంపో ట్రావెలర్లు, ఇన్నోవా క్రిస్టా, ఎర్టిగా & ఇటియోస్ కార్లు.',
+        },
+        '/gallery': {
+          title: 'ఫోటో ఆల్బమ్ | శ్రీ సాయి ట్రావెల్స్ ఒంగోలు',
+          desc: 'మా 12+1 సీటర్ ఏసీ ఫోర్స్ టెంపో ట్రావెలర్, ఇంటీరియర్ మరియు నిజమైన కుటుంబ యాత్రల ఫోటోలు చూడండి.',
+        },
+        '/contact': {
+          title: 'సంప్రదించండి | శ్రీ సాయి ట్రావెల్స్ ఒంగోలు',
+          desc: '24/7 బుకింగ్ డెస్క్ +91 94925 49639 లేదా వాట్సాప్‌లో టెంపో & కార్ల ధరలను తెలుసుకోండి.',
+        },
+        '/book': {
+          title: 'బుక్ చేయండి | తక్షణ వాట్సాప్ కొటేషన్ — శ్రీ సాయి ట్రావెల్స్',
+          desc: 'మీ తేదీ, గమ్యస్థానం & వాహనం ఎంచుకుని వాట్సాప్‌లో వెంటనే ధర తెలుసుకోండి.',
+        },
+      },
+    },
+    aria: {
+      chooseLanguage: 'భాషను ఎంచుకోండి',
+      toggleMenu: 'మెనూను తెరవండి లేదా మూయండి',
+      closeMenu: 'మెనూను మూయండి',
+      backToHome: 'హోమ్ పేజీకి తిరిగి వెళ్లండి',
+      closeGallery: 'గ్యాలరీని మూయండి',
+      prevPhoto: 'మునుపటి ఫోటో',
+      nextPhoto: 'తరువాతి ఫోటో',
+      viewPhoto: (index, title) => `ఫోటో ${index}: ${title} చూడండి`,
+      jumpToStop: (stop) => `${stop} కు వెళ్లండి`,
+      routeMap: 'ఒంగోలు నుండి విజయవాడ, శ్రీశైలం, తిరుపతి మరియు ఆల్-ఇండియా రూట్ మ్యాప్',
+      facebook: 'ఫేస్‌బుక్‌లో శ్రీ సాయి ట్రావెల్స్',
+      instagram: 'ఇన్‌స్టాగ్రామ్‌లో శ్రీ సాయి ట్రావెల్స్',
+      googleMaps: 'గూగుల్ మ్యాప్స్‌లో శ్రీ సాయి ట్రావెల్స్',
+      mapIframeTitle: 'శ్రీ సాయి ట్రావెల్స్ ఒంగోలు లొకేషన్ మ్యాప్',
+      selectVehicle: 'వాహనం రకాన్ని ఎంచుకోండి',
+      selectGuests: 'ప్రయాణికుల సంఖ్యను ఎంచుకోండి',
+    },
     nav: {
       services: 'సేవలు',
       bookNow: 'బుక్ చేయండి',
@@ -270,7 +430,7 @@ export const UI_COPY: Record<
       },
       items: {
         tempo12: '12+1 ఏసీ టెంపో ట్రావెలర్',
-        airport: 'ఎయిర్‌పోర్ట్ పికప్ & డ్రాప్ (హైదరాబాద్ / విజయవాడ)',
+        airport: 'విజయవాడ & హైదరాబాద్ ఎయిర్‌పోర్ట్ సేవలు',
         cars: 'ఏసీ కార్లు (ఇన్నోవా / ఎర్టిగా / ఇటియోస్)',
         wedding: 'పెళ్లిళ్లు & గ్రూప్ షటిల్ సేవలు',
         srisailam: 'శ్రీశైలం, మహానంది & యాగంటి',
@@ -283,6 +443,16 @@ export const UI_COPY: Record<
         custom: 'కస్టమ్ ఫ్యామిలీ & తీర్థయాత్రలు',
       },
     },
+    routePage: {
+      whatsIncluded: 'మా సేవలో ఉండేవి',
+      otherRoutes: 'ఇతర ప్రసిద్ధ మార్గాలు',
+    },
+    notFound: {
+      eyebrow: '404 · పేజీ కనుగొనబడలేదు',
+      title: 'ఈ పేజీ అందుబాటులో లేదు.',
+      desc: 'మా 12+1 సీటర్ ఏసీ టెంపో ట్రావెలర్లు, ఏసీ కార్లు మరియు పుణ్యక్షేత్ర యాత్రల కోసం హోమ్ పేజీకి వెళ్లండి.',
+      backHome: 'హోమ్‌కు తిరిగి వెళ్లండి',
+    },
     footer: {
       brandName: 'శ్రీ సాయి ట్రావెల్స్',
       brandSub: 'ఒంగోలు · 30+ ఏళ్ల అనుభవం',
@@ -292,7 +462,7 @@ export const UI_COPY: Record<
       popularRoutes: 'ప్రముఖ రూట్లు',
       directDesk: 'డైరెక్ట్ బుకింగ్ డెస్క్',
       home: 'హోమ్',
-      aboutCompany: 'సంస్థ గురించి',
+      aboutCompany: 'మా గురించి',
       services: 'సేవలు',
       gallery: 'గ్యాలరీ',
       contactUs: 'సంప్రదించండి',
@@ -302,7 +472,8 @@ export const UI_COPY: Record<
       routeAllIndia: 'అరుణాచలం & ఆల్-ఇండియా',
       address: 'ట్రంక్ రోడ్, ఒంగోలు, ప్రకాశం జిల్లా, ఆంధ్రప్రదేశ్ 523001',
       hours: '24 గంటలూ · 7 రోజులు అందుబాటులో',
-      googleReviews: 'గూగుల్ రివ్యూస్ ↗',
+      readReviews: 'గూగుల్ మ్యాప్స్ లిస్టింగ్ ↗',
+      writeReview: 'రివ్యూ రాయండి ↗',
       bookNow: 'బుక్ చేయండి →',
       copyright: 'శ్రీ సాయి ట్రావెల్స్, ఒంగోలు. సర్వ హక్కులు ప్రత్యేకించబడినవి.',
       proprietor: 'యజమాని: వాసు · నేరుగా యజమాని సేవ',
@@ -380,8 +551,18 @@ export const UI_COPY: Record<
       phonePlaceholder: 'ఉదా: 98480 12345',
       pickupLabel: 'పికప్ ప్రాంతం',
       pickupPlaceholder: 'ఒంగోలు / రైల్వే స్టేషన్ / బస్ స్టాండ్',
+      defaultPickup: 'ఒంగోలు',
       destLabel: 'గమ్యస్థానం *',
       destPlaceholder: 'గమ్యస్థానం టైప్ చేయండి (ఉదా: శ్రీశైలం, తిరుపతి)',
+      defaultDest: 'శ్రీశైలం / మహానంది / యాగంటి',
+      destSuggestions: [
+        'శ్రీశైలం / మహానంది / యాగంటి',
+        'తిరుపతి / తిరుమల / కాణిపాకం',
+        'విజయవాడ / కనకదుర్గమ్మ',
+        'హైదరాబాద్ / శంషాబాద్ ఎయిర్‌పోర్ట్',
+        'అరుణాచలం / తమిళనాడు',
+        'కేరళ / షిర్డీ / ఆల్-ఇండియా టూర్',
+      ],
       dateLabel: 'ప్రయాణ తేదీ',
       today: 'ఈరోజు',
       tomorrow: 'రేపు',
@@ -393,18 +574,67 @@ export const UI_COPY: Record<
         innova: 'ఇన్నోవా క్రిస్టా',
         ertiga: 'మారుతి ఎర్టిగా',
         etios: 'టయోటా ఇటియోస్',
-        other: 'ఇతర / కస్టమ్ కారు',
+        other: 'ఇతర కారు',
       },
       guestOne: '1 వ్యక్తి',
       guestMany: (n) => `${n} మంది`,
       submit: 'వాట్సాప్‌లో కొటేషన్ పంపండి',
       errName: 'దయచేసి మీ పేరును నమోదు చేయండి.',
-      errPhone: 'దయచేసి సరైన 10-అంకెల మొబైల్ నంబర్ నమోదు చేయండి.',
+      errPhone: 'దయచేసి సరైన 10-అంకెల భారతీయ మొబైల్ నంబర్ నమోదు చేయండి.',
       errDest: 'దయచేసి గమ్యస్థానాన్ని నమోదు చేయండి.',
       errDate: 'దయచేసి ఈరోజు లేదా భవిష్యత్ తేదీని ఎంచుకోండి.',
+      readyTitle: 'మీ వాట్సాప్ కొటేషన్ సందేశం సిద్ధమైంది.',
+      openWhatsapp: 'ఇప్పుడే వాట్సాప్ తెరవండి',
+      popupBlockedNote: 'వాట్సాప్ ఆటోమేటిక్‌గా తెరుచుకోకపోతే, కింది బటన్ నొక్కండి.',
     },
   },
   hi: {
+    seo: {
+      homeTitle: 'श्री साईं ट्रैवल्स ओंगोल | एसी टेम्पो व कारें',
+      homeDesc:
+        'ओंगोल में 30+ वर्षों से भरोसेमंद 12+1 सीटर एसी फोर्स टेम्पो ट्रैवलर और एसी कारें। श्रीशैलम, तिरुपति, हैदराबाद व ऑल-इंडिया टूर के लिए +91 94925 49639।',
+      ogLocale: 'hi_IN',
+      pages: {
+        '/about': {
+          title: 'हमारे बारे में | श्री साईं ट्रैवल्स ओंगोल',
+          desc: 'ओंगोल में 30+ वर्षों के अनुभव के साथ भरोसेमंद पारिवारिक और तीर्थयात्रा सेवाएँ। कॉल: +91 94925 49639।',
+        },
+        '/services': {
+          title: 'सेवाएँ | 12+1 टेम्पो व एसी कारें — श्री साईं ट्रैवल्स',
+          desc: '24/7 ड्राइवर सहित 12+1 सीटर एसी फोर्स टेम्पो ट्रैवलर, इनोवा क्रिस्टा, अर्टिगा और इटियोस कारें।',
+        },
+        '/gallery': {
+          title: 'फोटो एल्बम | श्री साईं ट्रैवल्स ओंगोल',
+          desc: 'हमारी 12+1 सीटर एसी फोर्स टेम्पो ट्रैवलर, इंटीरियर और वास्तविक पारिवारिक यात्राओं की तस्वीरें देखें।',
+        },
+        '/contact': {
+          title: 'संपर्क करें | श्री साईं ट्रैवल्स ओंगोल',
+          desc: '24/7 बुकिंग डेस्क +91 94925 49639 या व्हाट्सएप पर टेम्पो व कार का किराया जानें।',
+        },
+        '/book': {
+          title: 'बुक करें | तुरंत व्हाट्सएप कोटेशन — श्री साईं ट्रैवल्स',
+          desc: 'तारीख, गंतव्य व वाहन चुनें और व्हाट्सएप पर तुरंत किराया पाएँ।',
+        },
+      },
+    },
+    aria: {
+      chooseLanguage: 'भाषा चुनें',
+      toggleMenu: 'मेनू खोलें या बंद करें',
+      closeMenu: 'मेनू बंद करें',
+      backToHome: 'होम पेज पर लौटें',
+      closeGallery: 'गैलरी बंद करें',
+      prevPhoto: 'पिछली फोटो',
+      nextPhoto: 'अगली फोटो',
+      viewPhoto: (index, title) => `फोटो ${index}: ${title} देखें`,
+      jumpToStop: (stop) => `${stop} पर जाएँ`,
+      routeMap: 'ओंगोल से विजयवाड़ा, श्रीशैलम, तिरुपति और ऑल-इंडिया रूट मैप',
+      facebook: 'फेसबुक पर श्री साईं ट्रैवल्स',
+      instagram: 'इंस्टाग्राम पर श्री साईं ट्रैवल्स',
+      googleMaps: 'गूगल मैप्स पर श्री साईं ट्रैवल्स',
+      mapIframeTitle: 'श्री साईं ट्रैवल्स ओंगोल लोकेशन मैप',
+      selectVehicle: 'वाहन चुनें',
+      selectGuests: 'यात्रियों की संख्या चुनें',
+    },
     nav: {
       services: 'सेवाएँ',
       bookNow: 'बुक करें',
@@ -421,7 +651,7 @@ export const UI_COPY: Record<
       },
       items: {
         tempo12: '12+1 एसी टेम्पो ट्रैवलर',
-        airport: 'एयरपोर्ट पिकअप व ड्रॉप (हैदराबाद / विजयवाड़ा)',
+        airport: 'विजयवाड़ा व हैदराबाद एयरपोर्ट ट्रांसफर',
         cars: 'एसी कारें (इनोवा / अर्टिगा / इटियोस)',
         wedding: 'शादी व ग्रुप शटल सेवाएँ',
         srisailam: 'श्रीशैलम, महानंदी व यागंती',
@@ -434,6 +664,16 @@ export const UI_COPY: Record<
         custom: 'कस्टम फैमिली व तीर्थयात्राएँ',
       },
     },
+    routePage: {
+      whatsIncluded: 'सेवा में शामिल',
+      otherRoutes: 'अन्य प्रमुख रूट्स',
+    },
+    notFound: {
+      eyebrow: '404 · पेज नहीं मिला',
+      title: 'यह पेज उपलब्ध नहीं है।',
+      desc: 'हमारी 12+1 सीटर एसी टेम्पो ट्रैवलर, एसी कारें और तीर्थयात्राएँ देखने के लिए होम पेज पर लौटें।',
+      backHome: 'होम पर वापस जाएँ',
+    },
     footer: {
       brandName: 'श्री साईं ट्रैवल्स',
       brandSub: 'ओंगोल · 30+ साल का अनुभव',
@@ -443,7 +683,7 @@ export const UI_COPY: Record<
       popularRoutes: 'प्रमुख रूट',
       directDesk: 'सीधा बुकिंग डेस्क',
       home: 'होम',
-      aboutCompany: 'कंपनी के बारे में',
+      aboutCompany: 'हमारे बारे में',
       services: 'सेवाएँ',
       gallery: 'गैलरी',
       contactUs: 'संपर्क करें',
@@ -453,14 +693,15 @@ export const UI_COPY: Record<
       routeAllIndia: 'अरुणाचलम व ऑल-इंडिया',
       address: 'ट्रंक रोड, ओंगोल, प्रकाशम जिला, आंध्र प्रदेश 523001',
       hours: '24 घंटे · सातों दिन उपलब्ध',
-      googleReviews: 'गूगल रिव्यू ↗',
+      readReviews: 'गूगल मैप्स लिस्टिंग ↗',
+      writeReview: 'रिव्यू लिखें ↗',
       bookNow: 'बुक करें →',
       copyright: 'श्री साईं ट्रैवल्स, ओंगोल। सर्वाधिकार सुरक्षित।',
-      proprietor: 'स्वामी: वासु · सीधी ऑनर सेवा',
+      proprietor: 'स्वामी: वासु · सीधे मालिक द्वारा सेवा',
     },
     pages: {
       '/about': {
-        eyebrow: 'कंपनी के बारे में · ओंगोल में 30+ वर्षों का विश्वास',
+        eyebrow: 'हमारे बारे में · ओंगोल में 30+ वर्षों का विश्वास',
         title: 'श्री साईं ट्रैवल्स, ओंगोल',
         subtitle:
           'आंध्र प्रदेश, तेलंगाना, तमिलनाडु और पूरे भारत में तीन दशकों से सुरक्षित, समय पर तीर्थ व पारिवारिक यात्राएँ — स्वामी वासु के सीधे मार्गदर्शन में।',
@@ -524,15 +765,25 @@ export const UI_COPY: Record<
     form: {
       eyebrow: 'तुरंत व्हाट्सएप कोटेशन',
       title: 'अपनी यात्रा का किराया जानें',
-      badge: '24/7 डायरेक्ट ऑनर डेस्क',
+      badge: '24/7 सीधा बुकिंग डेस्क',
       nameLabel: 'आपका नाम *',
       namePlaceholder: 'उदा: रमेश',
       phoneLabel: 'मोबाइल नंबर *',
       phonePlaceholder: 'उदा: 98480 12345',
       pickupLabel: 'पिकअप स्थान',
       pickupPlaceholder: 'ओंगोल / रेलवे स्टेशन / बस स्टैंड',
+      defaultPickup: 'ओंगोल',
       destLabel: 'गंतव्य *',
       destPlaceholder: 'गंतव्य लिखें (उदा: श्रीशैलम, तिरुपति, केरल)',
+      defaultDest: 'श्रीशैलम / महानंदी / यागंती',
+      destSuggestions: [
+        'श्रीशैलम / महानंदी / यागंती',
+        'तिरुपति / तिरुमला / काणिपाकम',
+        'विजयवाड़ा / कनकदुर्गा',
+        'हैदराबाद / शमशाबाद एयरपोर्ट',
+        'अरुणाचलम / तमिलनाडु',
+        'केरल / शिरडी / ऑल-इंडिया टूर',
+      ],
       dateLabel: 'यात्रा की तारीख',
       today: 'आज',
       tomorrow: 'कल',
@@ -544,16 +795,18 @@ export const UI_COPY: Record<
         innova: 'इनोवा क्रिस्टा',
         ertiga: 'मारुति अर्टिगा',
         etios: 'टोयोटा इटियोस',
-        other: 'अन्य / कस्टम कार',
+        other: 'अन्य कार',
       },
       guestOne: '1 यात्री',
       guestMany: (n) => `${n} यात्री`,
       submit: 'व्हाट्सएप पर कोटेशन भेजें',
       errName: 'कृपया अपना नाम दर्ज करें।',
-      errPhone: 'कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।',
+      errPhone: 'कृपया सही 10 अंकों का भारतीय मोबाइल नंबर दर्ज करें।',
       errDest: 'कृपया गंतव्य दर्ज करें।',
       errDate: 'कृपया आज या आने वाली तारीख चुनें।',
+      readyTitle: 'आपका व्हाट्सएप कोटेशन संदेश तैयार है।',
+      openWhatsapp: 'अभी व्हाट्सएप खोलें',
+      popupBlockedNote: 'यदि व्हाट्सएप अपने आप नहीं खुला, तो नीचे दिए गए बटन पर टैप करें।',
     },
   },
 };
-

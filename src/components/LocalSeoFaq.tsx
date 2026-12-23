@@ -122,18 +122,23 @@ export function LocalSeoFaq({ lang }: { lang: Lang }) {
         <div className="mt-10 divide-y divide-white/[0.1] rounded-2xl border border-[#D4AF6A]/18 bg-[#12100D] px-6 sm:px-8">
           {copy.items.map((item, idx) => {
             const isOpen = openIdx === idx;
+            const triggerId = `faq-trigger-${idx}`;
+            const panelId = `faq-panel-${idx}`;
             return (
-              <div key={item.q} className="py-5">
+              <div key={triggerId} className="py-5">
                 <button
+                  id={triggerId}
                   type="button"
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="flex w-full cursor-pointer items-center justify-between gap-4 text-left"
+                  aria-controls={panelId}
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A]"
                 >
                   <span className="text-sm font-semibold text-[#F6F2EB] sm:text-[15px]">
                     {item.q}
                   </span>
                   <ChevronDown
+                    aria-hidden="true"
                     className={`h-4 w-4 shrink-0 text-[#D4AF6A] transition-transform duration-300 ${
                       isOpen ? 'rotate-180' : ''
                     }`}
@@ -142,6 +147,9 @@ export function LocalSeoFaq({ lang }: { lang: Lang }) {
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={triggerId}
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
@@ -162,4 +170,3 @@ export function LocalSeoFaq({ lang }: { lang: Lang }) {
     </section>
   );
 }
-

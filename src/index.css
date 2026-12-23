@@ -6,7 +6,7 @@
   --bg-silk: #f4efe6;
   --ink-silk: #181512;
   --ink-muted-dark: #a69c8e;
-  --ink-muted-light: #625a50;
+  --ink-muted-light: #5e564c;
   --brass: #d4af6a;
   --brass-soft: rgba(212, 175, 106, 0.22);
 }
@@ -39,6 +39,14 @@
   }
 }
 
+@layer components {
+  /* Placed in @layer components so Tailwind bg-* and hover:bg-* utilities always override cleanly */
+  .glass-nav {
+    background-color: rgba(11, 10, 8, 0.96);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .font-display {
   font-family: 'Cormorant Garamond', 'Noto Sans Telugu', 'Noto Sans Devanagari', Georgia, serif;
 }
@@ -61,8 +69,9 @@ html[lang='hi'] .font-display em {
   font-style: normal;
 }
 
+/* Lining + tabular numerals prevent Cormorant Garamond oldstyle digits looking like OI/O2/O3 */
 .tabular-nums {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 /* Seamless GPU-composited marquee track */
@@ -91,12 +100,6 @@ html[lang='hi'] .font-display em {
   .animate-marquee-slow {
     animation: none;
   }
-}
-
-/* Rich solid-translucent chrome (zero macOS Chrome/Safari backdrop-blur flicker) */
-.glass-nav {
-  background-color: rgba(11, 10, 8, 0.94);
-  transform: translate3d(0, 0, 0);
 }
 
 /* Isolated GPU layer for scroll-linked motion */

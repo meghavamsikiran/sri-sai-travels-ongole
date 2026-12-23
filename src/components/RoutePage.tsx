@@ -1,121 +1,55 @@
 import { useEffect } from 'react';
-import { ArrowLeft, ArrowRight, Check, Clock, MapPin, Phone, Route } from 'lucide-react';
+import { ArrowRight, Check, Clock, MapPin, Phone, Route } from 'lucide-react';
 import { PHONE_LINK, waUrl } from '../data/siteData';
 import { ROUTE_GUIDES, SITE_URL, type RouteGuide } from '../data/routes';
-import { COPY, LANG_OPTIONS, type Lang } from '../data/translations';
+import { COPY, type Lang } from '../data/translations';
+import { UI_COPY } from '../data/uiCopy';
 import { trackEvent } from '../utils/track';
 import { WhatsAppGlyph } from './Icons';
 import { SiteFooter } from './SiteFooter';
-import { UI_COPY } from '../data/uiCopy';
 
 interface RoutePageProps {
   route: RouteGuide;
   lang: Lang;
-  onChangeLang: (lang: Lang) => void;
   onNavigate: (path: string) => void;
 }
 
-export function RoutePage({ route, lang, onChangeLang, onNavigate }: RoutePageProps) {
+export function RoutePage({ route, lang, onNavigate }: RoutePageProps) {
   const t = COPY[lang];
+  const ui = UI_COPY[lang];
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
     const canonical = `${SITE_URL}/${route.slug}`;
-    document.title = route.seoTitle;
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute('content', route.seoDescription);
-    document
-      .querySelector('link[rel="canonical"]')
-      ?.setAttribute('href', canonical);
-    document
-      .querySelector('meta[property="og:title"]')
-      ?.setAttribute('content', route.seoTitle);
-    document
-      .querySelector('meta[property="og:description"]')
-      ?.setAttribute('content', route.seoDescription);
-    document
-      .querySelector('meta[property="og:url"]')
-      ?.setAttribute('content', canonical);
-    document
-      .querySelector('meta[name="twitter:title"]')
-      ?.setAttribute('content', route.seoTitle);
-    document
-      .querySelector('meta[name="twitter:description"]')
-      ?.setAttribute('content', route.seoDescription);
-  }, [route]);
+    const title = route.seoTitle[lang];
+    const desc = route.seoDescription[lang];
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', desc);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', desc);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonical);
+    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', ui.seo.ogLocale);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', desc);
+  }, [route, lang, ui.seo.ogLocale]);
 
   const otherRoutes = ROUTE_GUIDES.filter((r) => r.slug !== route.slug);
 
   return (
-    <div className="min-h-screen bg-[#0B0A08] text-[#F6F2EB] antialiased">
-      {/* Sticky Minimal Header */}
-      <header className="glass-nav sticky top-0 z-50 border-b border-white/[0.08] px-4 py-3 sm:px-8 lg:px-12">
-        <div className="flex w-full items-center justify-between gap-2">
-          <a
-            href="/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/');
-            }}
-            aria-label="Back to home"
-            className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold tracking-[0.14em] text-[#D4AF6A] uppercase transition hover:text-[#F3DFB3]"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span className="hidden sm:inline">{t.brandName}</span>
-            <span className="sm:hidden">
-              {lang === 'te' ? 'హోమ్' : lang === 'hi' ? 'होम' : 'Home'}
-            </span>
-          </a>
-
-          <div className="flex items-center gap-2">
-            <div
-              className="flex items-center rounded-full border border-white/15 bg-white/[0.05] p-0.5"
-              role="group"
-              aria-label="Choose language"
-            >
-              {LANG_OPTIONS.map((opt) => (
-                <button
-                  key={opt.code}
-                  type="button"
-                  aria-label={opt.label}
-                  onClick={() => onChangeLang(opt.code)}
-                  className={`cursor-pointer rounded-full px-2.5 py-1 text-[10px] font-semibold transition ${
-                    lang === opt.code
-                      ? 'bg-[#D4AF6A] text-[#0B0A08]'
-                      : 'text-[#CFC7BA] hover:text-white'
-                  }`}
-                >
-                  {opt.short}
-                </button>
-              ))}
-            </div>
-
-            <a
-              href={PHONE_LINK}
-              onClick={() => trackEvent('call_click', `route_${route.slug}_nav`)}
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#D4AF6A] px-4 py-2 text-[10px] font-bold tracking-[0.12em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988] sm:px-5 sm:text-[11px]"
-            >
-              <Phone className="h-3.5 w-3.5" />
-              <span>{t.callNow}</span>
-            </a>
-          </div>
-        </div>
-      </header>
-
+    <main className="min-h-screen bg-[#0B0A08] pt-16 text-[#F6F2EB] antialiased sm:pt-[68px]">
       {/* Route Hero */}
       <section className="relative overflow-hidden border-b border-[#D4AF6A]/15">
-        <div className="relative aspect-[16/10] w-full overflow-hidden sm:aspect-[16/7] lg:max-h-[460px]">
+        <div className="relative aspect-[16/10] w-full overflow-hidden sm:aspect-[16/7] lg:max-h-[480px]">
           <img
             src={route.image}
             alt={route.title[lang]}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover object-[50%_20%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B0A08] via-[#0B0A08]/45 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B0A08] via-[#0B0A08]/40 to-transparent" />
         </div>
 
-        <div className="mx-auto max-w-5xl px-5 pb-14 -mt-20 relative z-10 sm:px-8 sm:-mt-28">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF6A]/45 bg-[#0B0A08]/85 px-3.5 py-1 text-[10px] font-semibold tracking-[0.2em] text-[#F3DFB3] uppercase">
+        <div className="relative z-10 mx-auto -mt-20 max-w-5xl px-5 pb-14 sm:-mt-28 sm:px-8">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF6A]/45 bg-[#0B0A08]/88 px-3.5 py-1 text-[10px] font-semibold tracking-[0.2em] text-[#F3DFB3] uppercase">
             <Route className="h-3.5 w-3.5 text-[#D4AF6A]" />
             <span>{route.eyebrow[lang]}</span>
           </div>
@@ -131,14 +65,14 @@ export function RoutePage({ route, lang, onChangeLang, onNavigate }: RoutePagePr
           <div className="mt-6 flex flex-wrap gap-3 text-xs font-medium text-[#E5DDD0]">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2">
               <MapPin className="h-3.5 w-3.5 text-[#D4AF6A]" />
-              {route.distance}
+              {route.distance[lang]}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2">
               <Clock className="h-3.5 w-3.5 text-[#D4AF6A]" />
-              {route.duration}
+              {route.duration[lang]}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2">
-              {route.vehicles}
+              {route.vehicles[lang]}
             </span>
           </div>
 
@@ -159,7 +93,7 @@ export function RoutePage({ route, lang, onChangeLang, onNavigate }: RoutePagePr
               }}
               className="inline-flex items-center gap-2 rounded-full border border-[#D4AF6A]/60 bg-[#D4AF6A]/15 px-7 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#F3DFB3] uppercase transition hover:bg-[#D4AF6A]/25"
             >
-              <span>{UI_COPY[lang].nav.bookNow}</span>
+              <span>{ui.nav.bookNow}</span>
             </a>
             <a
               href={waUrl(route.waText[lang])}
@@ -196,12 +130,12 @@ export function RoutePage({ route, lang, onChangeLang, onNavigate }: RoutePagePr
 
           <div className="rounded-2xl border border-[#181512]/10 bg-white p-7 shadow-sm">
             <h2 className="font-display text-2xl font-semibold text-[#181512] sm:text-3xl">
-              {lang === 'te' ? 'మా సేవలో ఉండేవి' : lang === 'hi' ? 'सेवा में शामिल' : 'What’s Included'}
+              {ui.routePage.whatsIncluded}
             </h2>
             <ul className="mt-5 space-y-3 text-sm text-[#4A433B]">
               {route.included[lang].map((inc) => (
                 <li key={inc} className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F4EFE6] text-[#8E692A]">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F4EFE6] text-[#7A591F]">
                     <Check className="h-3.5 w-3.5" />
                   </span>
                   <span>{inc}</span>
@@ -215,7 +149,7 @@ export function RoutePage({ route, lang, onChangeLang, onNavigate }: RoutePagePr
       {/* Cross-Link Other Route Pages */}
       <section className="mx-auto max-w-5xl px-5 py-16 sm:px-8">
         <div className="text-[11px] font-semibold tracking-[0.22em] text-[#D4AF6A] uppercase">
-          {lang === 'te' ? 'ఇతర ప్రసిద్ధ మార్గాలు' : lang === 'hi' ? 'अन्य प्रमुख रूट्स' : 'Explore Other Route Guides'}
+          {ui.routePage.otherRoutes}
         </div>
         <div className="mt-5 grid gap-4 sm:grid-cols-3">
           {otherRoutes.map((other) => (
@@ -232,6 +166,7 @@ export function RoutePage({ route, lang, onChangeLang, onNavigate }: RoutePagePr
                 <img
                   src={other.image}
                   alt={other.title[lang]}
+                  loading="lazy"
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
               </div>
@@ -248,7 +183,6 @@ export function RoutePage({ route, lang, onChangeLang, onNavigate }: RoutePagePr
       </section>
 
       <SiteFooter onNavigate={onNavigate} lang={lang} />
-    </div>
+    </main>
   );
 }
-

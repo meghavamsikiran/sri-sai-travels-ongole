@@ -3,8 +3,11 @@ import path from 'node:path';
 
 /**
  * Automated production guardrail run on every `npm run build` (and `npm run verify`).
- * Fails loudly if forbidden copy, stale domains/coordinates, missing images,
- * or sitemap / prerender mismatches are ever introduced.
+ * Enforces:
+ * - Forbidden copy, stale domains, and old coordinates
+ * - Route parity between src/, scripts/prerender-routes.mjs, public/sitemap.xml, and dist/
+ * - Every referenced /images/* asset exists in public/
+ * - FAQPage JSON-LD exists only on homepage (dist/index.html), never sub-pages
  */
 
 const FORBIDDEN_PATTERNS = [
@@ -21,7 +24,7 @@ const FORBIDDEN_PATTERNS = [
 
 const SCAN_DIRS = ['src', 'public', 'scripts'];
 const SCAN_FILES = ['index.html'];
-const TEXT_EXTS = new Set(['.ts', '.tsx', '.js', '.mjs', '.html', '.xml', '.txt', '.css']);
+const TEXT_EXTS = new Set(['.ts', '.tsx', '.js', '.mjs', '.html', '.xml', '.txt', '.css', '.webmanifest']);
 
 function walk(dir, out = []) {
   if (!fs.existsSync(dir)) return out;
@@ -30,7 +33,6 @@ function walk(dir, out = []) {
     if (entry.isDirectory()) {
       walk(full, out);
     } else if (TEXT_EXTS.has(path.extname(entry.name))) {
-      // Skip this guardrail script itself
       if (full.endsWith(path.join('scripts', 'verify-site.mjs'))) continue;
       out.push(full);
     }
@@ -42,7 +44,8 @@ const files = [...SCAN_FILES.filter((f) => fs.existsSync(f)), ...SCAN_DIRS.flatM
 const errors = [];
 
 for (const file of files) {
-  const lines = fs.readFileSync(file, 'utf-8').split(/\r?\n/);
+  const content = fs.readFileSync(file, 'utf-8');
+  const lines = content.split(/\r?\n/);
   lines.forEach((line, idx) => {
     for (const rule of FORBIDDEN_PATTERNS) {
       if (rule.re.test(line)) {
@@ -50,23 +53,66 @@ for (const file of files) {
       }
     }
   });
+
+  // Check /images/* asset references exist in public/
+  const imgRefs = content.matchAll(/\/images\/[A-Za-z0-9._-]+\.(?:webp|jpg|jpeg|png|svg)/g);
+  for (const [imgPath] of imgRefs) {
+    const diskPath = path.resolve('public', imgPath.slice(1));
+    if (!fs.existsSync(diskPath)) {
+      errors.push(`[Missing Asset] ${file} references ${imgPath}, but ${diskPath} does not exist.`);
+    }
+  }
 }
 
-// Check sitemap URLs match prerendered dist HTML files
+// Check route parity across src/data/routes.ts, StaticInfoPage slugs, prerender-routes.mjs, sitemap.xml, and dist/
 const sitemapPath = path.resolve('public/sitemap.xml');
+const prerenderPath = path.resolve('scripts/prerender-routes.mjs');
+const routesSrcPath = path.resolve('src/data/routes.ts');
 const distDir = path.resolve('dist');
-if (fs.existsSync(sitemapPath) && fs.existsSync(distDir)) {
+
+const staticSlugs = ['about', 'services', 'gallery', 'contact', 'book'];
+const routeSlugs = fs.existsSync(routesSrcPath)
+  ? [...fs.readFileSync(routesSrcPath, 'utf-8').matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1])
+  : [];
+const expectedSlugs = [...new Set([...staticSlugs, ...routeSlugs])];
+
+if (fs.existsSync(prerenderPath)) {
+  const prerenderSrc = fs.readFileSync(prerenderPath, 'utf-8');
+  const prerenderSlugs = [...prerenderSrc.matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1]);
+  for (const slug of expectedSlugs) {
+    if (!prerenderSlugs.includes(slug)) {
+      errors.push(`[Prerender Parity] Missing slug "${slug}" in scripts/prerender-routes.mjs.`);
+    }
+  }
+}
+
+if (fs.existsSync(sitemapPath)) {
   const sitemap = fs.readFileSync(sitemapPath, 'utf-8');
   const locs = [...sitemap.matchAll(/<loc>(https:\/\/srisaitravelsongole\.com\/([^<]*))<\/loc>/g)];
   if (locs.length === 0) {
     errors.push('[Sitemap] No https://srisaitravelsongole.com/ <loc> entries found.');
   }
-  for (const [, fullUrl, slug] of locs) {
-    const expected = slug
-      ? path.join(distDir, slug.replace(/\/+$/, ''), 'index.html')
-      : path.join(distDir, 'index.html');
-    if (!fs.existsSync(expected)) {
-      errors.push(`[Prerender] Missing ${expected} for sitemap URL ${fullUrl}`);
+  const sitemapSlugs = locs.map(([, , slug]) => slug.replace(/\/+$/, '')).filter(Boolean);
+  for (const slug of expectedSlugs) {
+    if (!sitemapSlugs.includes(slug)) {
+      errors.push(`[Sitemap Parity] Missing slug "${slug}" in public/sitemap.xml.`);
+    }
+  }
+
+  if (fs.existsSync(distDir)) {
+    for (const [, fullUrl, slug] of locs) {
+      const cleanSlug = slug.replace(/\/+$/, '');
+      const expected = cleanSlug
+        ? path.join(distDir, cleanSlug, 'index.html')
+        : path.join(distDir, 'index.html');
+      if (!fs.existsSync(expected)) {
+        errors.push(`[Prerender] Missing ${expected} for sitemap URL ${fullUrl}`);
+      } else if (cleanSlug) {
+        const html = fs.readFileSync(expected, 'utf-8');
+        if (html.includes('"FAQPage"')) {
+          errors.push(`[Schema] Sub-page ${cleanSlug}/index.html must not include homepage FAQPage JSON-LD.`);
+        }
+      }
     }
   }
 }
@@ -78,4 +124,6 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`✅ verify-site passed (${files.length} files scanned, 0 violations).`);
+console.log(
+  `✅ verify-site passed (${files.length} files scanned, ${expectedSlugs.length} sub-routes verified, 0 violations).`
+);

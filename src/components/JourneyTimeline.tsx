@@ -1,9 +1,10 @@
 import { memo, useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { COPY, type Lang } from '../data/translations';
 
 export const JourneyTimeline = memo(function JourneyTimeline({ lang }: { lang: Lang }) {
   const t = COPY[lang].timeline;
+  const prefersReducedMotion = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const [lineHeight, setLineHeight] = useState(420);
 
@@ -14,9 +15,18 @@ export const JourneyTimeline = memo(function JourneyTimeline({ lang }: { lang: L
       }
     };
     measure();
+    const ro =
+      typeof ResizeObserver !== 'undefined' && containerRef.current
+        ? new ResizeObserver(measure)
+        : null;
+    if (ro && containerRef.current) ro.observe(containerRef.current);
+    document.fonts?.ready?.then(measure).catch(() => undefined);
     window.addEventListener('resize', measure, { passive: true });
-    return () => window.removeEventListener('resize', measure);
-  }, []);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [lang]);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -24,13 +34,13 @@ export const JourneyTimeline = memo(function JourneyTimeline({ lang }: { lang: L
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 110,
-    damping: 26,
+    stiffness: prefersReducedMotion ? 1000 : 110,
+    damping: prefersReducedMotion ? 100 : 26,
     restDelta: 0.001,
   });
 
-  // Pure GPU transform (y pixels) instead of layout-thrashing CSS `top: %`
-  const markerY = useTransform(smoothProgress, [0, 1], [0, lineHeight]);
+  const progressValue = prefersReducedMotion ? scrollYProgress : smoothProgress;
+  const markerY = useTransform(progressValue, [0, 1], [0, lineHeight]);
 
   return (
     <section className="relative bg-[#0E0D0A] py-24 sm:py-32">
@@ -67,7 +77,7 @@ export const JourneyTimeline = memo(function JourneyTimeline({ lang }: { lang: L
 
             {/* Live animated gold route fill (GPU scaleY) */}
             <motion.div
-              style={{ scaleY: smoothProgress }}
+              style={{ scaleY: progressValue }}
               className="gpu-layer absolute top-2 bottom-2 left-[11px] w-[2px] origin-top rounded-full bg-gradient-to-b from-[#8C6D34] via-[#D4AF6A] to-[#F3DFB3] sm:left-[15px]"
             />
 
@@ -81,26 +91,26 @@ export const JourneyTimeline = memo(function JourneyTimeline({ lang }: { lang: L
               {t.steps.map((step, i) => {
                 const num = String(i + 1).padStart(2, '0');
                 return (
-                <motion.div
-                  key={num}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.48, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
-                  className="group relative border-b border-white/[0.08] pb-10 last:border-b-0 last:pb-0"
-                >
-                  <div className="flex items-baseline gap-4">
-                    <span className="font-display tabular-nums text-3xl font-medium text-[#D4AF6A] sm:text-4xl">
-                      {num}
-                    </span>
-                    <h3 className="text-lg font-semibold tracking-tight text-[#F6F2EB] transition group-hover:text-[#F3DFB3] sm:text-xl">
-                      {step.title}
-                    </h3>
-                  </div>
-                  <p className="mt-3 pl-11 text-sm leading-relaxed text-[#A69C8E] sm:pl-14 sm:text-[15px]">
-                    {step.desc}
-                  </p>
-                </motion.div>
+                  <motion.div
+                    key={num}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45, delay: i * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                    className="group relative border-b border-white/[0.08] pb-10 last:border-b-0 last:pb-0"
+                  >
+                    <div className="flex items-baseline gap-4">
+                      <span className="font-display tabular-nums text-3xl font-medium text-[#D4AF6A] sm:text-4xl">
+                        {num}
+                      </span>
+                      <h3 className="text-lg font-semibold tracking-tight text-[#F6F2EB] transition group-hover:text-[#F3DFB3] sm:text-xl">
+                        {step.title}
+                      </h3>
+                    </div>
+                    <p className="mt-3 pl-11 text-sm leading-relaxed text-[#A69C8E] sm:pl-14 sm:text-[15px]">
+                      {step.desc}
+                    </p>
+                  </motion.div>
                 );
               })}
             </div>

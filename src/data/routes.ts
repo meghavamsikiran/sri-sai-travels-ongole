@@ -3,11 +3,11 @@ import type { Lang } from './translations';
 export interface RouteGuide {
   slug: string;
   image: string;
-  distance: string;
-  duration: string;
-  vehicles: string;
-  seoTitle: string;
-  seoDescription: string;
+  distance: Record<Lang, string>;
+  duration: Record<Lang, string>;
+  vehicles: Record<Lang, string>;
+  seoTitle: Record<Lang, string>;
+  seoDescription: Record<Lang, string>;
   eyebrow: Record<Lang, string>;
   title: Record<Lang, string>;
   summary: Record<Lang, string>;
@@ -24,13 +24,31 @@ export const ROUTE_GUIDES: RouteGuide[] = [
   {
     slug: 'srisailam-tempo-traveller-ongole',
     image: '/images/dest-srisailam.webp',
-    distance: '~180 KM (one-way)',
-    duration: '2 – 3 Days',
-    vehicles: '12+1 Seater AC Tempo · AC Cars',
-    seoTitle:
-      'Ongole to Srisailam Tempo Traveller | Mahanandi & Yaganti — Sri Sai Travels',
-    seoDescription:
-      'Book 12+1 Seater AC Force Tempo Traveller from Ongole to Srisailam, Mahanandi & Yaganti with experienced Nallamala ghat-road drivers. LED TV, push-back seats, 24/7 dispatch. Call 094925 49639.',
+    distance: {
+      en: '~205 KM (one-way)',
+      te: '~205 కి.మీ (ఒక వైపు)',
+      hi: '~205 किमी (एक तरफ)',
+    },
+    duration: {
+      en: '2 – 3 Days',
+      te: '2 – 3 రోజులు',
+      hi: '2 – 3 दिन',
+    },
+    vehicles: {
+      en: '12+1 Seater AC Tempo · AC Cars',
+      te: '12+1 సీటర్ ఏసీ టెంపో · ఏసీ కార్లు',
+      hi: '12+1 सीटर एसी टेम्पो · एसी कारें',
+    },
+    seoTitle: {
+      en: 'Ongole to Srisailam Tempo | Sri Sai Travels Ongole',
+      te: 'ఒంగోలు నుండి శ్రీశైలం టెంపో | శ్రీ సాయి ట్రావెల్స్',
+      hi: 'ओंगोल से श्रीशैलम टेम्पो | श्री साईं ट्रैवल्स',
+    },
+    seoDescription: {
+      en: '12+1 Seater AC Tempo Traveller from Ongole to Srisailam, Mahanandi & Yaganti with ghat-road drivers. Call +91 94925 49639.',
+      te: 'నల్లమల ఘాట్-రోడ్ డ్రైవర్లతో ఒంగోలు నుండి శ్రీశైలం, మహానంది & యాగంటి 12+1 సీటర్ ఏసీ టెంపో ట్రావెలర్. +91 94925 49639.',
+      hi: 'अनुभवी घाट-रोड ड्राइवरों के साथ ओंगोल से श्रीशैलम, महानंदी व यागंती 12+1 सीटर एसी टेम्पो ट्रैवलर। +91 94925 49639।',
+    },
     eyebrow: {
       en: 'Signature Pilgrimage Route',
       te: 'ప్రధాన పుణ్యక్షేత్ర మార్గం',
@@ -90,7 +108,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         'లగేజ్ క్యారియర్ & విండో కర్టన్లు',
       ],
       hi: [
-        '12+1 सीటర్ एसी फोर्स टेम्पो ट्रैवलर (एलईडी टीवी सहित)',
+        '12+1 सीटर एसी फोर्स टेम्पो ट्रैवलर (एलईडी टीवी सहित)',
         'अनुभवी नल्लमला घाट-रोड ड्राइवर',
         'रेलवे स्टेशन, बस-स्टैंड या ओंगोल में कहीं से भी पिकअप',
         'स्पष्ट प्रति-किमी किराया — कोई छिपा चार्ज नहीं',
@@ -111,13 +129,31 @@ export const ROUTE_GUIDES: RouteGuide[] = [
   {
     slug: 'tirupati-tempo-traveller-ongole',
     image: '/images/dest-tirupati.webp',
-    distance: '~260 KM (one-way)',
-    duration: '1 – 2 Days',
-    vehicles: '12+1 Seater AC Tempo · AC Cars',
-    seoTitle:
-      'Ongole to Tirupati Tempo Traveller & Car Travels | Kanipakam — Sri Sai Travels',
-    seoDescription:
-      'Comfortable overnight AC Tempo Traveller (12+1 seater) and cars from Ongole to Tirumala Tirupati, Padmavathi Ammavari & Kanipakam. Trusted 30+ years service. Call 094925 49639.',
+    distance: {
+      en: '~260 KM (one-way)',
+      te: '~260 కి.మీ (ఒక వైపు)',
+      hi: '~260 किमी (एक तरफ)',
+    },
+    duration: {
+      en: '1 – 2 Days',
+      te: '1 – 2 రోజులు',
+      hi: '1 – 2 दिन',
+    },
+    vehicles: {
+      en: '12+1 Seater AC Tempo · AC Cars',
+      te: '12+1 సీటర్ ఏసీ టెంపో · ఏసీ కార్లు',
+      hi: '12+1 सीटर एसी टेम्पो · एसी कारें',
+    },
+    seoTitle: {
+      en: 'Ongole to Tirupati Tempo & Car | Sri Sai Travels',
+      te: 'ఒంగోలు నుండి తిరుపతి టెంపో & కారు | శ్రీ సాయి ట్రావెల్స్',
+      hi: 'ओंगोल से तिरुपति टेम्पो व कार | श्री साईं ट्रैवल्स',
+    },
+    seoDescription: {
+      en: 'Overnight 12+1 Seater AC Tempo Traveller and cars from Ongole to Tirumala Tirupati & Kanipakam. Call +91 94925 49639.',
+      te: 'ఒంగోలు నుండి తిరుమల తిరుపతి & కాణిపాకం కోసం 12+1 సీటర్ ఏసీ టెంపో ట్రావెలర్ & కార్లు. +91 94925 49639.',
+      hi: 'ओंगोल से तिरुमला तिरुपति व काणिपाकम के लिए रात्रि 12+1 सीटर एसी टेम्पो व कार सेवा। +91 94925 49639।',
+    },
     eyebrow: {
       en: 'Family Darshan Special',
       te: 'కుటుంబ దర్శనం ప్రత్యేక సేవ',
@@ -198,13 +234,31 @@ export const ROUTE_GUIDES: RouteGuide[] = [
   {
     slug: 'vijayawada-hyderabad-car-tempo-ongole',
     image: '/images/dest-vijayawada.webp',
-    distance: '~145 KM (VJA) / ~335 KM (HYD)',
-    duration: 'Same-Day / 1 – 3 Days',
-    vehicles: 'AC Cars (Innova · Ertiga · Etios) & Tempo',
-    seoTitle:
-      'Ongole to Vijayawada & Hyderabad Car & Tempo | Airport Transfers — Sri Sai Travels',
-    seoDescription:
-      '24/7 chauffeur-driven AC cars & Tempo Travellers from Ongole to Vijayawada Kanaka Durga Temple, Gannavaram Airport, Hyderabad & RGIA Shamshabad Airport. Call 094925 49639.',
+    distance: {
+      en: '~145 KM (VJA) / ~335 KM (HYD)',
+      te: '~145 కి.మీ (విజయవాడ) / ~335 కి.మీ (హైదరాబాద్)',
+      hi: '~145 किमी (विजयवाड़ा) / ~335 किमी (हैदराबाद)',
+    },
+    duration: {
+      en: 'Same-Day / 1 – 3 Days',
+      te: 'ఒకే రోజు / 1 – 3 రోజులు',
+      hi: 'उसी दिन / 1 – 3 दिन',
+    },
+    vehicles: {
+      en: 'AC Cars (Innova · Ertiga · Etios) & Tempo',
+      te: 'ఏసీ కార్లు (ఇన్నోవా · ఎర్టిగా · ఇటియోస్) & టెంపో',
+      hi: 'एसी कारें (इनोवा · अर्टिगा · इटियोस) व टेम्पो',
+    },
+    seoTitle: {
+      en: 'Ongole to Vijayawada & HYD Car | Sri Sai Travels',
+      te: 'ఒంగోలు నుండి విజయవాడ & హైదరాబాద్ కారు | శ్రీ సాయి ట్రావెల్స్',
+      hi: 'ओंगोल से विजयवाड़ा व हैदराबाद कार | श्री साईं ट्रैवल्स',
+    },
+    seoDescription: {
+      en: '24/7 AC cars & Tempo Travellers from Ongole to Vijayawada, Gannavaram Airport, Hyderabad & RGIA. Call +91 94925 49639.',
+      te: 'ఒంగోలు నుండి విజయవాడ, గన్నవరం ఎయిర్‌పోర్ట్, హైదరాబాద్ & శంషాబాద్ ఎయిర్‌పోర్ట్ 24/7 ఏసీ కార్లు & టెంపోలు. +91 94925 49639.',
+      hi: 'ओंगोल से विजयवाड़ा, गन्नवरम एयरपोर्ट, हैदराबाद व शमशाबाद एयरपोर्ट 24/7 एसी कारें व टेम्पो। +91 94925 49639।',
+    },
     eyebrow: {
       en: 'Airport, Temple & Business',
       te: 'ఎయిర్‌పోర్ట్, ఆలయం & బిజినెస్',
@@ -285,13 +339,31 @@ export const ROUTE_GUIDES: RouteGuide[] = [
   {
     slug: 'all-india-tempo-traveller-ongole',
     image: '/images/dest-arunachalam.webp',
-    distance: 'Interstate All-India Permits',
-    duration: '3 – 10+ Days',
-    vehicles: '12+1 Seater AC Force Tempo Traveller',
-    seoTitle:
-      'All-India Tempo Traveller Tours from Ongole | Arunachalam, Shirdi & Kerala',
-    seoDescription:
-      'Custom All-India AC Tempo Traveller packages from Ongole to Arunachalam, Kanchipuram, Kerala, Shirdi & Varanasi. All-India permits, experienced highway drivers. Call 094925 49639.',
+    distance: {
+      en: 'Interstate All-India Permits',
+      te: 'అంతర్రాష్ట్ర ఆల్-ఇండియా పర్మిట్లు',
+      hi: 'इंटरस्टेट ऑल-इंडिया परमिट',
+    },
+    duration: {
+      en: '3 – 10+ Days',
+      te: '3 – 10+ రోజులు',
+      hi: '3 – 10+ दिन',
+    },
+    vehicles: {
+      en: '12+1 Seater AC Force Tempo Traveller',
+      te: '12+1 సీటర్ ఏసీ ఫోర్స్ టెంపో ట్రావెలర్',
+      hi: '12+1 सीटर एसी फोर्स टेम्पो ट्रैवलर',
+    },
+    seoTitle: {
+      en: 'All-India Tempo Tours from Ongole | Sri Sai Travels',
+      te: 'ఒంగోలు నుండి ఆల్-ఇండియా టెంపో టూర్లు | శ్రీ సాయి ట్రావెల్స్',
+      hi: 'ओंगोल से ऑल-इंडिया टेम्पो टूर | श्री साईं ट्रैवल्स',
+    },
+    seoDescription: {
+      en: 'All-India 12+1 AC Tempo Traveller tours from Ongole to Arunachalam, Kerala, Shirdi & Varanasi. Call +91 94925 49639.',
+      te: 'ఒంగోలు నుండి అరుణాచలం, కేరళ, షిర్డీ & వారణాసి కోసం ఆల్-ఇండియా 12+1 ఏసీ టెంపో ట్రావెలర్ టూర్లు. +91 94925 49639.',
+      hi: 'ओंगोल से अरुणाचलम, केरल, शिरडी व वाराणसी के लिए ऑल-इंडिया 12+1 एसी टेम्पो टूर। +91 94925 49639।',
+    },
     eyebrow: {
       en: 'Custom Multi-State Tours',
       te: 'కస్టమ్ ఆల్-ఇండియా టూర్లు',
@@ -370,4 +442,3 @@ export const ROUTE_GUIDES: RouteGuide[] = [
     },
   },
 ];
-

@@ -1,5 +1,18 @@
+import {
+  EMAIL_DISPLAY,
+  EMAIL_LINK,
+  FACEBOOK_URL,
+  GOOGLE_MAPS_PLACE_URL,
+  GOOGLE_REVIEW_URL,
+  INSTAGRAM_URL,
+  MAPS_COORDS_URL,
+  openReviewPopup,
+  PHONE_DISPLAY,
+  PHONE_LINK,
+} from '../data/siteData';
 import type { Lang } from '../data/translations';
 import { UI_COPY } from '../data/uiCopy';
+import { trackEvent } from '../utils/track';
 
 interface SiteFooterProps {
   onNavigate: (path: string) => void;
@@ -7,11 +20,6 @@ interface SiteFooterProps {
   bottomPaddingClass?: string;
 }
 
-const GOOGLE_REVIEW_URL = 'https://g.page/r/CYo-sNavqnu4EBM/review';
-const FACEBOOK_URL = 'https://www.facebook.com/share/1EHuekWWnj/';
-const INSTAGRAM_URL =
-  'https://www.instagram.com/srisaitravelsongole?utm_source=qr&avpt=MTlkd2NzZmc3d3RiOQ==';
-const MAPS_URL = 'https://maps.google.com/?q=15.492883,80.047844';
 const CURRENT_YEAR = new Date().getFullYear();
 
 export function SiteFooter({
@@ -20,6 +28,7 @@ export function SiteFooter({
   bottomPaddingClass = 'pb-12',
 }: SiteFooterProps) {
   const f = UI_COPY[lang].footer;
+  const aria = UI_COPY[lang].aria;
   const go = (path: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     onNavigate(path);
@@ -40,6 +49,9 @@ export function SiteFooter({
             <img
               src="/images/logo.webp"
               alt={f.brandName}
+              width={48}
+              height={48}
+              loading="lazy"
               className="h-12 w-12 rounded-full border border-[#D4AF6A]/50 object-cover"
             />
             <div>
@@ -51,7 +63,7 @@ export function SiteFooter({
               </div>
             </div>
           </a>
-          <p className="mt-4 max-w-xs text-xs leading-relaxed text-[#9E9589]">
+          <p className="mt-4 max-w-xs text-xs leading-relaxed text-[#A69C8E]">
             {f.tagline}
           </p>
           <div className="mt-5 flex items-center gap-2.5">
@@ -59,8 +71,8 @@ export function SiteFooter({
               href={FACEBOOK_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Sri Sai Travels on Facebook"
-              title="Facebook"
+              aria-label={aria.facebook}
+              title={aria.facebook}
               className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-[#CFC7BA] transition hover:border-[#D4AF6A] hover:bg-[#D4AF6A]/15 hover:text-[#F3DFB3]"
             >
               <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -71,8 +83,8 @@ export function SiteFooter({
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Sri Sai Travels on Instagram"
-              title="Instagram"
+              aria-label={aria.instagram}
+              title={aria.instagram}
               className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-[#CFC7BA] transition hover:border-[#D4AF6A] hover:bg-[#D4AF6A]/15 hover:text-[#F3DFB3]"
             >
               <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -80,11 +92,11 @@ export function SiteFooter({
               </svg>
             </a>
             <a
-              href={MAPS_URL}
+              href={MAPS_COORDS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Sri Sai Travels on Google Maps"
-              title="Google Maps"
+              aria-label={aria.googleMaps}
+              title={aria.googleMaps}
               className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-[#CFC7BA] transition hover:border-[#D4AF6A] hover:bg-[#D4AF6A]/15 hover:text-[#F3DFB3]"
             >
               <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -105,6 +117,7 @@ export function SiteFooter({
             <li><a href="/services" onClick={go('/services')} className="transition hover:text-[#F3DFB3]">{f.services}</a></li>
             <li><a href="/gallery" onClick={go('/gallery')} className="transition hover:text-[#F3DFB3]">{f.gallery}</a></li>
             <li><a href="/contact" onClick={go('/contact')} className="transition hover:text-[#F3DFB3]">{f.contactUs}</a></li>
+            <li><a href="/book" onClick={go('/book')} className="text-[#D4AF6A] transition hover:text-[#F3DFB3]">{UI_COPY[lang].nav.bookNow}</a></li>
           </ul>
         </div>
 
@@ -126,23 +139,45 @@ export function SiteFooter({
           <h3 className="text-[10px] font-semibold tracking-[0.22em] text-[#D4AF6A] uppercase">
             {f.directDesk}
           </h3>
-          <div className="mt-4 space-y-2 text-xs text-[#9E9589]">
+          <div className="mt-4 space-y-2 text-xs text-[#A69C8E]">
             <p>{f.address}</p>
             <p>{f.hours}</p>
             <a
-              href="tel:+919492549639"
+              href={PHONE_LINK}
+              onClick={() => trackEvent('call_click', 'footer')}
               className="block pt-1 text-sm font-semibold tracking-wide text-[#F3DFB3] hover:underline"
             >
-              +91 94925 49639
+              {PHONE_DISPLAY}
             </a>
             <a
-              href={GOOGLE_REVIEW_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block text-[#CFC7BA] transition hover:text-[#D4AF6A]"
+              href={EMAIL_LINK}
+              className="block text-xs text-[#CFC7BA] transition hover:text-[#D4AF6A] hover:underline"
             >
-              {f.googleReviews}
+              {EMAIL_DISPLAY}
             </a>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 pt-0.5">
+              <a
+                href={GOOGLE_MAPS_PLACE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('review_click', 'footer_listing')}
+                className="inline-block text-[#CFC7BA] transition hover:text-[#D4AF6A]"
+              >
+                {f.readReviews}
+              </a>
+              <a
+                href={GOOGLE_REVIEW_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => {
+                  trackEvent('review_click', 'footer_write');
+                  openReviewPopup(e);
+                }}
+                className="inline-block text-[#CFC7BA] transition hover:text-[#D4AF6A]"
+              >
+                {f.writeReview}
+              </a>
+            </div>
           </div>
           <a
             href="/book"
@@ -154,7 +189,7 @@ export function SiteFooter({
         </div>
       </div>
 
-      <div className="mx-auto mt-12 flex max-w-6xl flex-col items-center justify-between gap-2 border-t border-white/[0.07] pt-6 text-[11px] text-[#787065] sm:flex-row">
+      <div className="mx-auto mt-12 flex max-w-6xl flex-col items-center justify-between gap-2 border-t border-white/[0.08] pt-6 text-[11px] text-[#9E9589] sm:flex-row">
         <span>© {CURRENT_YEAR} {f.copyright}</span>
         <span>{f.proprietor}</span>
       </div>

@@ -1,10 +1,10 @@
-export type Lang = 'en' | 'te' | 'hi' | 'ta';
+export type Lang = 'en' | 'te' | 'ta' | 'hi';
 
 export const LANG_OPTIONS: { code: Lang; short: string; label: string }[] = [
   { code: 'en', short: 'EN', label: 'English' },
   { code: 'te', short: 'తె', label: 'తెలుగు' },
-  { code: 'hi', short: 'हि', label: 'हिंदी' },
   { code: 'ta', short: 'த', label: 'தமிழ்' },
+  { code: 'hi', short: 'हि', label: 'हिंदी' },
 ];
 
 export interface JourneyTranslation {

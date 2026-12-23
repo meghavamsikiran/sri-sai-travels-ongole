@@ -198,6 +198,15 @@ export function StaticInfoPage({
                   View on Google Maps ↗
                 </a>
               </div>
+              <div className="overflow-hidden rounded-2xl border border-white/10 pt-1">
+                <iframe
+                  title="Sri Sai Travels Ongole Location"
+                  src="https://maps.google.com/maps?q=Sri+Sai+Travels+Ongole+Andhra+Pradesh&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                  className="h-56 w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
             </div>
             <QuickQuoteForm />
           </div>

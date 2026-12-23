@@ -126,19 +126,22 @@ export function QuickQuoteForm({
             <MapPin className="h-3 w-3 text-[#D4AF6A]" />
             Destination
           </span>
-          <select
+          <input
+            type="text"
+            list="destination-suggestions"
             value={destination}
             onChange={(e) => setDestination(e.target.value)}
-            className="w-full rounded-xl border border-white/15 bg-[#16130F] px-3.5 py-2.5 text-sm text-[#F6F2EB] outline-none transition focus:border-[#D4AF6A]"
-          >
-            <option value="Srisailam / Mahanandi / Yaganti">Srisailam / Mahanandi / Yaganti</option>
-            <option value="Tirupati / Tirumala / Kanipakam">Tirupati / Tirumala / Kanipakam</option>
-            <option value="Vijayawada / Kanaka Durga">Vijayawada / Kanaka Durga</option>
-            <option value="Hyderabad / RGIA Airport">Hyderabad / RGIA Airport</option>
-            <option value="Arunachalam / Tamil Nadu">Arunachalam / Tamil Nadu</option>
-            <option value="Kerala / Shirdi / All-India Tour">Kerala / Shirdi / All-India Tour</option>
-            <option value="Wedding / Local Event">Wedding / Local Event</option>
-          </select>
+            placeholder="Type destination (e.g. Srisailam, Tirupati, Kerala)"
+            className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm text-[#F6F2EB] placeholder-[#6F665B] outline-none transition focus:border-[#D4AF6A]"
+          />
+          <datalist id="destination-suggestions">
+            <option value="Srisailam / Mahanandi / Yaganti" />
+            <option value="Tirupati / Tirumala / Kanipakam" />
+            <option value="Vijayawada / Kanaka Durga" />
+            <option value="Hyderabad / RGIA Airport" />
+            <option value="Arunachalam / Tamil Nadu" />
+            <option value="Kerala / Shirdi / All-India Tour" />
+          </datalist>
         </label>
 
         <label className="block">

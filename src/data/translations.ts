@@ -200,7 +200,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '2 – 3 Days',
         vehicle: '12+1 Seater AC Tempo Traveller',
         caption:
-          'In travel order from Ongole: Srisailam (~20 trips/month est.), Jogulamba Shakti Peetham (Alampur), Mantralayam, Yaganti, Mahanandi, Ahobilam & Brahmamgari Matham.',
+          'Our most requested family pilgrimage (~20 trips/month to Srisailam), covering Jogulamba Shakti Peetham (Alampur), Mantralayam, Yaganti, Mahanandi, Ahobilam & Brahmamgari Matham.',
       },
       2: {
         title: 'Tirumala Tirupati',
@@ -208,7 +208,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '1 – 2 Days',
         vehicle: '12+1 Seater AC Tempo Traveller',
         caption:
-          'In travel order from Ongole: Padmavathi Ammavari Temple (Tiruchanur), Tirumala Temple & nearby shrines, and Talakona Forest & Waterfalls.',
+          'Peaceful overnight departures from Ongole covering Padmavathi Ammavari Temple (Tiruchanur), Tirumala Temple & nearby shrines, and Talakona Forest & Waterfalls.',
       },
       3: {
         title: 'Vijayawada Kanaka Durga Temple',
@@ -216,7 +216,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: 'Same-Day Return',
         vehicle: '12+1 Seater AC Tempo & Cars',
         caption:
-          'In travel order from Ongole: Amaravathi Amaralingeswara Temple, Kanaka Durga Temple (Vijayawada), and Penuganchiprolu Lakshmi Tirupathamma Temple.',
+          'Direct morning-to-evening darshan from Ongole covering Amaravathi Amaralingeswara Temple, Kanaka Durga Temple (Vijayawada), and Penuganchiprolu Lakshmi Tirupathamma Temple.',
       },
       4: {
         title: 'Dwaraka Tirumala & Annavaram',
@@ -224,7 +224,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '2 – 3 Days',
         vehicle: '12+1 Seater AC Tempo Traveller',
         caption:
-          'In travel order from Ongole: Dwaraka Tirumala, Vadapalli Venkateswara Swamy, Draksharamam Temple, Pithapuram Datta Peetham & Annavaram.',
+          'Sacred Godavari-region pilgrimage covering Dwaraka Tirumala, Vadapalli Venkateswara Swamy, Draksharamam Temple, Pithapuram Datta Peetham & Annavaram.',
       },
       5: {
         title: 'Arunachalam & Kanchipuram Yatra',
@@ -232,7 +232,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '3 – 6 Days',
         vehicle: '12+1 Seater AC Tempo Traveller',
         caption:
-          'Clockwise travel order from Ongole: Kanchipuram, Sripuram Golden Temple (Vellore), Arunachalam, Chidambaram, Rameswaram, Kanyakumari, Madurai Meenakshi & Palani.',
+          'Complete Tamil Nadu temple yatras covering Kanchipuram, Sripuram Golden Temple (Vellore), Arunachalam, Chidambaram, Rameswaram, Kanyakumari, Madurai Meenakshi & Palani.',
       },
       6: {
         title: 'Kerala Backwaters & Munnar Hills',
@@ -240,7 +240,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '5 – 8 Days',
         vehicle: '12+1 Seater AC Tempo Traveller',
         caption:
-          'North-to-south travel order from Ongole: Wayanad, Guruvayur (Thrissur), Munnar Hills, Thekkady, Alleppey Backwaters, Varkala & Anantha Padmanabhaswamy Temple (Thiruvananthapuram).',
+          'Custom Kerala family holidays covering Wayanad, Guruvayur (Thrissur), Munnar Hills, Thekkady, Alleppey Backwaters, Varkala & Anantha Padmanabhaswamy Temple (Thiruvananthapuram).',
       },
       7: {
         title: 'Hyderabad Heritage & Airport',
@@ -256,7 +256,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: 'On-Demand / 3 – 7 Days',
         vehicle: 'AC Cars & 12+1 Seater Tempo',
         caption:
-          'Primary: 24/7 BLR Airport pickup/drop. Custom loop in travel order: Mysuru, Coorg, Kukke Subrahmanya, Dharmasthala, Mangaluru, Udupi, Murudeshwar, Gokarna, Dandeli & Sringeri Peetham.',
+          'Primarily for 24/7 Kempegowda Airport (BLR) pickups & drops. Custom Karnataka tours (on request) cover Mysuru, Coorg, Kukke Subrahmanya, Dharmasthala, Mangaluru, Udupi, Murudeshwar, Gokarna, Dandeli & Sringeri Peetham.',
       },
       9: {
         title: 'Pondicherry, Nagore & Velankanni',
@@ -264,7 +264,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '2 – 4 Days',
         vehicle: '12+1 Seater AC Tempo Traveller',
         caption:
-          'North-to-south coastal order from Ongole: Puducherry (Pondicherry) & nearby tourist places, Nagore Dargah, Nagapattinam & Velankanni Shrine.',
+          'Scenic coastal pilgrimages and getaways covering Puducherry (Pondicherry) & nearby tourist places, Nagore Dargah, Nagapattinam & Velankanni Shrine.',
       },
       10: {
         title: 'Weddings & Grand Celebrations',
@@ -308,15 +308,15 @@ export const COPY: Record<Lang, SiteCopy> = {
       ],
       stopSubtitles: [
         'Pickup anywhere in Ongole with 12+1 Seater AC Force Tempo Travellers and chauffeur-driven AC cars.',
-        'Travel order from Ongole: Amaravathi Amaralingeswara, Kanaka Durga Temple (Vijayawada) & Penuganchiprolu.',
+        'Direct darshan from Ongole covering Amaravathi Amaralingeswara, Kanaka Durga Temple (Vijayawada) & Penuganchiprolu.',
         '~20 trips/month: Srisailam, Jogulamba (Alampur), Mantralayam, Yaganti, Mahanandi, Ahobilam & Brahmamgari Matham.',
-        'Travel order: Padmavathi Ammavari Temple (Tiruchanur), Tirumala Temple & nearby places, and Talakona Forest.',
-        'Travel order: Dwaraka Tirumala, Vadapalli, Draksharamam, Pithapuram Datta Peetham & Annavaram.',
+        'Overnight AC departures for Padmavathi Ammavari Temple (Tiruchanur), Tirumala Temple & nearby places, and Talakona Forest.',
+        'Sacred Godavari pilgrimage covering Dwaraka Tirumala, Vadapalli, Draksharamam, Pithapuram Datta Peetham & Annavaram.',
         'Primary focus: 24/7 Shamshabad (RGIA) Airport pickups & drops. Hyderabad sightseeing on special request.',
-        'Clockwise order: Kanchipuram, Sripuram (Vellore), Arunachalam, Chidambaram, Rameswaram, Kanyakumari, Madurai & Palani.',
-        'Coastal order: Puducherry (Pondicherry) & nearby places, Nagore Dargah, Nagapattinam & Velankanni Shrine.',
-        'Primary: 24/7 BLR Airport pickup/drop. Custom loop: Mysuru, Coorg, Kukke, Dharmasthala, Mangaluru, Udupi, Murudeshwar, Gokarna, Dandeli & Sringeri.',
-        'North-to-south: Wayanad, Guruvayur (Thrissur), Munnar Hills, Thekkady, Alleppey Backwaters, Varkala & Thiruvananthapuram.',
+        'Tamil Nadu yatras covering Kanchipuram, Sripuram (Vellore), Arunachalam, Chidambaram, Rameswaram, Kanyakumari, Madurai & Palani.',
+        'Scenic coastal getaways covering Puducherry (Pondicherry) & nearby places, Nagore Dargah, Nagapattinam & Velankanni Shrine.',
+        'Primary: 24/7 BLR Airport pickup/drop. Karnataka tours on request: Mysuru, Coorg, Kukke, Dharmasthala, Mangaluru, Udupi, Murudeshwar, Gokarna, Dandeli & Sringeri.',
+        'Custom Kerala family holidays covering Wayanad, Guruvayur (Thrissur), Munnar Hills, Thekkady, Alleppey Backwaters, Varkala & Thiruvananthapuram.',
       ],
       stopDurations: [
         'Origin Hub',
@@ -529,7 +529,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '2 – 3 రోజులు',
         vehicle: '12+1 సీటర్ ఏసీ టెంపో ట్రావెలర్',
         caption:
-          'ఒంగోలు నుండి ప్రయాణ క్రమం: శ్రీశైలం (నెలకు ~20 ట్రిప్‌లు), జోగులాంబ శక్తి పీఠం (అలంపూర్), మంత్రాలయం, యాగంటి, మహానంది, అహోబిలం & బ్రహ్మంగారి మఠం.',
+          'నెలకు సుమారు 20 శ్రీశైలం ట్రిప్‌లు — జోగులాంబ శక్తి పీఠం (అలంపూర్), మంత్రాలయం, యాగంటి, మహానంది, అహోబిలం & బ్రహ్మంగారి మఠం దర్శనం.',
         highlights: [
           '1. శ్రీశైలం (నెలకు ~20 ట్రిప్‌లు)',
           '2. జోగులాంబ శక్తి పీఠం & 3. మంత్రాలయం',
@@ -543,7 +543,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '1 – 2 రోజులు',
         vehicle: '12+1 సీటర్ ఏసీ టెంపో ట్రావెలర్',
         caption:
-          'ఒంగోలు నుండి ప్రయాణ క్రమం: పద్మావతి అమ్మవారి ఆలయం (తిరుచానూరు), తిరుమల ఆలయం & సమీప క్షేత్రాలు, తలకోన అడవి & జలపాతం.',
+          'పద్మావతి అమ్మవారి ఆలయం (తిరుచానూరు), తిరుమల ఆలయం & సమీప క్షేత్రాలు, తలకోన అడవి & జలపాతం దర్శనానికి సౌకర్యవంతమైన ఏసీ ప్రయాణం.',
         highlights: [
           '1. పద్మావతి అమ్మవారి ఆలయం (తిరుచానూరు)',
           '2. తిరుమల ఆలయం & సమీప ప్రదేశాలు',
@@ -557,7 +557,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: 'ఒకే రోజులో తిరిగి రాక',
         vehicle: '12+1 సీటర్ ఏసీ టెంపో & కార్లు',
         caption:
-          'ఒంగోలు నుండి ప్రయాణ క్రమం: అమరావతి అమరలింగేశ్వర ఆలయం, విజయవాడ కనకదుర్గమ్మ ఆలయం & పెనుగంచిప్రోలు లక్ష్మీ తిరుపతమ్మ ఆలయం.',
+          'అమరావతి అమరలింగేశ్వర ఆలయం, విజయవాడ కనకదుర్గమ్మ ఆలయం & పెనుగంచిప్రోలు లక్ష్మీ తిరుపతమ్మ ఆలయం ఒకే రోజు దర్శనం.',
         highlights: [
           '1. అమరావతి అమరలింగేశ్వర ఆలయం',
           '2. విజయవాడ కనకదుర్గమ్మ ఆలయం',
@@ -571,7 +571,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '2 – 3 రోజులు',
         vehicle: '12+1 సీటర్ ఏసీ టెంపో ట్రావెలర్',
         caption:
-          'ఒంగోలు నుండి ప్రయాణ క్రమం: ద్వారకా తిరుమల, వాడపల్లి వేంకటేశ్వర స్వామి, ద్రాక్షారామం ఆలయం, పిఠాపురం దత్త పీఠం & అన్నవరం.',
+          'ద్వారకా తిరుమల, వాడపల్లి వేంకటేశ్వర స్వామి, ద్రాక్షారామం ఆలయం, పిఠాపురం దత్త పీఠం & అన్నవరం ఆలయాల పవిత్ర యాత్ర.',
         highlights: [
           '1. ద్వారకా తిరుమల',
           '2. వాడపల్లి వేంకటేశ్వర స్వామి ఆలయం',
@@ -585,7 +585,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '3 – 6 రోజులు',
         vehicle: '12+1 సీటర్ ఏసీ టెంపో ట్రావెలర్',
         caption:
-          'ఒంగోలు నుండి ప్రయాణ క్రమం: కాంచీపురం, శ్రీపురం గోల్డెన్ టెంపుల్ (వెల్లూరు), అరుణాచలం, చిదంబరం, రామేశ్వరం, కన్యాకుమారి, మధురై మీనాక్షి & పళని.',
+          'కాంచీపురం, శ్రీపురం గోల్డెన్ టెంపుల్ (వెల్లూరు), అరుణాచలం, చిదంబరం, రామేశ్వరం, కన్యాకుమారి, మధురై మీనాక్షి & పళని ఆలయ యాత్ర.',
         highlights: [
           '1. కాంచీపురం → 2. శ్రీపురం (వెల్లూరు) → 3. అరుణాచలం',
           '4. చిదంబరం → 5. రామేశ్వరం',
@@ -599,7 +599,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '5 – 8 రోజులు',
         vehicle: '12+1 సీటర్ ఏసీ టెంపో ట్రావెలర్',
         caption:
-          'ఉత్తరం నుండి దక్షిణానికి ప్రయాణ క్రమం: వయనాడ్, గురువాయూరు (త్రిశ్శూర్), మున్నార్ హిల్స్, తెక్కడి, అలెప్పీ బ్యాక్‌వాటర్స్, వర్కల & అనంత పద్మనాభస్వామి ఆలయం (తిరువనంతపురం).',
+          'వయనాడ్, గురువాయూరు (త్రిశ్శూర్), మున్నార్ హిల్స్, తెక్కడి, అలెప్పీ బ్యాక్‌వాటర్స్, వర్కల & అనంత పద్మనాభస్వామి ఆలయం (తిరువనంతపురం) కుటుంబ యాత్ర.',
         highlights: [
           '1. వయనాడ్ → 2. గురువాయూరు (త్రిశ్శూర్)',
           '3. మున్నార్ హిల్స్ → 4. తెక్కడి',
@@ -627,7 +627,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: 'ఎప్పుడైనా / 3 – 7 రోజులు',
         vehicle: 'ఏసీ కార్లు & 12+1 సీటర్ టెంపో',
         caption:
-          'ప్రధానం: 24/7 BLR ఎయిర్‌పోర్ట్ పికప్/డ్రాప్. ప్రయాణ క్రమంలో కర్ణాటక టూర్: మైసూరు, కూర్గ్, కుక్కే సుబ్రహ్మణ్యం, ధర్మస్థల, మంగళూరు, ఉడుపి, మురుడేశ్వర్, గోకర్ణ, దండేలి & శృంగేరి పీఠం.',
+          'ప్రధానంగా 24/7 BLR ఎయిర్‌పోర్ట్ పికప్/డ్రాప్. విజ్ఞప్తిపై మైసూరు, కూర్గ్, కుక్కే సుబ్రహ్మణ్యం, ధర్మస్థల, మంగళూరు, ఉడుపి, మురుడేశ్వర్, గోకర్ణ, దండేలి & శృంగేరి పీఠం టూర్.',
         highlights: [
           'ప్రధానం: 24/7 BLR ఎయిర్‌పోర్ట్ పికప్/డ్రాప్',
           '1. మైసూరు → 2. కూర్గ్ → 3. కుక్కే → 4. ధర్మస్థల',
@@ -641,7 +641,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '2 – 4 రోజులు',
         vehicle: '12+1 సీటర్ ఏసీ టెంపో ట్రావెలర్',
         caption:
-          'ఒంగోలు నుండి తీర ప్రయాణ క్రమం: పుదుచ్చేరి (పాండిచ్చేరి) పర్యాటక ప్రదేశాలు, నాగూర్ దర్గా, నాగపట్నం & వేలాంకణ్ణి మాత ఆలయం.',
+          'పుదుచ్చేరి (పాండిచ్చేరి) పర్యాటక ప్రదేశాలు, నాగూర్ దర్గా, నాగపట్నం & వేలాంకణ్ణి మాత ఆలయ తీర్థయాత్ర.',
         highlights: [
           '1. పుదుచ్చేరి (పాండిచ్చేరి) & సమీప ప్రాంతాలు',
           '2. నాగూర్ దర్గా',
@@ -697,15 +697,15 @@ export const COPY: Record<Lang, SiteCopy> = {
       ],
       stopSubtitles: [
         '12+1 సీటర్ ఏసీ ఫోర్స్ టెంపో ట్రావెలర్లు మరియు ఏసీ కార్లతో ఒంగోలులో ఎక్కడి నుండైనా తక్షణ సేవ.',
-        'ప్రయాణ క్రమం: అమరావతి అమరలింగేశ్వర, విజయవాడ కనకదుర్గమ్మ & పెనుగంచిప్రోలు లక్ష్మీ తిరుపతమ్మ.',
+        'అమరావతి అమరలింగేశ్వర, విజయవాడ కనకదుర్గమ్మ & పెనుగంచిప్రోలు లక్ష్మీ తిరుపతమ్మ ఒకే రోజు దర్శనం.',
         'నెలకు ~20 ట్రిప్‌లు: శ్రీశైలం, జోగులాంబ, మంత్రాలయం, యాగంటి, మహానంది, అహోబిలం & బ్రహ్మంగారి మఠం.',
-        'ప్రయాణ క్రమం: పద్మావతి అమ్మవారి ఆలయం (తిరుచానూరు), తిరుమల ఆలయం & తలకోన అడవి.',
-        'ప్రయాణ క్రమం: ద్వారకా తిరుమల, వాడపల్లి, ద్రాక్షారామం, పిఠాపురం దత్త పీఠం & అన్నవరం.',
+        'పద్మావతి అమ్మవారి ఆలయం (తిరుచానూరు), తిరుమల ఆలయం & తలకోన అడవి దర్శనానికి ఏసీ టెంపో సేవ.',
+        'ద్వారకా తిరుమల, వాడపల్లి, ద్రాక్షారామం, పిఠాపురం దత్త పీఠం & అన్నవరం ఆలయాల యాత్ర.',
         'ప్రధానం: 24/7 శంషాబాద్ (RGIA) ఎయిర్‌పోర్ట్ పికప్/డ్రాప్. విజ్ఞప్తిపై హైదరాబాద్ దర్శనం.',
-        'ప్రయాణ క్రమం: కాంచీపురం, శ్రీపురం, అరుణాచలం, చిదంబరం, రామేశ్వరం, కన్యాకుమారి, మధురై & పళని.',
-        'తీర క్రమం: పుదుచ్చేరి (పాండిచ్చేరి), నాగూర్ దర్గా, నాగపట్నం & వేలాంకణ్ణి మాత ఆలయం.',
+        'కాంచీపురం, శ్రీపురం, అరుణాచలం, చిదంబరం, రామేశ్వరం, కన్యాకుమారి, మధురై & పళని ఆలయ యాత్ర.',
+        'పుదుచ్చేరి (పాండిచ్చేరి), నాగూర్ దర్గా, నాగపట్నం & వేలాంకణ్ణి మాత ఆలయ తీర్థయాత్ర.',
         'ప్రధానం: 24/7 BLR ఎయిర్‌పోర్ట్. కర్ణాటక టూర్: మైసూరు, కూర్గ్, కుక్కే, ధర్మస్థల, మంగళూరు, ఉడుపి, మురుడేశ్వర్, గోకర్ణ, దండేలి & శృంగేరి.',
-        'ఉత్తరం నుండి దక్షిణానికి: వయనాడ్, గురువాయూరు, మున్నార్, తెక్కడి, అలెప్పీ, వర్కల & తిరువనంతపురం.',
+        'వయనాడ్, గురువాయూరు, మున్నార్, తెక్కడి, అలెప్పీ, వర్కల & తిరువనంతపురం కుటుంబ యాత్ర.',
       ],
       stopDurations: [
         'ప్రారంభ కేంద్రం',
@@ -918,7 +918,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '2 – 3 दिन',
         vehicle: '12+1 सीटर एसी टेम्पो ट्रैवलर',
         caption:
-          'ओंगोल से यात्रा क्रम: श्रीशैलम (~20 यात्राएँ/माह), जोगुलम्बा शक्ति पीठ (आलमपुर), मंत्रालयम, यागंती, महानंदी, अहोबिलम और ब्रह्ममगारी मठ।',
+          'हर महीने लगभग 20 श्रीशैलम यात्राएँ — जोगुलम्बा शक्ति पीठ (आलमपुर), मंत्रालयम, यागंती, महानंदी, अहोबिलम और ब्रह्ममगारी मठ दर्शन।',
         highlights: [
           '1. श्रीशैलम (~20 यात्राएँ/माह)',
           '2. जोगुलम्बा शक्ति पीठ व 3. मंत्रालयम',
@@ -932,7 +932,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '1 – 2 दिन',
         vehicle: '12+1 सीटर एसी टेम्पो ट्रैवलर',
         caption:
-          'ओंगोल से यात्रा क्रम: पद्मावती अम्मावारी मंदिर (तिरुचनूर), तिरुमला मंदिर व आसपास के स्थल, और तलकोना जंगल व झरना।',
+          'पद्मावती अम्मावारी मंदिर (तिरुचनूर), तिरुमला मंदिर व आसपास के स्थल, और तलकोना जंगल व झरना की आरामदायक रात्रि एसी यात्रा।',
         highlights: [
           '1. पद्मावती अम्मावारी मंदिर (तिरुचनूर)',
           '2. तिरुमला मंदिर व नजदीकी स्थल',
@@ -946,7 +946,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: 'उसी दिन वापसी',
         vehicle: '12+1 सीटर एसी टेम्पो व कारें',
         caption:
-          'ओंगोल से यात्रा क्रम: अमरावती अमरलिंगेश्वर मंदिर, कनकदुर्गा मंदिर (विजयवाड़ा) और पेनुगंचिप्रोलु लक्ष्मी तिरुपतम्मा मंदिर।',
+          'अमरावती अमरलिंगेश्वर मंदिर, कनकदुर्गा मंदिर (विजयवाड़ा) और पेनुगंचिप्रोलु लक्ष्मी तिरुपतम्मा मंदिर के लिए एक-दिवसीय दर्शन।',
         highlights: [
           '1. अमरावती अमरलिंगेश्वर मंदिर',
           '2. विजयवाड़ा कनकदुर्गा मंदिर',
@@ -960,7 +960,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '2 – 3 दिन',
         vehicle: '12+1 सीटर एसी टेम्पो ट्रैवलर',
         caption:
-          'ओंगोल से यात्रा क्रम: द्वारका तिरुमला, वाडपल्ली वेंकटेश्वर स्वामी, द्राक्षारामम मंदिर, पीठापुरम दत्त पीठम और अन्नवरम।',
+          'द्वारका तिरुमला, वाडपल्ली वेंकटेश्वर स्वामी, द्राक्षारामम मंदिर, पीठापुरम दत्त पीठम और अन्नवरम की पवित्र तीर्थयात्रा।',
         highlights: [
           '1. द्वारका तिरुमला',
           '2. वाडपल्ली वेंकटेश्वर स्वामी मंदिर',
@@ -974,7 +974,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '3 – 6 दिन',
         vehicle: '12+1 सीटर एसी टेम्पो ट्रैवलर',
         caption:
-          'ओंगोल से यात्रा क्रम: कांचीपुरम, श्रीपुरम गोल्डन टेम्पल (वेल्लोर), अरुणाचलम, चिदंबरम, रामेश्वरम, कन्याकुमारी, मदुरै मीनाक्षी और पलानी।',
+          'कांचीपुरम, श्रीपुरम गोल्डन टेम्पल (वेल्लोर), अरुणाचलम, चिदंबरम, रामेश्वरम, कन्याकुमारी, मदुरै मीनाक्षी और पलानी मंदिर यात्रा।',
         highlights: [
           '1. कांचीपुरम → 2. श्रीपुरम (वेल्लोर) → 3. अरुणाचलम',
           '4. चिदंबरम → 5. रामेश्वरम',
@@ -988,7 +988,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '5 – 8 दिन',
         vehicle: '12+1 सीटर एसी टेम्पो ट्रैवलर',
         caption:
-          'उत्तर से दक्षिण यात्रा क्रम: वायनाड, गुरुवायूर (त्रिशूर), मुन्नार हिल्स, थेक्कडी, अल्लेप्पी बैकवाटर्स, वर्कला और अनंत पद्मनाभस्वामी मंदिर (तिरुवनंतपुरम)।',
+          'वायनाड, गुरुवायूर (त्रिशूर), मुन्नार हिल्स, थेक्कडी, अल्लेप्पी बैकवाटर्स, वर्कला और अनंत पद्मनाभस्वामी मंदिर (तिरुवनंतपुरम) की फैमिली ट्रिप।',
         highlights: [
           '1. वायनाड → 2. गुरुवायूर (त्रिशूर)',
           '3. मुन्नार हिल्स → 4. थेक्कडी',
@@ -1016,7 +1016,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: 'तुरंत / 3 – 7 दिन',
         vehicle: 'एसी कारें व 12+1 सीटर टेम्पो',
         caption:
-          'मुख्य: 24/7 BLR एयरपोर्ट पिकअप/ड्रॉप। यात्रा क्रम में कर्नाटक टूर: मैसूर, कूर्ग, कुक्के सुब्रमण्य, धर्मस्थल, मंगलुरु, उडुपी, मुरुदेश्वर, गोकर्ण, डांडेली और श्रृंगेरी पीठ।',
+          'मुख्य रूप से 24/7 BLR एयरपोर्ट पिकअप/ड्रॉप। अनुरोध पर मैसूर, कूर्ग, कुक्के सुब्रमण्य, धर्मस्थल, मंगलुरु, उडुपी, मुरुदेश्वर, गोकर्ण, डांडेली और श्रृंगेरी पीठ टूर।',
         highlights: [
           'मुख्य सेवा: 24/7 BLR एयरपोर्ट पिकअप/ड्रॉप',
           '1. मैसूर → 2. कूर्ग → 3. कुक्के → 4. धर्मस्थल',
@@ -1030,7 +1030,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '2 – 4 दिन',
         vehicle: '12+1 सीटर एसी टेम्पो ट्रैवलर',
         caption:
-          'ओंगोल से तटीय यात्रा क्रम: पुडुचेरी (पांडिचेरी) के पर्यटन स्थल, नागोर दरगाह, नागपट्टिनम और वेलंकन्नी तीर्थस्थल।',
+          'पुडुचेरी (पांडिचेरी) के पर्यटन स्थल, नागोर दरगाह, नागपट्टिनम और वेलंकन्नी तीर्थस्थल की तटीय यात्रा।',
         highlights: [
           '1. पुडुचेरी (पांडिचेरी) व आसपास के स्थल',
           '2. नागोर दरगाह',
@@ -1086,15 +1086,15 @@ export const COPY: Record<Lang, SiteCopy> = {
       ],
       stopSubtitles: [
         '12+1 सीटर एसी फोर्स टेम्पो ट्रैवलर व एसी कारों के साथ ओंगोल में कहीं से भी तुरंत पिकअप।',
-        'यात्रा क्रम: अमरावती अमरलिंगेश्वर, विजयवाड़ा कनकदुर्गा मंदिर और पेनुगंचिप्रोलु।',
+        'अमरावती अमरलिंगेश्वर, विजयवाड़ा कनकदुर्गा मंदिर और पेनुगंचिप्रोलु के लिए सीधी सेवा।',
         '~20 यात्राएँ/माह: श्रीशैलम, जोगुलम्बा, मंत्रालयम, यागंती, महानंदी, अहोबिलम और ब्रह्ममगारी मठ।',
-        'यात्रा क्रम: पद्मावती अम्मावारी (तिरुचनूर), तिरुमला मंदिर और तलकोना जंगल।',
-        'यात्रा क्रम: द्वारका तिरुमला, वाडपल्ली, द्राक्षारामम, पीठापुरम दत्त पीठम और अन्नवरम।',
+        'पद्मावती अम्मावारी (तिरुचनूर), तिरुमला मंदिर और तलकोना जंगल दर्शन के लिए एसी टेम्पो यात्रा।',
+        'द्वारका तिरुमला, वाडपल्ली, द्राक्षारामम, पीठापुरम दत्त पीठम और अन्नवरम की तीर्थयात्रा।',
         'मुख्य: 24/7 शमशाबाद (RGIA) एयरपोर्ट पिकअप/ड्रॉप। अनुरोध पर हैदराबाद दर्शन।',
-        'यात्रा क्रम: कांचीपुरम, श्रीपुरम, अरुणाचलम, चिदंबरम, रामेश्वरम, कन्याकुमारी, मदुरै व पलानी।',
-        'तटीय क्रम: पुडुचेरी (पांडिचेरी), नागोर दरगाह, नागपट्टिनम और वेलंकन्नी तीर्थस्थल।',
+        'कांचीपुरम, श्रीपुरम, अरुणाचलम, चिदंबरम, रामेश्वरम, कन्याकुमारी, मदुरै व पलानी मंदिर यात्रा।',
+        'पुडुचेरी (पांडिचेरी), नागोर दरगाह, नागपट्टिनम और वेलंकन्नी तीर्थस्थल की तटीय यात्रा।',
         'मुख्य: 24/7 BLR एयरपोर्ट। कर्नाटक टूर: मैसूर, कूर्ग, कुक्के, धर्मस्थल, मंगलुरु, उडुपी, मुरुदेश्वर, गोकर्ण, डांडेली व श्रृंगेरी।',
-        'उत्तर से दक्षिण: वायनाड, गुरुवायूर, मुन्नार, थेक्कडी, अल्लेप्पी, वर्कला और तिरुवनंतपुरम।',
+        'वायनाड, गुरुवायूर, मुन्नार, थेक्कडी, अल्लेप्पी, वर्कला और तिरुवनंतपुरम की पारिवारिक यात्रा।',
       ],
       stopDurations: [
         'प्रस्थान केंद्र',
@@ -1307,7 +1307,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '2 – 3 நாட்கள்',
         vehicle: '12+1 சீட்டர் ஏசி டெம்போ டிராவலர்',
         caption:
-          'ஓங்கோலில் இருந்து பயண வரிசை: ஸ்ரீசைலம் (மாதம் ~20 பயணங்கள்), ஜோகுலாம்பா சக்தி பீடம் (ஆலம்பூர்), மந்திராலயம், யாகந்தி, மகாநந்தி, அஹோபிலம் & பிரம்மம்காரி மடம்.',
+          'மாதம் ~20 ஸ்ரீசைலம் பயணங்கள் — ஜோகுலாம்பா சக்தி பீடம் (ஆலம்பூர்), மந்திராலயம், யாகந்தி, மகாநந்தி, அஹோபிலம் & பிரம்மம்காரி மடம் தரிசனம்.',
         highlights: [
           '1. ஸ்ரீசைலம் (மாதம் ~20 பயணங்கள்)',
           '2. ஜோகுலாம்பா சக்தி பீடம் & 3. மந்திராலயம்',
@@ -1321,7 +1321,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '1 – 2 நாட்கள்',
         vehicle: '12+1 சீட்டர் ஏசி டெம்போ டிராவலர்',
         caption:
-          'ஓங்கோலில் இருந்து பயண வரிசை: பத்மாவதி அம்மன் கோவில் (திருச்சானூர்), திருமலை கோவில் & அருகிலுள்ள இடங்கள், மற்றும் தலகோனா வனம் & நீர்வீழ்ச்சி.',
+          'பத்மாவதி அம்மன் கோவில் (திருச்சானூர்), திருமலை கோவில் & அருகிலுள்ள இடங்கள், மற்றும் தலகோனா வனம் & நீர்வீழ்ச்சிக்கு வசதியான ஏசி பயணம்.',
         highlights: [
           '1. பத்மாவதி அம்மன் கோவில் (திருச்சானூர்)',
           '2. திருமலை கோவில் & அருகிலுள்ள இடங்கள்',
@@ -1335,7 +1335,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: 'ஒரே நாளில் திரும்புதல்',
         vehicle: '12+1 சீட்டர் ஏசி டெம்போ & கார்கள்',
         caption:
-          'ஓங்கோலில் இருந்து பயண வரிசை: அமராவதி அமரலிங்கேஸ்வரர் கோவில், விஜயவாடா கனகதுர்க்கை கோவில் & பெனுகஞ்சிப்ரோலு லட்சுமி திருபதம்மா கோவில்.',
+          'அமராவதி அமரலிங்கேஸ்வரர் கோவில், விஜயவாடா கனகதுர்க்கை கோவில் & பெனுகஞ்சிப்ரோலு லட்சுமி திருபதம்மா கோவில் ஒரு நாள் தரிசனம்.',
         highlights: [
           '1. அமராவதி அமரலிங்கேஸ்வரர் கோவில்',
           '2. விஜயவாடா கனகதுர்க்கை கோவில்',
@@ -1349,7 +1349,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '2 – 3 நாட்கள்',
         vehicle: '12+1 சீட்டர் ஏசி டெம்போ டிராவலர்',
         caption:
-          'ஓங்கோலில் இருந்து பயண வரிசை: துவாரகா திருமலை, வாடபள்ளி வெங்கடேஸ்வரர், திராக்ஷாராமம் கோவில், பிதாபுரம் தத்த பீடம் & அன்னவரம்.',
+          'துவாரகா திருமலை, வாடபள்ளி வெங்கடேஸ்வரர், திராக்ஷாராமம் கோவில், பிதாபுரம் தத்த பீடம் & அன்னவரம் கோவில் புனித யாத்திரை.',
         highlights: [
           '1. துவாரகா திருமலை',
           '2. வாடபள்ளி வெங்கடேஸ்வரர் கோவில்',
@@ -1363,7 +1363,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '3 – 6 நாட்கள்',
         vehicle: '12+1 சீட்டர் ஏசி டெம்போ டிராவலர்',
         caption:
-          'ஓங்கோலில் இருந்து பயண வரிசை: காஞ்சிபுரம், ஸ்ரீபுரம் தங்கக் கோவில் (வேலூர்), அருணாசலம், சிதம்பரம், ராமேஸ்வரம், கன்னியாகுமரி, மதுரை மீனாட்சி & பழனி.',
+          'காஞ்சிபுரம், ஸ்ரீபுரம் தங்கக் கோவில் (வேலூர்), அருணாசலம், சிதம்பரம், ராமேஸ்வரம், கன்னியாகுமரி, மதுரை மீனாட்சி & பழனி கோவில் யாத்திரை.',
         highlights: [
           '1. காஞ்சிபுரம் → 2. ஸ்ரீபுரம் (வேலூர்) → 3. அருணாசலம்',
           '4. சிதம்பரம் → 5. ராமேஸ்வரம்',
@@ -1377,7 +1377,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '5 – 8 நாட்கள்',
         vehicle: '12+1 சீட்டர் ஏசி டெம்போ டிராவலர்',
         caption:
-          'வடக்கிலிருந்து தெற்கு பயண வரிசை: வயநாடு, குருவாயூர் (திருச்சூர்), மூணார் மலை, தேக்கடி, ஆலப்புழா பேக்வாட்டர்ஸ், வர்கலா & அனந்த பத்மநாபசுவாமி கோவில் (திருவனந்தபுரம்).',
+          'வயநாடு, குருவாயூர் (திருச்சூர்), மூணார் மலை, தேக்கடி, ஆலப்புழா பேக்வாட்டர்ஸ், வர்கலா & அனந்த பத்மநாபசுவாமி கோவில் (திருவனந்தபுரம்) குடும்ப சுற்றுலா.',
         highlights: [
           '1. வயநாடு → 2. குருவாயூர் (திருச்சூர்)',
           '3. மூணார் மலை → 4. தேக்கடி',
@@ -1405,7 +1405,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: 'எப்போதும் / 3 – 7 நாட்கள்',
         vehicle: 'ஏசி கார்கள் & 12+1 சீட்டர் டெம்போ',
         caption:
-          'முதன்மை: 24/7 BLR விமான நிலைய பிக்கப்/டிராப். பயண வரிசையில் கர்நாடகா சுற்றுலா: மைசூர், கூர்க், குக்கே சுப்ரமண்யா, தர்மஸ்தலா, மங்களூரு, உடுப்பி, முருதேஷ்வர், கோகர்ணா, தண்டேலி & சிருங்கேரி பீடம்.',
+          'முதன்மையாக 24/7 BLR விமான நிலைய பிக்கப்/டிராப். கோரிக்கையின் பேரில் மைசூர், கூர்க், குக்கே சுப்ரமண்யா, தர்மஸ்தலா, மங்களூரு, உடுப்பி, முருதேஷ்வர், கோகர்ணா, தண்டேலி & சிருங்கேரி பீடம் சுற்றுலா.',
         highlights: [
           'முதன்மை: 24/7 BLR விமான நிலைய பிக்கப்/டிராப்',
           '1. மைசூர் → 2. கூர்க் → 3. குக்கே → 4. தர்மஸ்தலா',
@@ -1419,7 +1419,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '2 – 4 நாட்கள்',
         vehicle: '12+1 சீட்டர் ஏசி டெம்போ டிராவலர்',
         caption:
-          'ஓங்கோலில் இருந்து கடற்கரை பயண வரிசை: புதுச்சேரி (பாண்டிச்சேரி) & அருகிலுள்ள இடங்கள், நாகூர் தர்கா, நாகப்பட்டினம் & வேளாங்கண்ணி மாதா ஆலயம்.',
+          'புதுச்சேரி (பாண்டிச்சேரி) & அருகிலுள்ள இடங்கள், நாகூர் தர்கா, நாகப்பட்டினம் & வேளாங்கண்ணி மாதா ஆலயக் கடற்கரைப் பயணம்.',
         highlights: [
           '1. புதுச்சேரி (பாண்டிச்சேரி) & அருகிலுள்ள இடங்கள்',
           '2. நாகூர் தர்கா',
@@ -1475,15 +1475,15 @@ export const COPY: Record<Lang, SiteCopy> = {
       ],
       stopSubtitles: [
         '12+1 சீட்டர் ஏசி போர்ஸ் டெம்போ டிராவலர் மற்றும் ஏசி கார்களுடன் ஓங்கோலில் எங்கிருந்தும் உடனடி சேவை.',
-        'பயண வரிசை: அமராவதி அமரலிங்கேஸ்வரர், விஜயவாடா கனகதுர்க்கை & பெனுகஞ்சிப்ரோலு.',
+        'அமராவதி அமரலிங்கேஸ்வரர், விஜயவாடா கனகதுர்க்கை & பெனுகஞ்சிப்ரோலு ஒரு நாள் தரிசனம்.',
         'மாதம் ~20 பயணங்கள்: ஸ்ரீசைலம், ஜோகுலாம்பா, மந்திராலயம், யாகந்தி, மகாநந்தி, அஹோபிலம் & பிரம்மம்காரி மடம்.',
-        'பயண வரிசை: பத்மாவதி அம்மன் (திருச்சானூர்), திருமலை கோவில் & தலகோனா வனப்பகுதி.',
-        'பயண வரிசை: துவாரகா திருமலை, வாடபள்ளி, திராக்ஷாராமம், பிதாபுரம் தத்த பீடம் & அன்னவரம்.',
+        'பத்மாவதி அம்மன் (திருச்சானூர்), திருமலை கோவில் & தலகோனா வனப்பகுதி தரிசனத்திற்கு ஏசி டெம்போ.',
+        'துவாரகா திருமலை, வாடபள்ளி, திராக்ஷாராமம், பிதாபுரம் தத்த பீடம் & அன்னவரம் புனித யாத்திரை.',
         'முதன்மை: 24/7 ஷம்ஷாபாத் (RGIA) விமான நிலைய பிக்கப்/டிராப். கோரிக்கையின் பேரில் சுற்றுலா.',
-        'பயண வரிசை: காஞ்சிபுரம், ஸ்ரீபுரம், அருணாசலம், சிதம்பரம், ராமேஸ்வரம், கன்னியாகுமரி, மதுரை & பழனி.',
-        'கடற்கரை வரிசை: புதுச்சேரி (பாண்டிச்சேரி), நாகூர் தர்கா, நாகப்பட்டினம் & வேளாங்கண்ணி மாதா ஆலயம்.',
+        'காஞ்சிபுரம், ஸ்ரீபுரம், அருணாசலம், சிதம்பரம், ராமேஸ்வரம், கன்னியாகுமரி, மதுரை & பழனி கோவில் யாத்திரை.',
+        'புதுச்சேரி (பாண்டிச்சேரி), நாகூர் தர்கா, நாகப்பட்டினம் & வேளாங்கண்ணி மாதா ஆலயப் பயணம்.',
         'முதன்மை: 24/7 BLR விமான நிலையம். கர்நாடகா: மைசூர், கூர்க், குக்கே, தர்மஸ்தலா, மங்களூரு, உடுப்பி, முருதேஷ்வர், கோகர்ணா, தண்டேலி & சிருங்கேரி.',
-        'வடக்கிலிருந்து தெற்கு: வயநாடு, குருவாயூர், மூணார், தேக்கடி, ஆலப்புழா, வர்கலா & திருவனந்தபுரம்.',
+        'வயநாடு, குருவாயூர், மூணார், தேக்கடி, ஆலப்புழா, வர்கலா & திருவனந்தபுரம் குடும்ப சுற்றுலா.',
       ],
       stopDurations: [
         'தொடக்கம்',

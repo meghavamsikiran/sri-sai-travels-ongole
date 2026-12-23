@@ -70,7 +70,7 @@ export const JOURNEYS: Journey[] = [
     category: 'Pilgrimage',
     img: '/images/dest-srisailam.webp',
     caption:
-      'In travel order from Ongole: Srisailam (~20 trips/month est.), Jogulamba Shakti Peetham (Alampur), Mantralayam, Yaganti, Mahanandi, Ahobilam & Brahmamgari Matham.',
+      'Our most requested family pilgrimage (~20 trips/month to Srisailam), covering Jogulamba Shakti Peetham (Alampur), Mantralayam, Yaganti, Mahanandi, Ahobilam & Brahmamgari Matham.',
     highlights: [
       '1. Srisailam (~20 trips/month est.)',
       '2. Jogulamba Shakti Peetham (Alampur) & 3. Mantralayam',
@@ -89,7 +89,7 @@ export const JOURNEYS: Journey[] = [
     category: 'Pilgrimage',
     img: '/images/dest-tirupati.webp',
     caption:
-      'In travel order from Ongole: Padmavathi Ammavari Temple (Tiruchanur), Tirumala Temple & nearby shrines, and Talakona Forest & Waterfalls.',
+      'Peaceful overnight departures from Ongole covering Padmavathi Ammavari Temple (Tiruchanur), Tirumala Temple & nearby shrines, and Talakona Forest & Waterfalls.',
     highlights: [
       '1. Padmavathi Ammavari Temple (Tiruchanur)',
       '2. Tirumala Temple & Nearby Places',
@@ -107,7 +107,7 @@ export const JOURNEYS: Journey[] = [
     category: 'Pilgrimage',
     img: '/images/dest-vijayawada.webp',
     caption:
-      'In travel order from Ongole: Amaravathi Amaralingeswara Temple, Kanaka Durga Temple (Vijayawada), and Penuganchiprolu Lakshmi Tirupathamma Temple.',
+      'Direct morning-to-evening darshan from Ongole covering Amaravathi Amaralingeswara Temple, Kanaka Durga Temple (Vijayawada), and Penuganchiprolu Lakshmi Tirupathamma Temple.',
     highlights: [
       '1. Amaravathi Amaralingeswara Temple',
       '2. Kanaka Durga Temple (Vijayawada)',
@@ -125,7 +125,7 @@ export const JOURNEYS: Journey[] = [
     category: 'Pilgrimage',
     img: '/images/dest-godavari.webp',
     caption:
-      'In travel order from Ongole: Dwaraka Tirumala, Vadapalli Venkateswara Swamy, Draksharamam Temple, Pithapuram Datta Peetham & Annavaram.',
+      'Sacred Godavari-region pilgrimage covering Dwaraka Tirumala, Vadapalli Venkateswara Swamy, Draksharamam Temple, Pithapuram Datta Peetham & Annavaram.',
     highlights: [
       '1. Dwaraka Tirumala',
       '2. Vadapalli Venkateswara Swamy Temple',
@@ -143,7 +143,7 @@ export const JOURNEYS: Journey[] = [
     category: 'All-India',
     img: '/images/dest-arunachalam.webp',
     caption:
-      'Clockwise travel order from Ongole: Kanchipuram, Sripuram Golden Temple (Vellore), Arunachalam, Chidambaram, Rameswaram, Kanyakumari, Madurai Meenakshi & Palani.',
+      'Complete Tamil Nadu temple yatras covering Kanchipuram, Sripuram Golden Temple (Vellore), Arunachalam, Chidambaram, Rameswaram, Kanyakumari, Madurai Meenakshi & Palani.',
     highlights: [
       '1. Kanchipuram → 2. Sripuram (Vellore) → 3. Arunachalam',
       '4. Chidambaram → 5. Rameswaram',
@@ -161,7 +161,7 @@ export const JOURNEYS: Journey[] = [
     category: 'All-India',
     img: '/images/dest-kerala.webp',
     caption:
-      'North-to-south travel order from Ongole: Wayanad, Guruvayur (Thrissur), Munnar Hills, Thekkady, Alleppey Backwaters, Varkala & Anantha Padmanabhaswamy Temple (Thiruvananthapuram).',
+      'Custom Kerala family holidays covering Wayanad, Guruvayur (Thrissur), Munnar Hills, Thekkady, Alleppey Backwaters, Varkala & Anantha Padmanabhaswamy Temple (Thiruvananthapuram).',
     highlights: [
       '1. Wayanad → 2. Guruvayur (Thrissur)',
       '3. Munnar Hills → 4. Thekkady',
@@ -197,7 +197,7 @@ export const JOURNEYS: Journey[] = [
     category: 'Transfers',
     img: '/images/dest-karnataka.webp',
     caption:
-      'Primary: 24/7 BLR Airport pickup/drop. Custom loop in travel order: Mysuru, Coorg, Kukke Subrahmanya, Dharmasthala, Mangaluru, Udupi, Murudeshwar, Gokarna, Dandeli & Sringeri Peetham.',
+      'Primarily for 24/7 Kempegowda Airport (BLR) pickups & drops. Custom Karnataka tours (on request) cover Mysuru, Coorg, Kukke Subrahmanya, Dharmasthala, Mangaluru, Udupi, Murudeshwar, Gokarna, Dandeli & Sringeri Peetham.',
     highlights: [
       'Primary Focus: 24/7 BLR Airport Pickup & Drop',
       '1. Mysuru → 2. Coorg → 3. Kukke → 4. Dharmasthala',
@@ -215,7 +215,7 @@ export const JOURNEYS: Journey[] = [
     category: 'All-India',
     img: '/images/dest-pondicherry.webp',
     caption:
-      'North-to-south coastal order from Ongole: Puducherry (Pondicherry) & nearby tourist places, Nagore Dargah, Nagapattinam & Velankanni Shrine.',
+      'Scenic coastal pilgrimages and getaways covering Puducherry (Pondicherry) & nearby tourist places, Nagore Dargah, Nagapattinam & Velankanni Shrine.',
     highlights: [
       '1. Puducherry (Pondicherry) & Nearby Places',
       '2. Nagore Dargah',

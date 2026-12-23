@@ -87,7 +87,6 @@ const STOP_CONFIG: StopConfig[] = [
     labelX: 171,
     labelY: 80,
     anchor: 'end',
-    pathD: 'M 218.6 90.9 Q 202 80 183.6 75.7',
   },
   {
     code: '03',
@@ -104,7 +103,6 @@ const STOP_CONFIG: StopConfig[] = [
     labelX: 187,
     labelY: 136,
     anchor: 'end',
-    pathD: 'M 218.6 90.9 Q 214 118 199.9 139.6',
   },
   {
     code: '04',
@@ -121,12 +119,11 @@ const STOP_CONFIG: StopConfig[] = [
     labelX: 232,
     labelY: 49,
     anchor: 'middle',
-    pathD: 'M 218.6 90.9 Q 232 79 236.5 64.2',
   },
   {
     code: '05',
-    kmValue: 340,
-    kmLabel: '~340 KM',
+    kmValue: 375,
+    kmLabel: '~375 KM',
     kind: 'temple',
     scopeKey: 'ap',
     viewBox: [140, 8, 214, 180],
@@ -138,7 +135,6 @@ const STOP_CONFIG: StopConfig[] = [
     labelX: 280,
     labelY: 67,
     anchor: 'middle',
-    pathD: 'M 236.5 64.2 Q 254 57 270.6 52.7',
   },
   {
     code: '06',
@@ -155,7 +151,6 @@ const STOP_CONFIG: StopConfig[] = [
     labelX: 176,
     labelY: 180,
     anchor: 'end',
-    pathD: 'M 199.9 139.6 Q 194 158 189.5 176.2',
   },
   {
     code: '07',
@@ -173,7 +168,6 @@ const STOP_CONFIG: StopConfig[] = [
     labelX: 102,
     labelY: 236,
     anchor: 'end',
-    pathD: 'M 149.1 150.8 Q 124 190 114.6 233.3',
   },
   {
     code: '08',
@@ -190,7 +184,6 @@ const STOP_CONFIG: StopConfig[] = [
     labelX: 158,
     labelY: 44,
     anchor: 'end',
-    pathD: 'M 218.6 90.9 Q 194 64 170.5 45.1',
   },
   {
     code: '09',
@@ -207,7 +200,6 @@ const STOP_CONFIG: StopConfig[] = [
     labelX: 136,
     labelY: 152,
     anchor: 'end',
-    pathD: 'M 199.9 139.6 Q 174 146 149.1 150.8',
   },
   {
     code: '10',
@@ -224,8 +216,37 @@ const STOP_CONFIG: StopConfig[] = [
     labelX: 224,
     labelY: 187,
     anchor: 'start',
-    pathD: 'M 189.5 176.2 Q 200 181 211.5 183.8',
   },
+];
+
+/** Exact road-corridor segments with node-center endpoints so active routes never float or gap */
+const ROUTE_LEGS = {
+  ongole_srisailam: 'M 218.6 90.9 Q 202 80 183.6 75.7',
+  ongole_tirupati: 'M 218.6 90.9 Q 214 118 199.9 139.6',
+  ongole_vijayawada: 'M 218.6 90.9 Q 232 79 236.5 64.2',
+  vijayawada_annavaram: 'M 236.5 64.2 Q 254 57 270.6 52.7',
+  tirupati_arunachalam: 'M 199.9 139.6 Q 194 158 189.5 176.2',
+  tirupati_bengaluru: 'M 199.9 139.6 Q 174 146 149.1 150.8',
+  bengaluru_kerala: 'M 149.1 150.8 Q 124 190 114.6 233.3',
+  ongole_hyderabad: 'M 218.6 90.9 Q 194 64 170.5 45.1',
+  arunachalam_pondicherry: 'M 189.5 176.2 Q 200 181 211.5 183.8',
+} as const;
+
+type LegId = keyof typeof ROUTE_LEGS;
+const LEG_ENTRIES = Object.entries(ROUTE_LEGS) as [LegId, string][];
+
+/** Complete continuous route chain from Ongole Origin to each active chapter */
+const ACTIVE_PATHS: LegId[][] = [
+  [], // 01 Ongole (Origin)
+  ['ongole_srisailam'], // 02 Srisailam
+  ['ongole_tirupati'], // 03 Tirupati
+  ['ongole_vijayawada'], // 04 Vijayawada
+  ['ongole_vijayawada', 'vijayawada_annavaram'], // 05 Annavaram
+  ['ongole_tirupati', 'tirupati_arunachalam'], // 06 Arunachalam
+  ['ongole_tirupati', 'tirupati_bengaluru', 'bengaluru_kerala'], // 07 Kerala
+  ['ongole_hyderabad'], // 08 Hyderabad (RGIA)
+  ['ongole_tirupati', 'tirupati_bengaluru'], // 09 Bengaluru (BLR)
+  ['ongole_tirupati', 'tirupati_arunachalam', 'arunachalam_pondicherry'], // 10 Pondicherry
 ];
 
 /** Authentic South India peninsula outline projected into 360x320 (West Coast → Kanyakumari → East Coast) */
@@ -252,9 +273,10 @@ const RADAR_LABELS: Record<
     chennai: string;
     panIndia: string;
     approxNote: string;
+    legendOrigin: string;
     legendAirport: string;
     legendTemple: string;
-    legendHub: string;
+    legendCoast: string;
   }
 > = {
   en: {
@@ -270,9 +292,10 @@ const RADAR_LABELS: Record<
     chennai: 'CHENNAI',
     panIndia: 'PAN-INDIA PERMITS',
     approxNote: 'Approx. one-way road distance from Ongole',
+    legendOrigin: 'Origin (Ongole)',
     legendAirport: 'Airport',
     legendTemple: 'Pilgrimage',
-    legendHub: 'Origin / Coast',
+    legendCoast: 'Coast / Tour',
   },
   te: {
     scopes: {
@@ -287,9 +310,10 @@ const RADAR_LABELS: Record<
     chennai: 'చెన్నై',
     panIndia: 'ఆల్-ఇండియా పర్మిట్లు',
     approxNote: 'ఒంగోలు నుండి సుమారు రోడ్డు దూరం (ఒక వైపు)',
+    legendOrigin: 'ప్రారంభం (ఒంగోలు)',
     legendAirport: 'ఎయిర్‌పోర్ట్',
     legendTemple: 'పుణ్యక్షేత్రం',
-    legendHub: 'ప్రారంభం / తీరం',
+    legendCoast: 'తీరం / టూర్',
   },
   ta: {
     scopes: {
@@ -304,9 +328,10 @@ const RADAR_LABELS: Record<
     chennai: 'சென்னை',
     panIndia: 'ஆல்-இந்தியா பர்மிட்',
     approxNote: 'ஓங்கோலில் இருந்து தோராய சாலை தூரம் (ஒரு வழி)',
+    legendOrigin: 'தொடக்கம் (ஓங்கோல்)',
     legendAirport: 'விமானம்',
     legendTemple: 'கோவில்',
-    legendHub: 'தொடக்கம் / கடல்',
+    legendCoast: 'கடற்கரை / சுற்றுலா',
   },
   hi: {
     scopes: {
@@ -321,9 +346,10 @@ const RADAR_LABELS: Record<
     chennai: 'चेन्नई',
     panIndia: 'ऑल-इंडिया परमिट',
     approxNote: 'ओंगोल से अनुमानित सड़क दूरी (एक तरफ)',
+    legendOrigin: 'प्रारंभ (ओंगोल)',
     legendAirport: 'एयरपोर्ट',
     legendTemple: 'तीर्थस्थल',
-    legendHub: 'प्रारंभ / तट',
+    legendCoast: 'तट / टूर',
   },
 };
 
@@ -347,6 +373,32 @@ function TempleIcon({ color }: { color: string }) {
       <rect x={-3.1} y={-1.4} width={6.2} height={1.6} rx={0.2} />
       <rect x={-3.9} y={0.6} width={7.8} height={2.1} rx={0.2} />
       <rect x={-4.6} y={3.1} width={9.2} height={1.5} rx={0.2} />
+    </g>
+  );
+}
+
+/** Crisp miniature Wave SVG icon (centered around 0,0) for coastal/holiday markers (Kerala & Pondicherry) */
+function CoastIcon({ color }: { color: string }) {
+  return (
+    <g
+      fill="none"
+      stroke={color}
+      strokeWidth={1.15}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M-4.3,-1.2 Q-2.2,-3.2 0,-1.2 T4.3,-1.2" />
+      <path d="M-4.3,1.8 Q-2.2,-0.2 0,1.8 T4.3,1.8" />
+    </g>
+  );
+}
+
+/** Distinct double-ring Origin bullseye marker reserved strictly for Ongole */
+function OriginHubMarker({ active }: { active: boolean }) {
+  return (
+    <g>
+      <circle r={active ? 6.8 : 5.8} fill="#18110E" stroke="#E28F6E" strokeWidth={1.6} />
+      <circle r={active ? 3.2 : 2.8} fill={active ? '#FDF8F3' : '#E28F6E'} />
     </g>
   );
 }
@@ -480,18 +532,6 @@ export const ScrollHighway = memo(function ScrollHighway({
     restDelta: 0.001,
   });
   const driver = prefersReducedMotion ? scrollYProgress : smooth;
-
-  // Leg-by-leg SVG pathLength animations synchronized with the 10 priority chapters
-  const leg1 = useTransform(driver, [0.02, 0.12], [0, 1]); // Ongole -> Srisailam
-  const leg2 = useTransform(driver, [0.12, 0.23], [0, 1]); // Ongole -> Tirupati
-  const leg3 = useTransform(driver, [0.23, 0.34], [0, 1]); // Ongole -> Vijayawada
-  const leg4 = useTransform(driver, [0.34, 0.45], [0, 1]); // Vijayawada -> Godavari
-  const leg5 = useTransform(driver, [0.45, 0.56], [0, 1]); // Tirupati -> Arunachalam
-  const leg6 = useTransform(driver, [0.56, 0.67], [0, 1]); // Bengaluru -> Kerala
-  const leg7 = useTransform(driver, [0.67, 0.78], [0, 1]); // Ongole -> Hyderabad (RGIA)
-  const leg8 = useTransform(driver, [0.78, 0.89], [0, 1]); // Tirupati -> Bengaluru (BLR)
-  const leg9 = useTransform(driver, [0.89, 0.99], [0, 1]); // Arunachalam -> Pondicherry
-  const legProgress = [null, leg1, leg2, leg3, leg4, leg5, leg6, leg7, leg8, leg9];
 
   // Subtle background vertical parallax (kept within scale bleed so edges never show)
   const bgY = useTransform(
@@ -898,51 +938,53 @@ export const ScrollHighway = memo(function ScrollHighway({
                 {rLabel.chennai}
               </text>
 
-              {/* Base route guide arcs */}
-              {STOP_CONFIG.map(
-                (stop) =>
-                  stop.pathD && (
-                    <path
-                      key={`base-${stop.code}`}
-                      d={stop.pathD}
-                      fill="none"
-                      stroke="rgba(255,255,255,0.16)"
-                      strokeWidth="1.1"
-                      strokeDasharray="2.5 3.5"
-                      vectorEffect="non-scaling-stroke"
-                    />
-                  )
-              )}
+              {/* Base route guide arcs (every segment connects exact pin centers) */}
+              {LEG_ENTRIES.map(([legId, d]) => (
+                <path
+                  key={`base-${legId}`}
+                  d={d}
+                  fill="none"
+                  stroke="rgba(255,255,255,0.16)"
+                  strokeWidth="1.1"
+                  strokeDasharray="2.5 3.5"
+                  vectorEffect="non-scaling-stroke"
+                />
+              ))}
 
-              {/* Scroll-driven glowing route legs */}
-              {STOP_CONFIG.map((stop, i) => {
-                const pathLen = legProgress[i];
-                if (!stop.pathD || !pathLen) return null;
+              {/* Continuous glowing route corridor from Ongole Origin to the active destination */}
+              {LEG_ENTRIES.map(([legId, d]) => {
+                const chain = ACTIVE_PATHS[activeStop] ?? [];
+                const isLegActive = chain.includes(legId);
+                if (!isLegActive) return null;
                 return (
                   <motion.path
-                    key={`active-${stop.code}`}
-                    d={stop.pathD}
+                    key={`active-${activeStop}-${legId}`}
+                    d={d}
                     fill="none"
                     stroke="#E28F6E"
-                    strokeWidth="2.0"
+                    strokeWidth="2.1"
                     strokeLinecap="round"
                     vectorEffect="non-scaling-stroke"
-                    style={{ pathLength: pathLen }}
+                    initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0.4 }}
+                    animate={{ pathLength: 1, opacity: 1 }}
+                    transition={{
+                      duration: prefersReducedMotion ? 0 : 0.48,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                   />
                 );
               })}
 
-              {/* Ambient glow behind Ongole Origin */}
+              {/* Ambient glow behind Ongole Origin ONLY */}
               <circle cx={218.6} cy={90.9} r={22} fill="url(#ongolePulse)" />
 
-              {/* Clickable Markers: Airplane (RGIA & BLR airports), Temple Gopuram (pilgrimage), Hub / Coast dots */}
+              {/* Clickable Markers: Origin bullseye (Ongole only), Airplane (RGIA/BLR), Temple (pilgrimage), Wave (coast/tour) */}
               {stops.map((stop, i) => {
                 const isActive = i === activeStop;
-                const reached = i <= activeStop;
-                const isIconPin = stop.kind === 'airport' || stop.kind === 'temple';
+                const isOrigin = stop.kind === 'hub';
                 const pinFill = isActive ? '#E28F6E' : '#18110E';
-                const pinStroke = isActive ? '#FDF8F3' : reached ? '#E28F6E' : 'rgba(226,143,110,0.48)';
-                const iconColor = isActive ? '#120D0B' : reached ? '#F4C9B6' : 'rgba(244,201,182,0.75)';
+                const pinStroke = isActive ? '#FDF8F3' : 'rgba(226,143,110,0.68)';
+                const iconColor = isActive ? '#120D0B' : '#F4C9B6';
 
                 return (
                   <g
@@ -963,7 +1005,7 @@ export const ScrollHighway = memo(function ScrollHighway({
                       <motion.circle
                         cx={stop.x}
                         cy={stop.y}
-                        r={isIconPin ? 14 : 11}
+                        r={13.5}
                         fill="none"
                         stroke="#E28F6E"
                         strokeWidth="1.2"
@@ -983,7 +1025,11 @@ export const ScrollHighway = memo(function ScrollHighway({
                     )}
                     <circle cx={stop.x} cy={stop.y} r={14} fill="transparent" />
 
-                    {isIconPin ? (
+                    {isOrigin ? (
+                      <g transform={`translate(${stop.x}, ${stop.y})`}>
+                        <OriginHubMarker active={isActive} />
+                      </g>
+                    ) : (
                       <g transform={`translate(${stop.x}, ${stop.y})`}>
                         <circle
                           r={isActive ? 8.6 : 7.2}
@@ -993,28 +1039,21 @@ export const ScrollHighway = memo(function ScrollHighway({
                         />
                         {stop.kind === 'airport' ? (
                           <AirplaneIcon color={iconColor} />
-                        ) : (
+                        ) : stop.kind === 'temple' ? (
                           <TempleIcon color={iconColor} />
+                        ) : (
+                          <CoastIcon color={iconColor} />
                         )}
                       </g>
-                    ) : (
-                      <circle
-                        cx={stop.x}
-                        cy={stop.y}
-                        r={stop.kind === 'hub' ? 5.2 : isActive ? 4.8 : 3.4}
-                        fill={isActive ? '#FBE8DF' : reached ? '#E28F6E' : '#261B17'}
-                        stroke={isActive ? '#E28F6E' : reached ? '#E28F6E' : 'rgba(255,255,255,0.45)'}
-                        strokeWidth={isActive ? 1.8 : 1.2}
-                      />
                     )}
 
                     <text
                       x={stop.labelX}
                       y={stop.labelY}
                       textAnchor={stop.anchor}
-                      fill={isActive ? '#FBE8DF' : reached ? '#EAE0D7' : 'rgba(255,255,255,0.58)'}
+                      fill={isActive ? '#FBE8DF' : isOrigin ? '#F4C9B6' : 'rgba(255,255,255,0.72)'}
                       fontSize={isActive ? '8.2' : '7.1'}
-                      fontWeight={isActive ? 700 : 500}
+                      fontWeight={isActive || isOrigin ? 700 : 500}
                       letterSpacing={lang === 'en' ? '0.5' : '0'}
                     >
                       {lang === 'en' ? stop.name.toUpperCase() : stop.name}
@@ -1024,25 +1063,34 @@ export const ScrollHighway = memo(function ScrollHighway({
               })}
             </svg>
 
-            {/* Compact Icon Legend */}
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-white/[0.08] pt-2 text-[9px] text-[#C9B9AC]">
+            {/* Compact 4-Type Icon Legend (Origin strictly reserved for Ongole) */}
+            <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-white/[0.08] pt-2 text-[9px] text-[#C9B9AC]">
               <span className="inline-flex items-center gap-1.5">
-                <svg viewBox="-7 -7 14 14" className="h-3 w-3" aria-hidden="true">
+                <svg viewBox="-8 -8 16 16" className="h-3 w-3 shrink-0" aria-hidden="true">
+                  <OriginHubMarker active={false} />
+                </svg>
+                <span>{rLabel.legendOrigin}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <svg viewBox="-7 -7 14 14" className="h-3 w-3 shrink-0" aria-hidden="true">
                   <circle r={6.4} fill="#18110E" stroke="#E28F6E" strokeWidth="1" />
                   <AirplaneIcon color="#F4C9B6" />
                 </svg>
                 <span>{rLabel.legendAirport}</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <svg viewBox="-7 -7 14 14" className="h-3 w-3" aria-hidden="true">
+                <svg viewBox="-7 -7 14 14" className="h-3 w-3 shrink-0" aria-hidden="true">
                   <circle r={6.4} fill="#18110E" stroke="#E28F6E" strokeWidth="1" />
                   <TempleIcon color="#F4C9B6" />
                 </svg>
                 <span>{rLabel.legendTemple}</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#E28F6E]" aria-hidden="true" />
-                <span>{rLabel.legendHub}</span>
+                <svg viewBox="-7 -7 14 14" className="h-3 w-3 shrink-0" aria-hidden="true">
+                  <circle r={6.4} fill="#18110E" stroke="#E28F6E" strokeWidth="1" />
+                  <CoastIcon color="#F4C9B6" />
+                </svg>
+                <span>{rLabel.legendCoast}</span>
               </span>
             </div>
             <p className="mt-1.5 text-center text-[8.5px] tracking-[0.06em] text-[#9E8E82]">

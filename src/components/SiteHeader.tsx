@@ -276,7 +276,7 @@ export function SiteHeader({
             <div
               role="menu"
               aria-hidden={!servicesOpen}
-              className={`absolute top-full right-0 z-50 w-56 pt-2 transition-all duration-150 ${
+              className={`absolute top-full left-0 z-50 w-56 pt-2 transition-all duration-150 ${
                 servicesOpen
                   ? 'pointer-events-auto visible opacity-100'
                   : 'pointer-events-none invisible opacity-0'
@@ -332,7 +332,7 @@ export function SiteHeader({
                       <div
                         role="menu"
                         aria-hidden={!(servicesOpen && subOpen)}
-                        className={`absolute top-0 right-full z-50 w-60 pr-1.5 transition-all duration-150 ${
+                        className={`absolute top-0 left-full z-50 w-60 pl-1.5 transition-all duration-150 ${
                           servicesOpen && subOpen
                             ? 'pointer-events-auto visible opacity-100'
                             : 'pointer-events-none invisible opacity-0'

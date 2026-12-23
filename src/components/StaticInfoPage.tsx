@@ -2,7 +2,7 @@ import { ArrowLeft, ArrowUpRight, MapPin, Phone, ShieldCheck, Star } from 'lucid
 import { ROUTE_GUIDES } from '../data/routes';
 import { QuickQuoteForm } from './QuickQuoteForm';
 
-export type StaticPageSlug = '/about' | '/services' | '/gallery' | '/contact';
+export type StaticPageSlug = '/about' | '/services' | '/gallery' | '/contact' | '/book';
 
 interface StaticInfoPageProps {
   slug: StaticPageSlug;
@@ -43,6 +43,12 @@ export function StaticInfoPage({
       title: 'Direct Owner Booking Desk',
       subtitle:
         'Speak directly with Vasu on +91 94925 49639 or send your trip details on WhatsApp for transparent per-km rates.',
+    },
+    '/book': {
+      eyebrow: 'Online Trip Quote · Instant WhatsApp',
+      title: 'Book Your Tempo or Car',
+      subtitle:
+        'Select your travel date, destination, vehicle, and guest count — your quote request goes straight to our WhatsApp desk.',
     },
   };
 
@@ -197,8 +203,8 @@ export function StaticInfoPage({
           </div>
         )}
 
-        {slug !== '/contact' && (
-          <div className="mt-14">
+        {slug === '/book' && (
+          <div className="mt-10 max-w-3xl">
             <QuickQuoteForm />
           </div>
         )}

@@ -302,7 +302,7 @@ export default function App() {
     );
   }
 
-  const staticSlugs: StaticPageSlug[] = ['/about', '/services', '/gallery', '/contact'];
+  const staticSlugs: StaticPageSlug[] = ['/about', '/services', '/gallery', '/contact', '/book'];
   if (staticSlugs.includes(pathname as StaticPageSlug)) {
     const staticGallery = localizedAlbumPhotos.map((p) => ({
       src: p.src,
@@ -1468,6 +1468,7 @@ export default function App() {
             <a href="/gallery" onClick={(e) => { e.preventDefault(); navigate('/gallery'); }} className="transition hover:text-[#D4AF6A]">Gallery</a>
             <a href="#fleet" onClick={(e) => { e.preventDefault(); scrollToSection('fleet'); }} className="transition hover:text-[#D4AF6A]">{t.nav.fleet}</a>
             <a href="/contact" onClick={(e) => { e.preventDefault(); navigate('/contact'); }} className="transition hover:text-[#D4AF6A]">Contact Us</a>
+            <a href="/book" onClick={(e) => { e.preventDefault(); navigate('/book'); }} className="transition hover:text-[#D4AF6A]">Book Now</a>
             <a
               href={GOOGLE_REVIEW_URL}
               target="_blank"

@@ -1,13 +1,21 @@
 import { useState } from 'react';
-import { Calendar, MapPin, MessageCircle, Phone, Users } from 'lucide-react';
+import { Calendar, MapPin, MessageCircle, Users } from 'lucide-react';
 
 interface QuickQuoteFormProps {
   defaultDestination?: string;
   compact?: boolean;
 }
 
+const VEHICLE_MAX_GUESTS: Record<string, number> = {
+  '12+1 Seater AC Tempo Traveller': 12,
+  'Innova Crysta AC': 7,
+  'Maruti Ertiga AC': 7,
+  'Toyota Etios AC': 4,
+  'Other / Custom Car': 12,
+};
+
 export function QuickQuoteForm({
-  defaultDestination = 'Srisailam',
+  defaultDestination = 'Srisailam / Mahanandi / Yaganti',
   compact = false,
 }: QuickQuoteFormProps) {
   const [name, setName] = useState('');
@@ -16,7 +24,22 @@ export function QuickQuoteForm({
   const [destination, setDestination] = useState(defaultDestination);
   const [date, setDate] = useState('');
   const [vehicle, setVehicle] = useState('12+1 Seater AC Tempo Traveller');
-  const [passengers, setPassengers] = useState('8–12 Guests');
+  const [passengers, setPassengers] = useState('8 Guests');
+
+  const maxGuests = VEHICLE_MAX_GUESTS[vehicle] ?? 12;
+  const guestOptions = Array.from({ length: maxGuests }, (_, i) => {
+    const n = i + 1;
+    return n === 1 ? '1 Guest' : `${n} Guests`;
+  });
+
+  const handleVehicleChange = (nextVehicle: string) => {
+    setVehicle(nextVehicle);
+    const nextMax = VEHICLE_MAX_GUESTS[nextVehicle] ?? 12;
+    const currentNum = parseInt(passengers, 10) || 1;
+    if (currentNum > nextMax) {
+      setPassengers(nextMax === 1 ? '1 Guest' : `${nextMax} Guests`);
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -127,7 +150,7 @@ export function QuickQuoteForm({
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="w-full rounded-xl border border-white/15 bg-[#16130F] px-3.5 py-2.5 text-sm text-[#F6F2EB] outline-none transition focus:border-[#D4AF6A]"
+            className="w-full rounded-xl border border-white/15 bg-[#16130F] px-3.5 py-2.5 text-sm text-[#F6F2EB] [color-scheme:dark] outline-none transition focus:border-[#D4AF6A]"
           />
         </label>
 
@@ -139,43 +162,38 @@ export function QuickQuoteForm({
           <div className="grid grid-cols-2 gap-2">
             <select
               value={vehicle}
-              onChange={(e) => setVehicle(e.target.value)}
+              onChange={(e) => handleVehicleChange(e.target.value)}
               className="w-full rounded-xl border border-white/15 bg-[#16130F] px-2.5 py-2.5 text-xs text-[#F6F2EB] outline-none transition focus:border-[#D4AF6A]"
             >
               <option value="12+1 Seater AC Tempo Traveller">12+1 AC Tempo</option>
               <option value="Innova Crysta AC">Innova Crysta</option>
               <option value="Maruti Ertiga AC">Maruti Ertiga</option>
               <option value="Toyota Etios AC">Toyota Etios</option>
+              <option value="Other / Custom Car">Other / Custom Car</option>
             </select>
             <select
               value={passengers}
               onChange={(e) => setPassengers(e.target.value)}
               className="w-full rounded-xl border border-white/15 bg-[#16130F] px-2.5 py-2.5 text-xs text-[#F6F2EB] outline-none transition focus:border-[#D4AF6A]"
             >
-              <option value="1–4 Guests">1–4 Guests</option>
-              <option value="5–7 Guests">5–7 Guests</option>
-              <option value="8–12 Guests">8–12 Guests</option>
-              <option value="12+1 Max Group">12+1 Max</option>
+              {guestOptions.map((opt) => (
+                <option key={opt} value={opt}>
+                  {opt}
+                </option>
+              ))}
             </select>
           </div>
         </label>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-3">
+      <div className="mt-5">
         <button
           type="submit"
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#D4AF6A] px-6 py-3 text-xs font-semibold tracking-[0.16em] text-[#0B0A08] uppercase shadow-[0_12px_30px_rgba(212,175,106,0.3)] transition hover:bg-[#E5C687]"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#D4AF6A] px-6 py-3 text-xs font-semibold tracking-[0.16em] text-[#0B0A08] uppercase shadow-[0_12px_30px_rgba(212,175,106,0.3)] transition hover:bg-[#E5C687]"
         >
           <MessageCircle className="h-4 w-4" />
           Send Quote on WhatsApp
         </button>
-        <a
-          href="tel:+919492549639"
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-5 py-3 text-xs font-semibold tracking-[0.16em] text-[#F6F2EB] uppercase transition hover:border-[#D4AF6A] hover:text-[#F3DFB3]"
-        >
-          <Phone className="h-3.5 w-3.5 text-[#D4AF6A]" />
-          Call 094925 49639
-        </a>
       </div>
     </form>
   );

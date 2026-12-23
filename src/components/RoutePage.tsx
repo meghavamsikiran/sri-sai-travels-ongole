@@ -150,6 +150,16 @@ export function RoutePage({ route, lang, onChangeLang, onNavigate }: RoutePagePr
               <span>{t.callNow}</span>
             </a>
             <a
+              href="/book"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/book');
+              }}
+              className="inline-flex items-center gap-2 rounded-full border border-[#D4AF6A]/60 bg-[#D4AF6A]/15 px-7 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#F3DFB3] uppercase transition hover:bg-[#D4AF6A]/25"
+            >
+              <span>Book Now</span>
+            </a>
+            <a
               href={waUrl(route.waText[lang])}
               target="_blank"
               rel="noopener noreferrer"

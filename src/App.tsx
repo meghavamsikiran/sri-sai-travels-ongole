@@ -375,7 +375,7 @@ export default function App() {
                       region: 'Ongole & Prakasam',
                       items: [
                         { label: '12+1 AC Tempo Traveller', section: 'fleet' },
-                        { label: 'Airport Pickup & Drop (HYD / VGA)', slug: '/vijayawada-hyderabad-car-tempo-ongole' },
+                        { label: 'Airport Pickup & Drop (Hyderabad / Vijayawada)', slug: '/vijayawada-hyderabad-car-tempo-ongole' },
                         { label: 'AC Cars (Innova / Ertiga / Etios)', section: 'fleet' },
                         { label: 'Wedding & Group Shuttles', section: 'gallery' },
                       ],

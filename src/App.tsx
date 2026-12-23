@@ -148,7 +148,6 @@ export default function App() {
   const [showMobileDock, setShowMobileDock] = useState(false);
   const [hideDockForAtlas, setHideDockForAtlas] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [activeCat, setActiveCat] = useState<TripCategory>('All');
   const [showAll, setShowAll] = useState(false);
   const [activeFleetId, setActiveFleetId] = useState(FLEET_OPTIONS[0].id);
@@ -401,11 +400,11 @@ export default function App() {
               </a>
             ))}
 
-            {/* Services Unified Editorial Concierge Panel */}
-            <div className="group relative">
+            {/* Services Full-Width Editorial Mega-Bar */}
+            <div className="group static">
               <button
                 type="button"
-                onClick={() => scrollToSection('route-atlas')}
+                onClick={() => navigate('/services')}
                 className="relative flex items-center gap-1 py-1 transition hover:text-[#F3DFB3]"
                 aria-haspopup="true"
               >
@@ -452,56 +451,35 @@ export default function App() {
                     ],
                   },
                 ];
-                const activeGroup = serviceGroups[activeServiceIdx] ?? serviceGroups[0];
                 return (
-                  <div className="pointer-events-none invisible absolute top-full right-0 z-50 w-[560px] pt-3 opacity-0 transition-all duration-200 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
-                    <div className="grid grid-cols-[210px_1fr] overflow-hidden rounded-2xl border border-[#D4AF6A]/25 bg-[#110F0C]/95 shadow-[0_24px_60px_rgba(0,0,0,0.85)] backdrop-blur-2xl">
-                      <div className="border-r border-white/[0.08] bg-white/[0.02] p-2.5">
-                        {serviceGroups.map((group, idx) => {
-                          const isActive = idx === activeServiceIdx;
-                          return (
-                            <button
-                              key={group.region}
-                              type="button"
-                              onMouseEnter={() => setActiveServiceIdx(idx)}
-                              onFocus={() => setActiveServiceIdx(idx)}
-                              className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-[11px] font-medium tracking-[0.12em] transition ${
-                                isActive
-                                  ? 'bg-[#D4AF6A]/15 text-[#F3DFB3]'
-                                  : 'text-[#A69C8E] hover:text-[#E6DFD3]'
-                              }`}
-                            >
-                              <span>{group.region}</span>
-                              <span className={`text-xs transition-transform ${isActive ? 'translate-x-0.5 text-[#D4AF6A]' : 'text-white/25'}`}>→</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                      <div className="flex flex-col justify-center p-4">
-                        <div className="mb-2.5 px-2 text-[9px] font-semibold tracking-[0.22em] text-[#D4AF6A] uppercase">
-                          {activeGroup.region}
+                  <div className="pointer-events-none invisible absolute top-full right-0 left-0 z-50 border-b border-[#D4AF6A]/20 bg-[#0B0A08]/95 opacity-0 shadow-[0_24px_60px_rgba(0,0,0,0.85)] backdrop-blur-2xl transition-all duration-200 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
+                    <div className="mx-auto grid max-w-7xl grid-cols-5 gap-6 px-8 py-6">
+                      {serviceGroups.map((group) => (
+                        <div key={group.region}>
+                          <div className="mb-3 border-b border-white/[0.08] pb-2 text-[10px] font-semibold tracking-[0.2em] text-[#D4AF6A] uppercase">
+                            {group.region}
+                          </div>
+                          <div className="space-y-1.5">
+                            {group.items.map((item) => (
+                              <a
+                                key={item.label}
+                                href={item.slug ?? `#${item.section}`}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  if (item.slug) {
+                                    navigate(item.slug);
+                                  } else if (item.section) {
+                                    scrollToSection(item.section);
+                                  }
+                                }}
+                                className="block py-1 text-[12px] font-medium tracking-[0.02em] text-[#CFC7BA] normal-case transition hover:text-[#F3DFB3]"
+                              >
+                                {item.label}
+                              </a>
+                            ))}
+                          </div>
                         </div>
-                        <div className="space-y-1">
-                          {activeGroup.items.map((item) => (
-                            <a
-                              key={item.label}
-                              href={item.slug ?? `#${item.section}`}
-                              onClick={(e) => {
-                                e.preventDefault();
-                                if (item.slug) {
-                                  navigate(item.slug);
-                                } else if (item.section) {
-                                  scrollToSection(item.section);
-                                }
-                              }}
-                              className="flex items-center justify-between rounded-lg px-2.5 py-2 text-[12px] font-medium tracking-[0.04em] text-[#E6DFD3] normal-case transition hover:bg-white/[0.05] hover:text-[#F3DFB3]"
-                            >
-                              <span>{item.label}</span>
-                              <span className="text-[10px] text-[#D4AF6A]/70">↗</span>
-                            </a>
-                          ))}
-                        </div>
-                      </div>
+                      ))}
                     </div>
                   </div>
                 );

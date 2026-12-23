@@ -22,9 +22,9 @@ class ErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryStat
   render() {
     if (this.state.error) {
       return (
-        <main className="flex min-h-screen flex-col items-center justify-center bg-[#0B0A08] px-6 text-center text-[#F6F2EB]">
-          <div className="max-w-md rounded-2xl border border-[#D4AF6A]/30 bg-[#12100D] p-7">
-            <p className="text-[11px] font-semibold tracking-[0.22em] text-[#D4AF6A] uppercase">
+        <main className="flex min-h-screen flex-col items-center justify-center bg-[#120D0B] px-6 text-center text-[#FAF3EC]">
+          <div className="max-w-md rounded-2xl border border-[#E28F6E]/30 bg-[#19120F] p-7">
+            <p className="text-[11px] font-semibold tracking-[0.22em] text-[#E28F6E] uppercase">
               500 · Application Error
             </p>
             <h1 className="mt-3 font-serif text-2xl text-white">
@@ -37,7 +37,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryStat
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="cursor-pointer rounded-full bg-[#D4AF6A] px-6 py-2.5 text-xs font-bold tracking-[0.12em] text-[#0B0A08] uppercase"
+                className="cursor-pointer rounded-full bg-[#E28F6E] px-6 py-2.5 text-xs font-bold tracking-[0.12em] text-[#120D0B] uppercase"
               >
                 Reload Page
               </button>

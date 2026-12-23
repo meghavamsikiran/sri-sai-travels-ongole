@@ -384,7 +384,7 @@ export default function App() {
   // Route Guides
   if (activeRoute) {
     return (
-      <div className="min-h-screen bg-[#0B0A08] text-[#F6F2EB] antialiased">
+      <div className="min-h-screen bg-[#120D0B] text-[#FAF3EC] antialiased">
         {sharedHeader}
         <RoutePage route={activeRoute} lang={lang} onNavigate={navigate} />
         {mobileMenuBackdrop}
@@ -407,7 +407,7 @@ export default function App() {
       setLightboxState({ photos: matched, index: idx });
     };
     return (
-      <div className="min-h-screen bg-[#0B0A08] text-[#F6F2EB] antialiased">
+      <div className="min-h-screen bg-[#120D0B] text-[#FAF3EC] antialiased">
         {sharedHeader}
         <StaticInfoPage
           slug={pathname as StaticPageSlug}
@@ -434,16 +434,16 @@ export default function App() {
   // SPA Catch-All 404 Page
   if (isNotFound) {
     return (
-      <div className="flex min-h-screen flex-col bg-[#0B0A08] text-[#F6F2EB] antialiased">
+      <div className="flex min-h-screen flex-col bg-[#120D0B] text-[#FAF3EC] antialiased">
         {sharedHeader}
         <main className="mx-auto flex flex-1 max-w-xl flex-col items-center justify-center px-6 pt-28 pb-20 text-center">
-          <div className="text-[11px] font-semibold tracking-[0.24em] text-[#D4AF6A] uppercase">
+          <div className="text-[11px] font-semibold tracking-[0.24em] text-[#E28F6E] uppercase">
             {ui.notFound.eyebrow}
           </div>
           <h1 className="font-display mt-3 text-4xl font-medium text-white sm:text-5xl">
             {ui.notFound.title}
           </h1>
-          <p className="mt-4 text-sm leading-relaxed text-[#CFC7BA] sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-[#D6C9BE] sm:text-base">
             {ui.notFound.desc}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -453,7 +453,7 @@ export default function App() {
                 e.preventDefault();
                 navigate('/');
               }}
-              className="inline-flex items-center gap-2 rounded-full bg-[#D4AF6A] px-7 py-3.5 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#E28F6E] px-7 py-3.5 text-xs font-bold tracking-[0.14em] text-[#120D0B] uppercase transition hover:bg-[#EEA689]"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>{ui.notFound.backHome}</span>
@@ -461,7 +461,7 @@ export default function App() {
             <a
               href={PHONE_LINK}
               onClick={() => trackEvent('call_click', 'not_found')}
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.06] px-7 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase transition hover:border-[#D4AF6A]/60"
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.06] px-7 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase transition hover:border-[#E28F6E]/60"
             >
               <Phone className="h-4 w-4" />
               <span>{PHONE_DISPLAY}</span>
@@ -475,7 +475,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0B0A08] text-[#F6F2EB] antialiased">
+    <div className="min-h-screen bg-[#120D0B] text-[#FAF3EC] antialiased">
       {/* AnimatePresence wraps Preloader so exit curtain slide plays cleanly */}
       <AnimatePresence>
         {preloading && <Preloader key="sst-preloader" lang={lang} onDone={markIntroDone} />}
@@ -484,7 +484,7 @@ export default function App() {
       {/* Precision Scroll Progress Hairline */}
       <motion.div
         style={{ scaleX: progressScale }}
-        className="gpu-layer fixed top-0 right-0 left-0 z-[70] h-[2px] origin-left bg-gradient-to-r from-[#8C6D34] via-[#D4AF6A] to-[#F3DFB3]"
+        className="gpu-layer fixed top-0 right-0 left-0 z-[70] h-[2px] origin-left bg-gradient-to-r from-[#B54524] via-[#E28F6E] to-[#F4C9B6]"
       />
 
       {sharedHeader}
@@ -492,20 +492,20 @@ export default function App() {
       {/* Full-Bleed Cinematic Hero Section */}
       <section
         id="top"
-        className="relative flex flex-col overflow-hidden bg-[#0B0A08] md:min-h-[100svh] md:justify-end"
+        className="relative flex flex-col overflow-hidden bg-[#120D0B] md:min-h-[100svh] md:justify-end"
       >
         {/* MOBILE: Dedicated unblocked hero photo showing "SRI SAI TRAVELS" stickering cleanly */}
         <div className="relative w-full pt-16 md:hidden">
-          <div className="relative aspect-square w-full overflow-hidden bg-[#0B0A08]">
+          <div className="relative aspect-square w-full overflow-hidden bg-[#120D0B]">
             <img
               src="/images/hero-mobile-card.webp"
               alt="Sri Sai Travels AC Force Tempo Traveller"
               loading="lazy"
               className="h-full w-full object-cover object-center"
             />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B0A08] via-[#0B0A08]/45 to-transparent" />
-            <div className="absolute top-3.5 left-4 inline-flex items-center gap-1.5 rounded-full border border-[#D4AF6A]/45 bg-black/80 px-3 py-1 text-[10px] font-medium tracking-[0.16em] text-[#F3DFB3] uppercase">
-              <Star className="h-3 w-3 fill-[#D4AF6A] text-[#D4AF6A]" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#120D0B] via-[#120D0B]/45 to-transparent" />
+            <div className="absolute top-3.5 left-4 inline-flex items-center gap-1.5 rounded-full border border-[#E28F6E]/45 bg-black/80 px-3 py-1 text-[10px] font-medium tracking-[0.16em] text-[#F4C9B6] uppercase">
+              <Star className="h-3 w-3 fill-[#E28F6E] text-[#E28F6E]" />
               <span>{t.mobileBadge}</span>
             </div>
             {/* Instant Mobile Language Pill */}
@@ -524,8 +524,8 @@ export default function App() {
                   onClick={() => setLang(opt.code)}
                   className={`cursor-pointer rounded-full px-2 py-1 text-[10px] font-bold transition ${
                     lang === opt.code
-                      ? 'bg-[#D4AF6A] text-[#0B0A08]'
-                      : 'text-[#CFC7BA]'
+                      ? 'bg-[#E28F6E] text-[#120D0B]'
+                      : 'text-[#D6C9BE]'
                   }`}
                 >
                   {opt.short}
@@ -545,8 +545,8 @@ export default function App() {
         </div>
 
         {/* Desktop atmospheric gradient masks */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 hidden bg-gradient-to-r from-[#0B0A08]/95 via-[#0B0A08]/60 to-[#0B0A08]/10 md:bottom-[175px] md:block" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 hidden bg-gradient-to-t from-[#0B0A08] via-transparent to-[#0B0A08]/45 md:bottom-[175px] md:block" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 hidden bg-gradient-to-r from-[#120D0B]/95 via-[#120D0B]/60 to-[#120D0B]/10 md:bottom-[175px] md:block" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 hidden bg-gradient-to-t from-[#120D0B] via-transparent to-[#120D0B]/45 md:bottom-[175px] md:block" />
 
         {/* Hero Typography & Actions */}
         <div className="relative z-10 w-full px-5 pt-4 pb-10 sm:px-8 md:pt-32 md:pb-10 lg:px-12">
@@ -557,21 +557,21 @@ export default function App() {
             className="max-w-2xl"
           >
             <div className="mb-4 flex items-center gap-3">
-              <span className="h-[1px] w-7 bg-[#D4AF6A]" />
-              <span className="text-[10px] font-semibold tracking-[0.22em] text-[#D4AF6A] uppercase sm:text-[11px]">
+              <span className="h-[1px] w-7 bg-[#E28F6E]" />
+              <span className="text-[10px] font-semibold tracking-[0.22em] text-[#E28F6E] uppercase sm:text-[11px]">
                 {t.heroEyebrow}
               </span>
             </div>
 
-            <h1 className="font-display text-[clamp(2.4rem,5.6vw,5.2rem)] leading-[1.02] font-medium tracking-[-0.015em] text-[#FBF8F3]">
+            <h1 className="font-display text-[clamp(2.4rem,5.6vw,5.2rem)] leading-[1.02] font-medium tracking-[-0.015em] text-[#FDF8F3]">
               {t.heroTitleStart}{' '}
-              <em className="bg-gradient-to-r from-[#D4AF6A] via-[#F3DFB3] to-[#C69948] bg-clip-text text-transparent italic">
+              <em className="bg-gradient-to-r from-[#E28F6E] via-[#F4C9B6] to-[#C75B38] bg-clip-text text-transparent italic">
                 {t.heroTitleAccent}
               </em>{' '}
               {t.heroTitleEnd}
             </h1>
 
-            <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#CFC7BA] sm:text-base">
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#D6C9BE] sm:text-base">
               {t.heroDescPrefix}
               <span className="font-medium text-white">{t.heroDescBold}</span>
               {t.heroDescSuffix}
@@ -584,7 +584,7 @@ export default function App() {
                 whileTap={{ scale: 0.98 }}
                 href={PHONE_LINK}
                 onClick={() => trackEvent('call_click', 'hero')}
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#D4AF6A] px-7 py-3.5 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase shadow-[0_12px_32px_rgba(212,175,106,0.28)] transition hover:bg-[#E7C988]"
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#E28F6E] px-7 py-3.5 text-xs font-bold tracking-[0.14em] text-[#120D0B] uppercase shadow-[0_12px_32px_rgba(226,143,110,0.28)] transition hover:bg-[#EEA689]"
               >
                 <Phone className="h-4 w-4" />
                 <span>{t.callNow}</span>
@@ -609,7 +609,7 @@ export default function App() {
                   e.preventDefault();
                   scrollToSection('gallery');
                 }}
-                className="inline-flex items-center gap-2 px-3 py-3 text-xs font-medium tracking-[0.16em] text-[#D8CFBF] uppercase transition hover:text-[#F3DFB3]"
+                className="inline-flex items-center gap-2 px-3 py-3 text-xs font-medium tracking-[0.16em] text-[#DDD0C5] uppercase transition hover:text-[#F4C9B6]"
               >
                 <span>{t.viewTrips}</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -619,12 +619,12 @@ export default function App() {
         </div>
 
         {/* Full-Bleed Continuous Destination Marquee Strip */}
-        <div className="relative z-10 w-full border-t border-white/[0.08] bg-[#0B0A08]/92 pt-5 pb-7">
+        <div className="relative z-10 w-full border-t border-white/[0.08] bg-[#120D0B]/92 pt-5 pb-7">
           <div className="mb-3.5 flex items-center justify-between px-5 sm:px-8 lg:px-12">
-            <span className="text-[10px] font-semibold tracking-[0.24em] text-[#A69C8E] uppercase">
+            <span className="text-[10px] font-semibold tracking-[0.24em] text-[#A6978C] uppercase">
               {t.marqueeLabel}
             </span>
-            <span className="hidden text-[10px] tracking-[0.2em] text-[#A69C8E] uppercase sm:inline">
+            <span className="hidden text-[10px] tracking-[0.2em] text-[#A6978C] uppercase sm:inline">
               {t.marqueeHint}
             </span>
           </div>
@@ -641,7 +641,7 @@ export default function App() {
                     aria-hidden={isClone || undefined}
                     tabIndex={isClone ? -1 : 0}
                     onClick={() => openJourney(item)}
-                    className="group relative aspect-[16/10] w-[265px] shrink-0 cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-[#141210] text-left transition duration-500 hover:border-[#D4AF6A]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A] sm:w-[320px]"
+                    className="group relative aspect-[16/10] w-[265px] shrink-0 cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-[#1B1411] text-left transition duration-500 hover:border-[#E28F6E]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E] sm:w-[320px]"
                   >
                     <img
                       src={item.img}
@@ -654,7 +654,7 @@ export default function App() {
                       {item.code}
                     </span>
                     <div className="absolute inset-x-3.5 bottom-3">
-                      <div className="text-[10px] font-semibold tracking-[0.18em] text-[#D4AF6A] uppercase">
+                      <div className="text-[10px] font-semibold tracking-[0.18em] text-[#E28F6E] uppercase">
                         {t.categories[item.category] ?? item.category}
                       </div>
                       <div className="mt-0.5 line-clamp-1 text-sm font-semibold text-white">
@@ -670,7 +670,7 @@ export default function App() {
       </section>
 
       {/* Architectural Trust Metrics Strip */}
-      <section className="border-y border-[#D4AF6A]/15 bg-[#110F0C]">
+      <section className="border-y border-[#E28F6E]/15 bg-[#16100D]">
         <div className="grid grid-cols-2 divide-x divide-y divide-white/[0.06] md:grid-cols-4 md:divide-y-0">
           {t.stats.map((stat, i) => (
             <motion.div
@@ -681,17 +681,17 @@ export default function App() {
               transition={{ duration: 0.45, delay: i * 0.06 }}
               className="px-5 py-7 text-center sm:py-9"
             >
-              <div className="font-display tabular-nums flex items-center justify-center gap-1.5 text-3xl font-medium text-[#F3DFB3] sm:text-4xl">
+              <div className="font-display tabular-nums flex items-center justify-center gap-1.5 text-3xl font-medium text-[#F4C9B6] sm:text-4xl">
                 {stat.value.includes('★') ? (
                   <>
                     <span>{stat.value.replace('★', '').trim()}</span>
-                    <Star className="h-5 w-5 fill-[#D4AF6A] text-[#D4AF6A] sm:h-6 sm:w-6" aria-hidden="true" />
+                    <Star className="h-5 w-5 fill-[#E28F6E] text-[#E28F6E] sm:h-6 sm:w-6" aria-hidden="true" />
                   </>
                 ) : (
                   stat.value
                 )}
               </div>
-              <div className="mt-1.5 text-[10px] font-semibold tracking-[0.2em] text-[#A69C8E] uppercase sm:text-[11px]">
+              <div className="mt-1.5 text-[10px] font-semibold tracking-[0.2em] text-[#A6978C] uppercase sm:text-[11px]">
                 {stat.label}
               </div>
             </motion.div>
@@ -702,22 +702,22 @@ export default function App() {
       {/* WARM ALABASTER SILK CONTRAST BAND — Organised Trips Gallery */}
       <section
         id="gallery"
-        className="bg-[#F4EFE6] py-20 text-[#181512] sm:py-28"
+        className="bg-[#F6EFE7] py-20 text-[#1C1512] sm:py-28"
       >
         <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
           {/* Editorial Section Header + Animated Category Underline Tabs */}
-          <div className="flex flex-col justify-between gap-8 border-b border-[#181512]/12 pb-8 lg:flex-row lg:items-end">
+          <div className="flex flex-col justify-between gap-8 border-b border-[#1C1512]/12 pb-8 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <div className="flex items-center gap-3">
-                <span className="h-[1px] w-8 bg-[#7A591F]" />
-                <span className="text-[11px] font-semibold tracking-[0.24em] text-[#7A591F] uppercase">
+                <span className="h-[1px] w-8 bg-[#9C2400]" />
+                <span className="text-[11px] font-semibold tracking-[0.24em] text-[#9C2400] uppercase">
                   {t.galleryEyebrow}
                 </span>
               </div>
-              <h2 className="font-display mt-4 text-4xl leading-[1.06] font-medium text-[#181512] sm:text-5xl lg:text-6xl">
-                {t.galleryTitleStart} <em className="text-[#7A591F] italic">{t.galleryTitleAccent}</em>
+              <h2 className="font-display mt-4 text-4xl leading-[1.06] font-medium text-[#1C1512] sm:text-5xl lg:text-6xl">
+                {t.galleryTitleStart} <em className="text-[#9C2400] italic">{t.galleryTitleAccent}</em>
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#5E564C] sm:text-[15px]">
+              <p className="mt-3 text-sm leading-relaxed text-[#5E5048] sm:text-[15px]">
                 {t.galleryDesc}
               </p>
             </div>
@@ -736,8 +736,8 @@ export default function App() {
                     }}
                     className={`relative shrink-0 cursor-pointer px-4 py-2.5 text-[11px] font-semibold tracking-[0.16em] uppercase transition ${
                       isActive
-                        ? 'text-[#181512]'
-                        : 'text-[#5E564C] hover:text-[#181512]'
+                        ? 'text-[#1C1512]'
+                        : 'text-[#5E5048] hover:text-[#1C1512]'
                     }`}
                   >
                     {t.categories[cat] ?? cat}
@@ -745,7 +745,7 @@ export default function App() {
                       <motion.span
                         layoutId="galleryActiveTab"
                         transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                        className="absolute right-2 bottom-0 left-2 h-[2px] bg-[#7A591F]"
+                        className="absolute right-2 bottom-0 left-2 h-[2px] bg-[#9C2400]"
                       />
                     )}
                   </button>
@@ -776,14 +776,14 @@ export default function App() {
                         openJourney(trip);
                       }
                     }}
-                    className={`group flex cursor-pointer overflow-hidden rounded-2xl border border-[#181512]/10 bg-white shadow-[0_6px_28px_rgba(24,21,18,0.06)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(24,21,18,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A591F] ${
+                    className={`group flex cursor-pointer overflow-hidden rounded-2xl border border-[#1C1512]/10 bg-white shadow-[0_6px_28px_rgba(28,21,18,0.06)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(28,21,18,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9C2400] ${
                       isHeroFeature
                         ? 'flex-col sm:col-span-2 lg:flex-row xl:col-span-4'
                         : 'flex-col'
                     }`}
                   >
                     <div
-                      className={`relative overflow-hidden bg-[#E7E0D4] ${
+                      className={`relative overflow-hidden bg-[#EAE0D7] ${
                         isHeroFeature
                           ? 'aspect-[16/10] w-full lg:w-[56%] lg:aspect-auto lg:min-h-[340px]'
                           : 'aspect-[4/3] w-full'
@@ -797,13 +797,13 @@ export default function App() {
                       />
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-60 transition group-hover:opacity-80" />
 
-                      <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1 text-[10px] font-semibold tracking-[0.16em] text-[#181512] uppercase shadow-sm">
+                      <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1 text-[10px] font-semibold tracking-[0.16em] text-[#1C1512] uppercase shadow-sm">
                         <span className="tabular-nums">{trip.code}</span>
-                        <span className="h-1 w-1 rounded-full bg-[#7A591F]" />
+                        <span className="h-1 w-1 rounded-full bg-[#9C2400]" />
                         <span>{t.categories[trip.category] ?? trip.category}</span>
                       </div>
 
-                      <div className="absolute right-4 bottom-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-[#181512] shadow-md transition duration-300 group-hover:scale-110 group-hover:bg-[#181512] group-hover:text-[#F3DFB3]">
+                      <div className="absolute right-4 bottom-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-[#1C1512] shadow-md transition duration-300 group-hover:scale-110 group-hover:bg-[#1C1512] group-hover:text-[#F4C9B6]">
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </div>
                     </div>
@@ -815,31 +815,31 @@ export default function App() {
                     >
                       <div>
                         {/* Aligned two-line-safe metadata stack so sibling card titles always sit level */}
-                        <div className="flex flex-col gap-1 text-[11px] font-medium tracking-[0.08em] text-[#7A591F] uppercase">
+                        <div className="flex flex-col gap-1 text-[11px] font-medium tracking-[0.08em] text-[#9C2400] uppercase">
                           <span className="inline-flex items-center gap-1.5 truncate">
                             <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                             <span className="truncate">{jt?.route ?? trip.route}</span>
                           </span>
-                          <span className="inline-flex items-center gap-1 text-[#5E564C]">
+                          <span className="inline-flex items-center gap-1 text-[#5E5048]">
                             <Clock className="h-3 w-3 shrink-0" aria-hidden="true" />
                             <span>{jt?.duration ?? trip.duration}</span>
                           </span>
                         </div>
                         <h3
-                          className={`font-display mt-3 font-semibold leading-tight text-[#181512] ${
+                          className={`font-display mt-3 font-semibold leading-tight text-[#1C1512] ${
                             isHeroFeature ? 'text-3xl sm:text-4xl' : 'text-2xl'
                           }`}
                         >
                           {jt?.title ?? trip.title}
                         </h3>
-                        <p className="mt-2.5 text-sm leading-relaxed text-[#5E564C]">
+                        <p className="mt-2.5 text-sm leading-relaxed text-[#5E5048]">
                           {jt?.caption ?? trip.caption}
                         </p>
                       </div>
 
-                      <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#181512]/10 pt-4 text-xs font-medium text-[#4A433B]">
+                      <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#1C1512]/10 pt-4 text-xs font-medium text-[#4F3F38]">
                         <span className="truncate">{jt?.vehicle ?? trip.vehicle}</span>
-                        <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#181512] transition group-hover:text-[#7A591F]">
+                        <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#1C1512] transition group-hover:text-[#9C2400]">
                           {t.explore}
                           <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" aria-hidden="true" />
                         </span>
@@ -859,7 +859,7 @@ export default function App() {
                 whileTap={{ scale: 0.98 }}
                 type="button"
                 onClick={() => setShowAll((v) => !v)}
-                className="inline-flex cursor-pointer items-center gap-3 rounded-full border border-[#181512] bg-[#181512] px-8 py-4 text-xs font-semibold tracking-[0.18em] text-[#F4EFE6] uppercase shadow-lg transition hover:bg-[#2E2923]"
+                className="inline-flex cursor-pointer items-center gap-3 rounded-full border border-[#1C1512] bg-[#1C1512] px-8 py-4 text-xs font-semibold tracking-[0.18em] text-[#F6EFE7] uppercase shadow-lg transition hover:bg-[#30231E]"
               >
                 <span>
                   {showAll
@@ -888,22 +888,22 @@ export default function App() {
       {/* Scalable Client Trip Moments Vault */}
       <section
         id="moments"
-        className="border-t border-white/[0.08] bg-[#110F0C] py-20 sm:py-28"
+        className="border-t border-white/[0.08] bg-[#16100D] py-20 sm:py-28"
       >
         <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 xl:flex-row xl:items-end">
             <div>
               <div className="flex items-center gap-3">
-                <span className="h-[1px] w-8 bg-[#D4AF6A]" />
-                <span className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] text-[#D4AF6A] uppercase">
+                <span className="h-[1px] w-8 bg-[#E28F6E]" />
+                <span className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] text-[#E28F6E] uppercase">
                   <Images className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{t.album.eyebrowPrefix} · {localizedAlbumPhotos.length} {t.album.photosWord}</span>
                 </span>
               </div>
-              <h2 className="font-display mt-4 text-4xl font-medium text-[#F6F2EB] sm:text-5xl">
-                {t.album.titleStart} <em className="text-[#D4AF6A] italic">{t.album.titleAccent}</em>
+              <h2 className="font-display mt-4 text-4xl font-medium text-[#FAF3EC] sm:text-5xl">
+                {t.album.titleStart} <em className="text-[#E28F6E] italic">{t.album.titleAccent}</em>
               </h2>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A69C8E] sm:text-[15px]">
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A6978C] sm:text-[15px]">
                 {t.album.desc}
               </p>
             </div>
@@ -922,8 +922,8 @@ export default function App() {
                     }}
                     className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3.5 py-2 text-[10.5px] font-semibold tracking-[0.12em] uppercase transition ${
                       active
-                        ? 'bg-[#D4AF6A] text-[#0B0A08]'
-                        : 'border border-white/15 bg-white/[0.03] text-[#CFC7BA] hover:border-[#D4AF6A]/45 hover:text-white'
+                        ? 'bg-[#E28F6E] text-[#120D0B]'
+                        : 'border border-white/15 bg-white/[0.03] text-[#D6C9BE] hover:border-[#E28F6E]/45 hover:text-white'
                     }`}
                   >
                     {t.categories[cat] ?? cat}
@@ -945,7 +945,7 @@ export default function App() {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.25, delay: (idx % 8) * 0.025 }}
                   onClick={() => openAlbumPhoto(photo.id)}
-                  className="group relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-[#181512] text-left transition hover:border-[#D4AF6A]/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A]"
+                  className="group relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-[#1C1512] text-left transition hover:border-[#E28F6E]/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E]"
                 >
                   <img
                     src={photo.src}
@@ -955,7 +955,7 @@ export default function App() {
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent opacity-80 transition group-hover:opacity-100" />
                   <div className="absolute inset-x-3 bottom-2.5 sm:inset-x-3.5 sm:bottom-3">
-                    <div className="text-[9px] font-semibold tracking-[0.16em] text-[#D4AF6A] uppercase sm:text-[10px]">
+                    <div className="text-[9px] font-semibold tracking-[0.16em] text-[#E28F6E] uppercase sm:text-[10px]">
                       {photo.categoryLabel}
                     </div>
                     <div className="mt-0.5 line-clamp-1 text-xs font-semibold text-white sm:text-[13px]">
@@ -969,7 +969,7 @@ export default function App() {
 
           {/* Pagination Controls */}
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <span className="tabular-nums text-[11px] font-medium tracking-[0.16em] text-[#A69C8E] uppercase">
+            <span className="tabular-nums text-[11px] font-medium tracking-[0.16em] text-[#A6978C] uppercase">
               {t.album.showing(visibleAlbum.length, filteredAlbum.length)}
             </span>
 
@@ -984,7 +984,7 @@ export default function App() {
                     scrollToSection('moments');
                   }
                 }}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#D4AF6A]/55 bg-[#D4AF6A]/10 px-6 py-2.5 text-[11px] font-semibold tracking-[0.14em] text-[#F3DFB3] uppercase transition hover:bg-[#D4AF6A] hover:text-[#0B0A08]"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#E28F6E]/55 bg-[#E28F6E]/10 px-6 py-2.5 text-[11px] font-semibold tracking-[0.14em] text-[#F4C9B6] uppercase transition hover:bg-[#E28F6E] hover:text-[#120D0B]"
               >
                 <span>
                   {visibleAlbum.length < filteredAlbum.length
@@ -1006,9 +1006,9 @@ export default function App() {
                   setLightboxState({ photos: filteredAlbum, index: 0 });
                 }
               }}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-6 py-2.5 text-[11px] font-semibold tracking-[0.14em] text-white uppercase transition hover:border-[#D4AF6A]/60"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-6 py-2.5 text-[11px] font-semibold tracking-[0.14em] text-white uppercase transition hover:border-[#E28F6E]/60"
             >
-              <Images className="h-3.5 w-3.5 text-[#D4AF6A]" aria-hidden="true" />
+              <Images className="h-3.5 w-3.5 text-[#E28F6E]" aria-hidden="true" />
               <span>{t.album.openFilmstrip}</span>
             </button>
           </div>
@@ -1018,19 +1018,19 @@ export default function App() {
       {/* Studio Fleet Showcase (Dark Obsidian) */}
       <section
         id="fleet"
-        className="border-t border-white/[0.08] bg-[#0B0A08] py-24 sm:py-32"
+        className="border-t border-white/[0.08] bg-[#120D0B] py-24 sm:py-32"
       >
         <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 lg:flex-row lg:items-end">
             <div>
               <div className="flex items-center gap-3">
-                <span className="h-[1px] w-8 bg-[#D4AF6A]" />
-                <span className="text-[11px] font-semibold tracking-[0.24em] text-[#D4AF6A] uppercase">
+                <span className="h-[1px] w-8 bg-[#E28F6E]" />
+                <span className="text-[11px] font-semibold tracking-[0.24em] text-[#E28F6E] uppercase">
                   {t.fleet.eyebrow}
                 </span>
               </div>
-              <h2 className="font-display mt-4 text-4xl font-medium text-[#F6F2EB] sm:text-5xl">
-                {t.fleet.titleStart} <em className="text-[#D4AF6A] italic">{t.fleet.titleAccent}</em> {t.fleet.titleEnd}
+              <h2 className="font-display mt-4 text-4xl font-medium text-[#FAF3EC] sm:text-5xl">
+                {t.fleet.titleStart} <em className="text-[#E28F6E] italic">{t.fleet.titleAccent}</em> {t.fleet.titleEnd}
               </h2>
             </div>
 
@@ -1047,8 +1047,8 @@ export default function App() {
                     onClick={() => setActiveFleetId(fleet.id)}
                     className={`relative cursor-pointer rounded-full px-5 py-2.5 text-[11px] font-semibold tracking-[0.14em] uppercase transition ${
                       active
-                        ? 'bg-[#D4AF6A] text-[#0B0A08]'
-                        : 'border border-white/15 bg-white/[0.03] text-[#CFC7BA] hover:border-[#D4AF6A]/45 hover:text-white'
+                        ? 'bg-[#E28F6E] text-[#120D0B]'
+                        : 'border border-white/15 bg-white/[0.03] text-[#D6C9BE] hover:border-[#E28F6E]/45 hover:text-white'
                     }`}
                   >
                     {ft?.label ?? fleet.label}
@@ -1068,7 +1068,7 @@ export default function App() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="mt-10 grid items-center gap-8 overflow-hidden rounded-3xl border border-[#D4AF6A]/18 bg-[#12100D] lg:grid-cols-12"
+                  className="mt-10 grid items-center gap-8 overflow-hidden rounded-3xl border border-[#E28F6E]/18 bg-[#19120F] lg:grid-cols-12"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden lg:col-span-7 lg:aspect-[16/10.5]">
                     <img
@@ -1078,20 +1078,20 @@ export default function App() {
                         activeFleet.id === 'tempo-12' ? 'object-right' : 'object-center'
                       }`}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#12100D]/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#12100D]/40" />
-                    <span className="absolute top-5 left-5 rounded-full border border-[#D4AF6A]/50 bg-black/80 px-4 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-[#F3DFB3] uppercase">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#19120F]/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#19120F]/40" />
+                    <span className="absolute top-5 left-5 rounded-full border border-[#E28F6E]/50 bg-black/80 px-4 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-[#F4C9B6] uppercase">
                       {ft?.capacity ?? activeFleet.capacity}
                     </span>
                   </div>
 
                   <div className="p-7 sm:p-10 lg:col-span-5 lg:p-12">
-                    <div className="text-[11px] font-semibold tracking-[0.18em] text-[#D4AF6A] uppercase">
+                    <div className="text-[11px] font-semibold tracking-[0.18em] text-[#E28F6E] uppercase">
                       {ft?.tagline ?? activeFleet.tagline}
                     </div>
-                    <h3 className="font-display mt-3 text-3xl font-medium text-[#F6F2EB] sm:text-4xl">
+                    <h3 className="font-display mt-3 text-3xl font-medium text-[#FAF3EC] sm:text-4xl">
                       {ft?.label ?? activeFleet.label}
                     </h3>
-                    <p className="mt-4 text-sm leading-relaxed text-[#B2A89A] sm:text-[15px]">
+                    <p className="mt-4 text-sm leading-relaxed text-[#B6A69B] sm:text-[15px]">
                       {ft?.description ?? activeFleet.description}
                     </p>
 
@@ -1099,9 +1099,9 @@ export default function App() {
                       {(ft?.specs ?? activeFleet.specs).map((spec) => (
                         <li
                           key={spec}
-                          className="flex items-center gap-2.5 text-xs font-medium text-[#E5DDD0]"
+                          className="flex items-center gap-2.5 text-xs font-medium text-[#E8DDD3]"
                         >
-                          <span className="flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border border-[#D4AF6A]/45 bg-[#D4AF6A]/10 text-[#D4AF6A]">
+                          <span className="flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border border-[#E28F6E]/45 bg-[#E28F6E]/10 text-[#E28F6E]">
                             <Check className="h-2.5 w-2.5" aria-hidden="true" />
                           </span>
                           <span>{spec}</span>
@@ -1109,8 +1109,8 @@ export default function App() {
                       ))}
                     </ul>
 
-                    <div className="mt-6 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-xs text-[#B2A89A]">
-                      <span className="font-semibold text-[#D4AF6A]">{t.fleet.idealForLabel}: </span>
+                    <div className="mt-6 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-xs text-[#B6A69B]">
+                      <span className="font-semibold text-[#E28F6E]">{t.fleet.idealForLabel}: </span>
                       {ft?.idealFor ?? activeFleet.idealFor}
                     </div>
 
@@ -1118,7 +1118,7 @@ export default function App() {
                       <a
                         href={PHONE_LINK}
                         onClick={() => trackEvent('call_click', `fleet_${activeFleet.id}`)}
-                        className="inline-flex items-center gap-2 rounded-full bg-[#D4AF6A] px-6 py-3 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988]"
+                        className="inline-flex items-center gap-2 rounded-full bg-[#E28F6E] px-6 py-3 text-xs font-bold tracking-[0.14em] text-[#120D0B] uppercase transition hover:bg-[#EEA689]"
                       >
                         <Phone className="h-3.5 w-3.5" />
                         <span>{t.callNow}</span>
@@ -1143,18 +1143,18 @@ export default function App() {
       </section>
 
       {/* High-Impact Trust & Reviews Section (Warm Silk Contrast) */}
-      <section id="reviews" className="bg-[#F4EFE6] py-20 text-[#181512] sm:py-28">
+      <section id="reviews" className="bg-[#F6EFE7] py-20 text-[#1C1512] sm:py-28">
         <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
-          <div className="flex flex-col justify-between gap-8 border-b border-[#181512]/12 pb-8 lg:flex-row lg:items-end">
+          <div className="flex flex-col justify-between gap-8 border-b border-[#1C1512]/12 pb-8 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <div className="flex items-center gap-3">
-                <span className="h-[1px] w-8 bg-[#7A591F]" />
-                <span className="text-[11px] font-semibold tracking-[0.24em] text-[#7A591F] uppercase">
+                <span className="h-[1px] w-8 bg-[#9C2400]" />
+                <span className="text-[11px] font-semibold tracking-[0.24em] text-[#9C2400] uppercase">
                   {t.reviews.eyebrow}
                 </span>
               </div>
-              <h2 className="font-display mt-4 text-4xl leading-[1.06] font-medium text-[#181512] sm:text-5xl">
-                {t.reviews.titleStart} <em className="text-[#7A591F] italic">{t.reviews.titleAccent}</em> {t.reviews.titleEnd}
+              <h2 className="font-display mt-4 text-4xl leading-[1.06] font-medium text-[#1C1512] sm:text-5xl">
+                {t.reviews.titleStart} <em className="text-[#9C2400] italic">{t.reviews.titleAccent}</em> {t.reviews.titleEnd}
               </h2>
             </div>
 
@@ -1164,19 +1164,19 @@ export default function App() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('review_click', 'reviews_badge_listing')}
-                className="flex items-center gap-3 rounded-2xl border border-[#181512]/12 bg-white px-5 py-3 shadow-sm transition hover:border-[#7A591F]/50"
+                className="flex items-center gap-3 rounded-2xl border border-[#1C1512]/12 bg-white px-5 py-3 shadow-sm transition hover:border-[#9C2400]/50"
               >
                 <GoogleGlyph className="h-6 w-6" />
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <span className="tabular-nums text-base font-bold text-[#181512]">5.0</span>
+                    <span className="tabular-nums text-base font-bold text-[#1C1512]">5.0</span>
                     <div className="flex gap-0.5" aria-hidden="true">
                       {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="h-3.5 w-3.5 fill-[#D49B2A] text-[#D49B2A]" />
+                        <Star key={i} className="h-3.5 w-3.5 fill-[#C8431B] text-[#C8431B]" />
                       ))}
                     </div>
                   </div>
-                  <div className="text-[10px] font-semibold tracking-[0.14em] text-[#5E564C] uppercase">
+                  <div className="text-[10px] font-semibold tracking-[0.14em] text-[#5E5048] uppercase">
                     {t.reviews.verifiedGoogle}
                   </div>
                 </div>
@@ -1187,7 +1187,7 @@ export default function App() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('review_click', 'reviews_header_read')}
-                className="inline-flex items-center gap-2 rounded-full border border-[#181512]/25 bg-white px-5 py-3.5 text-xs font-semibold tracking-[0.12em] text-[#181512] uppercase transition hover:border-[#7A591F]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#1C1512]/25 bg-white px-5 py-3.5 text-xs font-semibold tracking-[0.12em] text-[#1C1512] uppercase transition hover:border-[#9C2400]"
               >
                 <span>{t.reviews.readReviews}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1201,9 +1201,9 @@ export default function App() {
                   trackEvent('review_click', 'reviews_header_write');
                   openReviewPopup(e);
                 }}
-                className="inline-flex items-center gap-2 rounded-full bg-[#181512] px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#F4EFE6] uppercase transition hover:bg-[#2F2923]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#1C1512] px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#F6EFE7] uppercase transition hover:bg-[#32241F]"
               >
-                <Star className="h-3.5 w-3.5 fill-[#D4AF6A] text-[#D4AF6A]" aria-hidden="true" />
+                <Star className="h-3.5 w-3.5 fill-[#E28F6E] text-[#E28F6E]" aria-hidden="true" />
                 <span>{t.reviews.writeReview}</span>
               </a>
             </div>
@@ -1215,9 +1215,9 @@ export default function App() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-10 grid overflow-hidden rounded-3xl border border-[#181512]/10 bg-white shadow-[0_10px_36px_rgba(24,21,18,0.07)] lg:grid-cols-12"
+            className="mt-10 grid overflow-hidden rounded-3xl border border-[#1C1512]/10 bg-white shadow-[0_10px_36px_rgba(28,21,18,0.07)] lg:grid-cols-12"
           >
-            <div className="relative aspect-[16/14] w-full overflow-hidden bg-[#E7E0D4] sm:aspect-[16/10] lg:col-span-5 lg:aspect-auto lg:min-h-[340px]">
+            <div className="relative aspect-[16/14] w-full overflow-hidden bg-[#EAE0D7] sm:aspect-[16/10] lg:col-span-5 lg:aspect-auto lg:min-h-[340px]">
               <img
                 src="/images/driver-with-van.webp"
                 alt="Vasu — Proprietor and Lead Driver, Sri Sai Travels Ongole"
@@ -1225,20 +1225,20 @@ export default function App() {
                 className="h-full w-full object-cover object-top"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.16em] text-[#181512] uppercase shadow-sm">
+              <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.16em] text-[#1C1512] uppercase shadow-sm">
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
                 <span>{t.reviews.ownerBadge}</span>
               </div>
             </div>
 
             <div className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-7">
-              <div className="text-[11px] font-semibold tracking-[0.22em] text-[#7A591F] uppercase">
+              <div className="text-[11px] font-semibold tracking-[0.22em] text-[#9C2400] uppercase">
                 {t.reviews.ownerEyebrow}
               </div>
-              <h3 className="font-display mt-2 text-3xl font-medium leading-tight text-[#181512] sm:text-4xl">
-                {t.reviews.ownerTitleStart} <em className="text-[#7A591F] italic">{t.reviews.ownerTitleAccent}</em> {t.reviews.ownerTitleEnd}
+              <h3 className="font-display mt-2 text-3xl font-medium leading-tight text-[#1C1512] sm:text-4xl">
+                {t.reviews.ownerTitleStart} <em className="text-[#9C2400] italic">{t.reviews.ownerTitleAccent}</em> {t.reviews.ownerTitleEnd}
               </h3>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5A5248] sm:text-[15px]">
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5A4C44] sm:text-[15px]">
                 {t.reviews.ownerDesc}
               </p>
 
@@ -1247,9 +1247,9 @@ export default function App() {
                 {t.reviews.ownerChips.map((badge) => (
                   <span
                     key={badge}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#181512]/10 bg-[#F4EFE6] px-3.5 py-2 text-[11px] font-medium text-[#3E372F]"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#1C1512]/10 bg-[#F6EFE7] px-3.5 py-2 text-[11px] font-medium text-[#42332D]"
                   >
-                    <Check className="h-3.5 w-3.5 shrink-0 text-[#7A591F]" aria-hidden="true" />
+                    <Check className="h-3.5 w-3.5 shrink-0 text-[#9C2400]" aria-hidden="true" />
                     <span>{badge}</span>
                   </span>
                 ))}
@@ -1259,7 +1259,7 @@ export default function App() {
                 <a
                   href={PHONE_LINK}
                   onClick={() => trackEvent('call_click', 'owner_section')}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#181512] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-[#F4EFE6] uppercase transition hover:bg-[#2F2923]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#1C1512] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-[#F6EFE7] uppercase transition hover:bg-[#32241F]"
                 >
                   <Phone className="h-3.5 w-3.5" />
                   <span>{t.callNow}</span>
@@ -1269,7 +1269,7 @@ export default function App() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('whatsapp_click', 'owner_section')}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#181512]/20 bg-white px-6 py-3 text-xs font-semibold tracking-[0.14em] text-[#181512] uppercase transition hover:border-[#25D366]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#1C1512]/20 bg-white px-6 py-3 text-xs font-semibold tracking-[0.14em] text-[#1C1512] uppercase transition hover:border-[#25D366]"
                 >
                   <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
                   <span>{t.whatsapp}</span>
@@ -1287,20 +1287,20 @@ export default function App() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: i * 0.08 }}
-                className="flex flex-col justify-between rounded-2xl border border-[#181512]/10 bg-white p-7 shadow-[0_6px_26px_rgba(24,21,18,0.05)]"
+                className="flex flex-col justify-between rounded-2xl border border-[#1C1512]/10 bg-white p-7 shadow-[0_6px_26px_rgba(28,21,18,0.05)]"
               >
                 <div>
-                  <span className="rounded-full bg-[#F4EFE6] px-3 py-1 text-[10px] font-semibold tracking-[0.14em] text-[#7A591F] uppercase">
+                  <span className="rounded-full bg-[#F6EFE7] px-3 py-1 text-[10px] font-semibold tracking-[0.14em] text-[#9C2400] uppercase">
                     {card.tag}
                   </span>
-                  <h3 className="font-display mt-4 text-2xl leading-snug font-semibold text-[#181512]">
+                  <h3 className="font-display mt-4 text-2xl leading-snug font-semibold text-[#1C1512]">
                     {card.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5A5248]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#5A4C44]">
                     {card.desc}
                   </p>
                 </div>
-                <div className="mt-5 flex items-center gap-2 border-t border-[#181512]/8 pt-4 text-xs font-medium text-[#3E372F]">
+                <div className="mt-5 flex items-center gap-2 border-t border-[#1C1512]/8 pt-4 text-xs font-medium text-[#42332D]">
                   <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
                   <span>{card.meta}</span>
                 </div>
@@ -1309,19 +1309,19 @@ export default function App() {
           </div>
 
           {/* Live Google Maps Listing & Review Banner */}
-          <div className="mt-6 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#181512]/12 bg-[#181512] p-6 text-[#F4EFE6] sm:flex-row sm:items-center sm:p-8">
+          <div className="mt-6 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#1C1512]/12 bg-[#1C1512] p-6 text-[#F6EFE7] sm:flex-row sm:items-center sm:p-8">
             <div className="flex items-start gap-4">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white">
                 <GoogleGlyph className="h-6 w-6" />
               </div>
               <div>
-                <div className="text-[10px] font-semibold tracking-[0.18em] text-[#D4AF6A] uppercase">
+                <div className="text-[10px] font-semibold tracking-[0.18em] text-[#E28F6E] uppercase">
                   {GOOGLE_LIVE_COPY[lang].badge}
                 </div>
                 <h3 className="font-display mt-1 text-2xl font-medium text-white">
                   {GOOGLE_LIVE_COPY[lang].title}
                 </h3>
-                <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#CFC7BA] sm:text-sm">
+                <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#D6C9BE] sm:text-sm">
                   {GOOGLE_LIVE_COPY[lang].desc}
                 </p>
               </div>
@@ -1333,7 +1333,7 @@ export default function App() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('review_click', 'google_banner_listing')}
-                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/25 bg-white/[0.06] px-5 py-3 text-xs font-semibold tracking-[0.12em] text-white uppercase transition hover:border-[#D4AF6A]/60"
+                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/25 bg-white/[0.06] px-5 py-3 text-xs font-semibold tracking-[0.12em] text-white uppercase transition hover:border-[#E28F6E]/60"
               >
                 <span>{GOOGLE_LIVE_COPY[lang].readCta}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1346,9 +1346,9 @@ export default function App() {
                   trackEvent('review_click', 'google_banner_write');
                   openReviewPopup(e);
                 }}
-                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[#D4AF6A] px-6 py-3 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3DFB3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#181512]"
+                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[#E28F6E] px-6 py-3 text-xs font-bold tracking-[0.14em] text-[#120D0B] uppercase transition hover:bg-[#EEA689] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C9B6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C1512]"
               >
-                <Star className="h-3.5 w-3.5 fill-[#0B0A08]" aria-hidden="true" />
+                <Star className="h-3.5 w-3.5 fill-[#120D0B]" aria-hidden="true" />
                 <span>{GOOGLE_LIVE_COPY[lang].cta}</span>
               </a>
             </div>
@@ -1367,19 +1367,19 @@ export default function App() {
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0B0A08]/80 via-[#0B0A08]/60 to-[#0B0A08]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#120D0B]/80 via-[#120D0B]/60 to-[#120D0B]" />
 
         <div className="relative z-10 mx-auto max-w-3xl px-5 text-center sm:px-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF6A]/45 bg-black/75 px-4 py-1.5 text-[10px] font-semibold tracking-[0.2em] text-[#F3DFB3] uppercase">
-            <Compass className="h-3.5 w-3.5 text-[#D4AF6A]" aria-hidden="true" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#E28F6E]/45 bg-black/75 px-4 py-1.5 text-[10px] font-semibold tracking-[0.2em] text-[#F4C9B6] uppercase">
+            <Compass className="h-3.5 w-3.5 text-[#E28F6E]" aria-hidden="true" />
             <span>{t.cta.badge}</span>
           </div>
 
           <h2 className="font-display mt-6 text-4xl leading-[1.06] font-medium text-white sm:text-6xl">
-            {t.cta.titleStart} <em className="text-[#F3DFB3] italic">{t.cta.titleAccent}</em>
+            {t.cta.titleStart} <em className="text-[#F4C9B6] italic">{t.cta.titleAccent}</em>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#D8CFBF] sm:text-base">
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#DDD0C5] sm:text-base">
             {t.cta.desc}
           </p>
 
@@ -1389,7 +1389,7 @@ export default function App() {
               whileTap={{ scale: 0.98 }}
               href={PHONE_LINK}
               onClick={() => trackEvent('call_click', 'cta_finale')}
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#D4AF6A] px-8 py-4 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase shadow-[0_14px_38px_rgba(212,175,106,0.3)] transition hover:bg-[#E7C988]"
+              className="inline-flex items-center gap-2.5 rounded-full bg-[#E28F6E] px-8 py-4 text-xs font-bold tracking-[0.14em] text-[#120D0B] uppercase shadow-[0_14px_38px_rgba(226,143,110,0.3)] transition hover:bg-[#EEA689]"
             >
               <Phone className="h-4 w-4" />
               <span>{t.callNow}</span>
@@ -1423,7 +1423,7 @@ export default function App() {
             : 'pointer-events-auto translate-y-0 opacity-100'
         }`}
       >
-        <div className="glass-nav flex w-full max-w-sm items-center gap-2 rounded-full border border-[#D4AF6A]/35 bg-[#110F0C]/92 p-1.5 shadow-[0_18px_48px_rgba(0,0,0,0.65)] md:w-auto">
+        <div className="glass-nav flex w-full max-w-sm items-center gap-2 rounded-full border border-[#E28F6E]/35 bg-[#16100D]/92 p-1.5 shadow-[0_18px_48px_rgba(0,0,0,0.65)] md:w-auto">
           <a
             href={waUrl(t.waMessages.general)}
             target="_blank"
@@ -1437,7 +1437,7 @@ export default function App() {
           <a
             href={PHONE_LINK}
             onClick={() => trackEvent('call_click', 'floating_dock')}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#D4AF6A] px-5 py-2.5 text-[11px] font-bold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988] md:flex-none"
+            className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#E28F6E] px-5 py-2.5 text-[11px] font-bold tracking-[0.14em] text-[#120D0B] uppercase transition hover:bg-[#EEA689] md:flex-none"
           >
             <Phone className="h-3.5 w-3.5" />
             <span>{t.callNow}</span>

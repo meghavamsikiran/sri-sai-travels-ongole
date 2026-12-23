@@ -166,8 +166,8 @@ export function SiteHeader({
     <header
       className={`gpu-layer fixed top-0 right-0 left-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
         scrolled || !isHome || mobileMenuOpen
-          ? 'border-b border-white/[0.1] bg-[#0B0A08] shadow-[0_8px_32px_rgba(0,0,0,0.55)]'
-          : 'border-b border-transparent bg-gradient-to-b from-[#0B0A08]/85 via-[#0B0A08]/40 to-transparent'
+          ? 'border-b border-white/[0.1] bg-[#120D0B] shadow-[0_8px_32px_rgba(0,0,0,0.55)]'
+          : 'border-b border-transparent bg-gradient-to-b from-[#120D0B]/85 via-[#120D0B]/40 to-transparent'
       }`}
     >
       <div className="flex w-full items-center justify-between gap-2 px-3.5 py-3 sm:px-6 lg:px-8 xl:px-12">
@@ -186,7 +186,7 @@ export function SiteHeader({
           aria-label={isHome ? t.brandName : ui.aria.backToHome}
           className="group flex min-w-0 shrink items-center gap-2 sm:gap-2.5"
         >
-          <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D4AF6A]/60 p-[2px] transition group-hover:border-[#F3DFB3] sm:h-10 sm:w-10">
+          <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E28F6E]/60 p-[2px] transition group-hover:border-[#F4C9B6] sm:h-10 sm:w-10">
             <img
               src="/images/logo.webp"
               alt={t.brandName}
@@ -196,10 +196,10 @@ export function SiteHeader({
             />
           </div>
           <div className="min-w-0 leading-tight">
-            <div className="truncate text-[12px] font-semibold tracking-[0.1em] text-[#F6F2EB] uppercase sm:text-[13px] xl:text-sm xl:tracking-[0.14em]">
+            <div className="truncate text-[12px] font-semibold tracking-[0.1em] text-[#FAF3EC] uppercase sm:text-[13px] xl:text-sm xl:tracking-[0.14em]">
               {t.brandName}
             </div>
-            <div className="truncate text-[9px] font-medium tracking-[0.14em] text-[#D4AF6A] uppercase sm:text-[10px] xl:tracking-[0.2em]">
+            <div className="truncate text-[9px] font-medium tracking-[0.14em] text-[#E28F6E] uppercase sm:text-[10px] xl:tracking-[0.2em]">
               <span className="xl:hidden">{t.brandSubShort}</span>
               <span className="hidden xl:inline">{t.brandSub}</span>
             </div>
@@ -209,7 +209,7 @@ export function SiteHeader({
         {/* Desktop Nav (tuned spacing so 1024px never overflows!) */}
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-3.5 text-[10.5px] font-medium tracking-[0.12em] text-[#CFC7BA] uppercase lg:flex xl:gap-6 xl:text-[11px] xl:tracking-[0.16em]"
+          className="hidden items-center gap-3.5 text-[10.5px] font-medium tracking-[0.12em] text-[#D6C9BE] uppercase lg:flex xl:gap-6 xl:text-[11px] xl:tracking-[0.16em]"
         >
           {isHome
             ? homeAnchorLinks.map(([label, id]) => (
@@ -220,7 +220,7 @@ export function SiteHeader({
                     e.preventDefault();
                     onScrollToSection(id);
                   }}
-                  className="relative whitespace-nowrap py-1 transition hover:text-[#F3DFB3] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[1px] after:origin-left after:scale-x-0 after:bg-[#D4AF6A] after:transition-transform after:duration-300 hover:after:scale-x-100"
+                  className="relative whitespace-nowrap py-1 transition hover:text-[#F4C9B6] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[1px] after:origin-left after:scale-x-0 after:bg-[#E28F6E] after:transition-transform after:duration-300 hover:after:scale-x-100"
                 >
                   {label}
                 </a>
@@ -234,8 +234,8 @@ export function SiteHeader({
                     e.preventDefault();
                     handleGo(path);
                   }}
-                  className={`relative whitespace-nowrap py-1 transition hover:text-[#F3DFB3] ${
-                    pathname === path ? 'text-[#D4AF6A]' : ''
+                  className={`relative whitespace-nowrap py-1 transition hover:text-[#F4C9B6] ${
+                    pathname === path ? 'text-[#E28F6E]' : ''
                   }`}
                 >
                   {label}
@@ -258,14 +258,14 @@ export function SiteHeader({
               aria-haspopup="menu"
               aria-expanded={servicesOpen}
               aria-current={pathname === '/services' ? 'page' : undefined}
-              className={`relative flex cursor-pointer items-center gap-1 whitespace-nowrap py-1 uppercase transition hover:text-[#F3DFB3] ${
-                pathname === '/services' || servicesOpen ? 'text-[#D4AF6A]' : ''
+              className={`relative flex cursor-pointer items-center gap-1 whitespace-nowrap py-1 uppercase transition hover:text-[#F4C9B6] ${
+                pathname === '/services' || servicesOpen ? 'text-[#E28F6E]' : ''
               }`}
             >
               <span>{ui.nav.services}</span>
               <span
                 aria-hidden="true"
-                className={`text-[#D4AF6A] transition-transform duration-200 ${
+                className={`text-[#E28F6E] transition-transform duration-200 ${
                   servicesOpen ? 'rotate-45' : ''
                 }`}
               >
@@ -282,7 +282,7 @@ export function SiteHeader({
                   : 'pointer-events-none invisible opacity-0'
               }`}
             >
-              <div className="rounded-xl border border-[#D4AF6A]/25 bg-[#110F0C] p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.85)]">
+              <div className="rounded-xl border border-[#E28F6E]/25 bg-[#16100D] p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.85)]">
                 <a
                   href="/services"
                   role="menuitem"
@@ -291,10 +291,10 @@ export function SiteHeader({
                     e.preventDefault();
                     handleGo('/services');
                   }}
-                  className="mb-1 flex items-center justify-between rounded-lg border-b border-white/[0.08] px-3 py-2 text-[11px] font-semibold tracking-[0.06em] text-[#F3DFB3] normal-case transition hover:bg-[#D4AF6A]/15"
+                  className="mb-1 flex items-center justify-between rounded-lg border-b border-white/[0.08] px-3 py-2 text-[11px] font-semibold tracking-[0.06em] text-[#F4C9B6] normal-case transition hover:bg-[#E28F6E]/15"
                 >
                   <span>{ui.nav.services}</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#D4AF6A]" />
+                  <ArrowRight className="h-3.5 w-3.5 text-[#E28F6E]" />
                 </a>
 
                 {serviceGroups.map((group) => {
@@ -318,12 +318,12 @@ export function SiteHeader({
                         }}
                         className={`flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-[11px] font-medium tracking-[0.04em] normal-case transition ${
                           subOpen
-                            ? 'bg-[#D4AF6A]/15 text-[#F3DFB3]'
-                            : 'text-[#E6DFD3] hover:bg-[#D4AF6A]/15 hover:text-[#F3DFB3]'
+                            ? 'bg-[#E28F6E]/15 text-[#F4C9B6]'
+                            : 'text-[#EAE0D7] hover:bg-[#E28F6E]/15 hover:text-[#F4C9B6]'
                         }`}
                       >
                         <span>{group.region}</span>
-                        <span aria-hidden="true" className="text-[#D4AF6A]">
+                        <span aria-hidden="true" className="text-[#E28F6E]">
                           +
                         </span>
                       </a>
@@ -338,7 +338,7 @@ export function SiteHeader({
                             : 'pointer-events-none invisible opacity-0'
                         }`}
                       >
-                        <div className="rounded-xl border border-[#D4AF6A]/25 bg-[#110F0C] p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.88)]">
+                        <div className="rounded-xl border border-[#E28F6E]/25 bg-[#16100D] p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.88)]">
                           {group.items.map((item) => (
                             <a
                               key={item.label}
@@ -349,7 +349,7 @@ export function SiteHeader({
                                 e.preventDefault();
                                 handleServiceItem(item);
                               }}
-                              className="block rounded-lg px-3 py-2 text-[11px] font-medium tracking-[0.04em] text-[#E6DFD3] normal-case transition hover:bg-[#D4AF6A]/15 hover:text-[#F3DFB3]"
+                              className="block rounded-lg px-3 py-2 text-[11px] font-medium tracking-[0.04em] text-[#EAE0D7] normal-case transition hover:bg-[#E28F6E]/15 hover:text-[#F4C9B6]"
                             >
                               {item.label}
                             </a>
@@ -370,7 +370,7 @@ export function SiteHeader({
               e.preventDefault();
               handleGo('/book');
             }}
-            className="relative whitespace-nowrap py-1 text-[#D4AF6A] transition hover:text-[#F3DFB3] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[1px] after:origin-left after:scale-x-0 after:bg-[#D4AF6A] after:transition-transform after:duration-300 hover:after:scale-x-100"
+            className="relative whitespace-nowrap py-1 text-[#E28F6E] transition hover:text-[#F4C9B6] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[1px] after:origin-left after:scale-x-0 after:bg-[#E28F6E] after:transition-transform after:duration-300 hover:after:scale-x-100"
           >
             {ui.nav.bookNow}
           </a>
@@ -394,8 +394,8 @@ export function SiteHeader({
                 onClick={() => handleLangChange(opt.code)}
                 className={`cursor-pointer rounded-full px-2 py-1 text-[10px] font-semibold transition xl:px-2.5 ${
                   lang === opt.code
-                    ? 'bg-[#D4AF6A] text-[#0B0A08]'
-                    : 'text-[#CFC7BA] hover:text-white'
+                    ? 'bg-[#E28F6E] text-[#120D0B]'
+                    : 'text-[#D6C9BE] hover:text-white'
                 }`}
               >
                 <span className="xl:hidden">{opt.short}</span>
@@ -407,7 +407,7 @@ export function SiteHeader({
           <a
             href={PHONE_LINK}
             onClick={() => trackEvent('call_click', isHome ? 'navbar' : `navbar_${pathname.slice(1) || 'page'}`)}
-            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#D4AF6A]/70 bg-[#D4AF6A] px-3 py-2 text-[10px] font-bold tracking-[0.1em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3DFB3] sm:px-4 sm:py-2 sm:text-[10.5px] xl:px-5 xl:py-2.5 xl:text-[11px] xl:tracking-[0.14em]"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#E28F6E]/70 bg-[#E28F6E] px-3 py-2 text-[10px] font-bold tracking-[0.1em] text-[#120D0B] uppercase transition hover:bg-[#EEA689] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C9B6] sm:px-4 sm:py-2 sm:text-[10.5px] xl:px-5 xl:py-2.5 xl:text-[11px] xl:tracking-[0.14em]"
           >
             <Phone className="h-3.5 w-3.5 shrink-0" />
             <span>{t.callNow}</span>
@@ -416,7 +416,7 @@ export function SiteHeader({
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/60 text-white transition hover:border-[#D4AF6A]/70 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A] lg:hidden"
+            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/60 text-white transition hover:border-[#E28F6E]/70 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E] lg:hidden"
             aria-label={ui.aria.toggleMenu}
             aria-expanded={mobileMenuOpen}
           >
@@ -433,9 +433,9 @@ export function SiteHeader({
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="max-h-[calc(100svh-64px)] overflow-y-auto border-t border-white/10 bg-[#0B0A08] lg:hidden"
+            className="max-h-[calc(100svh-64px)] overflow-y-auto border-t border-white/10 bg-[#120D0B] lg:hidden"
           >
-            <div className="flex flex-col px-5 py-3 text-xs font-medium tracking-[0.14em] text-[#E6DFD3] uppercase">
+            <div className="flex flex-col px-5 py-3 text-xs font-medium tracking-[0.14em] text-[#EAE0D7] uppercase">
               {/* Mobile Language Switcher */}
               <div
                 className="mb-2 flex items-center gap-2 border-b border-white/[0.08] py-3"
@@ -451,8 +451,8 @@ export function SiteHeader({
                     onClick={() => handleLangChange(opt.code)}
                     className={`flex-1 cursor-pointer rounded-full py-2 text-xs font-semibold normal-case transition ${
                       lang === opt.code
-                        ? 'bg-[#D4AF6A] text-[#0B0A08]'
-                        : 'border border-white/15 bg-white/[0.04] text-[#CFC7BA]'
+                        ? 'bg-[#E28F6E] text-[#120D0B]'
+                        : 'border border-white/15 bg-white/[0.04] text-[#D6C9BE]'
                     }`}
                   >
                     {opt.label}
@@ -472,10 +472,10 @@ export function SiteHeader({
                       key={id}
                       type="button"
                       onClick={() => onScrollToSection(id)}
-                      className="flex w-full cursor-pointer items-center justify-between border-b border-white/[0.07] py-3.5 text-left transition active:bg-white/[0.05] hover:text-[#D4AF6A]"
+                      className="flex w-full cursor-pointer items-center justify-between border-b border-white/[0.07] py-3.5 text-left transition active:bg-white/[0.05] hover:text-[#E28F6E]"
                     >
                       <span>{label}</span>
-                      <ArrowRight className="h-3.5 w-3.5 text-[#D4AF6A]/70" />
+                      <ArrowRight className="h-3.5 w-3.5 text-[#E28F6E]/70" />
                     </button>
                   ))
                 : [
@@ -489,12 +489,12 @@ export function SiteHeader({
                       type="button"
                       aria-current={pathname === path ? 'page' : undefined}
                       onClick={() => handleGo(path)}
-                      className={`flex w-full cursor-pointer items-center justify-between border-b border-white/[0.07] py-3.5 text-left transition active:bg-white/[0.05] hover:text-[#D4AF6A] ${
-                        pathname === path ? 'text-[#D4AF6A]' : ''
+                      className={`flex w-full cursor-pointer items-center justify-between border-b border-white/[0.07] py-3.5 text-left transition active:bg-white/[0.05] hover:text-[#E28F6E] ${
+                        pathname === path ? 'text-[#E28F6E]' : ''
                       }`}
                     >
                       <span>{label}</span>
-                      <ArrowRight className="h-3.5 w-3.5 text-[#D4AF6A]/70" />
+                      <ArrowRight className="h-3.5 w-3.5 text-[#E28F6E]/70" />
                     </button>
                   ))}
 
@@ -504,12 +504,12 @@ export function SiteHeader({
                   type="button"
                   aria-expanded={mobileServicesOpen}
                   onClick={() => setMobileServicesOpen((v) => !v)}
-                  className="flex w-full cursor-pointer items-center justify-between py-3.5 text-left transition active:bg-white/[0.05] hover:text-[#D4AF6A]"
+                  className="flex w-full cursor-pointer items-center justify-between py-3.5 text-left transition active:bg-white/[0.05] hover:text-[#E28F6E]"
                 >
                   <span>{ui.nav.services}</span>
                   <span
                     aria-hidden="true"
-                    className={`text-sm text-[#D4AF6A] transition-transform duration-200 ${
+                    className={`text-sm text-[#E28F6E] transition-transform duration-200 ${
                       mobileServicesOpen ? 'rotate-45' : ''
                     }`}
                   >
@@ -527,13 +527,13 @@ export function SiteHeader({
                       <button
                         type="button"
                         onClick={() => handleGo('/services')}
-                        className="block w-full cursor-pointer rounded-lg px-3 py-2 text-left text-[11px] font-semibold text-[#F3DFB3] normal-case hover:bg-white/[0.05]"
+                        className="block w-full cursor-pointer rounded-lg px-3 py-2 text-left text-[11px] font-semibold text-[#F4C9B6] normal-case hover:bg-white/[0.05]"
                       >
                         {ui.nav.services} →
                       </button>
                       {serviceGroups.map((group) => (
                         <div key={group.region} className="mt-1.5 pl-3">
-                          <div className="py-1 text-[10px] font-semibold tracking-[0.14em] text-[#D4AF6A] uppercase">
+                          <div className="py-1 text-[10px] font-semibold tracking-[0.14em] text-[#E28F6E] uppercase">
                             {group.region}
                           </div>
                           {group.items.map((item) => (
@@ -541,7 +541,7 @@ export function SiteHeader({
                               key={item.label}
                               type="button"
                               onClick={() => handleServiceItem(item)}
-                              className="block w-full cursor-pointer py-1.5 text-left text-[11px] font-normal text-[#CFC7BA] normal-case hover:text-white"
+                              className="block w-full cursor-pointer py-1.5 text-left text-[11px] font-normal text-[#D6C9BE] normal-case hover:text-white"
                             >
                               {item.label}
                             </button>
@@ -566,7 +566,7 @@ export function SiteHeader({
                       key={path}
                       type="button"
                       onClick={() => handleGo(path)}
-                      className="cursor-pointer rounded-lg border border-white/10 bg-white/[0.03] px-2 py-2 text-center text-[10px] font-medium text-[#CFC7BA] hover:border-[#D4AF6A]/40 hover:text-white"
+                      className="cursor-pointer rounded-lg border border-white/10 bg-white/[0.03] px-2 py-2 text-center text-[10px] font-medium text-[#D6C9BE] hover:border-[#E28F6E]/40 hover:text-white"
                     >
                       {label}
                     </button>
@@ -577,10 +577,10 @@ export function SiteHeader({
               <button
                 type="button"
                 onClick={() => handleGo('/book')}
-                className="flex w-full cursor-pointer items-center justify-between py-3.5 text-left font-semibold text-[#D4AF6A] transition active:bg-white/[0.05] hover:text-[#F3DFB3]"
+                className="flex w-full cursor-pointer items-center justify-between py-3.5 text-left font-semibold text-[#E28F6E] transition active:bg-white/[0.05] hover:text-[#F4C9B6]"
               >
                 <span>{ui.nav.bookNow}</span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#D4AF6A]" />
+                <ArrowRight className="h-3.5 w-3.5 text-[#E28F6E]" />
               </button>
             </div>
           </motion.div>

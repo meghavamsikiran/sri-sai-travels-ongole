@@ -43,27 +43,27 @@ export const JourneyTimeline = memo(function JourneyTimeline({ lang }: { lang: L
   const markerY = useTransform(progressValue, [0, 1], [0, lineHeight]);
 
   return (
-    <section className="relative bg-[#0E0D0A] py-24 sm:py-32">
+    <section className="relative bg-[#140F0D] py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-12">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Sticky Editorial Left Heading */}
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <div className="flex items-center gap-3">
-                <span className="h-[1px] w-8 bg-[#D4AF6A]" />
-                <span className="text-[11px] font-semibold tracking-[0.24em] text-[#D4AF6A] uppercase">
+                <span className="h-[1px] w-8 bg-[#E28F6E]" />
+                <span className="text-[11px] font-semibold tracking-[0.24em] text-[#E28F6E] uppercase">
                   {t.eyebrow}
                 </span>
               </div>
-              <h2 className="font-display mt-5 text-4xl leading-[1.08] font-medium text-[#F6F2EB] sm:text-5xl">
-                {t.titleStart} <em className="text-[#D4AF6A] italic">{t.titleAccent}</em>
+              <h2 className="font-display mt-5 text-4xl leading-[1.08] font-medium text-[#FAF3EC] sm:text-5xl">
+                {t.titleStart} <em className="text-[#E28F6E] italic">{t.titleAccent}</em>
               </h2>
-              <p className="mt-5 max-w-md text-sm leading-relaxed text-[#A69C8E] sm:text-[15px]">
+              <p className="mt-5 max-w-md text-sm leading-relaxed text-[#A6978C] sm:text-[15px]">
                 {t.desc}
               </p>
 
               {/* Micro Route Badge */}
-              <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-[#D4AF6A]/25 bg-white/[0.03] px-4 py-2 text-[11px] font-medium tracking-[0.16em] text-[#D8CFBF] uppercase">
+              <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-[#E28F6E]/25 bg-white/[0.03] px-4 py-2 text-[11px] font-medium tracking-[0.16em] text-[#DDD0C5] uppercase">
                 <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
                 <span>{t.badge}</span>
               </div>
@@ -78,13 +78,13 @@ export const JourneyTimeline = memo(function JourneyTimeline({ lang }: { lang: L
             {/* Live animated gold route fill (GPU scaleY) */}
             <motion.div
               style={{ scaleY: progressValue }}
-              className="gpu-layer absolute top-2 bottom-2 left-[11px] w-[2px] origin-top rounded-full bg-gradient-to-b from-[#8C6D34] via-[#D4AF6A] to-[#F3DFB3] sm:left-[15px]"
+              className="gpu-layer absolute top-2 bottom-2 left-[11px] w-[2px] origin-top rounded-full bg-gradient-to-b from-[#B54524] via-[#E28F6E] to-[#F4C9B6] sm:left-[15px]"
             />
 
             {/* Gliding highway marker beacon (GPU translateY) */}
             <motion.div
               style={{ y: markerY }}
-              className="gpu-layer pointer-events-none absolute top-2 left-[6px] z-10 h-3 w-3 rounded-full border border-[#0E0D0A] bg-[#F3DFB3] shadow-[0_0_20px_rgba(212,175,106,0.95)] sm:left-[10px]"
+              className="gpu-layer pointer-events-none absolute top-2 left-[6px] z-10 h-3 w-3 rounded-full border border-[#140F0D] bg-[#F4C9B6] shadow-[0_0_20px_rgba(226,143,110,0.95)] sm:left-[10px]"
             />
 
             <div className="space-y-12 sm:space-y-16">
@@ -100,14 +100,14 @@ export const JourneyTimeline = memo(function JourneyTimeline({ lang }: { lang: L
                     className="group relative border-b border-white/[0.08] pb-10 last:border-b-0 last:pb-0"
                   >
                     <div className="flex items-baseline gap-4">
-                      <span className="font-display tabular-nums text-3xl font-medium text-[#D4AF6A] sm:text-4xl">
+                      <span className="font-display tabular-nums text-3xl font-medium text-[#E28F6E] sm:text-4xl">
                         {num}
                       </span>
-                      <h3 className="text-lg font-semibold tracking-tight text-[#F6F2EB] transition group-hover:text-[#F3DFB3] sm:text-xl">
+                      <h3 className="text-lg font-semibold tracking-tight text-[#FAF3EC] transition group-hover:text-[#F4C9B6] sm:text-xl">
                         {step.title}
                       </h3>
                     </div>
-                    <p className="mt-3 pl-11 text-sm leading-relaxed text-[#A69C8E] sm:pl-14 sm:text-[15px]">
+                    <p className="mt-3 pl-11 text-sm leading-relaxed text-[#A6978C] sm:pl-14 sm:text-[15px]">
                       {step.desc}
                     </p>
                   </motion.div>

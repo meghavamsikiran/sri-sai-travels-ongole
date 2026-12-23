@@ -810,3 +810,38 @@ export const UI_COPY: Record<
     },
   },
 };
+export const BOOKING_DETAILS: Record<Lang, { title: string; items: string[]; action: string }> = {
+  en: {
+    title: 'Confirm your trip details before booking',
+    items: [
+      'Share your pickup location, travel dates, passenger count and planned stops so we can check the vehicle and itinerary.',
+      'Our 12+1 seater Tempo Traveller seats 12 passengers plus the driver. Share your suitcase count and sizes so we can confirm luggage space.',
+      'Ask for a quote showing the fare basis, minimum kilometres, tolls, parking, driver allowance and any interstate charges.',
+      'Confirm separately whether accommodation, meals, darshan tickets and local transfers are included in your quote.',
+      'Confirm vehicle availability, the final itinerary, advance payment and cancellation terms with the owner before making a payment.',
+    ],
+    action: 'Ask for a detailed quote',
+  },
+  te: {
+    title: 'బుకింగ్ ముందు మీ ప్రయాణ వివరాలను నిర్ధారించుకోండి',
+    items: [
+      'వాహనం మరియు ప్రయాణ ప్రణాళికను నిర్ధారించడానికి పికప్ ప్రదేశం, తేదీలు, ప్రయాణికుల సంఖ్య మరియు సందర్శించే ప్రదేశాలను తెలియజేయండి.',
+      'మా 12+1 సీటర్ టెంపో ట్రావెలర్‌లో 12 మంది ప్రయాణికులు మరియు డ్రైవర్‌కు సీట్లు ఉంటాయి. లగేజ్ స్థలం కోసం సూట్‌కేసుల సంఖ్య, పరిమాణాలను తెలియజేయండి.',
+      'ప్రయాణ ధర, కనీస కిలోమీటర్లు, టోల్, పార్కింగ్, డ్రైవర్ భత్యం మరియు ఇతర రాష్ట్రాల ఛార్జీల వివరాలతో కోట్ అడగండి.',
+      'వసతి, భోజనం, దర్శన టికెట్లు మరియు స్థానిక ప్రయాణాలు కోట్‌లో ఉన్నాయో విడిగా నిర్ధారించుకోండి.',
+      'చెల్లించే ముందు వాహన లభ్యత, తుది ప్రయాణ ప్రణాళిక, అడ్వాన్స్ మరియు రద్దు నిబంధనలను యజమానితో నిర్ధారించుకోండి.',
+    ],
+    action: 'వివరాలతో ధర కోట్ అడగండి',
+  },
+  hi: {
+    title: 'बुकिंग से पहले यात्रा का विवरण पक्का करें',
+    items: [
+      'वाहन और यात्रा योजना की पुष्टि के लिए पिकअप स्थान, तारीखें, यात्रियों की संख्या और पड़ाव बताएं।',
+      'हमारे 12+1 सीटर टेम्पो ट्रैवलर में 12 यात्रियों और चालक के लिए सीटें हैं। सामान की जगह की पुष्टि के लिए सूटकेस की संख्या और आकार बताएं।',
+      'किराये का आधार, न्यूनतम किलोमीटर, टोल, पार्किंग, चालक भत्ता और अन्य राज्यों के शुल्क सहित विस्तृत कोट मांगें।',
+      'आवास, भोजन, दर्शन टिकट और स्थानीय ट्रांसफर कोट में शामिल हैं या नहीं, अलग से पुष्टि करें।',
+      'भुगतान से पहले मालिक से वाहन उपलब्धता, अंतिम यात्रा योजना, अग्रिम भुगतान और रद्द करने की शर्तें पक्की करें।',
+    ],
+    action: 'विस्तृत कोट मांगें',
+  },
+};

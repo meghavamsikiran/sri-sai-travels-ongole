@@ -4,8 +4,8 @@
   "description": "12+1 Seater AC Force Tempo Travellers & chauffeur-driven AC cars in Ongole for Srisailam, Tirupati, weddings, airport transfers & All-India tours.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0B0A08",
-  "theme_color": "#0B0A08",
+  "background_color": "#120D0B",
+  "theme_color": "#120D0B",
   "icons": [
     {
       "src": "/apple-touch-icon.png",

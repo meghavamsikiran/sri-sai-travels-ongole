@@ -76,15 +76,15 @@ export function StaticInfoPage({
       : galleryItems.filter((i) => i.category === galleryFilter);
 
   return (
-    <div className="min-h-screen bg-[#0B0A08] pt-16 text-[#F6F2EB] sm:pt-[68px]">
+    <div className="min-h-screen bg-[#120D0B] pt-16 text-[#FAF3EC] sm:pt-[68px]">
       <main className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
-        <p className="text-[11px] font-semibold tracking-[0.22em] text-[#D4AF6A] uppercase">
+        <p className="text-[11px] font-semibold tracking-[0.22em] text-[#E28F6E] uppercase">
           {info.eyebrow}
         </p>
-        <h1 className="font-display mt-3 text-4xl leading-[1.08] font-medium text-[#F6F2EB] sm:text-5xl">
+        <h1 className="font-display mt-3 text-4xl leading-[1.08] font-medium text-[#FAF3EC] sm:text-5xl">
           {info.title}
         </h1>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#CFC7BA] sm:text-base">
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#D6C9BE] sm:text-base">
           {info.subtitle}
         </p>
 
@@ -94,7 +94,7 @@ export function StaticInfoPage({
             <a
               href={PHONE_LINK}
               onClick={() => trackEvent('call_click', `page_${slug.slice(1)}_hero`)}
-              className="inline-flex items-center gap-2 rounded-full bg-[#D4AF6A] px-6 py-3 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#E28F6E] px-6 py-3 text-xs font-bold tracking-[0.14em] text-[#120D0B] uppercase transition hover:bg-[#EEA689]"
             >
               <Phone className="h-3.5 w-3.5" />
               <span>{t.callNow}</span>
@@ -119,11 +119,11 @@ export function StaticInfoPage({
               return (
                 <div
                   key={card.title}
-                  className="rounded-3xl border border-white/10 bg-[#12100D] p-6"
+                  className="rounded-3xl border border-white/10 bg-[#19120F] p-6"
                 >
-                  <Icon className="h-6 w-6 text-[#D4AF6A]" aria-hidden="true" />
-                  <h2 className="mt-4 font-serif text-xl text-[#F6F2EB]">{card.title}</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#A69C8E]">{card.desc}</p>
+                  <Icon className="h-6 w-6 text-[#E28F6E]" aria-hidden="true" />
+                  <h2 className="mt-4 font-serif text-xl text-[#FAF3EC]">{card.title}</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-[#A6978C]">{card.desc}</p>
                 </div>
               );
             })}
@@ -138,17 +138,17 @@ export function StaticInfoPage({
                 return (
                   <div
                     key={svc.title}
-                    className="rounded-3xl border border-[#D4AF6A]/20 bg-[#12100D] p-6"
+                    className="rounded-3xl border border-[#E28F6E]/20 bg-[#19120F] p-6"
                   >
-                    <Icon className="h-6 w-6 text-[#D4AF6A]" aria-hidden="true" />
-                    <h2 className="mt-4 font-serif text-xl text-[#F6F2EB]">{svc.title}</h2>
-                    <p className="mt-2 text-sm leading-relaxed text-[#A69C8E]">{svc.desc}</p>
+                    <Icon className="h-6 w-6 text-[#E28F6E]" aria-hidden="true" />
+                    <h2 className="mt-4 font-serif text-xl text-[#FAF3EC]">{svc.title}</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-[#A6978C]">{svc.desc}</p>
                   </div>
                 );
               })}
             </div>
 
-            <h2 className="mt-14 font-serif text-2xl text-[#F6F2EB] sm:text-3xl">
+            <h2 className="mt-14 font-serif text-2xl text-[#FAF3EC] sm:text-3xl">
               {copy.pages.routeSectionTitle}
             </h2>
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -157,16 +157,16 @@ export function StaticInfoPage({
                   key={route.slug}
                   href={`/${route.slug}`}
                   onClick={go(`/${route.slug}`)}
-                  className="group rounded-3xl border border-white/10 bg-[#12100D] p-6 transition hover:border-[#D4AF6A]/50"
+                  className="group rounded-3xl border border-white/10 bg-[#19120F] p-6 transition hover:border-[#E28F6E]/50"
                 >
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-semibold tracking-[0.14em] text-[#D4AF6A] uppercase">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-semibold tracking-[0.14em] text-[#E28F6E] uppercase">
                     <span>{route.distance[lang]}</span>
                     <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
-                  <h3 className="mt-3 font-serif text-2xl text-[#F6F2EB]">
+                  <h3 className="mt-3 font-serif text-2xl text-[#FAF3EC]">
                     {route.navLabel[lang]}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#A69C8E]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#A6978C]">
                     {route.summary[lang]}
                   </p>
                 </a>
@@ -188,8 +188,8 @@ export function StaticInfoPage({
                     onClick={() => setGalleryFilter(cat)}
                     className={`cursor-pointer whitespace-nowrap rounded-full px-4 py-2 text-[11px] font-semibold tracking-[0.14em] uppercase transition ${
                       active
-                        ? 'bg-[#D4AF6A] text-[#0B0A08]'
-                        : 'border border-white/15 bg-white/[0.03] text-[#CFC7BA] hover:border-[#D4AF6A]/45 hover:text-white'
+                        ? 'bg-[#E28F6E] text-[#120D0B]'
+                        : 'border border-white/15 bg-white/[0.03] text-[#D6C9BE] hover:border-[#E28F6E]/45 hover:text-white'
                     }`}
                   >
                     {t.categories[cat] ?? cat}
@@ -204,7 +204,7 @@ export function StaticInfoPage({
                   key={item.id}
                   type="button"
                   onClick={() => onOpenLightbox(filteredGallery, idx)}
-                  className="group relative cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-[#12100D] text-left transition hover:border-[#D4AF6A]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A]"
+                  className="group relative cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-[#19120F] text-left transition hover:border-[#E28F6E]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E]"
                 >
                   <img
                     src={item.src}
@@ -213,10 +213,10 @@ export function StaticInfoPage({
                     className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                   <div className="p-3.5">
-                    <div className="text-[10px] font-semibold tracking-[0.16em] text-[#D4AF6A] uppercase">
+                    <div className="text-[10px] font-semibold tracking-[0.16em] text-[#E28F6E] uppercase">
                       {item.categoryLabel}
                     </div>
-                    <div className="mt-0.5 text-sm font-medium text-[#F6F2EB]">
+                    <div className="mt-0.5 text-sm font-medium text-[#FAF3EC]">
                       {item.title}
                     </div>
                   </div>
@@ -228,27 +228,27 @@ export function StaticInfoPage({
 
         {slug === '/contact' && (
           <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_1.35fr]">
-            <div className="space-y-4 rounded-3xl border border-white/10 bg-[#12100D] p-6">
-              <h2 className="font-serif text-2xl text-[#F6F2EB]">
+            <div className="space-y-4 rounded-3xl border border-white/10 bg-[#19120F] p-6">
+              <h2 className="font-serif text-2xl text-[#FAF3EC]">
                 {copy.pages.directContact}
               </h2>
-              <p className="text-sm text-[#A69C8E]">
+              <p className="text-sm text-[#A6978C]">
                 {copy.footer.address} · {copy.footer.hours}
               </p>
               <div className="space-y-3 pt-2 text-sm">
                 <a
                   href={PHONE_LINK}
                   onClick={() => trackEvent('call_click', 'contact_card')}
-                  className="flex items-center gap-3 text-[#F3DFB3] hover:underline"
+                  className="flex items-center gap-3 text-[#F4C9B6] hover:underline"
                 >
-                  <Phone className="h-4 w-4 text-[#D4AF6A]" aria-hidden="true" />
+                  <Phone className="h-4 w-4 text-[#E28F6E]" aria-hidden="true" />
                   {PHONE_DISPLAY}
                 </a>
                 <a
                   href={EMAIL_LINK}
-                  className="flex items-center gap-3 text-[#CFC7BA] hover:text-[#D4AF6A] hover:underline"
+                  className="flex items-center gap-3 text-[#D6C9BE] hover:text-[#E28F6E] hover:underline"
                 >
-                  <Mail className="h-4 w-4 text-[#D4AF6A]" aria-hidden="true" />
+                  <Mail className="h-4 w-4 text-[#E28F6E]" aria-hidden="true" />
                   {EMAIL_DISPLAY}
                 </a>
                 <a
@@ -256,7 +256,7 @@ export function StaticInfoPage({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('whatsapp_click', 'contact_card')}
-                  className="flex items-center gap-3 text-[#CFC7BA] hover:text-[#25D366]"
+                  className="flex items-center gap-3 text-[#D6C9BE] hover:text-[#25D366]"
                 >
                   <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
                   {t.whatsappQuote}
@@ -265,9 +265,9 @@ export function StaticInfoPage({
                   href={MAPS_COORDS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-[#CFC7BA] hover:text-[#D4AF6A]"
+                  className="flex items-center gap-3 text-[#D6C9BE] hover:text-[#E28F6E]"
                 >
-                  <MapPin className="h-4 w-4 text-[#D4AF6A]" aria-hidden="true" />
+                  <MapPin className="h-4 w-4 text-[#E28F6E]" aria-hidden="true" />
                   {copy.pages.viewOnMaps}
                 </a>
               </div>

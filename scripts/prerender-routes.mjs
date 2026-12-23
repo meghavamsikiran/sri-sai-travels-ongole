@@ -192,7 +192,7 @@ for (const route of ROUTES) {
   html = replaceOrThrow(
     html,
     /<h1>Sri Sai Travels Ongole — AC Tempo Traveller &amp; Chauffeur-Driven Cars<\/h1>\s*<p>[\s\S]*?<\/p>/,
-    `<h1>${heading}</h1>\n        <p>${desc}</p>\n        <p><a href="/" style="color:#D4AF6A">Home</a> · <a href="/services" style="color:#D4AF6A">Services</a> · <a href="/gallery" style="color:#D4AF6A">Gallery</a> · <a href="/book" style="color:#D4AF6A">Book Now</a> · <a href="/contact" style="color:#D4AF6A">Contact</a></p>`,
+    `<h1>${heading}</h1>\n        <p>${desc}</p>\n        <p><a href="/" style="color:#E28F6E">Home</a> · <a href="/services" style="color:#E28F6E">Services</a> · <a href="/gallery" style="color:#E28F6E">Gallery</a> · <a href="/book" style="color:#E28F6E">Book Now</a> · <a href="/contact" style="color:#E28F6E">Contact</a></p>`,
     'noscript heading'
   );
 

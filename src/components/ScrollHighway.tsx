@@ -348,12 +348,12 @@ export const ScrollHighway = memo(function ScrollHighway({
       id="route-atlas"
       ref={trackRef}
       aria-label={t.eyebrow}
-      className="relative h-[225vh] border-y border-[#D4AF6A]/20 bg-[#0B0A08] sm:h-[245vh]"
+      className="relative h-[225vh] border-y border-[#E28F6E]/20 bg-[#120D0B] sm:h-[245vh]"
     >
       {/* Sticky cinema stage (adaptive panoramic frame on mobile/tablet, full-bleed on desktop) */}
-      <div className="sticky top-[60px] flex h-[calc(100svh-60px)] min-h-[520px] w-full flex-col justify-between overflow-hidden bg-[#0B0A08] sm:top-[68px] sm:h-[calc(100svh-68px)] sm:min-h-[600px]">
+      <div className="sticky top-[60px] flex h-[calc(100svh-60px)] min-h-[520px] w-full flex-col justify-between overflow-hidden bg-[#120D0B] sm:top-[68px] sm:h-[calc(100svh-68px)] sm:min-h-[600px]">
         {/* Desktop Full-Bleed Real Destination Photography Layers (lg+) */}
-        <div className="pointer-events-none absolute inset-0 hidden overflow-hidden bg-[#0B0A08] lg:block">
+        <div className="pointer-events-none absolute inset-0 hidden overflow-hidden bg-[#120D0B] lg:block">
           {stops.map((stop, i) => {
             const isActive = activeStop === i;
             return (
@@ -384,44 +384,44 @@ export const ScrollHighway = memo(function ScrollHighway({
           })}
 
           {/* Editorial scrims: crisp dark reading zone left & bottom, open golden monument view right/center */}
-          <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(11,10,8,0.92)_0%,rgba(11,10,8,0.66)_36%,rgba(11,10,8,0.2)_66%,rgba(11,10,8,0.62)_100%)]" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,10,8,0.8)_0%,rgba(11,10,8,0.14)_24%,rgba(11,10,8,0.14)_58%,rgba(11,10,8,0.92)_88%,#0B0A08_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(18,13,11,0.92)_0%,rgba(18,13,11,0.66)_36%,rgba(18,13,11,0.2)_66%,rgba(18,13,11,0.62)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,13,11,0.8)_0%,rgba(18,13,11,0.14)_24%,rgba(18,13,11,0.14)_58%,rgba(18,13,11,0.92)_88%,#120D0B_100%)]" />
 
           {/* Subtle Leica-style brass viewfinder corner ticks */}
-          <span className="absolute top-6 left-8 h-5 w-5 border-t border-l border-[#D4AF6A]/35" />
-          <span className="absolute top-6 right-8 h-5 w-5 border-t border-r border-[#D4AF6A]/35" />
+          <span className="absolute top-6 left-8 h-5 w-5 border-t border-l border-[#E28F6E]/35" />
+          <span className="absolute top-6 right-8 h-5 w-5 border-t border-r border-[#E28F6E]/35" />
         </div>
 
         {/* TOP BAR: Compact Editorial Heading + Live Synchronized Odometer */}
         <div className="relative z-20 flex w-full flex-col justify-between gap-2 px-4 pt-3.5 sm:flex-row sm:items-start sm:gap-3 sm:px-8 sm:pt-6 lg:px-12 lg:pt-7 xl:px-16">
           <div className="min-w-0">
             <div className="flex items-center gap-2.5">
-              <span className="h-[1px] w-6 bg-[#D4AF6A] sm:w-7" />
-              <span className="text-[10px] font-semibold tracking-[0.22em] text-[#D4AF6A] uppercase sm:text-[11px] sm:tracking-[0.24em]">
+              <span className="h-[1px] w-6 bg-[#E28F6E] sm:w-7" />
+              <span className="text-[10px] font-semibold tracking-[0.22em] text-[#E28F6E] uppercase sm:text-[11px] sm:tracking-[0.24em]">
                 {t.eyebrow}
               </span>
             </div>
-            <h2 className="font-display mt-1 text-[21px] leading-[1.08] font-medium text-[#F6F2EB] sm:mt-2 sm:text-3xl lg:text-[42px]">
+            <h2 className="font-display mt-1 text-[21px] leading-[1.08] font-medium text-[#FAF3EC] sm:mt-2 sm:text-3xl lg:text-[42px]">
               {t.titleStart}{' '}
-              <em className="text-[#D4AF6A] italic">{t.titleAccent}</em>
+              <em className="text-[#E28F6E] italic">{t.titleAccent}</em>
             </h2>
           </div>
 
           {/* Synchronized Odometer + Chapter Status (ultra-compact on mobile so photo stays generous) */}
-          <div className="inline-flex shrink-0 items-center gap-3 self-start rounded-xl border border-[#D4AF6A]/30 bg-[#0B0A08]/88 px-3 py-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.45)] sm:gap-5 sm:rounded-2xl sm:px-5 sm:py-3">
+          <div className="inline-flex shrink-0 items-center gap-3 self-start rounded-xl border border-[#E28F6E]/30 bg-[#120D0B]/88 px-3 py-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.45)] sm:gap-5 sm:rounded-2xl sm:px-5 sm:py-3">
             <div className="hidden sm:block">
-              <div className="flex items-center gap-1.5 text-[9px] font-semibold tracking-[0.2em] text-[#9E9589] uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF6A] shadow-[0_0_8px_rgba(212,175,106,0.95)]" />
+              <div className="flex items-center gap-1.5 text-[9px] font-semibold tracking-[0.2em] text-[#A09084] uppercase">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#E28F6E] shadow-[0_0_8px_rgba(226,143,110,0.95)]" />
                 <span>{t.approaching}</span>
               </div>
-              <div className="mt-0.5 min-w-[96px] text-sm font-semibold text-[#F3DFB3]">
+              <div className="mt-0.5 min-w-[96px] text-sm font-semibold text-[#F4C9B6]">
                 {current.name}
               </div>
             </div>
             <div className="hidden h-7 w-[1px] bg-white/12 sm:block" />
             <div className="flex items-baseline gap-2 sm:block sm:min-w-[110px] sm:text-right">
-              <span className="flex items-center gap-1.5 text-[9px] font-semibold tracking-[0.18em] text-[#9E9589] uppercase sm:justify-end sm:tracking-[0.2em]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF6A] sm:hidden" />
+              <span className="flex items-center gap-1.5 text-[9px] font-semibold tracking-[0.18em] text-[#A09084] uppercase sm:justify-end sm:tracking-[0.2em]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#E28F6E] sm:hidden" />
                 <span>{t.odometer}</span>
               </span>
               <div className="font-display tabular-nums flex items-baseline justify-end gap-0.5 text-lg leading-none font-semibold text-white sm:text-2xl">
@@ -429,11 +429,11 @@ export const ScrollHighway = memo(function ScrollHighway({
                 <span
                   ref={plusRef}
                   style={{ opacity: 0 }}
-                  className="text-sm text-[#D4AF6A] transition-opacity duration-200 sm:text-base"
+                  className="text-sm text-[#E28F6E] transition-opacity duration-200 sm:text-base"
                 >
                   +
                 </span>
-                <span className="ml-1 text-[10px] font-sans font-semibold tracking-[0.12em] text-[#D4AF6A]">
+                <span className="ml-1 text-[10px] font-sans font-semibold tracking-[0.12em] text-[#E28F6E]">
                   {t.kmUnit}
                 </span>
               </div>
@@ -442,7 +442,7 @@ export const ScrollHighway = memo(function ScrollHighway({
         </div>
 
         {/* Mobile & Tablet Adaptive Panoramic Photo Frame (natural landscape ratio — zero awkward vertical cropping!) */}
-        <div className="relative z-20 mx-4 mt-2.5 flex-1 max-h-[33svh] min-h-[150px] overflow-hidden rounded-2xl border border-[#D4AF6A]/22 bg-[#141210] shadow-[0_14px_38px_rgba(0,0,0,0.55)] sm:mx-8 sm:mt-3.5 sm:max-h-[36svh] sm:min-h-[220px] lg:hidden">
+        <div className="relative z-20 mx-4 mt-2.5 flex-1 max-h-[33svh] min-h-[150px] overflow-hidden rounded-2xl border border-[#E28F6E]/22 bg-[#1B1411] shadow-[0_14px_38px_rgba(0,0,0,0.55)] sm:mx-8 sm:mt-3.5 sm:max-h-[36svh] sm:min-h-[220px] lg:hidden">
           {stops.map((stop, i) => {
             const isActive = activeStop === i;
             return (
@@ -466,9 +466,9 @@ export const ScrollHighway = memo(function ScrollHighway({
               />
             );
           })}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0A08]/65 via-transparent to-[#0B0A08]/20" />
-          <div className="pointer-events-none absolute bottom-2.5 left-3 flex items-center gap-2 rounded-full border border-[#D4AF6A]/40 bg-[#0B0A08]/85 px-3 py-1 text-[9.5px] font-semibold tracking-[0.18em] text-[#F3DFB3] uppercase">
-            <span className="tabular-nums text-[#D4AF6A]">{current.code} / 06</span>
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120D0B]/65 via-transparent to-[#120D0B]/20" />
+          <div className="pointer-events-none absolute bottom-2.5 left-3 flex items-center gap-2 rounded-full border border-[#E28F6E]/40 bg-[#120D0B]/85 px-3 py-1 text-[9.5px] font-semibold tracking-[0.18em] text-[#F4C9B6] uppercase">
+            <span className="tabular-nums text-[#E28F6E]">{current.code} / 06</span>
             <span className="text-white/25">·</span>
             <span>{current.kmLabel}</span>
           </div>
@@ -487,31 +487,31 @@ export const ScrollHighway = memo(function ScrollHighway({
                 transition={{ duration: prefersReducedMotion ? 0 : 0.16, ease: [0.22, 1, 0.36, 1] }}
               >
                 <div className="flex items-baseline gap-3 sm:gap-4">
-                  <span className="font-display tabular-nums text-5xl leading-none font-light text-[#D4AF6A]/90 sm:text-7xl lg:text-[84px]">
+                  <span className="font-display tabular-nums text-5xl leading-none font-light text-[#E28F6E]/90 sm:text-7xl lg:text-[84px]">
                     {current.code}
                   </span>
-                  <div className="h-[1px] w-10 bg-[#D4AF6A]/55 sm:w-14" />
-                  <span className="tabular-nums text-[10px] font-medium tracking-[0.2em] text-[#CFC7BA]/85 uppercase sm:text-[11px]">
+                  <div className="h-[1px] w-10 bg-[#E28F6E]/55 sm:w-14" />
+                  <span className="tabular-nums text-[10px] font-medium tracking-[0.2em] text-[#D6C9BE]/85 uppercase sm:text-[11px]">
                     {current.coords}
                   </span>
                 </div>
 
-                <h3 className="font-display mt-2 text-4xl leading-[1.02] font-medium text-[#FBF8F3] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)] sm:mt-3 sm:text-6xl lg:text-[64px]">
+                <h3 className="font-display mt-2 text-4xl leading-[1.02] font-medium text-[#FDF8F3] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)] sm:mt-3 sm:text-6xl lg:text-[64px]">
                   {current.name}
                 </h3>
 
-                <p className="mt-2.5 max-w-md text-[13px] leading-relaxed text-[#E3DBD0] sm:mt-3.5 sm:text-[15px]">
+                <p className="mt-2.5 max-w-md text-[13px] leading-relaxed text-[#E5D9CF] sm:mt-3.5 sm:text-[15px]">
                   {current.subtitle}
                 </p>
 
                 {/* Crisp Telemetry Meta Strip */}
                 <div className="mt-4 flex flex-wrap items-center gap-2 sm:mt-5 sm:gap-2.5">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF6A]/40 bg-[#0B0A08]/85 px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-[#F3DFB3] uppercase tabular-nums sm:text-[11px]">
-                    <MapPin className="h-3 w-3 text-[#D4AF6A]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E28F6E]/40 bg-[#120D0B]/85 px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-[#F4C9B6] uppercase tabular-nums sm:text-[11px]">
+                    <MapPin className="h-3 w-3 text-[#E28F6E]" />
                     <span>{current.kmLabel}</span>
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0B0A08]/82 px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-[#E5DDD2] uppercase sm:text-[11px]">
-                    <Clock className="h-3 w-3 text-[#D4AF6A]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#120D0B]/82 px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-[#E8DDD4] uppercase sm:text-[11px]">
+                    <Clock className="h-3 w-3 text-[#E28F6E]" />
                     <span>{current.duration}</span>
                   </span>
 
@@ -524,7 +524,7 @@ export const ScrollHighway = memo(function ScrollHighway({
                           onNavigate(current.slug);
                         }
                       }}
-                      className="group inline-flex items-center gap-1.5 rounded-full border border-[#D4AF6A] bg-[#D4AF6A] px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988] sm:text-[11px]"
+                      className="group inline-flex items-center gap-1.5 rounded-full border border-[#E28F6E] bg-[#E28F6E] px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-[#120D0B] uppercase transition hover:bg-[#EEA689] sm:text-[11px]"
                     >
                       <span>{t.routeAction}</span>
                       <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
@@ -535,7 +535,7 @@ export const ScrollHighway = memo(function ScrollHighway({
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackEvent('whatsapp_click', 'route_atlas')}
-                      className="group inline-flex items-center gap-1.5 rounded-full border border-[#D4AF6A] bg-[#D4AF6A] px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988] sm:text-[11px]"
+                      className="group inline-flex items-center gap-1.5 rounded-full border border-[#E28F6E] bg-[#E28F6E] px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-[#120D0B] uppercase transition hover:bg-[#EEA689] sm:text-[11px]"
                     >
                       <span>{t.quoteAction}</span>
                       <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
@@ -548,7 +548,7 @@ export const ScrollHighway = memo(function ScrollHighway({
             {/* Subtle scroll cue visible only at Chapter 01 */}
             <motion.div
               style={{ opacity: scrollCueOpacity }}
-              className="mt-4 hidden items-center gap-2 text-[10px] font-medium tracking-[0.22em] text-[#D4AF6A]/85 uppercase sm:flex"
+              className="mt-4 hidden items-center gap-2 text-[10px] font-medium tracking-[0.22em] text-[#E28F6E]/85 uppercase sm:flex"
             >
               <Compass className="h-3.5 w-3.5" />
               <span>{t.scrollHint}</span>
@@ -556,13 +556,13 @@ export const ScrollHighway = memo(function ScrollHighway({
           </div>
 
           {/* Right Precision South-India Atlas Radar (Interactive SVG Cartography) */}
-          <div className="hidden w-[290px] shrink-0 rounded-2xl border border-[#D4AF6A]/28 bg-[#0B0A08]/86 p-3.5 shadow-[0_24px_60px_rgba(0,0,0,0.62)] md:block lg:w-[340px] lg:p-4">
-            <div className="mb-2 flex items-center justify-between border-b border-white/[0.08] pb-2 text-[9px] font-semibold tracking-[0.22em] text-[#CFC7BA] uppercase">
-              <span className="flex items-center gap-1.5 text-[#D4AF6A]">
+          <div className="hidden w-[290px] shrink-0 rounded-2xl border border-[#E28F6E]/28 bg-[#120D0B]/86 p-3.5 shadow-[0_24px_60px_rgba(0,0,0,0.62)] md:block lg:w-[340px] lg:p-4">
+            <div className="mb-2 flex items-center justify-between border-b border-white/[0.08] pb-2 text-[9px] font-semibold tracking-[0.22em] text-[#D6C9BE] uppercase">
+              <span className="flex items-center gap-1.5 text-[#E28F6E]">
                 <Compass className="h-3 w-3" />
                 <span>{rLabel.header}</span>
               </span>
-              <span className="tabular-nums text-[#8F8578]">
+              <span className="tabular-nums text-[#948478]">
                 {current.code} / 06
               </span>
             </div>
@@ -575,12 +575,12 @@ export const ScrollHighway = memo(function ScrollHighway({
             >
               <defs>
                 <radialGradient id="ongolePulse" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="rgba(212,175,106,0.42)" />
-                  <stop offset="100%" stopColor="rgba(212,175,106,0)" />
+                  <stop offset="0%" stopColor="rgba(226,143,110,0.42)" />
+                  <stop offset="100%" stopColor="rgba(226,143,110,0)" />
                 </radialGradient>
                 <linearGradient id="bayGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="rgba(212,175,106,0.08)" />
-                  <stop offset="100%" stopColor="rgba(212,175,106,0.02)" />
+                  <stop offset="0%" stopColor="rgba(226,143,110,0.08)" />
+                  <stop offset="100%" stopColor="rgba(226,143,110,0.02)" />
                 </linearGradient>
               </defs>
 
@@ -613,14 +613,14 @@ export const ScrollHighway = memo(function ScrollHighway({
               <path
                 d={COAST_LINE}
                 fill="none"
-                stroke="rgba(212,175,106,0.28)"
+                stroke="rgba(226,143,110,0.28)"
                 strokeWidth="1.2"
               />
               <text
                 x="284"
                 y="196"
                 textAnchor="middle"
-                fill="rgba(212,175,106,0.52)"
+                fill="rgba(226,143,110,0.52)"
                 fontSize={lang === 'en' ? '8.5' : '9'}
                 letterSpacing={lang === 'en' ? '2.5' : '0'}
                 style={lang === 'en' ? { fontStyle: 'italic' } : undefined}
@@ -636,29 +636,29 @@ export const ScrollHighway = memo(function ScrollHighway({
                   cy={115.2}
                   r={r}
                   fill="none"
-                  stroke="rgba(212,175,106,0.08)"
+                  stroke="rgba(226,143,110,0.08)"
                   strokeDasharray="2 4"
                   strokeWidth="0.8"
                 />
               ))}
 
               {/* Served extended route hubs (Hyderabad & Chennai) in crisp matching brass-ivory */}
-              <circle cx={94.4} cy={31.6} r={2.8} fill="#D4AF6A" opacity={activeStop === 5 ? 0.95 : 0.65} />
+              <circle cx={94.4} cy={31.6} r={2.8} fill="#E28F6E" opacity={activeStop === 5 ? 0.95 : 0.65} />
               <text
                 x={103}
                 y={34.5}
-                fill={activeStop === 5 ? '#F3DFB3' : '#CFC6B8'}
+                fill={activeStop === 5 ? '#F4C9B6' : '#D6C8BD'}
                 fontSize="8"
                 fontWeight="500"
                 letterSpacing={lang === 'en' ? '1' : '0'}
               >
                 {rLabel.hyderabad}
               </text>
-              <circle cx={212} cy={223.1} r={2.6} fill="#D4AF6A" opacity={activeStop === 5 ? 0.95 : 0.6} />
+              <circle cx={212} cy={223.1} r={2.6} fill="#E28F6E" opacity={activeStop === 5 ? 0.95 : 0.6} />
               <text
                 x={221}
                 y={226}
-                fill={activeStop === 5 ? '#F3DFB3' : '#CFC6B8'}
+                fill={activeStop === 5 ? '#F4C9B6' : '#D6C8BD'}
                 fontSize="8"
                 fontWeight="500"
                 letterSpacing={lang === 'en' ? '1' : '0'}
@@ -689,28 +689,28 @@ export const ScrollHighway = memo(function ScrollHighway({
                 <path
                   d="M 133.2 261.3 Q 82 276 34 300"
                   fill="none"
-                  stroke="#D4AF6A"
+                  stroke="#E28F6E"
                   strokeWidth="1.1"
                   strokeDasharray="2.5 4"
                 />
                 <path
                   d="M 197.5 115.2 Q 140 62 94.4 31.6"
                   fill="none"
-                  stroke="#D4AF6A"
+                  stroke="#E28F6E"
                   strokeWidth="1.1"
                   strokeDasharray="2.5 4"
                 />
                 <path
                   d="M 94.4 31.6 Q 62 30 28 24"
                   fill="none"
-                  stroke="#D4AF6A"
+                  stroke="#E28F6E"
                   strokeWidth="1"
                   strokeDasharray="2.5 4"
                 />
                 <text
                   x="26"
                   y="310"
-                  fill="#D4AF6A"
+                  fill="#E28F6E"
                   fontSize={lang === 'en' ? '7' : '8'}
                   letterSpacing={lang === 'en' ? '0.8' : '0'}
                 >
@@ -719,7 +719,7 @@ export const ScrollHighway = memo(function ScrollHighway({
                 <text
                   x="10"
                   y="14"
-                  fill="#D4AF6A"
+                  fill="#E28F6E"
                   fontSize={lang === 'en' ? '7' : '8'}
                   letterSpacing={lang === 'en' ? '0.8' : '0'}
                 >
@@ -736,7 +736,7 @@ export const ScrollHighway = memo(function ScrollHighway({
                     key={`active-${stop.code}`}
                     d={stop.pathD}
                     fill="none"
-                    stroke="#D4AF6A"
+                    stroke="#E28F6E"
                     strokeWidth="2.2"
                     strokeLinecap="round"
                     style={{ pathLength: pathLen }}
@@ -755,7 +755,7 @@ export const ScrollHighway = memo(function ScrollHighway({
                   <g
                     key={`node-${stop.code}`}
                     onClick={() => scrollToMilestone(i)}
-                    className="cursor-pointer rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F3DFB3]"
+                    className="cursor-pointer rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F4C9B6]"
                     role="button"
                     tabIndex={0}
                     aria-label={aria.jumpToStop(stop.name)}
@@ -772,7 +772,7 @@ export const ScrollHighway = memo(function ScrollHighway({
                         cy={stop.y}
                         r={12}
                         fill="none"
-                        stroke="#D4AF6A"
+                        stroke="#E28F6E"
                         strokeWidth="1.2"
                         initial={{ scale: 0.7, opacity: 0.9 }}
                         animate={
@@ -798,15 +798,15 @@ export const ScrollHighway = memo(function ScrollHighway({
                       cx={stop.x}
                       cy={stop.y}
                       r={i === 0 ? 5.2 : isActive ? 5 : 3.4}
-                      fill={reached ? '#D4AF6A' : '#1E1A15'}
-                      stroke={isActive ? '#FFF3D1' : reached ? '#D4AF6A' : 'rgba(255,255,255,0.38)'}
+                      fill={reached ? '#E28F6E' : '#261B17'}
+                      stroke={isActive ? '#FBE8DF' : reached ? '#E28F6E' : 'rgba(255,255,255,0.38)'}
                       strokeWidth={isActive ? 1.8 : 1.2}
                     />
                     <text
                       x={stop.labelX}
                       y={stop.labelY}
                       textAnchor={stop.anchor}
-                      fill={isActive ? '#FFF3D1' : reached ? '#D8CFBF' : 'rgba(255,255,255,0.48)'}
+                      fill={isActive ? '#FBE8DF' : reached ? '#DDD0C5' : 'rgba(255,255,255,0.48)'}
                       fontSize={isActive ? '9.5' : '8.5'}
                       fontWeight={isActive ? 700 : 500}
                       letterSpacing={lang === 'en' ? '0.8' : '0'}
@@ -829,7 +829,7 @@ export const ScrollHighway = memo(function ScrollHighway({
         </div>
 
         {/* BOTTOM ARCHITECTURAL HIGHWAY & CHAPTER RAIL (Full-bleed edge-to-edge, zero unnecessary chevrons!) */}
-        <div className="relative z-20 w-full bg-[linear-gradient(180deg,rgba(11,10,8,0)_0%,rgba(11,10,8,0.88)_30%,#0B0A08_68%,#0B0A08_100%)] pt-2 pb-2.5 sm:pt-3 sm:pb-3.5">
+        <div className="relative z-20 w-full bg-[linear-gradient(180deg,rgba(18,13,11,0)_0%,rgba(18,13,11,0.88)_30%,#120D0B_68%,#120D0B_100%)] pt-2 pb-2.5 sm:pt-3 sm:pb-3.5">
           {/* Seamless Edge-to-Edge Dark Asphalt Highway Track */}
           <div
             ref={roadRef}
@@ -844,7 +844,7 @@ export const ScrollHighway = memo(function ScrollHighway({
                 {[...Array(34)].map((_, i) => (
                   <span
                     key={i}
-                    className="h-[1px] w-5 shrink-0 rounded-full bg-[#E5DAC8]/16 sm:h-[1.5px] sm:w-9"
+                    className="h-[1px] w-5 shrink-0 rounded-full bg-[#E8D8CC]/16 sm:h-[1.5px] sm:w-9"
                   />
                 ))}
               </motion.div>
@@ -857,7 +857,7 @@ export const ScrollHighway = memo(function ScrollHighway({
             <div className="pointer-events-none absolute right-[8.33%] bottom-0 left-[8.33%] z-20 h-[1.5px] bg-white/14 sm:h-[2px]">
               <motion.div
                 style={{ scaleX: railScaleX }}
-                className="gpu-layer h-full w-full origin-left bg-gradient-to-r from-[#8C6D34] via-[#D4AF6A] to-[#FFF0C4] shadow-[0_0_10px_rgba(212,175,106,0.75)]"
+                className="gpu-layer h-full w-full origin-left bg-gradient-to-r from-[#B54524] via-[#E28F6E] to-[#FDE4D8] shadow-[0_0_10px_rgba(226,143,110,0.75)]"
               />
             </div>
 
@@ -870,9 +870,9 @@ export const ScrollHighway = memo(function ScrollHighway({
                     <span
                       className={`h-1.5 w-1.5 rounded-full transition-all duration-300 ${
                         i === activeStop
-                          ? 'scale-125 bg-[#FFF0C4] shadow-[0_0_10px_rgba(212,175,106,1)]'
+                          ? 'scale-125 bg-[#FDE4D8] shadow-[0_0_10px_rgba(226,143,110,1)]'
                           : reached
-                            ? 'bg-[#D4AF6A]'
+                            ? 'bg-[#E28F6E]'
                             : 'bg-white/25'
                       }`}
                     />
@@ -906,24 +906,24 @@ export const ScrollHighway = memo(function ScrollHighway({
                   onClick={() => scrollToMilestone(i)}
                   aria-label={aria.jumpToStop(stop.name)}
                   aria-current={isActive ? 'step' : undefined}
-                  className={`group flex cursor-pointer flex-col items-center gap-0.5 rounded-lg px-0.5 py-1.5 transition sm:rounded-xl sm:px-2 sm:py-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF6A] ${
+                  className={`group flex cursor-pointer flex-col items-center gap-0.5 rounded-lg px-0.5 py-1.5 transition sm:rounded-xl sm:px-2 sm:py-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E28F6E] ${
                     isActive
-                      ? 'border border-[#D4AF6A]/25 bg-[#D4AF6A]/10'
+                      ? 'border border-[#E28F6E]/25 bg-[#E28F6E]/10'
                       : 'border border-transparent hover:bg-white/[0.04]'
                   }`}
                 >
                   <span
                     className={`max-w-full leading-tight text-[9.5px] font-semibold tracking-[0.02em] uppercase transition-colors sm:text-[11px] sm:tracking-[0.12em] ${
                       isActive
-                        ? 'text-[#FBF8F3]'
+                        ? 'text-[#FDF8F3]'
                         : reached
-                          ? 'text-[#CFC6B8]'
-                          : 'text-[#9E9589] group-hover:text-[#CFC6B8]'
+                          ? 'text-[#D6C8BD]'
+                          : 'text-[#A09084] group-hover:text-[#D6C8BD]'
                     }`}
                   >
                     {stop.name}
                   </span>
-                  <span className="hidden text-[10px] text-[#9E9589] tabular-nums sm:inline">
+                  <span className="hidden text-[10px] text-[#A09084] tabular-nums sm:inline">
                     {stop.kmLabel}
                   </span>
                 </button>

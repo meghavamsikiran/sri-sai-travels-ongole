@@ -88,6 +88,35 @@ if (fs.existsSync(prerenderPath)) {
 
 if (fs.existsSync(sitemapPath)) {
   const sitemap = fs.readFileSync(sitemapPath, 'utf-8');
+  const allLocs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  const expectedUrls = new Set([
+    'https://srisaitravelsongole.com/',
+    ...expectedSlugs.map((slug) => `https://srisaitravelsongole.com/${slug}`),
+  ]);
+  if (new Set(allLocs).size !== allLocs.length) {
+    errors.push('[Sitemap] Duplicate URLs found.');
+  }
+  for (const url of allLocs) {
+    if (!expectedUrls.has(url)) {
+      errors.push(`[Sitemap] Unexpected or noncanonical URL: ${url}`);
+    }
+  }
+  for (const url of expectedUrls) {
+    if (!allLocs.includes(url)) errors.push(`[Sitemap] Missing URL: ${url}`);
+  }
+  for (const [, date] of sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
+    const timestamp = Date.parse(date);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(timestamp) ||
+        new Date(timestamp).toISOString().slice(0, 10) !== date ||
+        timestamp > Date.now()) {
+      errors.push(`[Sitemap] Invalid or future lastmod date: ${date}`);
+    }
+  }
+  const robots = fs.existsSync('public/robots.txt')
+    ? fs.readFileSync('public/robots.txt', 'utf-8') : '';
+  if (!/^Sitemap:\s*https:\/\/srisaitravelsongole\.com\/sitemap\.xml\s*$/m.test(robots)) {
+    errors.push('[Sitemap] robots.txt must advertise the canonical sitemap URL.');
+  }
   const locs = [...sitemap.matchAll(/<loc>(https:\/\/srisaitravelsongole\.com\/([^<]*))<\/loc>/g)];
   if (locs.length === 0) {
     errors.push('[Sitemap] No https://srisaitravelsongole.com/ <loc> entries found.');
@@ -107,9 +136,16 @@ if (fs.existsSync(sitemapPath)) {
         : path.join(distDir, 'index.html');
       if (!fs.existsSync(expected)) {
         errors.push(`[Prerender] Missing ${expected} for sitemap URL ${fullUrl}`);
-      } else if (cleanSlug) {
+      } else {
         const html = fs.readFileSync(expected, 'utf-8');
-        if (html.includes('"FAQPage"')) {
+        const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/);
+        if (canonical?.[1] !== fullUrl) {
+          errors.push(`[Canonical] ${fullUrl} does not match its built page canonical.`);
+        }
+        if (/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html)) {
+          errors.push(`[Sitemap] ${fullUrl} is marked noindex.`);
+        }
+        if (cleanSlug && html.includes('"FAQPage"')) {
           errors.push(`[Schema] Sub-page ${cleanSlug}/index.html must not include homepage FAQPage JSON-LD.`);
         }
       }

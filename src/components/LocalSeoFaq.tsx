@@ -102,24 +102,24 @@ export function LocalSeoFaq({ lang }: { lang: Lang }) {
   return (
     <section
       id="faq"
-      className="border-t border-white/[0.08] bg-[#0B0A08] py-20 sm:py-24"
+      className="border-t border-white/[0.08] bg-[#120D0B] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
         <div className="text-center">
           <div className="inline-flex items-center gap-3">
-            <span className="h-[1px] w-7 bg-[#D4AF6A]" />
-            <span className="text-[11px] font-semibold tracking-[0.22em] text-[#D4AF6A] uppercase">
+            <span className="h-[1px] w-7 bg-[#E28F6E]" />
+            <span className="text-[11px] font-semibold tracking-[0.22em] text-[#E28F6E] uppercase">
               {copy.eyebrow}
             </span>
-            <span className="h-[1px] w-7 bg-[#D4AF6A]" />
+            <span className="h-[1px] w-7 bg-[#E28F6E]" />
           </div>
-          <h2 className="font-display mt-4 text-3xl font-medium text-[#F6F2EB] sm:text-5xl">
+          <h2 className="font-display mt-4 text-3xl font-medium text-[#FAF3EC] sm:text-5xl">
             {copy.titleStart}{' '}
-            <em className="text-[#D4AF6A] italic">{copy.titleAccent}</em>
+            <em className="text-[#E28F6E] italic">{copy.titleAccent}</em>
           </h2>
         </div>
 
-        <div className="mt-10 divide-y divide-white/[0.1] rounded-2xl border border-[#D4AF6A]/18 bg-[#12100D] px-6 sm:px-8">
+        <div className="mt-10 divide-y divide-white/[0.1] rounded-2xl border border-[#E28F6E]/18 bg-[#19120F] px-6 sm:px-8">
           {copy.items.map((item, idx) => {
             const isOpen = openIdx === idx;
             const triggerId = `faq-trigger-${idx}`;
@@ -132,14 +132,14 @@ export function LocalSeoFaq({ lang }: { lang: Lang }) {
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
                   aria-expanded={isOpen}
                   aria-controls={panelId}
-                  className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A]"
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E]"
                 >
-                  <span className="text-sm font-semibold text-[#F6F2EB] sm:text-[15px]">
+                  <span className="text-sm font-semibold text-[#FAF3EC] sm:text-[15px]">
                     {item.q}
                   </span>
                   <ChevronDown
                     aria-hidden="true"
-                    className={`h-4 w-4 shrink-0 text-[#D4AF6A] transition-transform duration-300 ${
+                    className={`h-4 w-4 shrink-0 text-[#E28F6E] transition-transform duration-300 ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                   />
@@ -156,7 +156,7 @@ export function LocalSeoFaq({ lang }: { lang: Lang }) {
                       transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="pt-3 text-sm leading-relaxed text-[#B5AB9C]">
+                      <p className="pt-3 text-sm leading-relaxed text-[#B9A99E]">
                         {item.a}
                       </p>
                     </motion.div>

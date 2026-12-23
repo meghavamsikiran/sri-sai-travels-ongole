@@ -122,7 +122,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
       exit={{ y: '-100%' }}
       transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
       onClick={finishIntro}
-      className="fixed inset-0 z-[100] flex cursor-pointer flex-col justify-between overflow-hidden bg-[#0B0A08] text-[#F6F2EB]"
+      className="fixed inset-0 z-[100] flex cursor-pointer flex-col justify-between overflow-hidden bg-[#120D0B] text-[#FAF3EC]"
     >
       {/* Full-Bleed Real Twilight Ghat Highway Backdrop */}
       <motion.img
@@ -133,12 +133,12 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
         transition={{ duration: 2.0, ease: [0.22, 1, 0.36, 1] }}
         className="gpu-layer pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55"
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0A08]/88 via-[#0B0A08]/58 to-[#0B0A08]" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#120D0B]/88 via-[#120D0B]/58 to-[#120D0B]" />
 
       {/* Top Editorial Bar */}
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-6 pt-7 text-[10px] font-medium tracking-[0.24em] text-[#CFC7BA] uppercase sm:px-10 sm:pt-9">
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-6 pt-7 text-[10px] font-medium tracking-[0.24em] text-[#D6C9BE] uppercase sm:px-10 sm:pt-9">
         <span>{t.preloaderLocation}</span>
-        <span className="tabular-nums text-[#D4AF6A]">{t.preloaderTrust}</span>
+        <span className="tabular-nums text-[#E28F6E]">{t.preloaderTrust}</span>
       </div>
 
       {/* Center Emblem + Brand Title (uses div, NOT duplicate h1!) */}
@@ -155,7 +155,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
               cy="60"
               r="57"
               fill="none"
-              stroke="rgba(212,175,106,0.2)"
+              stroke="rgba(226,143,110,0.2)"
               strokeWidth="1.2"
             />
             <motion.circle
@@ -163,7 +163,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
               cy="60"
               r="57"
               fill="none"
-              stroke="#D4AF6A"
+              stroke="#E28F6E"
               strokeWidth="2.2"
               strokeLinecap="round"
               strokeDasharray={358}
@@ -175,7 +175,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
             alt=""
             width={92}
             height={92}
-            className="h-[82%] w-[82%] rounded-full border border-[#D4AF6A]/45 object-cover shadow-[0_0_48px_rgba(212,175,106,0.28)]"
+            className="h-[82%] w-[82%] rounded-full border border-[#E28F6E]/45 object-cover shadow-[0_0_48px_rgba(226,143,110,0.28)]"
           />
         </motion.div>
 
@@ -185,26 +185,26 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
           transition={{ delay: 0.08, duration: 0.45 }}
           className="flex flex-col items-center"
         >
-          <span className="text-[11px] font-semibold tracking-[0.28em] text-[#D4AF6A] uppercase sm:text-xs">
+          <span className="text-[11px] font-semibold tracking-[0.28em] text-[#E28F6E] uppercase sm:text-xs">
             {t.preloaderWelcome}
           </span>
-          <div className="font-display mt-2 text-5xl leading-none font-medium tracking-[0.02em] text-[#FBF8F3] sm:text-6xl">
+          <div className="font-display mt-2 text-5xl leading-none font-medium tracking-[0.02em] text-[#FDF8F3] sm:text-6xl">
             {t.brandName}
           </div>
-          <span className="mt-2 text-xs font-semibold tracking-[0.3em] text-[#F3DFB3] uppercase sm:text-sm">
+          <span className="mt-2 text-xs font-semibold tracking-[0.3em] text-[#F4C9B6] uppercase sm:text-sm">
             {t.preloaderCity}
           </span>
         </motion.div>
 
-        <p className="mt-3 text-[11px] font-medium tracking-[0.22em] text-[#CFC7BA] uppercase">
+        <p className="mt-3 text-[11px] font-medium tracking-[0.22em] text-[#D6C9BE] uppercase">
           {t.preloaderSub}
         </p>
 
-        <div className="mt-6 inline-flex items-center gap-3 rounded-full border border-[#D4AF6A]/35 bg-[#0B0A08]/80 px-4 py-1.5 text-[10px] font-semibold tracking-[0.2em] uppercase">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF6A] shadow-[0_0_10px_rgba(212,175,106,0.95)]" />
-          <span className="text-[#F3DFB3]">{milestones[stopIdx].name}</span>
+        <div className="mt-6 inline-flex items-center gap-3 rounded-full border border-[#E28F6E]/35 bg-[#120D0B]/80 px-4 py-1.5 text-[10px] font-semibold tracking-[0.2em] uppercase">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#E28F6E] shadow-[0_0_10px_rgba(226,143,110,0.95)]" />
+          <span className="text-[#F4C9B6]">{milestones[stopIdx].name}</span>
           <span className="text-white/25">|</span>
-          <span ref={pctRef} className="tabular-nums text-[#D4AF6A]">
+          <span ref={pctRef} className="tabular-nums text-[#E28F6E]">
             0%
           </span>
         </div>
@@ -225,7 +225,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
               {[...Array(24)].map((_, i) => (
                 <span
                   key={i}
-                  className="h-[1px] w-6 shrink-0 rounded-full bg-[#E5DAC8]/16 sm:h-[1.5px] sm:w-10"
+                  className="h-[1px] w-6 shrink-0 rounded-full bg-[#E8D8CC]/16 sm:h-[1.5px] sm:w-10"
                 />
               ))}
             </motion.div>
@@ -234,7 +234,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
           {/* Trailing illuminated gold ribbon */}
           <div className="pointer-events-none absolute right-[10%] bottom-0 left-[10%] z-20 h-[1.5px] bg-white/14 sm:h-[2px]">
             <motion.div
-              className="gpu-layer h-full w-full origin-left bg-gradient-to-r from-[#8C6D34] via-[#D4AF6A] to-[#FFF0C4] shadow-[0_0_12px_rgba(212,175,106,0.75)]"
+              className="gpu-layer h-full w-full origin-left bg-gradient-to-r from-[#B54524] via-[#E28F6E] to-[#FDE4D8] shadow-[0_0_12px_rgba(226,143,110,0.75)]"
               style={{ scaleX: ribbonScaleX }}
             />
           </div>
@@ -259,15 +259,15 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
                 <span
                   className={`h-1.5 w-1.5 rounded-full transition-all duration-300 ${
                     i === stopIdx
-                      ? 'scale-125 bg-[#FFF0C4] shadow-[0_0_12px_rgba(212,175,106,1)]'
+                      ? 'scale-125 bg-[#FDE4D8] shadow-[0_0_12px_rgba(226,143,110,1)]'
                       : reached
-                        ? 'bg-[#D4AF6A]'
+                        ? 'bg-[#E28F6E]'
                         : 'bg-white/25'
                   }`}
                 />
                 <span
                   className={`text-[9.5px] font-semibold tracking-[0.08em] uppercase transition-colors sm:text-[10px] sm:tracking-[0.12em] ${
-                    reached ? 'text-[#F3DFB3]' : 'text-[#9E9589]'
+                    reached ? 'text-[#F4C9B6]' : 'text-[#A09084]'
                   }`}
                 >
                   {m.name}
@@ -284,7 +284,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
               e.stopPropagation();
               finishIntro();
             }}
-            className="cursor-pointer rounded-full px-4 py-1 text-[10px] font-medium tracking-[0.2em] text-[#A69C8E] uppercase transition hover:text-[#F3DFB3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A]"
+            className="cursor-pointer rounded-full px-4 py-1 text-[10px] font-medium tracking-[0.2em] text-[#A6978C] uppercase transition hover:text-[#F4C9B6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E]"
           >
             {t.preloaderSkip}
           </button>

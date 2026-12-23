@@ -170,27 +170,27 @@ export function QuickQuoteForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className={`rounded-3xl border border-[#D4AF6A]/25 bg-[#12100D]/95 text-left shadow-[0_24px_60px_rgba(0,0,0,0.6)] ${
+      className={`rounded-3xl border border-[#E28F6E]/25 bg-[#19120F]/95 text-left shadow-[0_24px_60px_rgba(0,0,0,0.6)] ${
         compact ? 'p-5 sm:p-6' : 'p-6 sm:p-8'
       }`}
     >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="text-[10px] font-semibold tracking-[0.22em] text-[#D4AF6A] uppercase">
+          <p className="text-[10px] font-semibold tracking-[0.22em] text-[#E28F6E] uppercase">
             {copy.eyebrow}
           </p>
-          <h3 className="mt-1 font-serif text-xl text-[#F6F2EB] sm:text-2xl">
+          <h3 className="mt-1 font-serif text-xl text-[#FAF3EC] sm:text-2xl">
             {copy.title}
           </h3>
         </div>
-        <span className="rounded-full border border-[#D4AF6A]/30 bg-[#D4AF6A]/10 px-3 py-1 text-[10px] font-semibold tracking-[0.14em] text-[#F3DFB3] uppercase">
+        <span className="rounded-full border border-[#E28F6E]/30 bg-[#E28F6E]/10 px-3 py-1 text-[10px] font-semibold tracking-[0.14em] text-[#F4C9B6] uppercase">
           {copy.badge}
         </span>
       </div>
 
       <div className="grid gap-3.5 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-1.5 block text-[10px] font-semibold tracking-[0.16em] text-[#A69C8E] uppercase">
+          <span className="mb-1.5 block text-[10px] font-semibold tracking-[0.16em] text-[#A6978C] uppercase">
             {copy.nameLabel}
           </span>
           <input
@@ -206,12 +206,12 @@ export function QuickQuoteForm({
               clearError();
             }}
             placeholder={copy.namePlaceholder}
-            className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm text-[#F6F2EB] placeholder-[#9E9589] outline-none transition focus:border-[#D4AF6A] aria-[invalid=true]:border-amber-400"
+            className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm text-[#FAF3EC] placeholder-[#A09084] outline-none transition focus:border-[#E28F6E] aria-[invalid=true]:border-amber-400"
           />
         </label>
 
         <label className="block">
-          <span className="mb-1.5 block text-[10px] font-semibold tracking-[0.16em] text-[#A69C8E] uppercase">
+          <span className="mb-1.5 block text-[10px] font-semibold tracking-[0.16em] text-[#A6978C] uppercase">
             {copy.phoneLabel}
           </span>
           <input
@@ -229,13 +229,13 @@ export function QuickQuoteForm({
               clearError();
             }}
             placeholder={copy.phonePlaceholder}
-            className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm text-[#F6F2EB] placeholder-[#9E9589] outline-none transition focus:border-[#D4AF6A] aria-[invalid=true]:border-amber-400"
+            className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm text-[#FAF3EC] placeholder-[#A09084] outline-none transition focus:border-[#E28F6E] aria-[invalid=true]:border-amber-400"
           />
         </label>
 
         <label className="block">
-          <span className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] text-[#A69C8E] uppercase">
-            <MapPin className="h-3 w-3 text-[#D4AF6A]" aria-hidden="true" />
+          <span className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] text-[#A6978C] uppercase">
+            <MapPin className="h-3 w-3 text-[#E28F6E]" aria-hidden="true" />
             {copy.pickupLabel}
           </span>
           <input
@@ -247,13 +247,13 @@ export function QuickQuoteForm({
               clearError();
             }}
             placeholder={copy.pickupPlaceholder}
-            className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm text-[#F6F2EB] placeholder-[#9E9589] outline-none transition focus:border-[#D4AF6A]"
+            className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm text-[#FAF3EC] placeholder-[#A09084] outline-none transition focus:border-[#E28F6E]"
           />
         </label>
 
         <label className="block">
-          <span className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] text-[#A69C8E] uppercase">
-            <MapPin className="h-3 w-3 text-[#D4AF6A]" aria-hidden="true" />
+          <span className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] text-[#A6978C] uppercase">
+            <MapPin className="h-3 w-3 text-[#E28F6E]" aria-hidden="true" />
             {copy.destLabel}
           </span>
           <input
@@ -270,7 +270,7 @@ export function QuickQuoteForm({
               clearError();
             }}
             placeholder={copy.destPlaceholder}
-            className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm text-[#F6F2EB] placeholder-[#9E9589] outline-none transition focus:border-[#D4AF6A] aria-[invalid=true]:border-amber-400"
+            className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm text-[#FAF3EC] placeholder-[#A09084] outline-none transition focus:border-[#E28F6E] aria-[invalid=true]:border-amber-400"
           />
           <datalist id={datalistId}>
             {copy.destSuggestions.map((item) => (
@@ -284,9 +284,9 @@ export function QuickQuoteForm({
           <div className="mb-1.5 flex items-center justify-between gap-2">
             <label
               htmlFor={dateInputId}
-              className="flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] text-[#A69C8E] uppercase"
+              className="flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] text-[#A6978C] uppercase"
             >
-              <Calendar className="h-3 w-3 text-[#D4AF6A]" aria-hidden="true" />
+              <Calendar className="h-3 w-3 text-[#E28F6E]" aria-hidden="true" />
               {copy.dateLabel}
             </label>
             <div className="flex items-center gap-1.5">
@@ -298,8 +298,8 @@ export function QuickQuoteForm({
                 }}
                 className={`cursor-pointer rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase transition ${
                   date === today
-                    ? 'bg-[#D4AF6A] text-[#0B0A08]'
-                    : 'border border-white/15 text-[#CFC7BA] hover:border-[#D4AF6A]/60'
+                    ? 'bg-[#E28F6E] text-[#120D0B]'
+                    : 'border border-white/15 text-[#D6C9BE] hover:border-[#E28F6E]/60'
                 }`}
               >
                 {copy.today}
@@ -312,8 +312,8 @@ export function QuickQuoteForm({
                 }}
                 className={`cursor-pointer rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase transition ${
                   date === tomorrow
-                    ? 'bg-[#D4AF6A] text-[#0B0A08]'
-                    : 'border border-white/15 text-[#CFC7BA] hover:border-[#D4AF6A]/60'
+                    ? 'bg-[#E28F6E] text-[#120D0B]'
+                    : 'border border-white/15 text-[#D6C9BE] hover:border-[#E28F6E]/60'
                 }`}
               >
                 {copy.tomorrow}
@@ -332,14 +332,14 @@ export function QuickQuoteForm({
               setDate(e.target.value);
               clearError();
             }}
-            className="w-full rounded-xl border border-white/15 bg-[#16130F] px-3.5 py-2.5 text-sm text-[#F6F2EB] [color-scheme:dark] outline-none transition focus:border-[#D4AF6A] aria-[invalid=true]:border-amber-400"
+            className="w-full rounded-xl border border-white/15 bg-[#1D1512] px-3.5 py-2.5 text-sm text-[#FAF3EC] [color-scheme:dark] outline-none transition focus:border-[#E28F6E] aria-[invalid=true]:border-amber-400"
           />
         </div>
 
         {/* Separate accessible labels for both <select> controls */}
         <fieldset className="block">
-          <legend className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] text-[#A69C8E] uppercase">
-            <Users className="h-3 w-3 text-[#D4AF6A]" aria-hidden="true" />
+          <legend className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] text-[#A6978C] uppercase">
+            <Users className="h-3 w-3 text-[#E28F6E]" aria-hidden="true" />
             {copy.vehicleGuestsLabel}
           </legend>
           <div className="grid grid-cols-2 gap-2">
@@ -347,7 +347,7 @@ export function QuickQuoteForm({
               aria-label={aria.selectVehicle}
               value={vehicle}
               onChange={(e) => handleVehicleChange(e.target.value as VehicleKey)}
-              className="w-full rounded-xl border border-white/15 bg-[#16130F] px-2.5 py-2.5 text-xs text-[#F6F2EB] outline-none transition focus:border-[#D4AF6A]"
+              className="w-full rounded-xl border border-white/15 bg-[#1D1512] px-2.5 py-2.5 text-xs text-[#FAF3EC] outline-none transition focus:border-[#E28F6E]"
             >
               {VEHICLE_KEYS.map((key) => (
                 <option key={key} value={key}>
@@ -362,7 +362,7 @@ export function QuickQuoteForm({
                 setGuestCount(Number(e.target.value));
                 clearError();
               }}
-              className="w-full rounded-xl border border-white/15 bg-[#16130F] px-2.5 py-2.5 text-xs text-[#F6F2EB] outline-none transition focus:border-[#D4AF6A]"
+              className="w-full rounded-xl border border-white/15 bg-[#1D1512] px-2.5 py-2.5 text-xs text-[#FAF3EC] outline-none transition focus:border-[#E28F6E]"
             >
               {guestOptions.map((n) => (
                 <option key={n} value={n}>
@@ -375,7 +375,7 @@ export function QuickQuoteForm({
 
         {vehicle === 'other' && (
           <label className="block sm:col-span-2">
-            <span className="mb-1.5 block text-[10px] font-semibold tracking-[0.16em] text-[#A69C8E] uppercase">
+            <span className="mb-1.5 block text-[10px] font-semibold tracking-[0.16em] text-[#A6978C] uppercase">
               {copy.customCarLabel}
             </span>
             <input
@@ -386,7 +386,7 @@ export function QuickQuoteForm({
                 clearError();
               }}
               placeholder={copy.customCarPlaceholder}
-              className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm text-[#F6F2EB] placeholder-[#9E9589] outline-none transition focus:border-[#D4AF6A]"
+              className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm text-[#FAF3EC] placeholder-[#A09084] outline-none transition focus:border-[#E28F6E]"
             />
           </label>
         )}
@@ -427,7 +427,7 @@ export function QuickQuoteForm({
       <div className="mt-5">
         <button
           type="submit"
-          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#D4AF6A] px-6 py-3 text-xs font-semibold tracking-[0.16em] text-[#0B0A08] uppercase shadow-[0_12px_30px_rgba(212,175,106,0.3)] transition hover:bg-[#E5C687]"
+          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#E28F6E] px-6 py-3 text-xs font-semibold tracking-[0.16em] text-[#120D0B] uppercase shadow-[0_12px_30px_rgba(226,143,110,0.3)] transition hover:bg-[#EEA689]"
         >
           <MessageCircle className="h-4 w-4" />
           {copy.submit}

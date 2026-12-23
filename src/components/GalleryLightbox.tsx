@@ -143,7 +143,7 @@ export function GalleryLightbox({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={() => onChangeIndex(null)}
-          className="fixed inset-0 z-[90] flex flex-col justify-between bg-[#060504]/95 p-3 backdrop-blur-lg sm:p-5"
+          className="fixed inset-0 z-[90] flex flex-col justify-between bg-[#0A0706]/95 p-3 backdrop-blur-lg sm:p-5"
         >
           {/* Top bar */}
           <div
@@ -151,7 +151,7 @@ export function GalleryLightbox({
             className="mx-auto flex w-full max-w-6xl items-center justify-between py-2"
           >
             <div className="flex items-center gap-3">
-              <span className="tabular-nums rounded-full border border-[#D4AF6A]/40 bg-[#D4AF6A]/10 px-3.5 py-1 text-[11px] font-semibold tracking-[0.18em] text-[#F3DFB3]">
+              <span className="tabular-nums rounded-full border border-[#E28F6E]/40 bg-[#E28F6E]/10 px-3.5 py-1 text-[11px] font-semibold tracking-[0.18em] text-[#F4C9B6]">
                 {String(activeIndex + 1).padStart(2, '0')} /{' '}
                 {String(photos.length).padStart(2, '0')}
               </span>
@@ -162,7 +162,7 @@ export function GalleryLightbox({
               type="button"
               onClick={() => onChangeIndex(null)}
               aria-label={aria.closeGallery}
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/60 text-white transition hover:border-[#D4AF6A] hover:text-[#D4AF6A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A]"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/60 text-white transition hover:border-[#E28F6E] hover:text-[#E28F6E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -176,7 +176,7 @@ export function GalleryLightbox({
             <div
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
-              className="relative aspect-[4/3] w-full touch-pan-y overflow-hidden rounded-2xl border border-white/10 bg-[#12100D] md:col-span-8"
+              className="relative aspect-[4/3] w-full touch-pan-y overflow-hidden rounded-2xl border border-white/10 bg-[#19120F] md:col-span-8"
             >
               <AnimatePresence mode="wait">
                 <motion.img
@@ -202,7 +202,7 @@ export function GalleryLightbox({
                       onChangeIndex((activeIndex - 1 + photos.length) % photos.length)
                     }
                     aria-label={aria.prevPhoto}
-                    className="absolute top-1/2 left-3 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/65 text-white backdrop-blur transition hover:border-[#D4AF6A] hover:text-[#D4AF6A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A]"
+                    className="absolute top-1/2 left-3 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/65 text-white backdrop-blur transition hover:border-[#E28F6E] hover:text-[#E28F6E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E]"
                   >
                     <ArrowLeft className="h-4 w-4" />
                   </button>
@@ -210,7 +210,7 @@ export function GalleryLightbox({
                     type="button"
                     onClick={() => onChangeIndex((activeIndex + 1) % photos.length)}
                     aria-label={aria.nextPhoto}
-                    className="absolute top-1/2 right-3 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/65 text-white backdrop-blur transition hover:border-[#D4AF6A] hover:text-[#D4AF6A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A]"
+                    className="absolute top-1/2 right-3 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/65 text-white backdrop-blur transition hover:border-[#E28F6E] hover:text-[#E28F6E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E]"
                   >
                     <ArrowRight className="h-4 w-4" />
                   </button>
@@ -218,23 +218,23 @@ export function GalleryLightbox({
               )}
             </div>
 
-            <div className="flex flex-col justify-center rounded-2xl border border-white/10 bg-[#12100D] p-6 md:col-span-4">
-              <div className="text-[10px] font-semibold tracking-[0.22em] text-[#D4AF6A] uppercase">
+            <div className="flex flex-col justify-center rounded-2xl border border-white/10 bg-[#19120F] p-6 md:col-span-4">
+              <div className="text-[10px] font-semibold tracking-[0.22em] text-[#E28F6E] uppercase">
                 {current.categoryLabel ?? current.category}
               </div>
               <h3 className="font-display mt-2 text-3xl font-medium leading-tight text-white">
                 {current.title}
               </h3>
-              <p className="mt-2 inline-flex items-start gap-1.5 text-xs text-[#B5AB9C]">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D4AF6A]" />
+              <p className="mt-2 inline-flex items-start gap-1.5 text-xs text-[#B9A99E]">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E28F6E]" />
                 <span>{current.subtitle}</span>
               </p>
 
               {current.highlights && current.highlights.length > 0 && (
                 <div className="mt-5 space-y-2 border-t border-white/[0.08] pt-4">
                   {current.highlights.map((h) => (
-                    <div key={h} className="flex items-center gap-2 text-xs text-[#E8E0D4]">
-                      <Check className="h-3.5 w-3.5 shrink-0 text-[#D4AF6A]" />
+                    <div key={h} className="flex items-center gap-2 text-xs text-[#ECE1D8]">
+                      <Check className="h-3.5 w-3.5 shrink-0 text-[#E28F6E]" />
                       <span>{h}</span>
                     </div>
                   ))}
@@ -245,7 +245,7 @@ export function GalleryLightbox({
                 <a
                   href={PHONE_LINK}
                   onClick={() => trackEvent('call_click', 'lightbox')}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D4AF6A] px-5 py-3 text-xs font-bold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E7C988]"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E28F6E] px-5 py-3 text-xs font-bold tracking-[0.14em] text-[#120D0B] uppercase transition hover:bg-[#EEA689]"
                 >
                   <Phone className="h-3.5 w-3.5" />
                   <span>{t.callNow}</span>
@@ -281,9 +281,9 @@ export function GalleryLightbox({
                       onClick={() => onChangeIndex(i)}
                       aria-label={aria.viewPhoto(i + 1, photo.title)}
                       aria-current={isActive ? 'true' : undefined}
-                      className={`relative h-14 w-20 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A] ${
+                      className={`relative h-14 w-20 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E] ${
                         isActive
-                          ? 'scale-105 border-[#D4AF6A] opacity-100 shadow-[0_0_16px_rgba(212,175,106,0.45)]'
+                          ? 'scale-105 border-[#E28F6E] opacity-100 shadow-[0_0_16px_rgba(226,143,110,0.45)]'
                           : 'border-transparent opacity-55 hover:opacity-90'
                       }`}
                     >

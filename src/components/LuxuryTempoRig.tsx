@@ -32,7 +32,7 @@ export function LuxuryTempoRig({
         className="pointer-events-none absolute top-[63%] left-[93%] h-[42px] w-[72px] sm:h-[64px] sm:w-[136px]"
         style={{
           background:
-            'radial-gradient(ellipse 100% 56% at 8% 48%, rgba(255,244,205,0.42) 0%, rgba(235,198,125,0.18) 32%, rgba(212,175,106,0.05) 60%, rgba(212,175,106,0) 78%)',
+            'radial-gradient(ellipse 100% 56% at 8% 48%, rgba(255,232,216,0.42) 0%, rgba(232,160,126,0.18) 32%, rgba(226,143,110,0.05) 60%, rgba(226,143,110,0) 78%)',
           transform: 'translateY(-44%) rotate(7deg)',
           transformOrigin: 'left center',
         }}
@@ -44,7 +44,7 @@ export function LuxuryTempoRig({
         className="pointer-events-none absolute bottom-[-3px] left-[90%] h-[10px] w-[62px] sm:h-[14px] sm:w-[122px]"
         style={{
           background:
-            'radial-gradient(ellipse 92% 95% at 14% 65%, rgba(255,242,198,0.48) 0%, rgba(212,175,106,0.18) 42%, rgba(212,175,106,0) 78%)',
+            'radial-gradient(ellipse 92% 95% at 14% 65%, rgba(255,228,210,0.48) 0%, rgba(226,143,110,0.18) 42%, rgba(226,143,110,0) 78%)',
         }}
       />
 

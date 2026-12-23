@@ -190,7 +190,7 @@ export function StaticInfoPage({
                   +91 94925 49639 (Vasu)
                 </a>
                 <a
-                  href="https://maps.app.goo.gl/8mPSNRG7xZr2MX8x5"
+                  href="https://maps.google.com/?q=15.492883,80.047844"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 text-[#CFC7BA] hover:text-[#D4AF6A]"
@@ -202,7 +202,7 @@ export function StaticInfoPage({
               <div className="overflow-hidden rounded-2xl border border-white/10 pt-1">
                 <iframe
                   title="Sri Sai Travels Ongole Location"
-                  src="https://maps.google.com/maps?q=15.5057,80.0499&z=14&output=embed"
+                  src="https://maps.google.com/maps?q=15.492883,80.047844&z=16&output=embed"
                   className="h-60 w-full border-0"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

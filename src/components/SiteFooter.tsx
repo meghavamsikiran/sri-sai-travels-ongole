@@ -7,7 +7,7 @@ const GOOGLE_REVIEW_URL = 'https://g.page/r/CYo-sNavqnu4EBM/review';
 const FACEBOOK_URL = 'https://www.facebook.com/share/1EHuekWWnj/';
 const INSTAGRAM_URL =
   'https://www.instagram.com/srisaitravelsongole?utm_source=qr&avpt=MTlkd2NzZmc3d3RiOQ==';
-const MAPS_URL = 'https://maps.app.goo.gl/8mPSNRG7xZr2MX8x5';
+const MAPS_URL = 'https://maps.google.com/?q=15.492883,80.047844';
 
 export function SiteFooter({
   onNavigate,

@@ -147,6 +147,7 @@ export default function App() {
   const [showMobileDock, setShowMobileDock] = useState(false);
   const [hideDockForAtlas, setHideDockForAtlas] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [activeCat, setActiveCat] = useState<TripCategory>('All');
   const [showAll, setShowAll] = useState(false);
   const [activeFleetId, setActiveFleetId] = useState(FLEET_OPTIONS[0].id);
@@ -373,7 +374,7 @@ export default function App() {
               </a>
             ))}
 
-            {/* Services Nested Overlay Dropdown */}
+            {/* Services Unified Editorial Concierge Panel */}
             <div className="group relative">
               <button
                 type="button"
@@ -384,55 +385,77 @@ export default function App() {
                 <span>Services</span>
                 <span className="text-[#D4AF6A] transition-transform duration-200 group-hover:rotate-45">+</span>
               </button>
-              <div className="pointer-events-none invisible absolute top-full left-1/2 z-50 w-60 -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
-                <div className="rounded-2xl border border-[#D4AF6A]/30 bg-[#12100D]/95 p-2 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-xl">
-                  {[
-                    {
-                      region: 'Ongole & Prakasam',
-                      items: [
-                        { label: '12+1 AC Tempo Traveller', section: 'fleet' },
-                        { label: 'Airport Pickup & Drop (Hyderabad / Vijayawada)', slug: '/vijayawada-hyderabad-car-tempo-ongole' },
-                        { label: 'AC Cars (Innova / Ertiga / Etios)', section: 'fleet' },
-                        { label: 'Wedding & Group Shuttles', section: 'gallery' },
-                      ],
-                    },
-                    {
-                      region: 'Andhra Pradesh',
-                      items: [
-                        { label: 'Srisailam, Mahanandi & Yaganti', slug: '/srisailam-tempo-traveller-ongole' },
-                        { label: 'Tirupati, Tirumala & Kanipakam', slug: '/tirupati-tempo-traveller-ongole' },
-                        { label: 'Vijayawada Kanaka Durga', slug: '/vijayawada-hyderabad-car-tempo-ongole' },
-                      ],
-                    },
-                    {
-                      region: 'Telangana',
-                      items: [
-                        { label: 'Hyderabad & RGIA Airport', slug: '/vijayawada-hyderabad-car-tempo-ongole' },
-                      ],
-                    },
-                    {
-                      region: 'Tamil Nadu',
-                      items: [
-                        { label: 'Arunachalam, Kanchipuram & Vellore', slug: '/all-india-tempo-traveller-ongole' },
-                      ],
-                    },
-                    {
-                      region: 'All India',
-                      items: [
-                        { label: 'All-India 12+1 Tempo Permits', slug: '/all-india-tempo-traveller-ongole' },
-                        { label: 'Kerala, Shirdi & Varanasi Tours', slug: '/all-india-tempo-traveller-ongole' },
-                        { label: 'Custom Family & Pilgrimage Tours', slug: '/all-india-tempo-traveller-ongole' },
-                      ],
-                    },
-                  ].map((group) => (
-                    <div key={group.region} className="group/sub relative">
-                      <div className="flex cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-[11px] font-medium tracking-[0.12em] text-[#E6DFD3] transition group-hover/sub:bg-[#D4AF6A]/15 group-hover/sub:text-[#F3DFB3]">
-                        <span>{group.region}</span>
-                        <span className="text-[#D4AF6A]">+</span>
+              {(() => {
+                const serviceGroups = [
+                  {
+                    region: 'Ongole & Prakasam',
+                    items: [
+                      { label: '12+1 AC Tempo Traveller', section: 'fleet' },
+                      { label: 'Airport Pickup & Drop (Hyderabad / Vijayawada)', slug: '/vijayawada-hyderabad-car-tempo-ongole' },
+                      { label: 'AC Cars (Innova / Ertiga / Etios)', section: 'fleet' },
+                      { label: 'Wedding & Group Shuttles', section: 'gallery' },
+                    ],
+                  },
+                  {
+                    region: 'Andhra Pradesh',
+                    items: [
+                      { label: 'Srisailam, Mahanandi & Yaganti', slug: '/srisailam-tempo-traveller-ongole' },
+                      { label: 'Tirupati, Tirumala & Kanipakam', slug: '/tirupati-tempo-traveller-ongole' },
+                      { label: 'Vijayawada Kanaka Durga', slug: '/vijayawada-hyderabad-car-tempo-ongole' },
+                    ],
+                  },
+                  {
+                    region: 'Telangana',
+                    items: [
+                      { label: 'Hyderabad & RGIA Airport', slug: '/vijayawada-hyderabad-car-tempo-ongole' },
+                    ],
+                  },
+                  {
+                    region: 'Tamil Nadu',
+                    items: [
+                      { label: 'Arunachalam, Kanchipuram & Vellore', slug: '/all-india-tempo-traveller-ongole' },
+                    ],
+                  },
+                  {
+                    region: 'All India',
+                    items: [
+                      { label: 'All-India 12+1 Tempo Permits', slug: '/all-india-tempo-traveller-ongole' },
+                      { label: 'Kerala, Shirdi & Varanasi Tours', slug: '/all-india-tempo-traveller-ongole' },
+                      { label: 'Custom Family & Pilgrimage Tours', slug: '/all-india-tempo-traveller-ongole' },
+                    ],
+                  },
+                ];
+                const activeGroup = serviceGroups[activeServiceIdx] ?? serviceGroups[0];
+                return (
+                  <div className="pointer-events-none invisible absolute top-full right-0 z-50 w-[560px] pt-3 opacity-0 transition-all duration-200 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
+                    <div className="grid grid-cols-[210px_1fr] overflow-hidden rounded-2xl border border-[#D4AF6A]/25 bg-[#110F0C]/95 shadow-[0_24px_60px_rgba(0,0,0,0.85)] backdrop-blur-2xl">
+                      <div className="border-r border-white/[0.08] bg-white/[0.02] p-2.5">
+                        {serviceGroups.map((group, idx) => {
+                          const isActive = idx === activeServiceIdx;
+                          return (
+                            <button
+                              key={group.region}
+                              type="button"
+                              onMouseEnter={() => setActiveServiceIdx(idx)}
+                              onFocus={() => setActiveServiceIdx(idx)}
+                              className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-[11px] font-medium tracking-[0.12em] transition ${
+                                isActive
+                                  ? 'bg-[#D4AF6A]/15 text-[#F3DFB3]'
+                                  : 'text-[#A69C8E] hover:text-[#E6DFD3]'
+                              }`}
+                            >
+                              <span>{group.region}</span>
+                              <span className={`text-xs transition-transform ${isActive ? 'translate-x-0.5 text-[#D4AF6A]' : 'text-white/25'}`}>→</span>
+                            </button>
+                          );
+                        })}
                       </div>
-                      <div className="pointer-events-none invisible absolute top-0 left-full z-50 w-64 pl-2 opacity-0 transition-all duration-150 group-hover/sub:pointer-events-auto group-hover/sub:visible group-hover/sub:opacity-100">
-                        <div className="rounded-2xl border border-[#D4AF6A]/30 bg-[#12100D]/95 p-2 shadow-[0_20px_50px_rgba(0,0,0,0.85)] backdrop-blur-xl">
-                          {group.items.map((item) => (
+                      <div className="flex flex-col justify-center p-4">
+                        <div className="mb-2.5 px-2 text-[9px] font-semibold tracking-[0.22em] text-[#D4AF6A] uppercase">
+                          {activeGroup.region}
+                        </div>
+                        <div className="space-y-1">
+                          {activeGroup.items.map((item) => (
                             <a
                               key={item.label}
                               href={item.slug ?? `#${item.section}`}
@@ -444,17 +467,18 @@ export default function App() {
                                   scrollToSection(item.section);
                                 }
                               }}
-                              className="block rounded-xl px-3.5 py-2.5 text-[11px] font-medium tracking-[0.1em] text-[#E6DFD3] transition hover:bg-[#D4AF6A]/15 hover:text-[#F3DFB3]"
+                              className="flex items-center justify-between rounded-lg px-2.5 py-2 text-[12px] font-medium tracking-[0.04em] text-[#E6DFD3] normal-case transition hover:bg-white/[0.05] hover:text-[#F3DFB3]"
                             >
-                              {item.label}
+                              <span>{item.label}</span>
+                              <span className="text-[10px] text-[#D4AF6A]/70">↗</span>
                             </a>
                           ))}
                         </div>
                       </div>
                     </div>
-                  ))}
-                </div>
-              </div>
+                  </div>
+                );
+              })()}
             </div>
           </nav>
 

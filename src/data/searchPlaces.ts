@@ -1520,10 +1520,10 @@ export const SEARCH_PLACES: SearchPlace[] = [
       ta: 'திருமண & விழாப் பயணங்கள்',
     },
     subtitle: {
-      en: 'Ongole & Prakasam District · Group Shuttles',
-      te: 'ఒంగోలు & ప్రకాశం జిల్లా · గ్రూప్ షటిల్',
-      hi: 'ओंगोल व प्रकाशम जिला · ग्रुप शटल',
-      ta: 'ஓங்கோல் & பிரகாசம் · குழுப் பயணம்',
+      en: '12+1 AC Tempo & AC Cars · Local & Outstation',
+      te: '12+1 ఏసీ టెంపో & కార్లు · స్థానిక & ఔట్‌స్టేషన్',
+      hi: '12+1 एसी टेम्पो व कारें · स्थानीय व आउटस्टेशन',
+      ta: '12+1 ஏசி டெம்போ & கார்கள் · உள்ளூர் & வெளியூர்',
     },
     waName: {
       en: 'Wedding / Function Transport',

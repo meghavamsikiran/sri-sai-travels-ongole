@@ -246,22 +246,6 @@ export function StaticInfoPage({
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-white/[0.06] pt-6 text-[11px] font-medium text-[#A69C8E]">
-          {ROUTE_GUIDES.map((route) => (
-            <a
-              key={route.slug}
-              href={`/${route.slug}`}
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate(`/${route.slug}`);
-              }}
-              className="transition hover:text-[#D4AF6A]"
-            >
-              {route.navLabel.en}
-            </a>
-          ))}
-        </div>
-
         <div className="mt-6 border-t border-white/[0.06] pt-6 text-center text-[11px] text-[#787065]">
           © {new Date().getFullYear()} Sri Sai Travels, Ongole. All rights reserved.
         </div>

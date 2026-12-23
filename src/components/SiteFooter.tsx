@@ -1,5 +1,9 @@
+import type { Lang } from '../data/translations';
+import { UI_COPY } from '../data/uiCopy';
+
 interface SiteFooterProps {
   onNavigate: (path: string) => void;
+  lang: Lang;
   bottomPaddingClass?: string;
 }
 
@@ -12,8 +16,10 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 export function SiteFooter({
   onNavigate,
+  lang,
   bottomPaddingClass = 'pb-12',
 }: SiteFooterProps) {
+  const f = UI_COPY[lang].footer;
   const go = (path: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     onNavigate(path);
@@ -33,21 +39,20 @@ export function SiteFooter({
           >
             <img
               src="/images/logo.webp"
-              alt="Sri Sai Travels"
+              alt={f.brandName}
               className="h-12 w-12 rounded-full border border-[#D4AF6A]/50 object-cover"
             />
             <div>
               <div className="text-sm font-semibold tracking-[0.16em] text-[#F6F2EB] uppercase">
-                Sri Sai Travels
+                {f.brandName}
               </div>
               <div className="mt-0.5 text-[10px] font-medium tracking-[0.2em] text-[#D4AF6A] uppercase">
-                Ongole · 30+ Years
+                {f.brandSub}
               </div>
             </div>
           </a>
           <p className="mt-4 max-w-xs text-xs leading-relaxed text-[#9E9589]">
-            Trusted 12+1 Seater AC Force Tempo Travellers &amp; chauffeur-driven AC cars for
-            pilgrimage, family, wedding &amp; All-India journeys.
+            {f.tagline}
           </p>
           <div className="mt-5 flex items-center gap-2.5">
             <a
@@ -92,38 +97,38 @@ export function SiteFooter({
         {/* Column 2: Quick Links */}
         <div>
           <h3 className="text-[10px] font-semibold tracking-[0.22em] text-[#D4AF6A] uppercase">
-            Quick Links
+            {f.quickLinks}
           </h3>
           <ul className="mt-4 space-y-2.5 text-xs text-[#CFC7BA]">
-            <li><a href="/" onClick={go('/')} className="transition hover:text-[#F3DFB3]">Home</a></li>
-            <li><a href="/about" onClick={go('/about')} className="transition hover:text-[#F3DFB3]">About Company</a></li>
-            <li><a href="/services" onClick={go('/services')} className="transition hover:text-[#F3DFB3]">Services</a></li>
-            <li><a href="/gallery" onClick={go('/gallery')} className="transition hover:text-[#F3DFB3]">Gallery</a></li>
-            <li><a href="/contact" onClick={go('/contact')} className="transition hover:text-[#F3DFB3]">Contact Us</a></li>
+            <li><a href="/" onClick={go('/')} className="transition hover:text-[#F3DFB3]">{f.home}</a></li>
+            <li><a href="/about" onClick={go('/about')} className="transition hover:text-[#F3DFB3]">{f.aboutCompany}</a></li>
+            <li><a href="/services" onClick={go('/services')} className="transition hover:text-[#F3DFB3]">{f.services}</a></li>
+            <li><a href="/gallery" onClick={go('/gallery')} className="transition hover:text-[#F3DFB3]">{f.gallery}</a></li>
+            <li><a href="/contact" onClick={go('/contact')} className="transition hover:text-[#F3DFB3]">{f.contactUs}</a></li>
           </ul>
         </div>
 
         {/* Column 3: Popular Routes */}
         <div>
           <h3 className="text-[10px] font-semibold tracking-[0.22em] text-[#D4AF6A] uppercase">
-            Popular Routes
+            {f.popularRoutes}
           </h3>
           <ul className="mt-4 space-y-2.5 text-xs text-[#CFC7BA]">
-            <li><a href="/srisailam-tempo-traveller-ongole" onClick={go('/srisailam-tempo-traveller-ongole')} className="transition hover:text-[#F3DFB3]">Srisailam &amp; Mahanandi</a></li>
-            <li><a href="/tirupati-tempo-traveller-ongole" onClick={go('/tirupati-tempo-traveller-ongole')} className="transition hover:text-[#F3DFB3]">Tirupati &amp; Kanipakam</a></li>
-            <li><a href="/vijayawada-hyderabad-car-tempo-ongole" onClick={go('/vijayawada-hyderabad-car-tempo-ongole')} className="transition hover:text-[#F3DFB3]">Vijayawada, HYD &amp; Airport</a></li>
-            <li><a href="/all-india-tempo-traveller-ongole" onClick={go('/all-india-tempo-traveller-ongole')} className="transition hover:text-[#F3DFB3]">Arunachalam &amp; All-India</a></li>
+            <li><a href="/srisailam-tempo-traveller-ongole" onClick={go('/srisailam-tempo-traveller-ongole')} className="transition hover:text-[#F3DFB3]">{f.routeSrisailam}</a></li>
+            <li><a href="/tirupati-tempo-traveller-ongole" onClick={go('/tirupati-tempo-traveller-ongole')} className="transition hover:text-[#F3DFB3]">{f.routeTirupati}</a></li>
+            <li><a href="/vijayawada-hyderabad-car-tempo-ongole" onClick={go('/vijayawada-hyderabad-car-tempo-ongole')} className="transition hover:text-[#F3DFB3]">{f.routeVjaHyd}</a></li>
+            <li><a href="/all-india-tempo-traveller-ongole" onClick={go('/all-india-tempo-traveller-ongole')} className="transition hover:text-[#F3DFB3]">{f.routeAllIndia}</a></li>
           </ul>
         </div>
 
         {/* Column 4: Direct Desk */}
         <div>
           <h3 className="text-[10px] font-semibold tracking-[0.22em] text-[#D4AF6A] uppercase">
-            Direct Desk
+            {f.directDesk}
           </h3>
           <div className="mt-4 space-y-2 text-xs text-[#9E9589]">
-            <p>Ongole, Prakasam District, Andhra Pradesh</p>
-            <p>Open 24 Hours · 7 Days</p>
+            <p>{f.address}</p>
+            <p>{f.hours}</p>
             <a
               href="tel:+919492549639"
               className="block pt-1 text-sm font-semibold tracking-wide text-[#F3DFB3] hover:underline"
@@ -136,7 +141,7 @@ export function SiteFooter({
               rel="noopener noreferrer"
               className="inline-block text-[#CFC7BA] transition hover:text-[#D4AF6A]"
             >
-              Google Reviews ↗
+              {f.googleReviews}
             </a>
           </div>
           <a
@@ -144,14 +149,14 @@ export function SiteFooter({
             onClick={go('/book')}
             className="mt-5 inline-flex items-center justify-center rounded-full bg-[#D4AF6A] px-5 py-2.5 text-[11px] font-semibold tracking-[0.14em] text-[#0B0A08] uppercase transition hover:bg-[#E5C687]"
           >
-            Book Now →
+            {f.bookNow}
           </a>
         </div>
       </div>
 
       <div className="mx-auto mt-12 flex max-w-6xl flex-col items-center justify-between gap-2 border-t border-white/[0.07] pt-6 text-[11px] text-[#787065] sm:flex-row">
-        <span>© {CURRENT_YEAR} Sri Sai Travels, Ongole. All rights reserved.</span>
-        <span>Proprietor: Vasu · Direct Owner Service</span>
+        <span>© {CURRENT_YEAR} {f.copyright}</span>
+        <span>{f.proprietor}</span>
       </div>
     </footer>
   );

@@ -44,6 +44,7 @@ import { LocalSeoFaq } from './components/LocalSeoFaq';
 import { RoutePage } from './components/RoutePage';
 import { StaticInfoPage, type StaticPageSlug } from './components/StaticInfoPage';
 import { SiteFooter } from './components/SiteFooter';
+import { UI_COPY } from './data/uiCopy';
 
 const HOME_TITLE =
   'Sri Sai Travels Ongole | Tempo Travels & Chauffeur-Driven Cars — Srisailam, Tirupati & All-India';
@@ -313,6 +314,8 @@ export default function App() {
       <>
         <StaticInfoPage
           slug={pathname as StaticPageSlug}
+          lang={lang}
+          onChangeLang={setLang}
           onBack={() => navigate('/')}
           onNavigate={navigate}
           galleryItems={staticGallery}
@@ -411,53 +414,53 @@ export default function App() {
                 className="relative flex cursor-pointer items-center gap-1 py-1 transition hover:text-[#F3DFB3]"
                 aria-haspopup="true"
               >
-                <span>Services</span>
+                <span>{UI_COPY[lang].nav.services}</span>
                 <span className="text-[#D4AF6A] transition-transform duration-200 group-hover:rotate-45">+</span>
               </button>
-              <div className="pointer-events-none invisible absolute top-full left-0 z-50 w-52 pt-2 opacity-0 transition-all duration-150 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
+              <div className="pointer-events-none invisible absolute top-full left-0 z-50 w-56 pt-2 opacity-0 transition-all duration-150 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
                 <div className="rounded-xl border border-[#D4AF6A]/25 bg-[#110F0C]/95 p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.8)] backdrop-blur-xl">
                   {(
                     [
                       {
-                        region: 'Ongole & Prakasam',
+                        region: UI_COPY[lang].nav.regions.ongole,
                         href: '/services',
                         items: [
-                          { label: '12+1 AC Tempo Traveller', section: 'fleet', fleetId: 'tempo-12' },
-                          { label: 'Airport Pickup & Drop (Hyderabad / Vijayawada)', slug: '/vijayawada-hyderabad-car-tempo-ongole' },
-                          { label: 'AC Cars (Innova / Ertiga / Etios)', section: 'fleet', fleetId: 'cars' },
-                          { label: 'Wedding & Group Shuttles', slug: '/gallery' },
+                          { label: UI_COPY[lang].nav.items.tempo12, section: 'fleet', fleetId: 'tempo-12' },
+                          { label: UI_COPY[lang].nav.items.airport, slug: '/vijayawada-hyderabad-car-tempo-ongole' },
+                          { label: UI_COPY[lang].nav.items.cars, section: 'fleet', fleetId: 'cars' },
+                          { label: UI_COPY[lang].nav.items.wedding, slug: '/gallery' },
                         ],
                       },
                       {
-                        region: 'Andhra Pradesh',
+                        region: UI_COPY[lang].nav.regions.ap,
                         href: '/srisailam-tempo-traveller-ongole',
                         items: [
-                          { label: 'Srisailam, Mahanandi & Yaganti', slug: '/srisailam-tempo-traveller-ongole' },
-                          { label: 'Tirupati, Tirumala & Kanipakam', slug: '/tirupati-tempo-traveller-ongole' },
-                          { label: 'Vijayawada Kanaka Durga', slug: '/vijayawada-hyderabad-car-tempo-ongole' },
+                          { label: UI_COPY[lang].nav.items.srisailam, slug: '/srisailam-tempo-traveller-ongole' },
+                          { label: UI_COPY[lang].nav.items.tirupati, slug: '/tirupati-tempo-traveller-ongole' },
+                          { label: UI_COPY[lang].nav.items.vijayawada, slug: '/vijayawada-hyderabad-car-tempo-ongole' },
                         ],
                       },
                       {
-                        region: 'Telangana',
+                        region: UI_COPY[lang].nav.regions.tg,
                         href: '/vijayawada-hyderabad-car-tempo-ongole',
                         items: [
-                          { label: 'Hyderabad & RGIA Airport', slug: '/vijayawada-hyderabad-car-tempo-ongole' },
+                          { label: UI_COPY[lang].nav.items.hyderabad, slug: '/vijayawada-hyderabad-car-tempo-ongole' },
                         ],
                       },
                       {
-                        region: 'Tamil Nadu',
+                        region: UI_COPY[lang].nav.regions.tn,
                         href: '/all-india-tempo-traveller-ongole',
                         items: [
-                          { label: 'Arunachalam, Kanchipuram & Vellore', slug: '/all-india-tempo-traveller-ongole' },
+                          { label: UI_COPY[lang].nav.items.arunachalam, slug: '/all-india-tempo-traveller-ongole' },
                         ],
                       },
                       {
-                        region: 'All India',
+                        region: UI_COPY[lang].nav.regions.india,
                         href: '/all-india-tempo-traveller-ongole',
                         items: [
-                          { label: 'All-India 12+1 Tempo Permits', slug: '/all-india-tempo-traveller-ongole' },
-                          { label: 'Kerala, Shirdi & Varanasi Tours', slug: '/all-india-tempo-traveller-ongole' },
-                          { label: 'Custom Family & Pilgrimage Tours', slug: '/book' },
+                          { label: UI_COPY[lang].nav.items.permits, slug: '/all-india-tempo-traveller-ongole' },
+                          { label: UI_COPY[lang].nav.items.kerala, slug: '/all-india-tempo-traveller-ongole' },
+                          { label: UI_COPY[lang].nav.items.custom, slug: '/book' },
                         ],
                       },
                     ] as {
@@ -474,12 +477,12 @@ export default function App() {
                           (document.activeElement as HTMLElement | null)?.blur?.();
                           navigate(group.href);
                         }}
-                        className="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-[11px] font-medium tracking-[0.06em] text-[#E6DFD3] normal-case transition group-hover/sub:bg-[#D4AF6A]/15 group-hover/sub:text-[#F3DFB3]"
+                        className="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-[11px] font-medium tracking-[0.04em] text-[#E6DFD3] normal-case transition group-hover/sub:bg-[#D4AF6A]/15 group-hover/sub:text-[#F3DFB3]"
                       >
                         <span>{group.region}</span>
                         <span className="text-[#D4AF6A]">+</span>
                       </a>
-                      <div className="pointer-events-none invisible absolute top-0 left-full z-50 w-60 pl-1 opacity-0 transition-all duration-150 group-focus-within/sub:pointer-events-auto group-focus-within/sub:visible group-focus-within/sub:opacity-100 group-hover/sub:pointer-events-auto group-hover/sub:visible group-hover/sub:opacity-100">
+                      <div className="pointer-events-none invisible absolute top-0 left-full z-50 w-64 pl-1 opacity-0 transition-all duration-150 group-focus-within/sub:pointer-events-auto group-focus-within/sub:visible group-focus-within/sub:opacity-100 group-hover/sub:pointer-events-auto group-hover/sub:visible group-hover/sub:opacity-100">
                         <div className="rounded-xl border border-[#D4AF6A]/25 bg-[#110F0C]/95 p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl">
                           {group.items.map((item) => (
                             <a
@@ -517,7 +520,7 @@ export default function App() {
               }}
               className="relative py-1 text-[#D4AF6A] transition hover:text-[#F3DFB3] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[1px] after:origin-left after:scale-x-0 after:bg-[#D4AF6A] after:transition-transform after:duration-300 hover:after:scale-x-100"
             >
-              Book Now
+              {UI_COPY[lang].nav.bookNow}
             </a>
           </nav>
 
@@ -615,7 +618,7 @@ export default function App() {
                   onClick={() => navigate('/services')}
                   className="flex w-full cursor-pointer items-center justify-between border-b border-white/[0.07] py-4 text-left transition active:bg-white/[0.05] hover:text-[#D4AF6A]"
                 >
-                  <span>Services</span>
+                  <span>{UI_COPY[lang].nav.services}</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#D4AF6A]/70" />
                 </button>
                 <button
@@ -623,7 +626,7 @@ export default function App() {
                   onClick={() => navigate('/book')}
                   className="flex w-full cursor-pointer items-center justify-between py-4 text-left font-semibold text-[#D4AF6A] transition active:bg-white/[0.05] hover:text-[#F3DFB3]"
                 >
-                  <span>Book Now</span>
+                  <span>{UI_COPY[lang].nav.bookNow}</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#D4AF6A]" />
                 </button>
               </div>
@@ -1483,7 +1486,7 @@ export default function App() {
       </section>
 
       {/* Refined 4-Column Editorial Footer */}
-      <SiteFooter onNavigate={navigate} bottomPaddingClass="pb-28 md:pb-14" />
+      <SiteFooter onNavigate={navigate} lang={lang} bottomPaddingClass="pb-28 md:pb-24" />
 
       {/* Click-outside backdrop to dismiss mobile navigation menu */}
       <AnimatePresence>

@@ -6,6 +6,7 @@ import { COPY, LANG_OPTIONS, type Lang } from '../data/translations';
 import { trackEvent } from '../utils/track';
 import { WhatsAppGlyph } from './Icons';
 import { SiteFooter } from './SiteFooter';
+import { UI_COPY } from '../data/uiCopy';
 
 interface RoutePageProps {
   route: RouteGuide;
@@ -158,7 +159,7 @@ export function RoutePage({ route, lang, onChangeLang, onNavigate }: RoutePagePr
               }}
               className="inline-flex items-center gap-2 rounded-full border border-[#D4AF6A]/60 bg-[#D4AF6A]/15 px-7 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#F3DFB3] uppercase transition hover:bg-[#D4AF6A]/25"
             >
-              <span>Book Now</span>
+              <span>{UI_COPY[lang].nav.bookNow}</span>
             </a>
             <a
               href={waUrl(route.waText[lang])}
@@ -246,7 +247,7 @@ export function RoutePage({ route, lang, onChangeLang, onNavigate }: RoutePagePr
         </div>
       </section>
 
-      <SiteFooter onNavigate={onNavigate} />
+      <SiteFooter onNavigate={onNavigate} lang={lang} />
     </div>
   );
 }

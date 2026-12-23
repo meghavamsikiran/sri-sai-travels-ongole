@@ -1,0 +1,558 @@
+import type { Lang } from './translations';
+
+export const UI_COPY: Record<
+  Lang,
+  {
+    nav: {
+      services: string;
+      bookNow: string;
+      home: string;
+      about: string;
+      gallery: string;
+      contact: string;
+      regions: {
+        ongole: string;
+        ap: string;
+        tg: string;
+        tn: string;
+        india: string;
+      };
+      items: {
+        tempo12: string;
+        airport: string;
+        cars: string;
+        wedding: string;
+        srisailam: string;
+        tirupati: string;
+        vijayawada: string;
+        hyderabad: string;
+        arunachalam: string;
+        permits: string;
+        kerala: string;
+        custom: string;
+      };
+    };
+    footer: {
+      brandName: string;
+      brandSub: string;
+      tagline: string;
+      quickLinks: string;
+      popularRoutes: string;
+      directDesk: string;
+      home: string;
+      aboutCompany: string;
+      services: string;
+      gallery: string;
+      contactUs: string;
+      routeSrisailam: string;
+      routeTirupati: string;
+      routeVjaHyd: string;
+      routeAllIndia: string;
+      address: string;
+      hours: string;
+      googleReviews: string;
+      bookNow: string;
+      copyright: string;
+      proprietor: string;
+    };
+    pages: {
+      '/about': { eyebrow: string; title: string; subtitle: string };
+      '/services': { eyebrow: string; title: string; subtitle: string };
+      '/gallery': { eyebrow: string; title: string; subtitle: string };
+      '/contact': { eyebrow: string; title: string; subtitle: string };
+      '/book': { eyebrow: string; title: string; subtitle: string };
+      aboutCards: { title: string; desc: string }[];
+      serviceCards: { title: string; desc: string }[];
+      routeSectionTitle: string;
+      directContact: string;
+      viewOnMaps: string;
+    };
+    form: {
+      eyebrow: string;
+      title: string;
+      badge: string;
+      nameLabel: string;
+      namePlaceholder: string;
+      phoneLabel: string;
+      phonePlaceholder: string;
+      pickupLabel: string;
+      pickupPlaceholder: string;
+      destLabel: string;
+      destPlaceholder: string;
+      dateLabel: string;
+      today: string;
+      tomorrow: string;
+      vehicleGuestsLabel: string;
+      customCarLabel: string;
+      customCarPlaceholder: string;
+      vehicleOptions: {
+        tempo: string;
+        innova: string;
+        ertiga: string;
+        etios: string;
+        other: string;
+      };
+      guestOne: string;
+      guestMany: (n: number) => string;
+      submit: string;
+      errName: string;
+      errPhone: string;
+      errDest: string;
+      errDate: string;
+    };
+  }
+> = {
+  en: {
+    nav: {
+      services: 'Services',
+      bookNow: 'Book Now',
+      home: 'Home',
+      about: 'About',
+      gallery: 'Gallery',
+      contact: 'Contact',
+      regions: {
+        ongole: 'Ongole & Prakasam',
+        ap: 'Andhra Pradesh',
+        tg: 'Telangana',
+        tn: 'Tamil Nadu',
+        india: 'All India',
+      },
+      items: {
+        tempo12: '12+1 AC Tempo Traveller',
+        airport: 'Airport Pickup & Drop (Hyderabad / Vijayawada)',
+        cars: 'AC Cars (Innova / Ertiga / Etios)',
+        wedding: 'Wedding & Group Shuttles',
+        srisailam: 'Srisailam, Mahanandi & Yaganti',
+        tirupati: 'Tirupati, Tirumala & Kanipakam',
+        vijayawada: 'Vijayawada Kanaka Durga',
+        hyderabad: 'Hyderabad & RGIA Airport',
+        arunachalam: 'Arunachalam, Kanchipuram & Vellore',
+        permits: 'All-India 12+1 Tempo Permits',
+        kerala: 'Kerala, Shirdi & Varanasi Tours',
+        custom: 'Custom Family & Pilgrimage Tours',
+      },
+    },
+    footer: {
+      brandName: 'Sri Sai Travels',
+      brandSub: 'Ongole · 30+ Years',
+      tagline:
+        'Trusted 12+1 Seater AC Force Tempo Travellers & chauffeur-driven AC cars for pilgrimage, family, wedding & All-India journeys.',
+      quickLinks: 'Quick Links',
+      popularRoutes: 'Popular Routes',
+      directDesk: 'Direct Desk',
+      home: 'Home',
+      aboutCompany: 'About Company',
+      services: 'Services',
+      gallery: 'Gallery',
+      contactUs: 'Contact Us',
+      routeSrisailam: 'Srisailam & Mahanandi',
+      routeTirupati: 'Tirupati & Kanipakam',
+      routeVjaHyd: 'Vijayawada, HYD & Airport',
+      routeAllIndia: 'Arunachalam & All-India',
+      address: 'Trunk Road, Ongole, Prakasam District, Andhra Pradesh 523001',
+      hours: 'Open 24 Hours · 7 Days',
+      googleReviews: 'Google Reviews ↗',
+      bookNow: 'Book Now →',
+      copyright: 'Sri Sai Travels, Ongole. All rights reserved.',
+      proprietor: 'Proprietor: Vasu · Direct Owner Service',
+    },
+    pages: {
+      '/about': {
+        eyebrow: 'About Company · 30+ Years in Ongole',
+        title: 'Sri Sai Travels, Ongole',
+        subtitle:
+          'Three decades of calm, punctual pilgrimage and family travel across Andhra Pradesh, Telangana, Tamil Nadu & All-India — led directly by proprietor Vasu.',
+      },
+      '/services': {
+        eyebrow: 'Our Services · 24/7 Chauffeur-Driven',
+        title: 'Tempo Travellers, AC Cars & Airport Transfers',
+        subtitle:
+          '12+1 Seater AC Force Tempo Travellers with LED TV and chauffeur-driven Innova Crysta, Ertiga & Etios cars for temples, weddings, and outstation tours.',
+      },
+      '/gallery': {
+        eyebrow: 'Client Trips & Fleet Album',
+        title: 'Real Journeys From Ongole',
+        subtitle:
+          'Browse our 12+1 Seater AC Force Tempo Traveller, interiors, and recent family & pilgrimage trips across South & North India.',
+      },
+      '/contact': {
+        eyebrow: 'Contact Us · Open 24 Hours',
+        title: 'Direct Owner Booking Desk',
+        subtitle:
+          'Speak directly with Vasu on +91 94925 49639 or send your trip details on WhatsApp for transparent per-km rates.',
+      },
+      '/book': {
+        eyebrow: 'Online Trip Quote · Instant WhatsApp',
+        title: 'Book Your Tempo or Car',
+        subtitle:
+          'Select your travel date, destination, vehicle, and guest count — your quote request goes straight to our WhatsApp desk.',
+      },
+      aboutCards: [
+        {
+          title: '30+ Years Experience',
+          desc: 'Serving Ongole, Chirala, Kandukur & Prakasam District families with spotless vehicles and courteous, highway-experienced drivers.',
+        },
+        {
+          title: 'Direct Owner Accountability',
+          desc: 'No call centers or middlemen. You speak directly with proprietor Vasu for clear per-km billing and zero hidden charges.',
+        },
+        {
+          title: 'All-India Tourist Permits',
+          desc: '12+1 Seater AC Force Tempo Traveller with LED TV plus Innova Crysta, Ertiga & Etios ready 24/7 for inter-state pilgrimages.',
+        },
+      ],
+      serviceCards: [
+        {
+          title: '12+1 AC Force Tempo Traveller',
+          desc: 'Push-back leatherette seats, dual-zone roof AC, LED TV, privacy curtains & luggage carrier — ideal for family yatras and group tours.',
+        },
+        {
+          title: 'Chauffeur-Driven AC Cars',
+          desc: 'Spotless Toyota Innova Crysta, Maruti Ertiga & Toyota Etios for Hyderabad & Vijayawada airport pickups, station drops, and outstation visits.',
+        },
+        {
+          title: 'Wedding & Event Shuttles',
+          desc: 'Coordinated vehicles for marriages, receptions, and guest transfers from Ongole Railway Station, Bus Stand, or anywhere in Ongole.',
+        },
+      ],
+      routeSectionTitle: 'Signature Route Packages',
+      directContact: 'Direct Contact',
+      viewOnMaps: 'View on Google Maps ↗',
+    },
+    form: {
+      eyebrow: 'Instant WhatsApp Quote',
+      title: 'Request Your Trip Fare',
+      badge: '24/7 Direct Owner Desk',
+      nameLabel: 'Your Name *',
+      namePlaceholder: 'e.g. Ramesh',
+      phoneLabel: 'Mobile Number *',
+      phonePlaceholder: 'e.g. 98480 12345',
+      pickupLabel: 'Pickup Location',
+      pickupPlaceholder: 'Ongole / Railway Station / Bus Stand',
+      destLabel: 'Destination *',
+      destPlaceholder: 'Type destination (e.g. Srisailam, Tirupati, Kerala)',
+      dateLabel: 'Travel Date',
+      today: 'Today',
+      tomorrow: 'Tomorrow',
+      vehicleGuestsLabel: 'Vehicle & Guests',
+      customCarLabel: 'Preferred Car / Vehicle Name',
+      customCarPlaceholder: 'e.g. Dzire, Crysta Hycross, SUV, or 2 cars together',
+      vehicleOptions: {
+        tempo: '12+1 AC Tempo',
+        innova: 'Innova Crysta',
+        ertiga: 'Maruti Ertiga',
+        etios: 'Toyota Etios',
+        other: 'Other / Custom Car',
+      },
+      guestOne: '1 Guest',
+      guestMany: (n) => `${n} Guests`,
+      submit: 'Send Quote on WhatsApp',
+      errName: 'Please enter your name.',
+      errPhone: 'Please enter a valid 10-digit mobile number.',
+      errDest: 'Please enter your destination.',
+      errDate: 'Please choose today or a future travel date.',
+    },
+  },
+  te: {
+    nav: {
+      services: 'సేవలు',
+      bookNow: 'బుక్ చేయండి',
+      home: 'హోమ్',
+      about: 'మా గురించి',
+      gallery: 'గ్యాలరీ',
+      contact: 'సంప్రదించండి',
+      regions: {
+        ongole: 'ఒంగోలు & ప్రకాశం',
+        ap: 'ఆంధ్రప్రదేశ్',
+        tg: 'తెలంగాణ',
+        tn: 'తమిళనాడు',
+        india: 'ఆల్-ఇండియా',
+      },
+      items: {
+        tempo12: '12+1 ఏసీ టెంపో ట్రావెలర్',
+        airport: 'ఎయిర్‌పోర్ట్ పికప్ & డ్రాప్ (హైదరాబాద్ / విజయవాడ)',
+        cars: 'ఏసీ కార్లు (ఇన్నోవా / ఎర్టిగా / ఇటియోస్)',
+        wedding: 'పెళ్లిళ్లు & గ్రూప్ షటిల్ సేవలు',
+        srisailam: 'శ్రీశైలం, మహానంది & యాగంటి',
+        tirupati: 'తిరుపతి, తిరుమల & కాణిపాకం',
+        vijayawada: 'విజయవాడ కనకదుర్గమ్మ',
+        hyderabad: 'హైదరాబాద్ & శంషాబాద్ ఎయిర్‌పోర్ట్',
+        arunachalam: 'అరుణాచలం, కాంచీపురం & వెల్లూరు',
+        permits: 'ఆల్-ఇండియా 12+1 టెంపో పర్మిట్లు',
+        kerala: 'కేరళ, షిర్డీ & వారణాసి యాత్రలు',
+        custom: 'కస్టమ్ ఫ్యామిలీ & తీర్థయాత్రలు',
+      },
+    },
+    footer: {
+      brandName: 'శ్రీ సాయి ట్రావెల్స్',
+      brandSub: 'ఒంగోలు · 30+ ఏళ్ల అనుభవం',
+      tagline:
+        'పుణ్యక్షేత్రాలు, కుటుంబ ప్రయాణాలు, పెళ్లిళ్లు మరియు ఆల్-ఇండియా యాత్రలకు నమ్మకమైన 12+1 సీటర్ ఏసీ టెంపో ట్రావెలర్లు & డ్రైవర్‌తో కూడిన ఏసీ కార్లు.',
+      quickLinks: 'త్వరిత లింకులు',
+      popularRoutes: 'ప్రముఖ రూట్లు',
+      directDesk: 'డైరెక్ట్ బుకింగ్ డెస్క్',
+      home: 'హోమ్',
+      aboutCompany: 'సంస్థ గురించి',
+      services: 'సేవలు',
+      gallery: 'గ్యాలరీ',
+      contactUs: 'సంప్రదించండి',
+      routeSrisailam: 'శ్రీశైలం & మహానంది',
+      routeTirupati: 'తిరుపతి & కాణిపాకం',
+      routeVjaHyd: 'విజయవాడ, హైదరాబాద్ & ఎయిర్‌పోర్ట్',
+      routeAllIndia: 'అరుణాచలం & ఆల్-ఇండియా',
+      address: 'ట్రంక్ రోడ్, ఒంగోలు, ప్రకాశం జిల్లా, ఆంధ్రప్రదేశ్ 523001',
+      hours: '24 గంటలూ · 7 రోజులు అందుబాటులో',
+      googleReviews: 'గూగుల్ రివ్యూస్ ↗',
+      bookNow: 'బుక్ చేయండి →',
+      copyright: 'శ్రీ సాయి ట్రావెల్స్, ఒంగోలు. సర్వ హక్కులు ప్రత్యేకించబడినవి.',
+      proprietor: 'యజమాని: వాసు · నేరుగా యజమాని సేవ',
+    },
+    pages: {
+      '/about': {
+        eyebrow: 'మా సంస్థ గురించి · ఒంగోలులో 30+ ఏళ్ల అనుభవం',
+        title: 'శ్రీ సాయి ట్రావెల్స్, ఒంగోలు',
+        subtitle:
+          'ఆంధ్రప్రదేశ్, తెలంగాణ, తమిళనాడు మరియు ఆల్-ఇండియా అంతటా 30 ఏళ్లకు పైగా నమ్మకమైన, సమయపాలనతో కూడిన కుటుంబ మరియు పుణ్యక్షేత్ర ప్రయాణాలు — యజమాని వాసు పర్యవేక్షణలో.',
+      },
+      '/services': {
+        eyebrow: 'మా సేవలు · 24/7 డ్రైవర్‌తో కూడిన వాహనాలు',
+        title: 'టెంపో ట్రావెలర్లు, ఏసీ కార్లు & ఎయిర్‌పోర్ట్ సేవలు',
+        subtitle:
+          'దేవాలయ యాత్రలు, పెళ్లిళ్లు మరియు అవుట్‌స్టేషన్ టూర్ల కోసం ఎల్‌ఈడీ టీవీతో కూడిన 12+1 సీటర్ ఏసీ టెంపో ట్రావెలర్లు, ఇన్నోవా క్రిస్టా, ఎర్టిగా & ఇటియోస్ కార్లు.',
+      },
+      '/gallery': {
+        eyebrow: 'కస్టమర్ ప్రయాణాలు & వాహనాల ఆల్బమ్',
+        title: 'ఒంగోలు నుండి మా నిజమైన ప్రయాణాలు',
+        subtitle:
+          'మా 12+1 సీటర్ ఏసీ ఫోర్స్ టెంపో ట్రావెలర్, ఇంటీరియర్ మరియు కుటుంబ, పుణ్యక్షేత్ర యాత్రల ఫోటోలను చూడండి.',
+      },
+      '/contact': {
+        eyebrow: 'సంప్రదించండి · 24 గంటలూ అందుబాటులో',
+        title: 'డైరెక్ట్ ఓనర్ బుకింగ్ డెస్క్',
+        subtitle:
+          'స్పష్టమైన కిలోమీటర్ ధరల కోసం నేరుగా వాసు గారికి +91 94925 49639 లో కాల్ చేయండి లేదా వాట్సాప్‌లో వివరాలు పంపండి.',
+      },
+      '/book': {
+        eyebrow: 'ఆన్‌లైన్ కొటేషన్ · తక్షణ వాట్సాప్',
+        title: 'మీ టెంపో లేదా కారును బుక్ చేయండి',
+        subtitle:
+          'మీ ప్రయాణ తేదీ, గమ్యస్థానం, వాహనం మరియు సభ్యుల సంఖ్యను ఎంచుకోండి — మీ విజ్ఞప్తి నేరుగా మా వాట్సాప్‌కు వస్తుంది.',
+      },
+      aboutCards: [
+        {
+          title: '30+ ఏళ్ల అనుభవం',
+          desc: 'శుభ్రమైన వాహనాలు మరియు అనుభవజ్ఞులైన డ్రైవర్లతో ఒంగోలు, చీరాల, కందుకూరు మరియు ప్రకాశం జిల్లా కుటుంబాలకు నిరంతర సేవ.',
+        },
+        {
+          title: 'నేరుగా యజమాని బాధ్యత',
+          desc: 'కాల్ సెంటర్లు లేదా మధ్యవర్తులు లేరు. స్పష్టమైన బిల్లింగ్ మరియు దాచిన ఛార్జీలు లేకుండా నేరుగా వాసు గారితో మాట్లాడండి.',
+        },
+        {
+          title: 'ఆల్-ఇండియా టూరిస్ట్ పర్మిట్లు',
+          desc: 'అంతర్రాష్ట్ర తీర్థయాత్రల కోసం ఎల్‌ఈడీ టీవీతో కూడిన 12+1 ఏసీ టెంపో ట్రావెలర్, ఇన్నోవా క్రిస్టా, ఎర్టిగా & ఇటియోస్ 24/7 సిద్ధం.',
+        },
+      ],
+      serviceCards: [
+        {
+          title: '12+1 ఏసీ ఫోర్స్ టెంపో ట్రావెలర్',
+          desc: 'పుష్-బ్యాక్ సీట్లు, డ్యూయల్-జోన్ ఏసీ, ఎల్‌ఈడీ టీవీ, కర్టెన్లు & లగేజ్ క్యారియర్ — కుటుంబ యాత్రలు, గ్రూప్ టూర్లకు ఉత్తమం.',
+        },
+        {
+          title: 'డ్రైవర్‌తో కూడిన ఏసీ కార్లు',
+          desc: 'హైదరాబాద్ & విజయవాడ ఎయిర్‌పోర్ట్ పికప్‌లు, రైల్వే స్టేషన్ డ్రాప్‌లు మరియు అవుట్‌స్టేషన్ ప్రయాణాలకు ఇన్నోవా క్రిస్టా, ఎర్టిగా & ఇటియోస్.',
+        },
+        {
+          title: 'పెళ్లిళ్లు & ఫంక్షన్ షటిల్ సేవలు',
+          desc: 'ఒంగోలు రైల్వే స్టేషన్, బస్ స్టాండ్ లేదా ఒంగోలులో ఎక్కడి నుండైనా పెళ్లిళ్లు మరియు రిసెప్షన్ల కోసం వాహనాల సమన్వయ సేవ.',
+        },
+      ],
+      routeSectionTitle: 'ప్రముఖ రూట్ ప్యాకేజీలు',
+      directContact: 'నేరుగా సంప్రదించండి',
+      viewOnMaps: 'గూగుల్ మ్యాప్స్‌లో చూడండి ↗',
+    },
+    form: {
+      eyebrow: 'తక్షణ వాట్సాప్ కొటేషన్',
+      title: 'మీ ప్రయాణ ధరను తెలుసుకోండి',
+      badge: '24/7 డైరెక్ట్ ఓనర్ డెస్క్',
+      nameLabel: 'మీ పేరు *',
+      namePlaceholder: 'ఉదా: రమేష్',
+      phoneLabel: 'మొబైల్ నంబర్ *',
+      phonePlaceholder: 'ఉదా: 98480 12345',
+      pickupLabel: 'పికప్ ప్రాంతం',
+      pickupPlaceholder: 'ఒంగోలు / రైల్వే స్టేషన్ / బస్ స్టాండ్',
+      destLabel: 'గమ్యస్థానం *',
+      destPlaceholder: 'గమ్యస్థానం టైప్ చేయండి (ఉదా: శ్రీశైలం, తిరుపతి)',
+      dateLabel: 'ప్రయాణ తేదీ',
+      today: 'ఈరోజు',
+      tomorrow: 'రేపు',
+      vehicleGuestsLabel: 'వాహనం & ప్రయాణికులు',
+      customCarLabel: 'మీకు కావలసిన కారు / వాహనం పేరు',
+      customCarPlaceholder: 'ఉదా: డిజైర్, హైక్రాస్, ఎస్‌యూవీ లేదా 2 కార్లు',
+      vehicleOptions: {
+        tempo: '12+1 ఏసీ టెంపో',
+        innova: 'ఇన్నోవా క్రిస్టా',
+        ertiga: 'మారుతి ఎర్టిగా',
+        etios: 'టయోటా ఇటియోస్',
+        other: 'ఇతర / కస్టమ్ కారు',
+      },
+      guestOne: '1 వ్యక్తి',
+      guestMany: (n) => `${n} మంది`,
+      submit: 'వాట్సాప్‌లో కొటేషన్ పంపండి',
+      errName: 'దయచేసి మీ పేరును నమోదు చేయండి.',
+      errPhone: 'దయచేసి సరైన 10-అంకెల మొబైల్ నంబర్ నమోదు చేయండి.',
+      errDest: 'దయచేసి గమ్యస్థానాన్ని నమోదు చేయండి.',
+      errDate: 'దయచేసి ఈరోజు లేదా భవిష్యత్ తేదీని ఎంచుకోండి.',
+    },
+  },
+  hi: {
+    nav: {
+      services: 'सेवाएँ',
+      bookNow: 'बुक करें',
+      home: 'होम',
+      about: 'हमारे बारे में',
+      gallery: 'गैलरी',
+      contact: 'संपर्क करें',
+      regions: {
+        ongole: 'ओंगोल व प्रकाशम',
+        ap: 'आंध्र प्रदेश',
+        tg: 'तेलंगाना',
+        tn: 'तमिलनाडु',
+        india: 'ऑल इंडिया',
+      },
+      items: {
+        tempo12: '12+1 एसी टेम्पो ट्रैवलर',
+        airport: 'एयरपोर्ट पिकअप व ड्रॉप (हैदराबाद / विजयवाड़ा)',
+        cars: 'एसी कारें (इनोवा / अर्टिगा / इटियोस)',
+        wedding: 'शादी व ग्रुप शटल सेवाएँ',
+        srisailam: 'श्रीशैलम, महानंदी व यागंती',
+        tirupati: 'तिरुपति, तिरुमला व काणिपाकम',
+        vijayawada: 'विजयवाड़ा कनक दुर्गा',
+        hyderabad: 'हैदराबाद व शमशाबाद एयरपोर्ट',
+        arunachalam: 'अरुणाचलम, कांचीपुरम व वेल्लोर',
+        permits: 'ऑल-इंडिया 12+1 टेम्पो परमिट',
+        kerala: 'केरल, शिरडी व वाराणसी टूर',
+        custom: 'कस्टम फैमिली व तीर्थयात्राएँ',
+      },
+    },
+    footer: {
+      brandName: 'श्री साईं ट्रैवल्स',
+      brandSub: 'ओंगोल · 30+ साल का अनुभव',
+      tagline:
+        'तीर्थयात्रा, पारिवारिक सफर, शादी व ऑल-इंडिया टूर के लिए भरोसेमंद 12+1 सीटर एसी टेम्पो ट्रैवलर और ड्राइवर सहित एसी कारें।',
+      quickLinks: 'त्वरित लिंक',
+      popularRoutes: 'प्रमुख रूट',
+      directDesk: 'सीधा बुकिंग डेस्क',
+      home: 'होम',
+      aboutCompany: 'कंपनी के बारे में',
+      services: 'सेवाएँ',
+      gallery: 'गैलरी',
+      contactUs: 'संपर्क करें',
+      routeSrisailam: 'श्रीशैलम व महानंदी',
+      routeTirupati: 'तिरुपति व काणिपाकम',
+      routeVjaHyd: 'विजयवाड़ा, हैदराबाद व एयरपोर्ट',
+      routeAllIndia: 'अरुणाचलम व ऑल-इंडिया',
+      address: 'ट्रंक रोड, ओंगोल, प्रकाशम जिला, आंध्र प्रदेश 523001',
+      hours: '24 घंटे · सातों दिन उपलब्ध',
+      googleReviews: 'गूगल रिव्यू ↗',
+      bookNow: 'बुक करें →',
+      copyright: 'श्री साईं ट्रैवल्स, ओंगोल। सर्वाधिकार सुरक्षित।',
+      proprietor: 'स्वामी: वासु · सीधी ऑनर सेवा',
+    },
+    pages: {
+      '/about': {
+        eyebrow: 'कंपनी के बारे में · ओंगोल में 30+ वर्षों का विश्वास',
+        title: 'श्री साईं ट्रैवल्स, ओंगोल',
+        subtitle:
+          'आंध्र प्रदेश, तेलंगाना, तमिलनाडु और पूरे भारत में तीन दशकों से सुरक्षित, समय पर तीर्थ व पारिवारिक यात्राएँ — स्वामी वासु के सीधे मार्गदर्शन में।',
+      },
+      '/services': {
+        eyebrow: 'हमारी सेवाएँ · 24/7 ड्राइवर सहित वाहन',
+        title: 'टेम्पो ट्रैवलर, एसी कारें व एयरपोर्ट सेवाएँ',
+        subtitle:
+          'मंदिर दर्शन, शादी और आउटस्टेशन टूर के लिए एलईडी टीवी सहित 12+1 सीटर एसी टेम्पो ट्रैवलर, इनोवा क्रिस्टा, अर्टिगा और इटियोस कारें।',
+      },
+      '/gallery': {
+        eyebrow: 'ग्राहक यात्राएँ व वाहन एल्बम',
+        title: 'ओंगोल से हमारी वास्तविक यात्राएँ',
+        subtitle:
+          'हमारी 12+1 सीटर एसी फोर्स टेम्पो ट्रैवलर, इंटीरियर और परिवार व तीर्थ यात्राओं की तस्वीरें देखें।',
+      },
+      '/contact': {
+        eyebrow: 'संपर्क करें · 24 घंटे उपलब्ध',
+        title: 'डायरेक्ट ऑनर बुकिंग डेस्क',
+        subtitle:
+          'सही प्रति-किमी किराए के लिए सीधे वासु से +91 94925 49639 पर बात करें या व्हाट्सएप पर यात्रा विवरण भेजें।',
+      },
+      '/book': {
+        eyebrow: 'ऑनलाइन कोटेशन · तुरंत व्हाट्सएप',
+        title: 'अपना टेम्पो या कार बुक करें',
+        subtitle:
+          'यात्रा की तारीख, गंतव्य, वाहन और यात्रियों की संख्या चुनें — आपका अनुरोध सीधे हमारे व्हाट्सएप डेस्क पर जाएगा।',
+      },
+      aboutCards: [
+        {
+          title: '30+ वर्षों का अनुभव',
+          desc: 'साफ-सुथरे वाहनों और अनुभवी ड्राइवरों के साथ ओंगोल, चिराला, कंदुकुर और प्रकाशम जिले के परिवारों की विश्वसनीय सेवा।',
+        },
+        {
+          title: 'सीधे मालिक की जिम्मेदारी',
+          desc: 'कोई कॉल सेंटर या बिचौलिया नहीं। पारदर्शी बिलिंग और बिना छिपे शुल्क के सीधे वासु जी से बात करें।',
+        },
+        {
+          title: 'ऑल-इंडिया टूरिस्ट परमिट',
+          desc: 'अंतरराज्यीय तीर्थयात्राओं के लिए एलईडी टीवी सहित 12+1 एसी टेम्पो ट्रैवलर, इनोवा क्रिस्टा, अर्टिगा और इटियोस 24/7 तैयार।',
+        },
+      ],
+      serviceCards: [
+        {
+          title: '12+1 एसी फोर्स टेम्पो ट्रैवलर',
+          desc: 'पुश-बैक सीटें, डुअल-ज़ोन एसी, एलईडी टीवी, पर्दे और लगेज कैरियर — पारिवारिक व ग्रुप यात्राओं के लिए सर्वोत्तम।',
+        },
+        {
+          title: 'ड्राइवर सहित एसी कारें',
+          desc: 'हैदराबाद व विजयवाड़ा एयरपोर्ट पिकअप, रेलवे स्टेशन ड्रॉप और आउटस्टेशन सफर के लिए इनोवा क्रिस्टा, अर्टिगा व इटियोस।',
+        },
+        {
+          title: 'शादी व फंक्शन शटल सेवा',
+          desc: 'ओंगोल रेलवे स्टेशन, बस स्टैंड या शहर में कहीं से भी शादी और रिसेप्शन मेहमानों के लिए समयबद्ध वाहन व्यवस्था।',
+        },
+      ],
+      routeSectionTitle: 'प्रमुख रूट पैकेज',
+      directContact: 'सीधा संपर्क',
+      viewOnMaps: 'गूगल मैप्स पर देखें ↗',
+    },
+    form: {
+      eyebrow: 'तुरंत व्हाट्सएप कोटेशन',
+      title: 'अपनी यात्रा का किराया जानें',
+      badge: '24/7 डायरेक्ट ऑनर डेस्क',
+      nameLabel: 'आपका नाम *',
+      namePlaceholder: 'उदा: रमेश',
+      phoneLabel: 'मोबाइल नंबर *',
+      phonePlaceholder: 'उदा: 98480 12345',
+      pickupLabel: 'पिकअप स्थान',
+      pickupPlaceholder: 'ओंगोल / रेलवे स्टेशन / बस स्टैंड',
+      destLabel: 'गंतव्य *',
+      destPlaceholder: 'गंतव्य लिखें (उदा: श्रीशैलम, तिरुपति, केरल)',
+      dateLabel: 'यात्रा की तारीख',
+      today: 'आज',
+      tomorrow: 'कल',
+      vehicleGuestsLabel: 'वाहन व यात्री',
+      customCarLabel: 'पसंदीदा कार / वाहन का नाम',
+      customCarPlaceholder: 'उदा: डिजायर, हाइक्रॉस, एसयूवी या 2 कारें',
+      vehicleOptions: {
+        tempo: '12+1 एसी टेम्पो',
+        innova: 'इनोवा क्रिस्टा',
+        ertiga: 'मारुति अर्टिगा',
+        etios: 'टोयोटा इटियोस',
+        other: 'अन्य / कस्टम कार',
+      },
+      guestOne: '1 यात्री',
+      guestMany: (n) => `${n} यात्री`,
+      submit: 'व्हाट्सएप पर कोटेशन भेजें',
+      errName: 'कृपया अपना नाम दर्ज करें।',
+      errPhone: 'कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।',
+      errDest: 'कृपया गंतव्य दर्ज करें।',
+      errDate: 'कृपया आज या आने वाली तारीख चुनें।',
+    },
+  },
+};

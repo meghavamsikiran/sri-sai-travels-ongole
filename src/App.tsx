@@ -42,6 +42,7 @@ import { ScrollHighway } from './components/ScrollHighway';
 import { GalleryLightbox } from './components/GalleryLightbox';
 import { LocalSeoFaq } from './components/LocalSeoFaq';
 import { RoutePage } from './components/RoutePage';
+import { StaticInfoPage, type StaticPageSlug } from './components/StaticInfoPage';
 
 const HOME_TITLE =
   'Sri Sai Travels Ongole | Tempo Travels & Car Rentals — Srisailam, Tirupati & All-India';
@@ -299,6 +300,32 @@ export default function App() {
         onChangeLang={setLang}
         onNavigate={navigate}
       />
+    );
+  }
+
+  const staticSlugs: StaticPageSlug[] = ['/about', '/services', '/gallery', '/contact'];
+  if (staticSlugs.includes(pathname as StaticPageSlug)) {
+    const staticGallery = localizedAlbumPhotos.map((p) => ({
+      src: p.src,
+      title: p.title,
+      category: p.categoryLabel,
+    }));
+    return (
+      <>
+        <StaticInfoPage
+          slug={pathname as StaticPageSlug}
+          onBack={() => navigate('/')}
+          onNavigate={navigate}
+          galleryItems={staticGallery}
+          onOpenLightbox={(idx) => setLightboxIdx(idx)}
+        />
+        <GalleryLightbox
+          photos={localizedAlbumPhotos}
+          activeIndex={lightboxIdx}
+          onChangeIndex={setLightboxIdx}
+          lang={lang}
+        />
+      </>
     );
   }
 
@@ -1457,12 +1484,12 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-5 text-[11px] font-medium tracking-[0.16em] text-[#A69C8E] uppercase">
-            <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="transition hover:text-[#D4AF6A]">Home</a>
-            <a href="#experience" onClick={(e) => { e.preventDefault(); scrollToSection('experience'); }} className="transition hover:text-[#D4AF6A]">About Company</a>
-            <a href="#route-atlas" onClick={(e) => { e.preventDefault(); scrollToSection('route-atlas'); }} className="transition hover:text-[#D4AF6A]">Services</a>
-            <a href="#gallery" onClick={(e) => { e.preventDefault(); scrollToSection('gallery'); }} className="transition hover:text-[#D4AF6A]">Gallery</a>
+            <a href="/" onClick={(e) => { e.preventDefault(); navigate('/'); }} className="transition hover:text-[#D4AF6A]">Home</a>
+            <a href="/about" onClick={(e) => { e.preventDefault(); navigate('/about'); }} className="transition hover:text-[#D4AF6A]">About Company</a>
+            <a href="/services" onClick={(e) => { e.preventDefault(); navigate('/services'); }} className="transition hover:text-[#D4AF6A]">Services</a>
+            <a href="/gallery" onClick={(e) => { e.preventDefault(); navigate('/gallery'); }} className="transition hover:text-[#D4AF6A]">Gallery</a>
             <a href="#fleet" onClick={(e) => { e.preventDefault(); scrollToSection('fleet'); }} className="transition hover:text-[#D4AF6A]">{t.nav.fleet}</a>
-            <a href={PHONE_LINK} onClick={() => trackEvent('call_click', 'footer_contact')} className="transition hover:text-[#D4AF6A]">Contact Us</a>
+            <a href="/contact" onClick={(e) => { e.preventDefault(); navigate('/contact'); }} className="transition hover:text-[#D4AF6A]">Contact Us</a>
             <a
               href={GOOGLE_REVIEW_URL}
               target="_blank"

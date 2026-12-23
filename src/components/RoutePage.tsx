@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { ArrowRight, Check, Clock, MapPin, Phone, Route } from 'lucide-react';
-import { JOURNEYS, PHONE_LINK, mapsDeviceUrl, waUrl } from '../data/siteData';
+import { JOURNEYS, PHONE_LINK, mapsDeviceInfo, waUrl } from '../data/siteData';
 import { ROUTE_GUIDES, SITE_URL, type RouteGuide } from '../data/routes';
 import { COPY, type Lang } from '../data/translations';
 import { BOOKING_DETAILS, UI_COPY } from '../data/uiCopy';
@@ -35,15 +35,17 @@ export function RoutePage({ route, lang, onNavigate }: RoutePageProps) {
   }, [route, lang, ui.seo.ogLocale]);
 
   const otherRoutes = ROUTE_GUIDES.filter((r) => r.slug !== route.slug);
-  const ROUTE_JOURNEY_MAP: Record<string, number> = {
-    'srisailam-tempo-traveller-ongole': 1,
-    'tirupati-tempo-traveller-ongole': 2,
-    'vijayawada-hyderabad-car-tempo-ongole': 3,
-    'all-india-tempo-traveller-ongole': 5,
+  const ROUTE_JOURNEY_IDS: Record<string, number[]> = {
+    'srisailam-tempo-traveller-ongole': [1],
+    'tirupati-tempo-traveller-ongole': [2],
+    'vijayawada-hyderabad-car-tempo-ongole': [3, 4, 7],
+    'all-india-tempo-traveller-ongole': [5, 9, 6, 8],
   };
-  const mapsDirectionsUrl = JOURNEYS.find(
-    (j) => j.id === ROUTE_JOURNEY_MAP[route.slug]
-  )?.mapsRouteUrl;
+  const routeDirectionsList = (ROUTE_JOURNEY_IDS[route.slug] ?? [])
+    .map((id) => JOURNEYS.find((j) => j.id === id))
+    .filter((j): j is (typeof JOURNEYS)[number] & { mapsRouteUrl: string } =>
+      Boolean(j?.mapsRouteUrl)
+    );
 
   return (
     <main className="min-h-screen bg-[#120D0B] pt-16 text-[#FAF3EC] antialiased sm:pt-[68px]">
@@ -115,18 +117,27 @@ export function RoutePage({ route, lang, onNavigate }: RoutePageProps) {
               <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" />
               <span>{t.whatsappQuote}</span>
             </a>
-            {mapsDirectionsUrl && (
-              <a
-                href={mapsDeviceUrl(mapsDirectionsUrl)}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={ui.aria.openDirectionsFor(route.title[lang])}
-                className="inline-flex items-center gap-2 rounded-full border border-[#E28F6E]/45 bg-[#E28F6E]/10 px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#F4C9B6] uppercase transition hover:border-[#E28F6E] hover:bg-[#E28F6E]/20"
-              >
-                <DirectionsGlyph className="h-4 w-4" />
-                <span>{ui.aria.routeDirections}</span>
-              </a>
-            )}
+            {routeDirectionsList.map((j) => {
+              const info = mapsDeviceInfo(j.mapsRouteUrl);
+              const label =
+                routeDirectionsList.length === 1
+                  ? ui.aria.routeDirections
+                  : t.journeys[j.id]?.title ?? j.title;
+              return (
+                <a
+                  key={j.id}
+                  href={info.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={info.trimmed ? ui.aria.mapsMobileNote : ui.aria.routeDirections}
+                  aria-label={ui.aria.openDirectionsFor(t.journeys[j.id]?.title ?? j.title)}
+                  className="inline-flex items-center gap-2 rounded-full border border-[#E28F6E]/45 bg-[#E28F6E]/10 px-5 py-3 text-xs font-semibold tracking-[0.1em] text-[#F4C9B6] transition hover:border-[#E28F6E] hover:bg-[#E28F6E]/20"
+                >
+                  <DirectionsGlyph className="h-4 w-4 shrink-0" />
+                  <span>{label}</span>
+                </a>
+              );
+            })}
           </div>
         </div>
       </section>

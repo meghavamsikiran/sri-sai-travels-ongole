@@ -35,6 +35,7 @@ export const UI_COPY: Record<
       ownerAlt: string;
       ctaHighwayAlt: string;
       routeDirections: string;
+      mapsMobileNote: string;
       openDirectionsFor: (title: string) => string;
     };
     search: {
@@ -252,6 +253,7 @@ export const UI_COPY: Record<
       ownerAlt: 'Vasu — Proprietor and Lead Driver, Sri Sai Travels Ongole',
       ctaHighwayAlt: 'Scenic South Indian ghat highway leading toward a hilltop temple at dusk',
       routeDirections: 'Route Directions',
+      mapsMobileNote: 'Mobile Maps shows first 3 stops — full list above',
       openDirectionsFor: (title) => `Open Google Maps route directions for ${title}`,
     },
     search: {
@@ -335,7 +337,7 @@ export const UI_COPY: Record<
       contactUs: 'Contact Us',
       routeSrisailam: 'Srisailam, Mantralayam & Ahobilam',
       routeTirupati: 'Tirumala Tirupati & Talakona',
-      routeVjaHyd: 'Vijayawada, Godavari & HYD Airport',
+      routeVjaHyd: 'Vijayawada, Annavaram & HYD Airport',
       routeAllIndia: 'TN, Puducherry, Kerala & Karnataka',
       address: 'Trunk Road, Ongole, Prakasam District, Andhra Pradesh 523001',
       hours: 'Open 24 Hours · 7 Days',
@@ -401,7 +403,7 @@ export const UI_COPY: Record<
         },
         {
           title: 'Wedding & Event Shuttles',
-          desc: 'Coordinated vehicles for marriages, receptions, and guest transfers from Ongole Railway Station, Bus Stand, or anywhere in Ongole.',
+          desc: 'Coordinated Tempo Travellers and AC cars for marriages, receptions, and guest transfers — locally in Ongole and for outstation venues.',
         },
       ],
       routeSectionTitle: 'Signature Route Packages',
@@ -417,7 +419,7 @@ export const UI_COPY: Record<
       phoneLabel: 'Mobile Number *',
       phonePlaceholder: 'e.g. 98480 12345',
       pickupLabel: 'Pickup Location',
-      pickupPlaceholder: 'Ongole / Railway Station / Bus Stand',
+      pickupPlaceholder: 'e.g. Ongole (area / landmark)',
       defaultPickup: 'Ongole',
       destLabel: 'Destination *',
       destPlaceholder: 'Type destination (e.g. Srisailam, Tirupati, Kerala)',
@@ -530,6 +532,7 @@ export const UI_COPY: Record<
       ownerAlt: 'వాసు — శ్రీ సాయి ట్రావెల్స్ ఒంగోలు యజమాని & డ్రైవర్',
       ctaHighwayAlt: 'సాయంత్రం వేళ కొండ ఆలయం వైపు వెళ్లే దక్షిణ భారత ఘాట్ రోడ్డు',
       routeDirections: 'రూట్ మ్యాప్ దిశలు',
+      mapsMobileNote: 'మొబైల్ మ్యాప్స్ మొదటి 3 స్టాప్‌లనే చూపిస్తుంది',
       openDirectionsFor: (title) => `${title} కోసం గూగుల్ మ్యాప్స్ రూట్ దిశలు తెరవండి`,
     },
     search: {
@@ -613,7 +616,7 @@ export const UI_COPY: Record<
       contactUs: 'సంప్రదించండి',
       routeSrisailam: 'శ్రీశైలం, మంత్రాలయం & అహోబిలం',
       routeTirupati: 'తిరుమల తిరుపతి & తలకోన',
-      routeVjaHyd: 'విజయవాడ, గోదావరి & హైదరాబాద్ ఎయిర్‌పోర్ట్',
+      routeVjaHyd: 'విజయవాడ, అన్నవరం & హైదరాబాద్ ఎయిర్‌పోర్ట్',
       routeAllIndia: 'తమిళనాడు, పుదుచ్చేరి, కేరళ & కర్ణాటక',
       address: 'ట్రంక్ రోడ్, ఒంగోలు, ప్రకాశం జిల్లా, ఆంధ్రప్రదేశ్ 523001',
       hours: '24 గంటలూ · 7 రోజులు అందుబాటులో',
@@ -675,11 +678,11 @@ export const UI_COPY: Record<
         },
         {
           title: 'డ్రైవర్‌తో కూడిన ఏసీ కార్లు',
-          desc: 'హైదరాబాద్ & విజయవాడ ఎయిర్‌పోర్ట్ పికప్‌లు, రైల్వే స్టేషన్ డ్రాప్‌లు మరియు అవుట్‌స్టేషన్ ప్రయాణాలకు ఇన్నోవా క్రిస్టా, ఎర్టిగా & ఇటియోస్.',
+          desc: 'హైదరాబాద్ (RGIA), విజయవాడ & బెంగళూరు (BLR) ఎయిర్‌పోర్ట్ పికప్‌లు మరియు అవుట్‌స్టేషన్ ప్రయాణాలకు ఇన్నోవా క్రిస్టా, ఎర్టిగా & ఇటియోస్.',
         },
         {
           title: 'పెళ్లిళ్లు & ఫంక్షన్ షటిల్ సేవలు',
-          desc: 'ఒంగోలు రైల్వే స్టేషన్, బస్ స్టాండ్ లేదా ఒంగోలులో ఎక్కడి నుండైనా పెళ్లిళ్లు మరియు రిసెప్షన్ల కోసం వాహనాల సమన్వయ సేవ.',
+          desc: 'పెళ్లిళ్లు, రిసెప్షన్లు మరియు శుభకార్యాల అతిథుల రాకపోకలకు ఒంగోలులో మరియు అవుట్‌స్టేషన్ వేదికలకు వాహనాల సమన్వయ సేవ.',
         },
       ],
       routeSectionTitle: 'ప్రముఖ రూట్ ప్యాకేజీలు',
@@ -695,7 +698,7 @@ export const UI_COPY: Record<
       phoneLabel: 'మొబైల్ నంబర్ *',
       phonePlaceholder: 'ఉదా: 98480 12345',
       pickupLabel: 'పికప్ ప్రాంతం',
-      pickupPlaceholder: 'ఒంగోలు / రైల్వే స్టేషన్ / బస్ స్టాండ్',
+      pickupPlaceholder: 'ఉదా: ఒంగోలు (ప్రాంతం / ల్యాండ్‌మార్క్)',
       defaultPickup: 'ఒంగోలు',
       destLabel: 'గమ్యస్థానం *',
       destPlaceholder: 'గమ్యస్థానం టైప్ చేయండి (ఉదా: శ్రీశైలం, తిరుపతి)',
@@ -808,6 +811,7 @@ export const UI_COPY: Record<
       ownerAlt: 'वासु — श्री साईं ट्रैवल्स ओंगोल स्वामी व प्रमुख ड्राइवर',
       ctaHighwayAlt: 'शाम के समय पहाड़ी मंदिर की ओर जाती दक्षिण भारत की घाट सड़क',
       routeDirections: 'रूट दिशा-निर्देश',
+      mapsMobileNote: 'मोबाइल मैप्स पहले 3 पड़ाव दिखाता है',
       openDirectionsFor: (title) => `${title} के लिए गूगल मैप्स रूट खोलें`,
     },
     search: {
@@ -891,7 +895,7 @@ export const UI_COPY: Record<
       contactUs: 'संपर्क करें',
       routeSrisailam: 'श्रीशैलम, मंत्रालयम व अहोबिलम',
       routeTirupati: 'तिरुमला तिरुपति व तलकोना',
-      routeVjaHyd: 'विजयवाड़ा, गोदावरी व हैदराबाद एयरपोर्ट',
+      routeVjaHyd: 'विजयवाड़ा, अन्नवरम व हैदराबाद एयरपोर्ट',
       routeAllIndia: 'तमिलनाडु, पुडुचेरी, केरल व कर्नाटक',
       address: 'ट्रंक रोड, ओंगोल, प्रकाशम जिला, आंध्र प्रदेश 523001',
       hours: '24 घंटे · सातों दिन उपलब्ध',
@@ -953,11 +957,11 @@ export const UI_COPY: Record<
         },
         {
           title: 'ड्राइवर सहित एसी कारें',
-          desc: 'हैदराबाद व विजयवाड़ा एयरपोर्ट पिकअप, रेलवे स्टेशन ड्रॉप और आउटस्टेशन सफर के लिए इनोवा क्रिस्टा, अर्टिगा व इटियोस।',
+          desc: 'हैदराबाद (RGIA), विजयवाड़ा व बेंगलुरु (BLR) एयरपोर्ट पिकअप और आउटस्टेशन सफर के लिए इनोवा क्रिस्टा, अर्टिगा व इटियोस।',
         },
         {
           title: 'शादी व फंक्शन शटल सेवा',
-          desc: 'ओंगोल रेलवे स्टेशन, बस स्टैंड या शहर में कहीं से भी शादी और रिसेप्शन मेहमानों के लिए समयबद्ध वाहन व्यवस्था।',
+          desc: 'शादी, रिसेप्शन और समारोह मेहमानों के आने-जाने के लिए ओंगोल व आउटस्टेशन वेन्यू हेतु समयबद्ध वाहन व्यवस्था।',
         },
       ],
       routeSectionTitle: 'प्रमुख रूट पैकेज',
@@ -973,7 +977,7 @@ export const UI_COPY: Record<
       phoneLabel: 'मोबाइल नंबर *',
       phonePlaceholder: 'उदा: 98480 12345',
       pickupLabel: 'पिकअप स्थान',
-      pickupPlaceholder: 'ओंगोल / रेलवे स्टेशन / बस स्टैंड',
+      pickupPlaceholder: 'उदा: ओंगोल (इलाका / लैंडमार्क)',
       defaultPickup: 'ओंगोल',
       destLabel: 'गंतव्य *',
       destPlaceholder: 'गंतव्य लिखें (उदा: श्रीशैलम, तिरुपति, केरल)',
@@ -1086,6 +1090,7 @@ export const UI_COPY: Record<
       ownerAlt: 'வாசு — ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல் உரிமையாளர் மற்றும் ஓட்டுநர்',
       ctaHighwayAlt: 'மாலை நேரத்தில் மலைக் கோவிலுக்குச் செல்லும் தென்னிந்திய நெடுஞ்சாலை',
       routeDirections: 'வழி வரைபடம்',
+      mapsMobileNote: 'மொபைல் மேப்ஸ் முதல் 3 இடங்களைக் காட்டும்',
       openDirectionsFor: (title) => `${title}க்கான கூகுள் மேப்ஸ் வழியைத் திறக்கவும்`,
     },
     search: {
@@ -1169,7 +1174,7 @@ export const UI_COPY: Record<
       contactUs: 'தொடர்பு',
       routeSrisailam: 'ஸ்ரீசைலம் & மகாநந்தி',
       routeTirupati: 'திருமலை திருப்பதி & தலகோனா',
-      routeVjaHyd: 'விஜயவாடா, கோதாவரி & HYD',
+      routeVjaHyd: 'விஜயவாடா, அன்னவரம் & HYD',
       routeAllIndia: 'தமிழ்நாடு, கேரளா & கர்நாடகா',
       address: 'டிரங்க் ரோடு, ஓங்கோல், பிரகாசம் மாவட்டம், ஆந்திர பிரதேசம் 523001',
       hours: '24 மணி நேரமும் · 7 நாட்களும்',

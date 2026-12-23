@@ -443,7 +443,7 @@ export const SEARCH_PLACES: SearchPlace[] = [
       ta: 'துவாரகா திருமலை',
     },
     subtitle: {
-      en: 'Chinna Tirupati · Godavari Temple Circuit',
+      en: 'Chinna Tirupati · Annavaram Circuit',
       te: 'చిన్న తిరుపతి · గోదావరి ఆలయ సర్క్యూట్',
       hi: 'चिन्ना तिरुपति · गोदावरी मंदिर सर्किट',
       ta: 'சின்ன திருப்பதி · கோதாவரி சுற்றுலா',
@@ -474,7 +474,7 @@ export const SEARCH_PLACES: SearchPlace[] = [
       ta: 'அன்னவரம்',
     },
     subtitle: {
-      en: 'Satyanarayana Swamy Temple · Godavari Circuit',
+      en: 'Satyanarayana Swamy Temple · Dwaraka Tirumala & Annavaram',
       te: 'సత్యనారాయణ స్వామి ఆలయం · గోదావరి సర్క్యూట్',
       hi: 'सत्यनारायण स्वामी मंदिर · गोदावरी सर्किट',
       ta: 'சத்யநாராயண சுவாமி கோவில் · கோதாவரி',
@@ -503,7 +503,7 @@ export const SEARCH_PLACES: SearchPlace[] = [
       ta: 'பிதாபுரம் தத்த பீடம்',
     },
     subtitle: {
-      en: 'Sripada Vallabha · Godavari Circuit',
+      en: 'Sripada Vallabha · Annavaram Circuit',
       te: 'శ్రీపాద వల్లభ · గోదావరి సర్క్యూట్',
       hi: 'श्रीपाद वल्लभ · गोदावरी सर्किट',
       ta: 'ஸ்ரீபாத வல்லப · கோதாவரி சுற்றுலா',
@@ -533,7 +533,7 @@ export const SEARCH_PLACES: SearchPlace[] = [
       ta: 'வாடபள்ளி வெங்கடேஸ்வரர் கோவில்',
     },
     subtitle: {
-      en: 'Konaseema · Godavari Circuit',
+      en: 'Konaseema · Annavaram Circuit',
       te: 'కోనసీమ · గోదావరి సర్క్యూట్',
       hi: 'कोनसीमा · गोदावरी सर्किट',
       ta: 'கோனசீமா · கோதாவரி சுற்றுலா',

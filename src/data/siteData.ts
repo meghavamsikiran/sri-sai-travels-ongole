@@ -30,20 +30,23 @@ export const mapsDirUrl = (destination: string, waypoints?: string[]) => {
 /** Mobile Google Maps URLs support only three waypoints. Keep the first three
  * primary stops so mobile users still get a valid multi-stop route instead of
  * losing the headline destination. */
-export const mapsDeviceUrl = (url: string) => {
-  if (typeof window === 'undefined') return url;
+export const mapsDeviceInfo = (url: string): { url: string; trimmed: boolean } => {
+  if (typeof window === 'undefined') return { url, trimmed: false };
   const isMobileBrowser = window.innerWidth < 768 || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  if (!isMobileBrowser) return url;
+  if (!isMobileBrowser) return { url, trimmed: false };
   const parsed = new URL(url);
   const waypoints = parsed.searchParams.get('waypoints');
   if (waypoints) {
     const stops = waypoints.split('|');
     if (stops.length > 3) {
       parsed.searchParams.set('waypoints', stops.slice(0, 3).join('|'));
+      return { url: parsed.toString(), trimmed: true };
     }
   }
-  return parsed.toString();
+  return { url: parsed.toString(), trimmed: false };
 };
+
+export const mapsDeviceUrl = (url: string) => mapsDeviceInfo(url).url;
 export const FACEBOOK_URL = 'https://www.facebook.com/share/1EHuekWWnj/';
 export const INSTAGRAM_URL = 'https://www.instagram.com/srisaitravelsongole';
 
@@ -166,7 +169,7 @@ export const JOURNEYS: Journey[] = [
     category: 'Pilgrimage',
     img: '/images/dest-godavari.webp',
     caption:
-      'Sacred Godavari-region pilgrimage covering Dwaraka Tirumala, Vadapalli Venkateswara Swamy, Draksharamam Temple, Pithapuram Datta Peetham & Annavaram.',
+      'Pilgrimage covering Dwaraka Tirumala, Vadapalli Venkateswara Swamy, Draksharamam Temple, Pithapuram Datta Peetham & Annavaram.',
     highlights: [
       '1. Dwaraka Tirumala',
       '2. Vadapalli Venkateswara Swamy Temple',

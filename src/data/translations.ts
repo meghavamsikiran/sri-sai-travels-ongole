@@ -185,7 +185,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     galleryTitleStart: 'Organised Journeys We Are',
     galleryTitleAccent: 'Known For.',
     galleryDesc:
-      'Every destination below reflects our real Andhra Pradesh, Telangana, Tamil Nadu, Karnataka, Kerala & All-India routes. Tap any journey to inspect highlights and inquire instantly.',
+      'Every destination below reflects our real Andhra Pradesh, Telangana, Tamil Nadu, Karnataka, Kerala & All-India routes. Tap any journey to see stops and ask for a quote.',
     showFewer: 'Show Fewer Journeys',
     viewMore: (count) => `View ${count} More ${count === 1 ? 'Journey' : 'Journeys'}`,
     categories: {
@@ -228,7 +228,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '2 – 3 Days',
         vehicle: '12+1 Seater AC Tempo Traveller',
         caption:
-          'Sacred Godavari-region pilgrimage covering Dwaraka Tirumala, Vadapalli Venkateswara Swamy, Draksharamam Temple, Pithapuram Datta Peetham & Annavaram.',
+          'Pilgrimage covering Dwaraka Tirumala, Vadapalli Venkateswara Swamy, Draksharamam Temple, Pithapuram Datta Peetham & Annavaram.',
       },
       5: {
         title: 'Arunachalam & Kanchipuram Yatra',
@@ -315,7 +315,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         '~20 trips/month: Srisailam, Jogulamba (Alampur), Mantralayam, Yaganti, Mahanandi, Ahobilam & Brahmamgari Matham.',
         'Overnight AC departures for Padmavathi Ammavari Temple (Tiruchanur), Tirumala Temple & nearby places, and Talakona Forest.',
         'Direct darshan from Ongole covering Amaravathi Amaralingeswara, Kanaka Durga Temple (Vijayawada) & Penuganchiprolu.',
-        'Sacred Godavari pilgrimage covering Dwaraka Tirumala, Vadapalli, Draksharamam, Pithapuram Datta Peetham & Annavaram.',
+        'Pilgrimage covering Dwaraka Tirumala, Vadapalli, Draksharamam, Pithapuram Datta Peetham & Annavaram.',
         'Tamil Nadu yatras covering Kanchipuram, Sripuram (Vellore), Arunachalam, Chidambaram, Rameswaram, Kanyakumari, Madurai & Palani.',
         'Custom Kerala family holidays covering Wayanad, Guruvayur (Thrissur), Munnar Hills, Thekkady, Alleppey Backwaters, Varkala & Thiruvananthapuram.',
         'Primary focus: 24/7 Shamshabad (RGIA) Airport pickups & drops. Hyderabad sightseeing on special request.',
@@ -343,14 +343,14 @@ export const COPY: Record<Lang, SiteCopy> = {
       titleStart: 'Every Mile Planned With',
       titleAccent: 'Quiet Care.',
       desc: 'From your first phone call in Ongole to stepping back home after darshan or an All-India family tour, every detail is handled personally.',
-      badge: '24/7 Dispatch · Instant Confirmation',
+      badge: '24/7 Dispatch · Direct Owner Confirmation',
       steps: [
         {
           title: 'Tell Us Your Route & Group Size',
           desc: 'Call or message on WhatsApp with your destination, travel dates, and guest count — from 1 to 12 travellers.',
         },
         {
-          title: 'Spotless Vehicle Assigned Instantly',
+          title: 'Clean Vehicle Assigned on Confirmation',
           desc: 'Receive a clean, chilled AC Force Tempo Traveller or sedan/MPV with clear per-km pricing and zero surprise charges.',
         },
         {
@@ -702,7 +702,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         'పుదుచ్చేరి & తమిళనాడు తీరం',
       ],
       stopSubtitles: [
-        '12+1 సీటర్ ఏసీ ఫోర్స్ టెంపో ట్రావెలర్లు మరియు ఏసీ కార్లతో ఒంగోలులో ఎక్కడి నుండైనా తక్షణ సేవ.',
+        '12+1 సీటర్ ఏసీ ఫోర్స్ టెంపో ట్రావెలర్లు మరియు ఏసీ కార్లతో ఒంగోలులో ఎక్కడి నుండైనా నమ్మకమైన సేవ.',
         'నెలకు ~20 ట్రిప్‌లు: శ్రీశైలం, జోగులాంబ, మంత్రాలయం, యాగంటి, మహానంది, అహోబిలం & బ్రహ్మంగారి మఠం.',
         'పద్మావతి అమ్మవారి ఆలయం (తిరుచానూరు), తిరుమల ఆలయం & తలకోన అడవి దర్శనానికి ఏసీ టెంపో సేవ.',
         'అమరావతి అమరలింగేశ్వర, విజయవాడ కనకదుర్గమ్మ & పెనుగంచిప్రోలు లక్ష్మీ తిరుపతమ్మ ఒకే రోజు దర్శనం.',
@@ -848,7 +848,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       badge: '24 గంటలూ అందుబాటులో · ఒంగోలు నుండి ఆల్-ఇండియా',
       titleStart: 'మీరు ఎక్కడికి వెళ్లాలనుకున్నా,',
       titleAccent: 'మేము సురక్షితంగా చేరుస్తాము.',
-      desc: 'తక్కువ ధర, తక్షణ టెంపో & కారు లభ్యత కోసం మా ఒంగోలు ఆఫీసుతో నేరుగా మాట్లాడండి.',
+      desc: 'తక్కువ ధర, టెంపో & కారు లభ్యత కోసం మా ఒంగోలు ఆఫీసుతో నేరుగా మాట్లాడండి.',
     },
     waMessages: {
       general:
@@ -1007,7 +1007,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       7: {
         title: 'हैदराबाद हेरिटेज और एयरपोर्ट',
         route: 'मुख्य: 24/7 RGIA एयरपोर्ट पिकअप/ड्रॉप',
-        duration: 'तुरंत / 1 – 2 दिन',
+        duration: 'माँग पर / 1 – 2 दिन',
         vehicle: 'इनोवा क्रिस्टा · अर्टिगा · इटियोस · टेम्पो',
         caption:
           'मुख्य रूप से 24/7 शमशाबाद (RGIA) एयरपोर्ट पिकअप व ड्रॉप सेवा। अनुरोध पर हैदराबाद शहर दर्शन भी उपलब्ध।',
@@ -1021,7 +1021,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       8: {
         title: 'बेंगलुरु एयरपोर्ट और कर्नाटक हेरिटेज',
         route: 'मुख्य: 24/7 BLR एयरपोर्ट पिकअप/ड्रॉप',
-        duration: 'तुरंत / 3 – 7 दिन',
+        duration: 'माँग पर / 3 – 7 दिन',
         vehicle: 'एसी कारें व 12+1 सीटर टेम्पो',
         caption:
           'मुख्य रूप से 24/7 BLR एयरपोर्ट पिकअप/ड्रॉप। अनुरोध पर मैसूर, कूर्ग, कुक्के सुब्रमण्य, धर्मस्थल, मंगलुरु, उडुपी, मुरुदेश्वर, गोकर्ण, डांडेली और श्रृंगेरी पीठ टूर।',
@@ -1093,7 +1093,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         'पुडुचेरी व तमिलनाडु तट',
       ],
       stopSubtitles: [
-        '12+1 सीटर एसी फोर्स टेम्पो ट्रैवलर व एसी कारों के साथ ओंगोल में कहीं से भी तुरंत पिकअप।',
+        '12+1 सीटर एसी फोर्स टेम्पो ट्रैवलर व एसी कारों के साथ ओंगोल में कहीं से भी भरोसेमंद पिकअप।',
         '~20 यात्राएँ/माह: श्रीशैलम, जोगुलम्बा, मंत्रालयम, यागंती, महानंदी, अहोबिलम और ब्रह्ममगारी मठ।',
         'पद्मावती अम्मावारी (तिरुचनूर), तिरुमला मंदिर और तलकोना जंगल दर्शन के लिए एसी टेम्पो यात्रा।',
         'अमरावती अमरलिंगेश्वर, विजयवाड़ा कनकदुर्गा मंदिर और पेनुगंचिप्रोलु के लिए सीधी सेवा।',
@@ -1125,7 +1125,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       titleStart: 'आपकी हर यात्रा,',
       titleAccent: 'हमारी जिम्मेदारी।',
       desc: 'ओंगोल में पहले कॉल से लेकर दर्शन करके सुरक्षित घर वापसी तक, हर व्यवस्था हम स्वयं सँभालते हैं।',
-      badge: '24/7 सेवा · तुरंत कन्फर्मेशन',
+      badge: '24/7 सेवा · सीधी पुष्टि',
       steps: [
         {
           title: 'अपना रूट और यात्रियों की संख्या बताएँ',
@@ -1239,7 +1239,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       badge: '24 घंटे उपलब्ध · ओंगोल से ऑल-इंडिया',
       titleStart: 'आप जहाँ भी जाना चाहें,',
       titleAccent: 'हम आपको सुरक्षित पहुँचाएँगे।',
-      desc: 'सही किराया, तुरंत टेम्पो और कार उपलब्धता के लिए सीधे हमारे ओंगोल ऑफिस से बात करें।',
+      desc: 'सही किराया, टेम्पो और कार उपलब्धता के लिए सीधे हमारे ओंगोल ऑफिस से बात करें।',
     },
     waMessages: {
       general:
@@ -1484,7 +1484,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         'புதுச்சேரி & கடற்கரை',
       ],
       stopSubtitles: [
-        '12+1 சீட்டர் ஏசி போர்ஸ் டெம்போ டிராவலர் மற்றும் ஏசி கார்களுடன் ஓங்கோலில் எங்கிருந்தும் உடனடி சேவை.',
+        '12+1 சீட்டர் ஏசி போர்ஸ் டெம்போ டிராவலர் மற்றும் ஏசி கார்களுடன் ஓங்கோலில் எங்கிருந்தும் நம்பகமான சேவை.',
         'மாதம் ~20 பயணங்கள்: ஸ்ரீசைலம், ஜோகுலாம்பா, மந்திராலயம், யாகந்தி, மகாநந்தி, அஹோபிலம் & பிரம்மம்காரி மடம்.',
         'பத்மாவதி அம்மன் (திருச்சானூர்), திருமலை கோவில் & தலகோனா வனப்பகுதி தரிசனத்திற்கு ஏசி டெம்போ.',
         'அமராவதி அமரலிங்கேஸ்வரர், விஜயவாடா கனகதுர்க்கை & பெனுகஞ்சிப்ரோலு ஒரு நாள் தரிசனம்.',
@@ -1516,7 +1516,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       titleStart: 'உங்கள் ஒவ்வொரு பயணமும்',
       titleAccent: 'எங்கள் பொறுப்பு.',
       desc: 'ஓங்கோலில் உங்கள் முதல் அழைப்பிலிருந்து பாதுகாப்பாக வீடு திரும்பும் வரை அனைத்தும் நேரடியாக கவனிக்கப்படும்.',
-      badge: '24/7 சேவை · உடனடி உறுதிப்படுத்தல்',
+      badge: '24/7 சேவை · நேரடி உறுதிப்படுத்தல்',
       steps: [
         {
           title: 'உங்கள் வழி மற்றும் எண்ணிக்கையைச் சொல்லுங்கள்',
@@ -1524,7 +1524,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           title: 'சுத்தமான வாகனம் & தெளிவான விலை',
-          desc: 'மறைமுகக் கட்டணம் ஏதுமின்றி ஏசி டெம்போ அல்லது காருக்கு வெளிப்படையான கட்டணம் உடனடியாக வழங்கப்படும்.',
+          desc: 'மறைமுகக் கட்டணம் ஏதுமின்றி ஏசி டெம்போ அல்லது காருக்கு வெளிப்படையான கட்டணம் உறுதிப்படுத்தப்படும்.',
         },
         {
           title: 'ஓங்கோலில் நேரத்திற்கு பிக்கப்',
@@ -1630,7 +1630,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       badge: '24 மணி நேரமும் திறந்திருக்கும் · ஓங்கோல் முதல் இந்தியா முழுவதும்',
       titleStart: 'நீங்கள் எங்கு செல்ல விரும்பினாலும்,',
       titleAccent: 'பாதுகாப்பாக அழைத்துச் செல்வோம்.',
-      desc: 'நேர்மையான கட்டணம் மற்றும் உடனடி வாகன விவரங்களுக்கு எங்கள் ஓங்கோல் அலுவலகத்தைத் தொடர்பு கொள்ளவும்.',
+      desc: 'நேர்மையான கட்டணம் மற்றும் வாகன விவரங்களுக்கு எங்கள் ஓங்கோல் அலுவலகத்தைத் தொடர்பு கொள்ளவும்.',
     },
     waMessages: {
       general:

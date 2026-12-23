@@ -53,7 +53,7 @@ const FULL_PENINSULA_VB: ViewBoxTuple = [0, 0, 360, 302];
 
 /**
  * Ordered by Sri Sai Travels' business priority:
- * Ongole → Srisailam (~20/mo) → Tirupati → Vijayawada → Godavari → Arunachalam → Kerala → Hyderabad (RGIA) → Bengaluru (BLR) → Pondicherry
+ * Ongole → Srisailam (~20/mo) → Tirupati → Vijayawada → Annavaram → Arunachalam → Kerala → Hyderabad (RGIA) → Bengaluru (BLR) → Pondicherry
  * Distances reflect approximate one-way driving road KM from Ongole.
  */
 const STOP_CONFIG: StopConfig[] = [

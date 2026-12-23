@@ -11,6 +11,7 @@ export default defineConfig({
           groups: [
             { name: 'motion', test: /node_modules\/(framer-motion|motion-dom|motion-utils)/ },
             { name: 'vendor', test: /node_modules\/(react|react-dom|lucide-react)/ },
+            { name: 'locale-data', test: /src\/data\/(translations|uiCopy|searchPlaces)\.ts/ },
           ],
         },
       },

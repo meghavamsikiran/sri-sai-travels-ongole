@@ -99,7 +99,7 @@ const ROUTES = [
     title: 'Ongole to Vijayawada & Hyderabad — Sri Sai Travels',
     description:
       'Vijayawada Kanaka Durga, Penuganchiprolu, Amaravathi, Dwaraka Tirumala, Annavaram & 24/7 Hyderabad (RGIA) airport transfers. Call +91 94925 49639.',
-    heading: 'Ongole to Vijayawada, Godavari Temples & Hyderabad Airport',
+    heading: 'Ongole to Vijayawada, Annavaram & Hyderabad Airport',
   },
   {
     slug: 'all-india-tempo-traveller-ongole',

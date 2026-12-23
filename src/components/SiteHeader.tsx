@@ -360,7 +360,7 @@ export function SiteHeader({
                               key={item.label}
                               role="menuitem"
                               tabIndex={servicesOpen && subOpen ? 0 : -1}
-                              href={item.slug ?? (item.journeyId ? '/#gallery' : `#${item.section}`)}
+                              href={item.slug ?? (item.journeyId ? '/#gallery' : `/#${item.section}`)}
                               onClick={(e) => {
                                 e.preventDefault();
                                 handleServiceItem(item);

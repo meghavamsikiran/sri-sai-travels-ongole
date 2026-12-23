@@ -1346,15 +1346,12 @@ export default function App() {
               >
                 <GoogleGlyph className="h-6 w-6" />
                 <div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="tabular-nums text-base font-bold text-[#1C1512]">5.0</span>
-                    <div className="flex gap-0.5" aria-hidden="true">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="h-3.5 w-3.5 fill-[#C8431B] text-[#C8431B]" />
-                      ))}
-                    </div>
+                  <div className="flex items-center gap-1" aria-hidden="true">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="h-3.5 w-3.5 fill-[#C8431B] text-[#C8431B]" />
+                    ))}
                   </div>
-                  <div className="text-[10px] font-semibold tracking-[0.14em] text-[#5E5048] uppercase">
+                  <div className="mt-0.5 text-[10px] font-semibold tracking-[0.14em] text-[#5E5048] uppercase">
                     {t.reviews.verifiedGoogle}
                   </div>
                 </div>

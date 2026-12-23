@@ -103,13 +103,13 @@ export const SECTION_GALLERIES: GallerySectionMeta[] = [
   {
     key: 'godavari',
     journeyId: 4,
-    label: { en: 'Godavari', te: 'గోదావరి', ta: 'கோதாவரி', hi: 'गोदावरी' },
+    label: { en: 'Annavaram', te: 'అన్నవరం', ta: 'அன்னவரம்', hi: 'अन्नवरम' },
     photos: [
       p('godavari', 1, 'Dwaraka Tirumala Temple', 'ద్వారకా తిరుమల ఆలయం', 'துவாரகா திருமலை கோவில்', 'द्वारका तिरुमला मंदिर', 'Chinna Tirupati · Eluru', 'చిన్న తిరుపతి · ఏలూరు', 'சின்ன திருப்பதி · ஏலூர்', 'चिन्ना तिरुपति · एलुरु'),
       p('godavari', 2, 'Konaseema & Godavari River', 'కోనసీమ & గోదావరి నది', 'கோனசீமா & கோதாவரி நதி', 'कोनसीमा व गोदावरी नदी', 'Scenic River Route', 'సుందర గోదావరి తీరం', 'அழகான ஆற்றுப்பகுதி', 'सुंदर गोदावरी तट'),
       p('godavari', 3, 'Draksharamam Temple', 'ద్రాక్షారామం ఆలయం', 'திராக்ஷாராமம் கோவில்', 'द्राक्षारामम मंदिर', 'Pancharama Kshetram', 'పంచారామ క్షేత్రం', 'பஞ்சாராம தலம்', 'पंचाराम क्षेत्र'),
       p('godavari', 4, 'Pithapuram Temple', 'పిఠాపురం ఆలయం', 'பிதாபுரம் கோவில்', 'पीठापुरम मंदिर', 'Datta Peetham Circuit', 'దత్త పీఠం సర్క్యూట్', 'தத்த பீடம் சுற்றுலா', 'दत्त पीठम सर्किट'),
-      p('godavari', 5, 'Annavaram Satyanarayana Temple', 'అన్నవరం సత్యనారాయణ ఆలయం', 'அன்னவரம் சத்யநாராயணர் கோவில்', 'अन्नवरम सत्यनारायण मंदिर', 'Godavari Temple Circuit', 'గోదావరి ఆలయ యాత్ర', 'கோதாவரி கோவில் யாத்திரை', 'गोदावरी मंदिर यात्रा'),
+      p('godavari', 5, 'Annavaram Satyanarayana Temple', 'అన్నవరం సత్యనారాయణ ఆలయం', 'அன்னவரம் சத்யநாராயணர் கோவில்', 'अन्नवरम सत्यनारायण मंदिर', 'Dwaraka Tirumala & Annavaram', 'ద్వారకా తిరుమల & అన్నవరం', 'துவாரகா திருமலை & அன்னவரம்', 'द्वारका तिरुमला व अन्नवरम'),
     ],
   },
   {

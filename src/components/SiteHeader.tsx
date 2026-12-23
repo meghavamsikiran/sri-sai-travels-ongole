@@ -409,6 +409,20 @@ export function SiteHeader({
             <Search className="h-4 w-4" aria-hidden="true" />
           </button>
 
+          <button
+            type="button"
+            onClick={() => {
+              closeMenus();
+              setMobileMenuOpen(false);
+              onOpenSearch();
+            }}
+            aria-label={ui.search.openLabel}
+            title={ui.search.openLabel}
+            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/[0.06] text-[#FAF3EC] transition hover:border-[#E28F6E]/70 hover:bg-[#E28F6E]/15 hover:text-[#F4C9B6] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E]"
+          >
+            <Search className="h-4 w-4" aria-hidden="true" />
+          </button>
+
           {/* Short codes on md..xl so 1024px fits comfortably; full native names on xl+ */}
           <div
             className="hidden items-center rounded-full border border-white/15 bg-white/[0.05] p-0.5 md:flex"

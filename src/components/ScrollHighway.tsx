@@ -26,18 +26,17 @@ interface StopConfig {
   kmValue: number;
   kmLabel: string;
   plusSuffix?: boolean;
-  coords: string;
   img: string;
   /** Per-image focal point so key landmarks never crop awkwardly on any screen ratio */
   objectPos: string;
   slug?: string;
-  /** Accurate projected coordinates on 360x320 South India Atlas */
+  /** Projected coordinates on 360x320 South India Atlas */
   x: number;
   y: number;
   labelX: number;
   labelY: number;
   anchor: 'start' | 'middle' | 'end';
-  /** SVG cubic bezier path from Ongole origin (or previous hub) */
+  /** SVG cubic/quadratic path from Ongole origin (or previous hub) */
   pathD?: string;
 }
 
@@ -46,12 +45,11 @@ const STOP_CONFIG: StopConfig[] = [
     code: '01',
     kmValue: 0,
     kmLabel: '0 KM',
-    coords: '15.4929° N · 80.0478° E',
     img: '/images/cta-highway.webp',
     objectPos: '72% 45%',
     x: 197.5,
     y: 115.2,
-    labelX: 211,
+    labelX: 209,
     labelY: 119,
     anchor: 'start',
   },
@@ -59,76 +57,128 @@ const STOP_CONFIG: StopConfig[] = [
     code: '02',
     kmValue: 145,
     kmLabel: '~145 KM',
-    coords: '16.5062° N · 80.6480° E',
     img: '/images/dest-vijayawada.webp',
     objectPos: '56% 42%',
     slug: '/vijayawada-hyderabad-car-tempo-ongole',
     x: 236.9,
     y: 70.7,
-    labelX: 224,
-    labelY: 56,
-    anchor: 'middle',
+    labelX: 228,
+    labelY: 62,
+    anchor: 'end',
     pathD: 'M 197.5 115.2 Q 226 98 236.9 70.7',
   },
   {
     code: '03',
     kmValue: 205,
     kmLabel: '~205 KM',
-    coords: '16.0736° N · 78.8687° E',
     img: '/images/dest-srisailam.webp',
     objectPos: '52% 40%',
     slug: '/srisailam-tempo-traveller-ongole',
     x: 119.6,
     y: 89.9,
-    labelX: 119.6,
-    labelY: 74,
-    anchor: 'middle',
+    labelX: 112,
+    labelY: 82,
+    anchor: 'end',
     pathD: 'M 197.5 115.2 Q 160 88 119.6 89.9',
   },
   {
     code: '04',
     kmValue: 260,
     kmLabel: '~260 KM',
-    coords: '13.6288° N · 79.4192° E',
     img: '/images/dest-tirupati.webp',
     objectPos: '60% 38%',
     slug: '/tirupati-tempo-traveller-ongole',
     x: 155.9,
     y: 198.8,
-    labelX: 142,
+    labelX: 166,
     labelY: 202,
-    anchor: 'end',
+    anchor: 'start',
     pathD: 'M 197.5 115.2 Q 186 164 155.9 198.8',
   },
   {
     code: '05',
+    kmValue: 320,
+    kmLabel: '~320 KM',
+    img: '/images/dest-godavari.webp',
+    objectPos: '52% 40%',
+    slug: '/vijayawada-hyderabad-car-tempo-ongole',
+    x: 282,
+    y: 52,
+    labelX: 282,
+    labelY: 41,
+    anchor: 'middle',
+    pathD: 'M 236.9 70.7 Q 258 58 282 52',
+  },
+  {
+    code: '06',
+    kmValue: 335,
+    kmLabel: '~335 KM',
+    img: '/images/dest-hyderabad.webp',
+    objectPos: '50% 42%',
+    slug: '/vijayawada-hyderabad-car-tempo-ongole',
+    x: 94.4,
+    y: 31.6,
+    labelX: 103,
+    labelY: 34.5,
+    anchor: 'start',
+    pathD: 'M 197.5 115.2 Q 140 62 94.4 31.6',
+  },
+  {
+    code: '07',
     kmValue: 440,
     kmLabel: '~440 KM',
-    coords: '12.2253° N · 79.0747° E',
     img: '/images/dest-arunachalam.webp',
     objectPos: '46% 36%',
     slug: '/all-india-tempo-traveller-ongole',
     x: 133.2,
-    y: 261.3,
-    labelX: 119,
-    labelY: 265,
+    y: 256,
+    labelX: 120,
+    labelY: 260,
     anchor: 'end',
-    pathD: 'M 155.9 198.8 Q 140 230 133.2 261.3',
+    pathD: 'M 155.9 198.8 Q 140 228 133.2 256',
   },
   {
-    code: '06',
-    kmValue: 1200,
-    kmLabel: '1,200+ KM',
+    code: '08',
+    kmValue: 480,
+    kmLabel: '~480 KM',
+    img: '/images/dest-pondicherry.webp',
+    objectPos: '50% 45%',
+    slug: '/all-india-tempo-traveller-ongole',
+    x: 196,
+    y: 266,
+    labelX: 196,
+    labelY: 282,
+    anchor: 'middle',
+    pathD: 'M 133.2 256 Q 166 266 196 266',
+  },
+  {
+    code: '09',
+    kmValue: 505,
+    kmLabel: '~505 KM',
+    img: '/images/dest-karnataka.webp',
+    objectPos: '50% 40%',
+    slug: '/all-india-tempo-traveller-ongole',
+    x: 52,
+    y: 208,
+    labelX: 52,
+    labelY: 196,
+    anchor: 'middle',
+    pathD: 'M 155.9 198.8 Q 104 202 52 208',
+  },
+  {
+    code: '10',
+    kmValue: 1000,
+    kmLabel: '1,000+ KM',
     plusSuffix: true,
-    coords: 'PAN-INDIA PERMITS',
     img: '/images/dest-kerala.webp',
     objectPos: '50% 45%',
     slug: '/all-india-tempo-traveller-ongole',
-    x: 197.5,
-    y: 115.2,
-    labelX: 211,
-    labelY: 119,
+    x: 34,
+    y: 300,
+    labelX: 44,
+    labelY: 304,
     anchor: 'start',
+    pathD: 'M 52 208 Q 38 256 34 300',
   },
 ];
 
@@ -233,7 +283,7 @@ export const ScrollHighway = memo(function ScrollHighway({
   const stops = STOP_CONFIG.map((cfg, i) => ({
     ...cfg,
     kmLabel: formatKmLabel(cfg.kmValue, t.kmUnit, i === 0, Boolean(cfg.plusSuffix)),
-    coords: i === 5 ? rLabel.panIndia : cfg.coords,
+    region: t.stopRegions[i] ?? rLabel.panIndia,
     name: t.stops[i] ?? '',
     subtitle: t.stopSubtitles[i] ?? '',
     duration: t.stopDurations[i] ?? '',
@@ -252,11 +302,11 @@ export const ScrollHighway = memo(function ScrollHighway({
       const roadW = roadRef.current?.clientWidth ?? window.innerWidth - 96;
       const isMobile = window.innerWidth < 640;
       const vanW = isMobile ? 96 : 178;
-      // Align van center accurately with the 6 milestone dots (8.33% .. 91.67%) while keeping headlights on-screen
-      const startX = Math.max(isMobile ? 4 : 2, roadW * 0.0833 - vanW / 2);
+      // Align van center accurately across the 10 chapter stops (5% .. 95%) while keeping headlights on-screen
+      const startX = Math.max(isMobile ? 4 : 2, roadW * 0.05 - vanW / 2);
       const endX = Math.min(
         Math.max(startX, roadW - vanW - (isMobile ? 10 : 8)),
-        roadW * 0.9167 - vanW / 2
+        roadW * 0.95 - vanW / 2
       );
       setRoadMetrics({ startX, endX });
     };
@@ -285,12 +335,17 @@ export const ScrollHighway = memo(function ScrollHighway({
   });
   const driver = prefersReducedMotion ? scrollYProgress : smooth;
 
-  // Leg-by-leg SVG pathLength animations synchronized with active chapters
-  const leg1 = useTransform(driver, [0.02, 0.2], [0, 1]); // Ongole -> Vijayawada
-  const leg2 = useTransform(driver, [0.2, 0.4], [0, 1]); // Ongole -> Srisailam
-  const leg3 = useTransform(driver, [0.4, 0.6], [0, 1]); // Ongole -> Tirupati
-  const leg4 = useTransform(driver, [0.6, 0.8], [0, 1]); // Tirupati -> Arunachalam
-  const legProgress = [null, leg1, leg2, leg3, leg4, null];
+  // Leg-by-leg SVG pathLength animations synchronized with the 10 chapters
+  const leg1 = useTransform(driver, [0.02, 0.12], [0, 1]); // Ongole -> Vijayawada
+  const leg2 = useTransform(driver, [0.12, 0.23], [0, 1]); // Ongole -> Srisailam
+  const leg3 = useTransform(driver, [0.23, 0.34], [0, 1]); // Ongole -> Tirupati
+  const leg4 = useTransform(driver, [0.34, 0.45], [0, 1]); // Vijayawada -> Godavari
+  const leg5 = useTransform(driver, [0.45, 0.56], [0, 1]); // Ongole -> Hyderabad
+  const leg6 = useTransform(driver, [0.56, 0.67], [0, 1]); // Tirupati -> Arunachalam
+  const leg7 = useTransform(driver, [0.67, 0.78], [0, 1]); // Arunachalam -> Pondicherry
+  const leg8 = useTransform(driver, [0.78, 0.89], [0, 1]); // Tirupati -> Karnataka/BLR
+  const leg9 = useTransform(driver, [0.89, 0.99], [0, 1]); // Karnataka -> Kerala
+  const legProgress = [null, leg1, leg2, leg3, leg4, leg5, leg6, leg7, leg8, leg9];
 
   // Subtle background vertical parallax (kept within scale bleed so edges never show)
   const bgY = useTransform(
@@ -357,7 +412,7 @@ export const ScrollHighway = memo(function ScrollHighway({
       id="route-atlas"
       ref={trackRef}
       aria-label={t.eyebrow}
-      className="relative h-[225vh] border-y border-[#E28F6E]/20 bg-[#120D0B] sm:h-[245vh]"
+      className="relative h-[280vh] border-y border-[#E28F6E]/20 bg-[#120D0B] sm:h-[310vh]"
     >
       {/* Sticky cinema stage (adaptive panoramic frame on mobile/tablet, full-bleed on desktop) */}
       <div className="sticky top-[60px] flex h-[calc(100svh-60px)] min-h-[520px] w-full flex-col justify-between overflow-hidden bg-[#120D0B] sm:top-[68px] sm:h-[calc(100svh-68px)] sm:min-h-[600px]">
@@ -477,7 +532,7 @@ export const ScrollHighway = memo(function ScrollHighway({
           })}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120D0B]/65 via-transparent to-[#120D0B]/20" />
           <div className="pointer-events-none absolute bottom-2.5 left-3 flex items-center gap-2 rounded-full border border-[#E28F6E]/40 bg-[#120D0B]/85 px-3 py-1 text-[9.5px] font-semibold tracking-[0.18em] text-[#F4C9B6] uppercase">
-            <span className="tabular-nums text-[#E28F6E]">{current.code} / 06</span>
+            <span className="tabular-nums text-[#E28F6E]">{current.code} / 10</span>
             <span className="text-white/25">·</span>
             <span>{current.kmLabel}</span>
           </div>
@@ -500,8 +555,8 @@ export const ScrollHighway = memo(function ScrollHighway({
                     {current.code}
                   </span>
                   <div className="h-[1px] w-10 bg-[#E28F6E]/55 sm:w-14" />
-                  <span className="tabular-nums text-[10px] font-medium tracking-[0.2em] text-[#D6C9BE]/85 uppercase sm:text-[11px]">
-                    {current.coords}
+                  <span className="text-[10px] font-medium tracking-[0.16em] text-[#F4C9B6] uppercase sm:text-[11px]">
+                    {current.region}
                   </span>
                 </div>
 
@@ -572,7 +627,7 @@ export const ScrollHighway = memo(function ScrollHighway({
                 <span>{rLabel.header}</span>
               </span>
               <span className="tabular-nums text-[#948478]">
-                {current.code} / 06
+                {current.code} / 10
               </span>
             </div>
 
@@ -651,26 +706,15 @@ export const ScrollHighway = memo(function ScrollHighway({
                 />
               ))}
 
-              {/* Served extended route hubs (Hyderabad & Chennai) in crisp matching brass-ivory */}
-              <circle cx={94.4} cy={31.6} r={2.8} fill="#E28F6E" opacity={activeStop === 5 ? 0.95 : 0.65} />
-              <text
-                x={103}
-                y={34.5}
-                fill={activeStop === 5 ? '#F4C9B6' : '#D6C8BD'}
-                fontSize="8"
-                fontWeight="500"
-                letterSpacing={lang === 'en' ? '1' : '0'}
-              >
-                {rLabel.hyderabad}
-              </text>
-              <circle cx={212} cy={223.1} r={2.6} fill="#E28F6E" opacity={activeStop === 5 ? 0.95 : 0.6} />
+              {/* Served Chennai reference dot */}
+              <circle cx={212} cy={223.1} r={2.2} fill="#E28F6E" opacity={0.55} />
               <text
                 x={221}
                 y={226}
-                fill={activeStop === 5 ? '#F4C9B6' : '#D6C8BD'}
-                fontSize="8"
+                fill="#D6C8BD"
+                fontSize="7.5"
                 fontWeight="500"
-                letterSpacing={lang === 'en' ? '1' : '0'}
+                letterSpacing={lang === 'en' ? '0.8' : '0'}
               >
                 {rLabel.chennai}
               </text>
@@ -690,25 +734,11 @@ export const ScrollHighway = memo(function ScrollHighway({
                   )
               )}
 
-              {/* Subtle pan-India expansion arcs (Hyderabad, Kerala, Shirdi/North) */}
+              {/* Subtle north expansion arc (Shirdi / North India) */}
               <motion.g
-                animate={{ opacity: activeStop === 5 ? 0.85 : activeStop === 4 ? 0.45 : 0.2 }}
+                animate={{ opacity: activeStop === 9 ? 0.85 : activeStop === 5 ? 0.55 : 0.2 }}
                 transition={{ duration: 0.45 }}
               >
-                <path
-                  d="M 133.2 261.3 Q 82 276 34 300"
-                  fill="none"
-                  stroke="#E28F6E"
-                  strokeWidth="1.1"
-                  strokeDasharray="2.5 4"
-                />
-                <path
-                  d="M 197.5 115.2 Q 140 62 94.4 31.6"
-                  fill="none"
-                  stroke="#E28F6E"
-                  strokeWidth="1.1"
-                  strokeDasharray="2.5 4"
-                />
                 <path
                   d="M 94.4 31.6 Q 62 30 28 24"
                   fill="none"
@@ -716,15 +746,6 @@ export const ScrollHighway = memo(function ScrollHighway({
                   strokeWidth="1"
                   strokeDasharray="2.5 4"
                 />
-                <text
-                  x="26"
-                  y="310"
-                  fill="#E28F6E"
-                  fontSize={lang === 'en' ? '7' : '8'}
-                  letterSpacing={lang === 'en' ? '0.8' : '0'}
-                >
-                  {rLabel.kerala}
-                </text>
                 <text
                   x="10"
                   y="14"
@@ -756,9 +777,9 @@ export const ScrollHighway = memo(function ScrollHighway({
               {/* Ambient glow behind Ongole Origin */}
               <circle cx={197.5} cy={115.2} r={22} fill="url(#ongolePulse)" />
 
-              {/* Clickable destination nodes (01–05 have pinpoint map coordinates; 06 illuminates All-India rays) */}
-              {stops.slice(0, 5).map((stop, i) => {
-                const isActive = i === activeStop || (activeStop === 5 && i === 0);
+              {/* Clickable destination nodes for all 10 route chapters */}
+              {stops.map((stop, i) => {
+                const isActive = i === activeStop;
                 const reached = i <= activeStop;
                 return (
                   <g
@@ -800,37 +821,27 @@ export const ScrollHighway = memo(function ScrollHighway({
                     <circle
                       cx={stop.x}
                       cy={stop.y}
-                      r={14}
+                      r={13}
                       fill="transparent"
                     />
                     <circle
                       cx={stop.x}
                       cy={stop.y}
-                      r={i === 0 ? 5.2 : isActive ? 5 : 3.4}
+                      r={i === 0 ? 5.2 : isActive ? 4.8 : 3.1}
                       fill={reached ? '#E28F6E' : '#261B17'}
                       stroke={isActive ? '#FBE8DF' : reached ? '#E28F6E' : 'rgba(255,255,255,0.38)'}
-                      strokeWidth={isActive ? 1.8 : 1.2}
+                      strokeWidth={isActive ? 1.8 : 1.1}
                     />
                     <text
                       x={stop.labelX}
                       y={stop.labelY}
                       textAnchor={stop.anchor}
-                      fill={isActive ? '#FBE8DF' : reached ? '#DDD0C5' : 'rgba(255,255,255,0.48)'}
-                      fontSize={isActive ? '9.5' : '8.5'}
+                      fill={isActive ? '#FBE8DF' : reached ? '#DDD0C5' : 'rgba(255,255,255,0.52)'}
+                      fontSize={isActive ? '8.5' : '7.4'}
                       fontWeight={isActive ? 700 : 500}
-                      letterSpacing={lang === 'en' ? '0.8' : '0'}
+                      letterSpacing={lang === 'en' ? '0.6' : '0'}
                     >
-                      {i === 4
-                        ? lang === 'te'
-                          ? 'అరుణాచలం'
-                          : lang === 'hi'
-                            ? 'अरुणाचलम'
-                            : lang === 'ta'
-                              ? 'அருணாசலம்'
-                              : 'ARUNACHALAM'
-                        : lang === 'en'
-                          ? stop.name.toUpperCase()
-                          : stop.name}
+                      {lang === 'en' ? stop.name.toUpperCase() : stop.name}
                     </text>
                   </g>
                 );
@@ -864,16 +875,16 @@ export const ScrollHighway = memo(function ScrollHighway({
             {/* Full-bleed faint asphalt curb rail spanning edge-to-edge */}
             <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-10 h-[1px] bg-white/10" />
 
-            {/* Illuminated brass route ribbon spanning Ongole (8.33%) to All India (91.67%) */}
-            <div className="pointer-events-none absolute right-[8.33%] bottom-0 left-[8.33%] z-20 h-[1.5px] bg-white/14 sm:h-[2px]">
+            {/* Illuminated brass route ribbon spanning Ongole (5%) to Kerala (95%) */}
+            <div className="pointer-events-none absolute right-[5%] bottom-0 left-[5%] z-20 h-[1.5px] bg-white/14 sm:h-[2px]">
               <motion.div
                 style={{ scaleX: railScaleX }}
                 className="gpu-layer h-full w-full origin-left bg-gradient-to-r from-[#B54524] via-[#E28F6E] to-[#FDE4D8] shadow-[0_0_10px_rgba(226,143,110,0.75)]"
               />
             </div>
 
-            {/* 6 Brass Milestone Reflector Studs aligned with the 6 stop columns */}
-            <div className="pointer-events-none absolute right-0 bottom-[-2px] left-0 z-30 grid grid-cols-6">
+            {/* 10 Brass Milestone Reflector Studs aligned with desktop stop columns */}
+            <div className="pointer-events-none absolute right-0 bottom-[-2px] left-0 z-30 hidden grid-cols-10 lg:grid">
               {stops.map((stop, i) => {
                 const reached = i <= activeStop;
                 return (
@@ -905,8 +916,8 @@ export const ScrollHighway = memo(function ScrollHighway({
             </motion.div>
           </div>
 
-          {/* 6 Clickable Chapter Tabs spanning full width directly under milestone studs */}
-          <div className="mt-2 grid w-full grid-cols-6 gap-0.5 px-1 text-center sm:mt-2.5 sm:gap-2 sm:px-2">
+          {/* 10 Clickable Chapter Tabs: 2x5 on mobile/tablet, crisp single row on desktop */}
+          <div className="mt-2 grid w-full grid-cols-5 gap-0.5 px-1 text-center sm:mt-2.5 sm:gap-1.5 sm:px-2 lg:grid-cols-10">
             {stops.map((stop, i) => {
               const isActive = i === activeStop;
               const reached = i <= activeStop;

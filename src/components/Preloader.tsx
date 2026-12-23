@@ -8,6 +8,7 @@ interface PreloaderProps {
   lang: Lang;
 }
 
+const MILESTONE_INDICES = [0, 1, 2, 3, 6, 9];
 const MILESTONE_PCTS = [0, 0.2, 0.4, 0.6, 0.8, 1];
 
 /**
@@ -24,8 +25,8 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
   const [stopIdx, setStopIdx] = useState(0);
 
   const t = COPY[lang];
-  const milestones = t.highway.stops.map((name, idx) => ({
-    name,
+  const milestones = MILESTONE_INDICES.map((stopIndex, idx) => ({
+    name: t.highway.stops[stopIndex] ?? '',
     pct: MILESTONE_PCTS[idx] ?? 0,
   }));
 

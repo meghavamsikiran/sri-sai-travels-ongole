@@ -162,16 +162,15 @@ export default function App() {
   const isStaticPage = STATIC_SLUGS.includes(pathname as StaticPageSlug);
   const isNotFound = pathname !== '/' && !activeRoute && !isStaticPage;
 
-  // Initialize preloader without side effects inside state initializer
+  // Initialize preloader across mobile, tablet, Safari, and desktop without blocking on storage errors
   const [preloading, setPreloading] = useState(() => {
     try {
       if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
-      if (window.innerWidth < 768) return false;
       if (normalizePath(window.location.pathname) !== '/') return false;
       if (window.location.hash) return false;
       return window.sessionStorage.getItem(INTRO_SEEN_KEY) !== '1';
     } catch {
-      return false;
+      return true;
     }
   });
 

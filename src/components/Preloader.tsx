@@ -8,7 +8,8 @@ interface PreloaderProps {
   lang: Lang;
 }
 
-const MILESTONE_INDICES = [0, 1, 2, 3, 5, 6];
+// Exact priority route order: Ongole → Srisailam → Tirupati → Vijayawada → Annavaram → Arunachalam
+const MILESTONE_INDICES = [0, 1, 2, 3, 4, 5];
 const MILESTONE_PCTS = [0, 0.2, 0.4, 0.6, 0.8, 1];
 
 /**
@@ -92,12 +93,12 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
     });
 
     const controls = animate(progress, 1, {
-      duration: 1.2,
+      duration: 2.2,
       ease: [0.45, 0, 0.55, 1],
       onComplete: () => {
         finishTimerRef.current = window.setTimeout(() => {
           finishIntro();
-        }, 100);
+        }, 220);
       },
     });
 
@@ -121,9 +122,9 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
       aria-label={t.brandName}
       initial={{ y: 0 }}
       exit={{ y: '-100%' }}
-      transition={{ duration: 0.3, ease: [0.76, 0, 0.24, 1] }}
+      transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
       onClick={finishIntro}
-      className="fixed inset-0 z-[100] flex cursor-pointer flex-col justify-between overflow-hidden bg-[#120D0B] text-[#FAF3EC]"
+      className="fixed inset-0 z-[100] flex h-[100dvh] w-full cursor-pointer flex-col justify-between overflow-hidden bg-[#120D0B] text-[#FAF3EC]"
     >
       {/* Full-Bleed Real Twilight Ghat Highway Backdrop */}
       <motion.img
@@ -212,7 +213,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
       </div>
 
       {/* Dedicated Asphalt Highway Track with Sculpted Running Tempo Traveller */}
-      <div className="relative z-10 w-full pb-8 sm:pb-10">
+      <div className="relative z-10 w-full pb-safe pb-6 sm:pb-10">
         <div
           ref={roadRef}
           className="relative h-[66px] w-full overflow-x-clip sm:h-[112px]"
@@ -267,7 +268,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
                   }`}
                 />
                 <span
-                  className={`text-[9.5px] font-semibold tracking-[0.08em] uppercase transition-colors sm:text-[10px] sm:tracking-[0.12em] ${
+                  className={`max-w-full px-0.5 leading-tight text-[8.5px] font-semibold tracking-[0.04em] uppercase transition-colors sm:text-[10px] sm:tracking-[0.12em] ${
                     reached ? 'text-[#F4C9B6]' : 'text-[#A09084]'
                   }`}
                 >

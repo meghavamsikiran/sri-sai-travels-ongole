@@ -196,7 +196,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
           </div>
 
           {/* Dedicated Asphalt Highway Track with Sculpted Running Tempo Traveller */}
-          <div className="relative z-10 mx-auto w-full max-w-4xl px-5 pb-8 sm:px-10 sm:pb-10">
+          <div className="relative z-10 w-full pb-8 sm:pb-10">
             <div
               ref={roadRef}
               className="relative h-[66px] w-full overflow-x-clip sm:h-[112px]"

@@ -797,22 +797,6 @@ export default function App() {
               </div>
               <div className="mt-1.5 text-[10px] font-semibold tracking-[0.2em] text-[#A69C8E] uppercase sm:text-[11px]">
                 {stat.label}
-                <button
-                  type="button"
-                  onClick={() => navigate('/services')}
-                  className="flex w-full cursor-pointer items-center justify-between border-b border-white/[0.07] py-4 text-left transition active:bg-white/[0.05] hover:text-[#D4AF6A]"
-                >
-                  <span>Services</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#D4AF6A]/70" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigate('/book')}
-                  className="flex w-full cursor-pointer items-center justify-between py-4 text-left font-semibold text-[#D4AF6A] transition active:bg-white/[0.05] hover:text-[#F3DFB3]"
-                >
-                  <span>Book Now</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#D4AF6A]" />
-                </button>
               </div>
             </motion.div>
           ))}
@@ -1234,22 +1218,6 @@ export default function App() {
                     <span>{t.whatsapp}</span>
                   </a>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => navigate('/services')}
-                  className="flex w-full cursor-pointer items-center justify-between border-b border-white/[0.07] py-4 text-left transition active:bg-white/[0.05] hover:text-[#D4AF6A]"
-                >
-                  <span>Services</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#D4AF6A]/70" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigate('/book')}
-                  className="flex w-full cursor-pointer items-center justify-between py-4 text-left font-semibold text-[#D4AF6A] transition active:bg-white/[0.05] hover:text-[#F3DFB3]"
-                >
-                  <span>Book Now</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#D4AF6A]" />
-                </button>
               </div>
             </motion.div>
               );

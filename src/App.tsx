@@ -400,7 +400,7 @@ export default function App() {
               </a>
             ))}
 
-            {/* Services Full-Width Editorial Mega-Bar */}
+            {/* Services Compact Pill-Strip */}
             <div className="group static">
               <button
                 type="button"
@@ -411,79 +411,38 @@ export default function App() {
                 <span>Services</span>
                 <span className="text-[#D4AF6A] transition-transform duration-200 group-hover:rotate-45">+</span>
               </button>
-              {(() => {
-                const serviceGroups = [
-                  {
-                    region: 'Ongole & Prakasam',
-                    items: [
-                      { label: '12+1 AC Tempo Traveller', section: 'fleet' },
-                      { label: 'Airport Pickup & Drop (Hyderabad / Vijayawada)', slug: '/vijayawada-hyderabad-car-tempo-ongole' },
-                      { label: 'AC Cars (Innova / Ertiga / Etios)', section: 'fleet' },
-                      { label: 'Wedding & Group Shuttles', section: 'gallery' },
-                    ],
-                  },
-                  {
-                    region: 'Andhra Pradesh',
-                    items: [
-                      { label: 'Srisailam, Mahanandi & Yaganti', slug: '/srisailam-tempo-traveller-ongole' },
-                      { label: 'Tirupati, Tirumala & Kanipakam', slug: '/tirupati-tempo-traveller-ongole' },
-                      { label: 'Vijayawada Kanaka Durga', slug: '/vijayawada-hyderabad-car-tempo-ongole' },
-                    ],
-                  },
-                  {
-                    region: 'Telangana',
-                    items: [
-                      { label: 'Hyderabad & RGIA Airport', slug: '/vijayawada-hyderabad-car-tempo-ongole' },
-                    ],
-                  },
-                  {
-                    region: 'Tamil Nadu',
-                    items: [
-                      { label: 'Arunachalam, Kanchipuram & Vellore', slug: '/all-india-tempo-traveller-ongole' },
-                    ],
-                  },
-                  {
-                    region: 'All India',
-                    items: [
-                      { label: 'All-India 12+1 Tempo Permits', slug: '/all-india-tempo-traveller-ongole' },
-                      { label: 'Kerala, Shirdi & Varanasi Tours', slug: '/all-india-tempo-traveller-ongole' },
-                      { label: 'Custom Family & Pilgrimage Tours', slug: '/all-india-tempo-traveller-ongole' },
-                    ],
-                  },
-                ];
-                return (
-                  <div className="pointer-events-none invisible absolute top-full right-0 left-0 z-50 border-b border-[#D4AF6A]/20 bg-[#0B0A08]/95 opacity-0 shadow-[0_24px_60px_rgba(0,0,0,0.85)] backdrop-blur-2xl transition-all duration-200 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
-                    <div className="mx-auto grid max-w-7xl grid-cols-5 gap-6 px-8 py-6">
-                      {serviceGroups.map((group) => (
-                        <div key={group.region}>
-                          <div className="mb-3 border-b border-white/[0.08] pb-2 text-[10px] font-semibold tracking-[0.2em] text-[#D4AF6A] uppercase">
-                            {group.region}
-                          </div>
-                          <div className="space-y-1.5">
-                            {group.items.map((item) => (
-                              <a
-                                key={item.label}
-                                href={item.slug ?? `#${item.section}`}
-                                onClick={(e) => {
-                                  e.preventDefault();
-                                  if (item.slug) {
-                                    navigate(item.slug);
-                                  } else if (item.section) {
-                                    scrollToSection(item.section);
-                                  }
-                                }}
-                                className="block py-1 text-[12px] font-medium tracking-[0.02em] text-[#CFC7BA] normal-case transition hover:text-[#F3DFB3]"
-                              >
-                                {item.label}
-                              </a>
-                            ))}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })()}
+              <div className="pointer-events-none invisible absolute top-full right-0 left-0 z-50 border-b border-[#D4AF6A]/20 bg-[#0B0A08]/90 opacity-0 backdrop-blur-xl transition-all duration-200 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
+                <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-2.5 px-6 py-3">
+                  {[
+                    { label: '12+1 AC Tempo & Cars', section: 'fleet' },
+                    { label: 'Srisailam & Mahanandi', slug: '/srisailam-tempo-traveller-ongole' },
+                    { label: 'Tirupati & Kanipakam', slug: '/tirupati-tempo-traveller-ongole' },
+                    { label: 'Vijayawada, Hyderabad & Airport', slug: '/vijayawada-hyderabad-car-tempo-ongole' },
+                    { label: 'All-India & Tamil Nadu', slug: '/all-india-tempo-traveller-ongole' },
+                    { label: 'Book Now ↗', slug: '/book', accent: true },
+                  ].map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.slug ?? `#${item.section}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        if (item.slug) {
+                          navigate(item.slug);
+                        } else if (item.section) {
+                          scrollToSection(item.section);
+                        }
+                      }}
+                      className={`rounded-full px-4 py-1.5 text-[11px] font-medium tracking-[0.08em] normal-case transition ${
+                        item.accent
+                          ? 'bg-[#D4AF6A] font-semibold text-[#0B0A08] hover:bg-[#E5C687]'
+                          : 'border border-white/15 bg-white/[0.04] text-[#E6DFD3] hover:border-[#D4AF6A]/60 hover:text-[#F3DFB3]'
+                      }`}
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
           </nav>
 

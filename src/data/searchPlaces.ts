@@ -1748,13 +1748,28 @@ export interface PlaceSearchResult {
   fuzzyOnly: boolean;
 }
 
-export function searchPlaces(query: string, limit = 12): PlaceSearchResult[] {
+export function searchPlaces(query: string, limit = 10): PlaceSearchResult[] {
   const hits: SearchMatch[] = runFuzzySearch(query, PREPARED_PLACES, limit);
-  const topScore = hits[0]?.score ?? 0;
+  if (hits.length === 0) return [];
+  const top = hits[0];
+  const hasExactTop = !top.fuzzyOnly;
   const out: PlaceSearchResult[] = [];
+
   for (const hit of hits) {
-    // Drop weak fuzzy tail noise when a clear strong match already exists
-    if (topScore >= 90 && hit.fuzzyOnly && hit.score < 50) continue;
+    // 1. When we already have a strong exact/phonetic hit (e.g. "wayenad" -> Wayanad),
+    //    drop weak fuzzy noise (e.g. Vadapalli, Tirupati, Srisailam) completely.
+    if (hasExactTop && hit.fuzzyOnly && hit.score < Math.max(55, top.score * 0.72)) {
+      continue;
+    }
+    // 2. When all hits are fuzzy typos (e.g. "mudurai" -> Madurai 49),
+    //    drop far-weaker unrelated tail matches (e.g. Murudeshwar/Pondicherry 30).
+    if (!hasExactTop && hit.score < top.score * 0.75) {
+      continue;
+    }
+    // 3. Always drop ultra-weak matches once a stronger exact match exists.
+    if (hasExactTop && top.score >= 120 && hit.score < top.score * 0.42) {
+      continue;
+    }
     const place = PLACE_MAP.get(hit.id);
     if (place) {
       out.push({ place, score: hit.score, fuzzyOnly: hit.fuzzyOnly });

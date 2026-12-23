@@ -93,12 +93,12 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
     });
 
     const controls = animate(progress, 1, {
-      duration: prefersReducedMotion ? 1.8 : 2.6,
+      duration: prefersReducedMotion ? 1.2 : 1.7,
       ease: [0.45, 0, 0.55, 1],
       onComplete: () => {
         finishTimerRef.current = window.setTimeout(() => {
           finishIntro();
-        }, 200);
+        }, 120);
       },
     });
 
@@ -122,7 +122,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
       aria-label={t.brandName}
       initial={{ opacity: 1, y: 0 }}
       exit={prefersReducedMotion ? { opacity: 0 } : { y: '-100%' }}
-      transition={{ duration: prefersReducedMotion ? 0.25 : 0.45, ease: [0.76, 0, 0.24, 1] }}
+      transition={{ duration: prefersReducedMotion ? 0.2 : 0.32, ease: [0.76, 0, 0.24, 1] }}
       onClick={finishIntro}
       style={{ WebkitTransform: 'translate3d(0,0,0)' }}
       className="fixed inset-0 z-[100] flex w-full cursor-pointer flex-col justify-between overflow-hidden bg-[#120D0B] text-[#FAF3EC]"

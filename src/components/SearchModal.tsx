@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, MapPin, Search, Sparkles, X } from 'lucide-react';
-import { POPULAR_PLACES, searchPlaces, type SearchPlace } from '../data/searchPlaces';
+import { searchPlaces, type SearchPlace } from '../data/searchPlaces';
 import { waUrl } from '../data/siteData';
 import type { Lang } from '../data/translations';
 import { UI_COPY } from '../data/uiCopy';
@@ -30,13 +30,7 @@ export function SearchModal({ open, onClose, lang, onSelectPlace }: SearchModalP
     [trimmed]
   );
 
-  const displayItems = useMemo(
-    () =>
-      trimmed
-        ? searchResults
-        : POPULAR_PLACES.map((place) => ({ place, score: 0, fuzzyOnly: false })),
-    [trimmed, searchResults]
-  );
+  const displayItems = searchResults;
 
   const anyExactHit = trimmed ? searchResults.some((r) => !r.fuzzyOnly) : true;
   const clampedActive =
@@ -211,17 +205,12 @@ export function SearchModal({ open, onClose, lang, onSelectPlace }: SearchModalP
               )}
             </div>
 
-            {/* Results List */}
+            {/* Results List (hidden until user starts typing) */}
+            {trimmed && (
             <div
               ref={listRef}
               className="flex-1 overflow-y-auto overscroll-contain px-2 py-2.5 sm:px-3"
             >
-              {!trimmed && (
-                <div className="px-2.5 pt-1 pb-2 text-[10px] font-semibold tracking-[0.18em] text-[#E28F6E] uppercase">
-                  {ui.search.popularTitle}
-                </div>
-              )}
-
               {displayItems.length > 0 ? (
                 <div role="listbox" aria-label={ui.search.dialogLabel} className="space-y-1">
                   {displayItems.map(({ place }, idx) => {
@@ -328,6 +317,7 @@ export function SearchModal({ open, onClose, lang, onSelectPlace }: SearchModalP
                 </div>
               )}
             </div>
+            )}
 
             {/* Footer Bar */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#120D0B] px-4 py-2.5 text-[11px] text-[#A6978C] sm:px-5">

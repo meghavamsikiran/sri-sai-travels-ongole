@@ -516,12 +516,22 @@ export default function App() {
   const backToTopButton = (
     <button
       type="button"
-      onClick={() =>
-        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' })
-      }
+      onClick={(e) => {
+        e.currentTarget.blur();
+        const startY = window.scrollY;
+        const behavior: ScrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
+        window.scrollTo({ top: 0, behavior });
+        if (behavior === 'smooth') {
+          window.setTimeout(() => {
+            if (window.scrollY >= startY - 4 && window.scrollY > 40) {
+              window.scrollTo({ top: 0, behavior: 'auto' });
+            }
+          }, 260);
+        }
+      }}
       aria-label={ui.aria.backToTop}
       title={ui.aria.backToTop}
-      className={`fixed right-4 z-40 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#E28F6E]/45 bg-[#16100D]/92 text-[#F4C9B6] shadow-[0_14px_34px_rgba(0,0,0,0.6)] backdrop-blur-sm transition-all duration-300 hover:border-[#E28F6E] hover:bg-[#E28F6E] hover:text-[#120D0B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E] md:right-6 ${
+      className={`fixed right-4 z-[41] flex h-11 w-11 cursor-pointer touch-manipulation items-center justify-center rounded-full border border-[#E28F6E]/45 bg-[#16100D]/92 text-[#F4C9B6] shadow-[0_14px_34px_rgba(0,0,0,0.6)] backdrop-blur-sm transition-all duration-300 active:scale-95 active:border-[#E28F6E] active:bg-[#E28F6E] active:text-[#120D0B] [@media(hover:hover)]:hover:border-[#E28F6E] [@media(hover:hover)]:hover:bg-[#E28F6E] [@media(hover:hover)]:hover:text-[#120D0B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E] md:right-6 ${
         dockVisible ? 'bottom-[calc(max(1rem,env(safe-area-inset-bottom))+64px)]' : 'bottom-safe'
       } ${
         showBackToTop

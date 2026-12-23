@@ -44,7 +44,7 @@ const STOP_CONFIG: StopConfig[] = [
     code: '01',
     kmValue: 0,
     kmLabel: '0 KM',
-    coords: '15.5057° N · 80.0499° E',
+    coords: '15.4929° N · 80.0478° E',
     img: '/images/cta-highway.webp',
     objectPos: '72% 45%',
     x: 197.5,

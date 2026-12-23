@@ -62,7 +62,7 @@ const ROUTES = [
   },
   {
     slug: 'tirupati-tempo-traveller-ongole',
-    title: 'Ongole to Tirupati Tempo Traveller & Car Rental | Kanipakam — Sri Sai Travels',
+    title: 'Ongole to Tirupati Tempo Traveller & Car Travels | Kanipakam — Sri Sai Travels',
     description:
       'Comfortable overnight AC Tempo Traveller (12+1 seater) and cars from Ongole to Tirumala Tirupati, Padmavathi Ammavari & Kanipakam. Trusted 30+ years service. Call 094925 49639.',
     heading: 'Ongole to Tirumala Tirupati & Kanipakam Tempo Traveller',
@@ -71,8 +71,8 @@ const ROUTES = [
     slug: 'vijayawada-hyderabad-car-tempo-ongole',
     title: 'Ongole to Vijayawada & Hyderabad Car & Tempo | Airport Transfers — Sri Sai Travels',
     description:
-      '24/7 car rentals & AC Tempo Travellers from Ongole to Vijayawada Kanaka Durga Temple, Gannavaram Airport, Hyderabad & RGIA Shamshabad Airport. Call 094925 49639.',
-    heading: 'Ongole to Vijayawada & Hyderabad Tempo & Car Rentals',
+      '24/7 chauffeur-driven AC cars & Tempo Travellers from Ongole to Vijayawada Kanaka Durga Temple, Gannavaram Airport, Hyderabad & RGIA Shamshabad Airport. Call 094925 49639.',
+    heading: 'Ongole to Vijayawada, Hyderabad & Airport Pickup/Drop',
   },
   {
     slug: 'all-india-tempo-traveller-ongole',
@@ -120,7 +120,7 @@ for (const route of ROUTES) {
     `<meta name="twitter:description" content="${desc}" />`
   );
   html = html.replace(
-    /<h1>Sri Sai Travels Ongole — AC Tempo Traveller &amp; Car Rentals<\/h1>\s*<p>[\s\S]*?<\/p>/,
+    /<h1>Sri Sai Travels Ongole — AC Tempo Traveller &amp; Chauffeur-Driven Cars<\/h1>\s*<p>[\s\S]*?<\/p>/,
     `<h1>${heading}</h1>\n        <p>${desc}</p>`
   );
 

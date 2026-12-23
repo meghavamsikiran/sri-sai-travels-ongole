@@ -46,9 +46,9 @@ import { StaticInfoPage, type StaticPageSlug } from './components/StaticInfoPage
 import { SiteFooter } from './components/SiteFooter';
 
 const HOME_TITLE =
-  'Sri Sai Travels Ongole | Tempo Travels & Car Rentals — Srisailam, Tirupati & All-India';
+  'Sri Sai Travels Ongole | Tempo Travels & Chauffeur-Driven Cars — Srisailam, Tirupati & All-India';
 const HOME_DESC =
-  'Sri Sai Travels Ongole — 30+ years trusted Tempo Travels & Car Rentals in Ongole. 12+1 Seater AC Force Tempo Travellers with LED TV and Innova/Ertiga/Etios cars for Srisailam, Mahanandi, Yaganti, Tirupati, Vijayawada, Hyderabad, airport transfers, weddings & All-India tours. Open 24/7. Call 094925 49639.';
+  'Sri Sai Travels Ongole — 30+ years trusted Tempo Travels & chauffeur-driven AC cars in Ongole. 12+1 Seater AC Force Tempo Travellers with LED TV and Innova/Ertiga/Etios cars for Srisailam, Mahanandi, Yaganti, Tirupati, Vijayawada, Hyderabad, airport transfers, weddings & All-India tours. Open 24/7. Call 094925 49639.';
 const SITE_ORIGIN = 'https://srisaitravelsongole.com';
 
 const INTRO_SEEN_KEY = 'sst_intro_seen';

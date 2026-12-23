@@ -5,6 +5,7 @@ import { ROUTE_GUIDES, SITE_URL, type RouteGuide } from '../data/routes';
 import { COPY, LANG_OPTIONS, type Lang } from '../data/translations';
 import { trackEvent } from '../utils/track';
 import { WhatsAppGlyph } from './Icons';
+import { SiteFooter } from './SiteFooter';
 
 interface RoutePageProps {
   route: RouteGuide;
@@ -245,19 +246,7 @@ export function RoutePage({ route, lang, onChangeLang, onNavigate }: RoutePagePr
         </div>
       </section>
 
-      {/* Minimal Footer with Readable Phone */}
-      <footer className="border-t border-white/[0.08] px-5 py-10 text-center text-xs text-[#9E9589]">
-        <div>{t.footer.location}</div>
-        <div className="mt-1.5 text-[#D4AF6A]">
-          <a
-            href={PHONE_LINK}
-            onClick={() => trackEvent('call_click', `route_${route.slug}_footer`)}
-            className="font-semibold hover:underline"
-          >
-            +91 94925 49639
-          </a>
-        </div>
-      </footer>
+      <SiteFooter onNavigate={onNavigate} />
     </div>
   );
 }

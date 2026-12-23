@@ -8,6 +8,7 @@ const FACEBOOK_URL = 'https://www.facebook.com/share/1EHuekWWnj/';
 const INSTAGRAM_URL =
   'https://www.instagram.com/srisaitravelsongole?utm_source=qr&avpt=MTlkd2NzZmc3d3RiOQ==';
 const MAPS_URL = 'https://maps.google.com/?q=15.492883,80.047844';
+const CURRENT_YEAR = new Date().getFullYear();
 
 export function SiteFooter({
   onNavigate,
@@ -149,7 +150,7 @@ export function SiteFooter({
       </div>
 
       <div className="mx-auto mt-12 flex max-w-6xl flex-col items-center justify-between gap-2 border-t border-white/[0.07] pt-6 text-[11px] text-[#787065] sm:flex-row">
-        <span>© {new Date().getFullYear()} Sri Sai Travels, Ongole. All rights reserved.</span>
+        <span>© {CURRENT_YEAR} Sri Sai Travels, Ongole. All rights reserved.</span>
         <span>Proprietor: Vasu · Direct Owner Service</span>
       </div>
     </footer>

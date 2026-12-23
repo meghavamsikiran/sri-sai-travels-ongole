@@ -18,7 +18,7 @@ const FAQ_COPY: Record<
     titleAccent: 'Booking.',
     items: [
       {
-        q: 'Which seating options are available for AC Tempo Traveller rental in Ongole?',
+        q: 'Which seating options are available for AC Tempo Traveller service in Ongole?',
         a: 'We operate 12+1 seater AC Force Tempo Travellers equipped with push-back leatherette seats, LED TV, privacy curtains, and luggage carriers — plus AC cars (Toyota Innova Crysta, Ertiga, and Etios).',
       },
       {

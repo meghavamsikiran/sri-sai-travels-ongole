@@ -181,7 +181,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       { value: '12+1', label: 'Seater AC Tempo + Cars' },
       { value: '24 / 7', label: 'All-India & Airport Dispatch' },
     ],
-    galleryEyebrow: 'Curated Gallery',
+    galleryEyebrow: 'Journeys & Services',
     galleryTitleStart: 'Organised Journeys We Are',
     galleryTitleAccent: 'Known For.',
     galleryDesc:
@@ -512,7 +512,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       { value: '12+1', label: 'సీటర్ ఏసీ టెంపో + కార్లు' },
       { value: '24 / 7', label: 'ఆల్-ఇండియా & ఎయిర్‌పోర్ట్ సేవలు' },
     ],
-    galleryEyebrow: 'మా ప్రయాణాల గ్యాలరీ',
+    galleryEyebrow: 'యాత్రలు & సేవలు',
     galleryTitleStart: 'మేము నిర్వహించే ప్రసిద్ధ',
     galleryTitleAccent: 'యాత్రలు & టూర్లు.',
     galleryDesc:
@@ -903,7 +903,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       { value: '12+1', label: 'सीटर एसी टेम्पो + कारें' },
       { value: '24 / 7', label: 'ऑल-इंडिया व एयरपोर्ट सेवा' },
     ],
-    galleryEyebrow: 'हमारी यात्रा गैलरी',
+    galleryEyebrow: 'यात्राएँ व सेवाएँ',
     galleryTitleStart: 'हमारे प्रमुख और पसंदीदा',
     galleryTitleAccent: 'तीर्थ व टूर।',
     galleryDesc:
@@ -1294,7 +1294,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       { value: '12+1', label: 'சீட்டர் ஏசி டெம்போ + கார்கள்' },
       { value: '24 / 7', label: 'ஆல்-இந்தியா & விமான நிலைய சேவை' },
     ],
-    galleryEyebrow: 'பயணத் தொகுப்பு',
+    galleryEyebrow: 'பயணங்கள் & சேவைகள்',
     galleryTitleStart: 'நாங்கள் நடத்தும் முக்கிய',
     galleryTitleAccent: 'யாத்திரை & சுற்றுலாக்கள்.',
     galleryDesc:

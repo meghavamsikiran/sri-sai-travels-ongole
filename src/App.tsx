@@ -356,6 +356,47 @@ export default function App() {
                 {label}
               </a>
             ))}
+
+            {/* Services Overlay Dropdown */}
+            <div className="group relative">
+              <button
+                type="button"
+                onClick={() => scrollToSection('route-atlas')}
+                className="relative flex items-center gap-1 py-1 transition hover:text-[#F3DFB3]"
+                aria-haspopup="true"
+              >
+                <span>Services</span>
+                <span className="text-[#D4AF6A] transition-transform duration-200 group-hover:rotate-45">+</span>
+              </button>
+              <div className="pointer-events-none invisible absolute top-full left-1/2 z-50 w-64 -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
+                <div className="rounded-2xl border border-[#D4AF6A]/30 bg-[#12100D]/95 p-2 shadow-[0_20px_50px_rgba(0,0,0,0.75)] backdrop-blur-xl">
+                  {ROUTE_GUIDES.map((route) => (
+                    <a
+                      key={route.slug}
+                      href={`/${route.slug}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigate(`/${route.slug}`);
+                      }}
+                      className="block rounded-xl px-3.5 py-2.5 text-[11px] font-medium tracking-[0.12em] text-[#E6DFD3] transition hover:bg-[#D4AF6A]/15 hover:text-[#F3DFB3]"
+                    >
+                      {route.navLabel[lang]}
+                    </a>
+                  ))}
+                  <div className="my-1 border-t border-white/[0.08]" />
+                  <a
+                    href="#fleet"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection('fleet');
+                    }}
+                    className="block rounded-xl px-3.5 py-2.5 text-[11px] font-medium tracking-[0.12em] text-[#D4AF6A] transition hover:bg-[#D4AF6A]/15"
+                  >
+                    12+1 Tempo &amp; AC Cars
+                  </a>
+                </div>
+              </div>
+            </div>
           </nav>
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
@@ -1332,10 +1373,13 @@ export default function App() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 text-[11px] font-medium tracking-[0.16em] text-[#A69C8E] uppercase">
-            <a href="#gallery" onClick={(e) => { e.preventDefault(); scrollToSection('gallery'); }} className="transition hover:text-[#D4AF6A]">{t.nav.journeys}</a>
+          <div className="flex flex-wrap items-center justify-center gap-5 text-[11px] font-medium tracking-[0.16em] text-[#A69C8E] uppercase">
+            <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="transition hover:text-[#D4AF6A]">Home</a>
+            <a href="#experience" onClick={(e) => { e.preventDefault(); scrollToSection('experience'); }} className="transition hover:text-[#D4AF6A]">About Company</a>
+            <a href="#route-atlas" onClick={(e) => { e.preventDefault(); scrollToSection('route-atlas'); }} className="transition hover:text-[#D4AF6A]">Services</a>
+            <a href="#gallery" onClick={(e) => { e.preventDefault(); scrollToSection('gallery'); }} className="transition hover:text-[#D4AF6A]">Gallery</a>
             <a href="#fleet" onClick={(e) => { e.preventDefault(); scrollToSection('fleet'); }} className="transition hover:text-[#D4AF6A]">{t.nav.fleet}</a>
-            <a href="#reviews" onClick={(e) => { e.preventDefault(); scrollToSection('reviews'); }} className="transition hover:text-[#D4AF6A]">{t.nav.reviews}</a>
+            <a href={PHONE_LINK} onClick={() => trackEvent('call_click', 'footer_contact')} className="transition hover:text-[#D4AF6A]">Contact Us</a>
             <a
               href={GOOGLE_REVIEW_URL}
               target="_blank"
@@ -1345,6 +1389,34 @@ export default function App() {
               {t.footer.googleReviews}
             </a>
           </div>
+        </div>
+
+        {/* Social Media & Location Links */}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-[11px] font-semibold tracking-[0.14em] uppercase">
+          <a
+            href="https://www.facebook.com/share/1EHuekWWnj/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[#CFC7BA] transition hover:border-[#D4AF6A]/60 hover:text-[#F3DFB3]"
+          >
+            Facebook
+          </a>
+          <a
+            href="https://www.instagram.com/srisaitravelsongole?utm_source=qr&avpt=MTlkd2NzZmc3d3RiOQ=="
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[#CFC7BA] transition hover:border-[#D4AF6A]/60 hover:text-[#F3DFB3]"
+          >
+            Instagram
+          </a>
+          <a
+            href="https://maps.app.goo.gl/8mPSNRG7xZr2MX8x5"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[#CFC7BA] transition hover:border-[#D4AF6A]/60 hover:text-[#F3DFB3]"
+          >
+            Google Maps
+          </a>
         </div>
 
         {/* Crawlable Dedicated SEO Route Links */}

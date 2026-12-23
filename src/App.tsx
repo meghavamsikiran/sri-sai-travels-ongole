@@ -26,6 +26,7 @@ import {
   GOOGLE_MAPS_PLACE_URL,
   GOOGLE_REVIEW_URL,
   JOURNEYS,
+  matchesCategory,
   openReviewPopup,
   PHONE_DISPLAY,
   PHONE_LINK,
@@ -249,7 +250,7 @@ export default function App() {
   const filteredJourneys =
     activeCat === 'All'
       ? JOURNEYS
-      : JOURNEYS.filter((j) => j.category === activeCat);
+      : JOURNEYS.filter((j) => matchesCategory(j, activeCat));
 
   const visibleJourneys = showAll
     ? filteredJourneys
@@ -258,9 +259,20 @@ export default function App() {
   const activeFleet =
     FLEET_OPTIONS.find((f) => f.id === activeFleetId) ?? FLEET_OPTIONS[0];
 
+  const formatCategoryLabel = (item: { category: string; extraCategories?: string[] }) => {
+    const primary = t.categories[item.category] ?? item.category;
+    if (!item.extraCategories || item.extraCategories.length === 0) return primary;
+    const extras = item.extraCategories.map((c) => t.categories[c] ?? c);
+    return [primary, ...extras].join(' · ');
+  };
+
   const localizedAlbumPhotos = useMemo<AlbumPhoto[]>(
     () =>
       ALL_ALBUM_PHOTOS.map((photo) => {
+        const categoryLabel = [
+          t.categories[photo.category] ?? photo.category,
+          ...(photo.extraCategories ?? []).map((c) => t.categories[c] ?? c),
+        ].join(' · ');
         if (photo.id.startsWith('journey-')) {
           const jId = Number(photo.id.replace('journey-', ''));
           const jt = t.journeys[jId];
@@ -270,7 +282,7 @@ export default function App() {
               title: jt.title,
               subtitle: `${jt.route} · ${jt.duration}`,
               highlights: jt.highlights ?? photo.highlights,
-              categoryLabel: t.categories[photo.category] ?? photo.category,
+              categoryLabel,
             };
           }
         }
@@ -281,12 +293,12 @@ export default function App() {
             title: mt.title,
             subtitle: mt.subtitle,
             highlights: mt.highlights,
-            categoryLabel: t.categories[photo.category] ?? photo.category,
+            categoryLabel,
           };
         }
         return {
           ...photo,
-          categoryLabel: t.categories[photo.category] ?? photo.category,
+          categoryLabel,
         };
       }),
     [lang, t]
@@ -295,7 +307,7 @@ export default function App() {
   const filteredAlbum =
     albumFilter === 'All'
       ? localizedAlbumPhotos
-      : localizedAlbumPhotos.filter((p) => p.category === albumFilter);
+      : localizedAlbumPhotos.filter((p) => matchesCategory(p, albumFilter));
 
   const visibleAlbum = filteredAlbum.slice(0, albumVisibleCount);
 
@@ -496,6 +508,7 @@ export default function App() {
       src: p.src,
       title: p.title,
       category: p.category,
+      extraCategories: p.extraCategories,
       categoryLabel: p.categoryLabel ?? p.category,
     }));
     const openStaticLightbox = (items: StaticGalleryItem[], idx: number) => {
@@ -754,7 +767,7 @@ export default function App() {
                     </span>
                     <div className="absolute inset-x-3.5 bottom-3">
                       <div className="text-[10px] font-semibold tracking-[0.18em] text-[#E28F6E] uppercase">
-                        {t.categories[item.category] ?? item.category}
+                        {formatCategoryLabel(item)}
                       </div>
                       <div className="mt-0.5 line-clamp-1 text-sm font-semibold text-white">
                         {jt?.title ?? item.title}
@@ -899,7 +912,7 @@ export default function App() {
                       <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1 text-[10px] font-semibold tracking-[0.16em] text-[#1C1512] uppercase shadow-sm">
                         <span className="tabular-nums">{trip.code}</span>
                         <span className="h-1 w-1 rounded-full bg-[#9C2400]" />
-                        <span>{t.categories[trip.category] ?? trip.category}</span>
+                        <span>{formatCategoryLabel(trip)}</span>
                       </div>
 
                       <div className="absolute right-4 bottom-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-[#1C1512] shadow-md transition duration-300 group-hover:scale-110 group-hover:bg-[#1C1512] group-hover:text-[#F4C9B6]">

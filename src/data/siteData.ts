@@ -45,11 +45,20 @@ export interface Journey {
   duration: string;
   vehicle: string;
   category: Exclude<TripCategory, 'All'>;
+  extraCategories?: Exclude<TripCategory, 'All'>[];
   img: string;
   caption: string;
   highlights: string[];
   featured?: boolean;
 }
+
+export const matchesCategory = (
+  item: { category: string; extraCategories?: string[] },
+  filter: string
+): boolean =>
+  filter === 'All' ||
+  item.category === filter ||
+  Boolean(item.extraCategories?.includes(filter));
 
 export const CATEGORIES: TripCategory[] = [
   'All',
@@ -140,7 +149,7 @@ export const JOURNEYS: Journey[] = [
     route: 'Ongole → Kanchipuram · Arunachalam · Kanyakumari · Palani',
     duration: '3 – 6 Days',
     vehicle: '12+1 Seater AC Tempo Traveller',
-    category: 'All-India',
+    category: 'Pilgrimage',
     img: '/images/dest-arunachalam.webp',
     caption:
       'Complete Tamil Nadu temple yatras covering Kanchipuram, Sripuram Golden Temple (Vellore), Arunachalam, Chidambaram, Rameswaram, Kanyakumari, Madurai Meenakshi & Palani.',
@@ -213,6 +222,7 @@ export const JOURNEYS: Journey[] = [
     duration: '2 – 4 Days',
     vehicle: '12+1 Seater AC Tempo Traveller',
     category: 'All-India',
+    extraCategories: ['Pilgrimage'],
     img: '/images/dest-pondicherry.webp',
     caption:
       'Scenic coastal pilgrimages and getaways covering Puducherry (Pondicherry) & nearby tourist places, Nagore Dargah, Nagapattinam & Velankanni Shrine.',

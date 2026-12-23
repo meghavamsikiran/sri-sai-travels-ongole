@@ -78,6 +78,7 @@ const JOURNEY_PHOTOS: AlbumPhoto[] = JOURNEYS.map((j) => ({
   title: j.title,
   subtitle: `${j.route} · ${j.duration}`,
   category: j.category,
+  extraCategories: j.extraCategories,
   highlights: j.highlights,
 }));
 

@@ -599,10 +599,10 @@ export const SEARCH_PLACES: SearchPlace[] = [
       ta: 'கிரிவலம் · தமிழ்நாடு கோவில் சுற்றுலா',
     },
     badge: {
-      en: 'All-India',
-      te: 'ఆల్-ఇండియా',
-      hi: 'ऑल-इंडिया',
-      ta: 'ஆல்-இந்தியா',
+      en: 'Pilgrimage',
+      te: 'పుణ్యక్షేత్రం',
+      hi: 'तीर्थयात्रा',
+      ta: 'புனித யாத்திரை',
     },
     waName: {
       en: 'Arunachalam (Thiruvannamalai)',

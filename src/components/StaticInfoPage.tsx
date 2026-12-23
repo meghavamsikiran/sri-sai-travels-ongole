@@ -6,6 +6,7 @@ import {
   EMAIL_LINK,
   MAPS_COORDS_URL,
   MAPS_EMBED_URL,
+  matchesCategory,
   PHONE_DISPLAY,
   PHONE_LINK,
   waUrl,
@@ -24,6 +25,7 @@ export interface StaticGalleryItem {
   src: string;
   title: string;
   category: string;
+  extraCategories?: string[];
   categoryLabel: string;
 }
 
@@ -73,7 +75,7 @@ export function StaticInfoPage({
   const filteredGallery =
     galleryFilter === 'All'
       ? galleryItems
-      : galleryItems.filter((i) => i.category === galleryFilter);
+      : galleryItems.filter((i) => matchesCategory(i, galleryFilter));
 
   return (
     <div className="min-h-screen bg-[#120D0B] pt-16 text-[#FAF3EC] sm:pt-[68px]">

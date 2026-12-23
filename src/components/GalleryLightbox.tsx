@@ -13,6 +13,7 @@ export interface AlbumPhoto {
   title: string;
   subtitle: string;
   category: string;
+  extraCategories?: string[];
   categoryLabel?: string;
   highlights?: string[];
 }

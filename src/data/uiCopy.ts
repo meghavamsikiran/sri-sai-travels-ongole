@@ -14,6 +14,7 @@ export const UI_COPY: Record<
     };
     aria: {
       chooseLanguage: string;
+      primaryNav: string;
       toggleMenu: string;
       closeMenu: string;
       backToHome: string;
@@ -29,6 +30,10 @@ export const UI_COPY: Record<
       mapIframeTitle: string;
       selectVehicle: string;
       selectGuests: string;
+      heroDesktopAlt: string;
+      heroMobileAlt: string;
+      ownerAlt: string;
+      ctaHighwayAlt: string;
     };
     search: {
       openLabel: string;
@@ -165,6 +170,17 @@ export const UI_COPY: Record<
       readyTitle: string;
       openWhatsapp: string;
       popupBlockedNote: string;
+      waLabels: {
+        greeting: string;
+        heading: string;
+        name: string;
+        phone: string;
+        pickup: string;
+        destination: string;
+        date: string;
+        vehicle: string;
+        passengers: string;
+      };
     };
   }
 > = {
@@ -199,6 +215,7 @@ export const UI_COPY: Record<
     },
     aria: {
       chooseLanguage: 'Choose language',
+      primaryNav: 'Primary navigation',
       toggleMenu: 'Toggle navigation menu',
       closeMenu: 'Close navigation menu',
       backToHome: 'Back to home',
@@ -214,6 +231,10 @@ export const UI_COPY: Record<
       mapIframeTitle: 'Sri Sai Travels Ongole Location Map',
       selectVehicle: 'Select vehicle type',
       selectGuests: 'Select number of passengers',
+      heroDesktopAlt: 'Sri Sai Travels Force Tempo Traveller on Nallamala Ghat Highway',
+      heroMobileAlt: 'Sri Sai Travels AC Force Tempo Traveller',
+      ownerAlt: 'Vasu — Proprietor and Lead Driver, Sri Sai Travels Ongole',
+      ctaHighwayAlt: 'Scenic South Indian ghat highway leading toward a hilltop temple at dusk',
     },
     search: {
       openLabel: 'Search places & destinations',
@@ -412,6 +433,17 @@ export const UI_COPY: Record<
       readyTitle: 'Your WhatsApp quote message is ready.',
       openWhatsapp: 'Open WhatsApp Now',
       popupBlockedNote: 'If WhatsApp did not open automatically, tap the button below.',
+      waLabels: {
+        greeting: 'Om Sai Ram 🙏',
+        heading: '*New Trip Quote Request — Sri Sai Travels*',
+        name: 'Name',
+        phone: 'Phone',
+        pickup: 'Pickup',
+        destination: 'Destination',
+        date: 'Travel Date',
+        vehicle: 'Vehicle',
+        passengers: 'Passengers',
+      },
     },
   },
   te: {
@@ -445,6 +477,7 @@ export const UI_COPY: Record<
     },
     aria: {
       chooseLanguage: 'భాషను ఎంచుకోండి',
+      primaryNav: 'ప్రధాన మెనూ',
       toggleMenu: 'మెనూను తెరవండి లేదా మూయండి',
       closeMenu: 'మెనూను మూయండి',
       backToHome: 'హోమ్ పేజీకి తిరిగి వెళ్లండి',
@@ -460,6 +493,10 @@ export const UI_COPY: Record<
       mapIframeTitle: 'శ్రీ సాయి ట్రావెల్స్ ఒంగోలు లొకేషన్ మ్యాప్',
       selectVehicle: 'వాహనం రకాన్ని ఎంచుకోండి',
       selectGuests: 'ప్రయాణికుల సంఖ్యను ఎంచుకోండి',
+      heroDesktopAlt: 'నల్లమల ఘాట్ రోడ్డులో శ్రీ సాయి ట్రావెల్స్ ఫోర్స్ టెంపో ట్రావెలర్',
+      heroMobileAlt: 'శ్రీ సాయి ట్రావెల్స్ ఏసీ ఫోర్స్ టెంపో ట్రావెలర్',
+      ownerAlt: 'వాసు — శ్రీ సాయి ట్రావెల్స్ ఒంగోలు యజమాని & డ్రైవర్',
+      ctaHighwayAlt: 'సాయంత్రం వేళ కొండ ఆలయం వైపు వెళ్లే దక్షిణ భారత ఘాట్ రోడ్డు',
     },
     search: {
       openLabel: 'ప్రదేశాలను శోధించండి',
@@ -467,8 +504,8 @@ export const UI_COPY: Record<
       dialogLabel: 'గమ్యస్థానాలు, ఆలయాలు & ఎయిర్‌పోర్ట్‌లను శోధించండి',
       closeLabel: 'శోధన మూయండి',
       clearLabel: 'క్లియర్',
-      placeholder: 'ప్రదేశం టైప్ చేయండి (ఉదా: శ్రీశైలం, tirupathi, அருணாசலம்)…',
-      helperTip: 'English, తెలుగు, हिंदी, தமிழ் & స్పెల్లింగ్ తప్పులకూ పనిచేస్తుంది',
+      placeholder: 'ప్రదేశం పేరు టైప్ చేయండి (ఉదా: శ్రీశైలం, తిరుపతి, అరుణాచలం)…',
+      helperTip: 'తెలుగు, ఇంగ్లీష్, హిందీ, తమిళం & స్పెల్లింగ్ తప్పులకూ పనిచేస్తుంది',
       popularTitle: 'ప్రముఖ ప్రదేశాలు',
       closestMatches: 'సమీప ఫలితాలు చూపుతున్నాము',
       resultCount: (n) => `${n} ఫలితాలు`,
@@ -658,6 +695,17 @@ export const UI_COPY: Record<
       readyTitle: 'మీ వాట్సాప్ కొటేషన్ సందేశం సిద్ధమైంది.',
       openWhatsapp: 'ఇప్పుడే వాట్సాప్ తెరవండి',
       popupBlockedNote: 'వాట్సాప్ ఆటోమేటిక్‌గా తెరుచుకోకపోతే, కింది బటన్ నొక్కండి.',
+      waLabels: {
+        greeting: 'ఓం సాయి రామ్ 🙏',
+        heading: '*కొత్త ప్రయాణ ధర విజ్ఞప్తి — శ్రీ సాయి ట్రావెల్స్*',
+        name: 'పేరు',
+        phone: 'మొబైల్ నంబర్',
+        pickup: 'పికప్',
+        destination: 'గమ్యస్థానం',
+        date: 'ప్రయాణ తేదీ',
+        vehicle: 'వాహనం',
+        passengers: 'ప్రయాణికులు',
+      },
     },
   },
   hi: {
@@ -691,6 +739,7 @@ export const UI_COPY: Record<
     },
     aria: {
       chooseLanguage: 'भाषा चुनें',
+      primaryNav: 'मुख्य मेनू',
       toggleMenu: 'मेनू खोलें या बंद करें',
       closeMenu: 'मेनू बंद करें',
       backToHome: 'होम पेज पर लौटें',
@@ -706,6 +755,10 @@ export const UI_COPY: Record<
       mapIframeTitle: 'श्री साईं ट्रैवल्स ओंगोल लोकेशन मैप',
       selectVehicle: 'वाहन चुनें',
       selectGuests: 'यात्रियों की संख्या चुनें',
+      heroDesktopAlt: 'नल्लमला घाट हाईवे पर श्री साईं ट्रैवल्स फोर्स टेम्पो ट्रैवलर',
+      heroMobileAlt: 'श्री साईं ट्रैवल्स एसी फोर्स टेम्पो ट्रैवलर',
+      ownerAlt: 'वासु — श्री साईं ट्रैवल्स ओंगोल स्वामी व प्रमुख ड्राइवर',
+      ctaHighwayAlt: 'शाम के समय पहाड़ी मंदिर की ओर जाती दक्षिण भारत की घाट सड़क',
     },
     search: {
       openLabel: 'जगहें खोजें',
@@ -713,8 +766,8 @@ export const UI_COPY: Record<
       dialogLabel: 'मंदिर, शहर व एयरपोर्ट खोजें',
       closeLabel: 'खोज बंद करें',
       clearLabel: 'साफ करें',
-      placeholder: 'जगह लिखें (जैसे: श्रीशैलम, tirupati, తిరుపతి, மதுரை)…',
-      helperTip: 'English, हिंदी, తెలుగు, தமிழ் व गलत स्पेलिंग में भी खोजें',
+      placeholder: 'जगह का नाम लिखें (जैसे: श्रीशैलम, तिरुपति, अरुणाचलम)…',
+      helperTip: 'हिंदी, अंग्रेजी, तेलुगु, तमिल व गलत स्पेलिंग में भी खोजें',
       popularTitle: 'प्रमुख स्थान',
       closestMatches: 'सबसे मिलते-जुलते परिणाम',
       resultCount: (n) => `${n} परिणाम`,
@@ -904,6 +957,17 @@ export const UI_COPY: Record<
       readyTitle: 'आपका व्हाट्सएप कोटेशन संदेश तैयार है।',
       openWhatsapp: 'अभी व्हाट्सएप खोलें',
       popupBlockedNote: 'यदि व्हाट्सएप अपने आप नहीं खुला, तो नीचे दिए गए बटन पर टैप करें।',
+      waLabels: {
+        greeting: 'ॐ साईं राम 🙏',
+        heading: '*नई यात्रा किराया पूछताछ — श्री साईं ट्रैवल्स*',
+        name: 'नाम',
+        phone: 'मोबाइल नंबर',
+        pickup: 'पिकअप',
+        destination: 'गंतव्य',
+        date: 'यात्रा की तारीख',
+        vehicle: 'वाहन',
+        passengers: 'यात्री',
+      },
     },
   },
   ta: {
@@ -937,6 +1001,7 @@ export const UI_COPY: Record<
     },
     aria: {
       chooseLanguage: 'மொழியைத் தேர்ந்தெடுக்கவும்',
+      primaryNav: 'முதன்மை மெனு',
       toggleMenu: 'மெனுவைத் திறக்கவும் அல்லது மூடவும்',
       closeMenu: 'மெனுவை மூடவும்',
       backToHome: 'முகப்புப் பக்கத்திற்குத் திரும்பவும்',
@@ -952,6 +1017,10 @@ export const UI_COPY: Record<
       mapIframeTitle: 'ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல் வரைபடம்',
       selectVehicle: 'வாகனத்தைத் தேர்ந்தெடுக்கவும்',
       selectGuests: 'பயணிகள் எண்ணிக்கையைத் தேர்ந்தெடுக்கவும்',
+      heroDesktopAlt: 'நல்லமலை மலைப்பாதையில் ஸ்ரீ சாய் டிராவல்ஸ் போர்ஸ் டெம்போ டிராவலர்',
+      heroMobileAlt: 'ஸ்ரீ சாய் டிராவல்ஸ் ஏசி போர்ஸ் டெம்போ டிராவலர்',
+      ownerAlt: 'வாசு — ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல் உரிமையாளர் மற்றும் ஓட்டுநர்',
+      ctaHighwayAlt: 'மாலை நேரத்தில் மலைக் கோவிலுக்குச் செல்லும் தென்னிந்திய நெடுஞ்சாலை',
     },
     search: {
       openLabel: 'இடங்களைத் தேடுங்கள்',
@@ -959,8 +1028,8 @@ export const UI_COPY: Record<
       dialogLabel: 'இடங்கள், கோவில்கள் & விமான நிலையங்களைத் தேடுங்கள்',
       closeLabel: 'தேடலை மூடு',
       clearLabel: 'அழி',
-      placeholder: 'இடம் தட்டச்சு செய்க (உதா: அருணாசலம், srisailam, తిరుపతి)…',
-      helperTip: 'English, தமிழ், తెలుగు, हिंदी & எழுத்துப் பிழைகளுக்கும் பொருந்தும்',
+      placeholder: 'இடத்தின் பெயரைத் தட்டச்சு செய்க (உதா: அருணாசலம், திருப்பதி, ஸ்ரீசைலம்)…',
+      helperTip: 'தமிழ், ஆங்கிலம், தெலுங்கு, இந்தி & எழுத்துப் பிழைகளுக்கும் பொருந்தும்',
       popularTitle: 'பிரபலமான இடங்கள்',
       closestMatches: 'அருகிலுள்ள முடிவுகள்',
       resultCount: (n) => `${n} முடிவுகள்`,
@@ -1150,6 +1219,17 @@ export const UI_COPY: Record<
       readyTitle: 'உங்கள் வாட்ஸ்அப் செய்தி தயார்.',
       openWhatsapp: 'வாட்ஸ்அப்பைத் திற',
       popupBlockedNote: 'வாட்ஸ்அப் தானாகத் திறக்கவில்லை எனில் கீழே உள்ள பொத்தானைத் தட்டவும்.',
+      waLabels: {
+        greeting: 'ஓம் சாய் ராம் 🙏',
+        heading: '*புதிய பயணக் கட்டண விசாரணை — ஸ்ரீ சாய் டிராவல்ஸ்*',
+        name: 'பெயர்',
+        phone: 'மொபைல் எண்',
+        pickup: 'பிக்கப் இடம்',
+        destination: 'செல்லும் இடம்',
+        date: 'பயணத் தேதி',
+        vehicle: 'வாகனம்',
+        passengers: 'பயணிகள்',
+      },
     },
   },
 };

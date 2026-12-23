@@ -148,16 +148,17 @@ export function QuickQuoteForm({
         ? `${copy.vehicleOptions.other} (${customVehicle.trim()})`
         : copy.vehicleOptions[vehicle];
 
+    const wl = copy.waLabels;
     const lines = [
-      'OM Sai Ram 🙏',
-      '*New Trip Quote Request — Sri Sai Travels*',
-      `• Name: ${name.trim()}`,
-      `• Phone: ${phone.trim()}`,
-      `• Pickup: ${pickupValue.trim() || copy.defaultPickup}`,
-      `• Destination: ${destValue.trim()}`,
-      date ? `• Travel Date: ${formatReadableDate(date, lang)}` : null,
-      `• Vehicle: ${vehicleLabel}`,
-      `• Passengers: ${guestCount === 1 ? copy.guestOne : copy.guestMany(guestCount)}`,
+      wl.greeting,
+      wl.heading,
+      `• ${wl.name}: ${name.trim()}`,
+      `• ${wl.phone}: ${phone.trim()}`,
+      `• ${wl.pickup}: ${pickupValue.trim() || copy.defaultPickup}`,
+      `• ${wl.destination}: ${destValue.trim()}`,
+      date ? `• ${wl.date}: ${formatReadableDate(date, lang)}` : null,
+      `• ${wl.vehicle}: ${vehicleLabel}`,
+      `• ${wl.passengers}: ${guestCount === 1 ? copy.guestOne : copy.guestMany(guestCount)}`,
     ].filter(Boolean);
 
     trackEvent('whatsapp_click', 'quote_form');

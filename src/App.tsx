@@ -595,7 +595,7 @@ export default function App() {
           <div className="relative aspect-square w-full overflow-hidden bg-[#120D0B]">
             <img
               src="/images/hero-mobile-card.webp"
-              alt="Sri Sai Travels AC Force Tempo Traveller"
+              alt={ui.aria.heroMobileAlt}
               loading="lazy"
               className="h-full w-full object-cover object-center"
             />
@@ -635,7 +635,7 @@ export default function App() {
         <div className="pointer-events-none absolute inset-x-0 top-0 hidden md:bottom-[175px] md:block">
           <img
             src="/images/hero-desktop.webp"
-            alt="Sri Sai Travels Force Tempo Traveller on Nallamala Ghat Highway"
+            alt={ui.aria.heroDesktopAlt}
             className="h-full w-full object-cover object-[72%_78%]"
           />
         </div>
@@ -1316,7 +1316,7 @@ export default function App() {
             <div className="relative aspect-[16/14] w-full overflow-hidden bg-[#EAE0D7] sm:aspect-[16/10] lg:col-span-5 lg:aspect-auto lg:min-h-[340px]">
               <img
                 src="/images/driver-with-van.webp"
-                alt="Vasu — Proprietor and Lead Driver, Sri Sai Travels Ongole"
+                alt={ui.aria.ownerAlt}
                 loading="lazy"
                 className="h-full w-full object-cover object-top"
               />
@@ -1459,7 +1459,7 @@ export default function App() {
       <section className="relative overflow-hidden py-28 sm:py-36">
         <img
           src="/images/cta-highway.webp"
-          alt="Scenic South Indian ghat highway leading toward a hilltop temple at dusk"
+          alt={ui.aria.ctaHighwayAlt}
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover"
         />

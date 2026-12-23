@@ -6,11 +6,15 @@ import {
   EMAIL_LINK,
   MAPS_COORDS_URL,
   MAPS_EMBED_URL,
-  matchesCategory,
   PHONE_DISPLAY,
   PHONE_LINK,
   waUrl,
 } from '../data/siteData';
+import {
+  getGallerySection,
+  SECTION_GALLERIES,
+  type GallerySectionKey,
+} from '../data/sectionGallery';
 import { COPY, type Lang } from '../data/translations';
 import { UI_COPY } from '../data/uiCopy';
 import { trackEvent } from '../utils/track';
@@ -20,21 +24,11 @@ import { SiteFooter } from './SiteFooter';
 
 export type StaticPageSlug = '/about' | '/services' | '/gallery' | '/contact' | '/book';
 
-export interface StaticGalleryItem {
-  id: string;
-  src: string;
-  title: string;
-  category: string;
-  extraCategories?: string[];
-  categoryLabel: string;
-}
-
 interface StaticInfoPageProps {
   slug: StaticPageSlug;
   lang: Lang;
   onNavigate: (path: string) => void;
-  galleryItems: StaticGalleryItem[];
-  onOpenLightbox: (items: StaticGalleryItem[], index: number) => void;
+  onOpenSectionLightbox: (sectionKey: GallerySectionKey, index: number) => void;
 }
 
 const ABOUT_ICONS = [ShieldCheck, Star, MapPin];
@@ -44,14 +38,13 @@ export function StaticInfoPage({
   slug,
   lang,
   onNavigate,
-  galleryItems,
-  onOpenLightbox,
+  onOpenSectionLightbox,
 }: StaticInfoPageProps) {
   const t = COPY[lang];
   const copy = UI_COPY[lang];
   const info = copy.pages[slug];
   const seo = copy.seo.pages[slug];
-  const [galleryFilter, setGalleryFilter] = useState('All');
+  const [gallerySection, setGallerySection] = useState<GallerySectionKey>('srisailam');
 
   useEffect(() => {
     const canonical = `${SITE_URL}${slug}`;
@@ -71,11 +64,7 @@ export function StaticInfoPage({
     onNavigate(path);
   };
 
-  const galleryCategories = ['All', ...new Set(galleryItems.map((i) => i.category))];
-  const filteredGallery =
-    galleryFilter === 'All'
-      ? galleryItems
-      : galleryItems.filter((i) => matchesCategory(i, galleryFilter));
+  const activeSectionMeta = getGallerySection(gallerySection);
 
   return (
     <div className="min-h-screen bg-[#120D0B] pt-16 text-[#FAF3EC] sm:pt-[68px]">
@@ -180,46 +169,48 @@ export function StaticInfoPage({
         {slug === '/gallery' && (
           <>
             <div className="mt-8 flex flex-wrap items-center gap-2">
-              {galleryCategories.map((cat) => {
-                const active = galleryFilter === cat;
+              {SECTION_GALLERIES.map((sec) => {
+                const active = gallerySection === sec.key;
                 return (
                   <button
-                    key={cat}
+                    key={sec.key}
                     type="button"
                     aria-pressed={active}
-                    onClick={() => setGalleryFilter(cat)}
-                    className={`cursor-pointer whitespace-nowrap rounded-full px-4 py-2 text-[11px] font-semibold tracking-[0.14em] uppercase transition ${
+                    onClick={() => setGallerySection(sec.key)}
+                    className={`cursor-pointer whitespace-nowrap rounded-full px-4 py-2 text-[11px] font-semibold tracking-[0.12em] uppercase transition ${
                       active
                         ? 'bg-[#E28F6E] text-[#120D0B]'
                         : 'border border-white/15 bg-white/[0.03] text-[#D6C9BE] hover:border-[#E28F6E]/45 hover:text-white'
                     }`}
                   >
-                    {t.categories[cat] ?? cat}
+                    {sec.label[lang]}
                   </button>
                 );
               })}
             </div>
 
             <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredGallery.map((item, idx) => (
+              {activeSectionMeta.photos.map((item, idx) => (
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => onOpenLightbox(filteredGallery, idx)}
+                  onClick={() => onOpenSectionLightbox(gallerySection, idx)}
                   className="group relative cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-[#19120F] text-left transition hover:border-[#E28F6E]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E]"
                 >
                   <img
                     src={item.src}
-                    alt={item.title}
+                    alt={item.title[lang]}
                     loading="lazy"
-                    className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105"
+                    className={`aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105 ${
+                      item.src.includes('driver-with-van') ? 'object-top' : 'object-center'
+                    }`}
                   />
                   <div className="p-3.5">
                     <div className="text-[10px] font-semibold tracking-[0.16em] text-[#E28F6E] uppercase">
-                      {item.categoryLabel}
+                      {activeSectionMeta.label[lang]}
                     </div>
                     <div className="mt-0.5 text-sm font-medium text-[#FAF3EC]">
-                      {item.title}
+                      {item.title[lang]}
                     </div>
                   </div>
                 </button>

@@ -34,9 +34,14 @@ import {
   type TripCategory,
   waUrl,
 } from './data/siteData';
-import { ALL_ALBUM_PHOTOS, ALBUM_FILTERS } from './data/tripAlbum';
+import {
+  getGalleryByJourneyId,
+  getGallerySection,
+  SECTION_GALLERIES,
+  type GallerySectionKey,
+} from './data/sectionGallery';
 import { COPY, LANG_OPTIONS, type Lang } from './data/translations';
-import { GOOGLE_LIVE_COPY, MOMENT_TRANSLATIONS, TRUST_CARDS } from './data/tripExtras';
+import { GOOGLE_LIVE_COPY, TRUST_CARDS } from './data/tripExtras';
 import { ROUTE_GUIDES, SITE_URL } from './data/routes';
 import { UI_COPY } from './data/uiCopy';
 import { trackEvent } from './utils/track';
@@ -47,7 +52,7 @@ import { ScrollHighway } from './components/ScrollHighway';
 import { GalleryLightbox, type AlbumPhoto } from './components/GalleryLightbox';
 import { LocalSeoFaq } from './components/LocalSeoFaq';
 import { RoutePage } from './components/RoutePage';
-import { StaticInfoPage, type StaticGalleryItem, type StaticPageSlug } from './components/StaticInfoPage';
+import { StaticInfoPage, type StaticPageSlug } from './components/StaticInfoPage';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import { SearchModal } from './components/SearchModal';
@@ -95,8 +100,8 @@ export default function App() {
   const [activeCat, setActiveCat] = useState<TripCategory>('All');
   const [showAll, setShowAll] = useState(false);
   const [activeFleetId, setActiveFleetId] = useState(FLEET_OPTIONS[0].id);
-  const [albumFilter, setAlbumFilter] = useState('All');
-  const [albumVisibleCount, setAlbumVisibleCount] = useState(8);
+  const [albumSection, setAlbumSection] = useState<GallerySectionKey>('srisailam');
+  const [albumVisibleCount, setAlbumVisibleCount] = useState(12);
   const [lightboxState, setLightboxState] = useState<{ photos: AlbumPhoto[]; index: number } | null>(null);
 
   useEffect(() => {
@@ -266,62 +271,54 @@ export default function App() {
     return [primary, ...extras].join(' · ');
   };
 
-  const localizedAlbumPhotos = useMemo<AlbumPhoto[]>(
-    () =>
-      ALL_ALBUM_PHOTOS.map((photo) => {
-        const categoryLabel = [
-          t.categories[photo.category] ?? photo.category,
-          ...(photo.extraCategories ?? []).map((c) => t.categories[c] ?? c),
-        ].join(' · ');
-        if (photo.id.startsWith('journey-')) {
-          const jId = Number(photo.id.replace('journey-', ''));
-          const jt = t.journeys[jId];
-          if (jt) {
-            return {
-              ...photo,
-              title: jt.title,
-              subtitle: `${jt.route} · ${jt.duration}`,
-              highlights: jt.highlights ?? photo.highlights,
-              categoryLabel,
-            };
-          }
-        }
-        const mt = MOMENT_TRANSLATIONS[lang]?.[photo.id];
-        if (mt) {
-          return {
-            ...photo,
-            title: mt.title,
-            subtitle: mt.subtitle,
-            highlights: mt.highlights,
-            categoryLabel,
-          };
-        }
-        return {
-          ...photo,
-          categoryLabel,
-        };
-      }),
-    [lang, t]
+  const toAlbumPhotos = (sectionKey: GallerySectionKey): AlbumPhoto[] => {
+    const meta = getGallerySection(sectionKey);
+    const journey = meta.journeyId
+      ? JOURNEYS.find((j) => j.id === meta.journeyId)
+      : undefined;
+    const jt = meta.journeyId ? t.journeys[meta.journeyId] : undefined;
+    const categoryLabel = journey ? formatCategoryLabel(journey) : meta.label[lang];
+    return meta.photos.map((photo) => ({
+      id: photo.id,
+      src: photo.src,
+      title: photo.title[lang],
+      subtitle: photo.subtitle[lang],
+      category: journey?.category ?? 'Our Fleet',
+      extraCategories: journey?.extraCategories,
+      categoryLabel,
+      highlights: jt?.highlights ?? journey?.highlights,
+      mapsRouteUrl: journey?.mapsRouteUrl,
+    }));
+  };
+
+  const activeSectionAlbum = useMemo<AlbumPhoto[]>(
+    () => toAlbumPhotos(albumSection),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [albumSection, lang, t]
   );
 
-  const filteredAlbum =
-    albumFilter === 'All'
-      ? localizedAlbumPhotos
-      : localizedAlbumPhotos.filter((p) => matchesCategory(p, albumFilter));
+  const totalGalleryCount = useMemo(
+    () =>
+      SECTION_GALLERIES.reduce(
+        (sum, sec) => sum + getGallerySection(sec.key).photos.length,
+        0
+      ),
+    []
+  );
 
-  const visibleAlbum = filteredAlbum.slice(0, albumVisibleCount);
+  const visibleAlbum = activeSectionAlbum.slice(0, albumVisibleCount);
 
   const openJourney = (journey: Journey) => {
-    const idx = localizedAlbumPhotos.findIndex((p) => p.id === `journey-${journey.id}`);
-    if (idx !== -1) {
-      setLightboxState({ photos: localizedAlbumPhotos, index: idx });
+    const section = getGalleryByJourneyId(journey.id);
+    if (section) {
+      setLightboxState({ photos: toAlbumPhotos(section.key), index: 0 });
     }
   };
 
   const openAlbumPhoto = (photoId: string) => {
-    const idx = filteredAlbum.findIndex((p) => p.id === photoId);
+    const idx = activeSectionAlbum.findIndex((p) => p.id === photoId);
     if (idx !== -1) {
-      setLightboxState({ photos: filteredAlbum, index: idx });
+      setLightboxState({ photos: activeSectionAlbum, index: idx });
     }
   };
 
@@ -394,7 +391,13 @@ export default function App() {
   }, [searchOpen]);
 
   const openJourneyById = (journeyId: number) => {
-    const idx = localizedAlbumPhotos.findIndex((p) => p.id === `journey-${journeyId}`);
+    const section = getGalleryByJourneyId(journeyId);
+    const openSection = () => {
+      if (section) {
+        setAlbumSection(section.key);
+        setLightboxState({ photos: toAlbumPhotos(section.key), index: 0 });
+      }
+    };
     if (pathname !== '/') {
       scrollPositionsRef.current.set(pathname, window.scrollY);
       window.history.pushState({}, '', '/#gallery');
@@ -408,12 +411,10 @@ export default function App() {
             behavior: 'auto',
           });
         }
-        if (idx !== -1) {
-          setLightboxState({ photos: localizedAlbumPhotos, index: idx });
-        }
+        openSection();
       }, 120);
-    } else if (idx !== -1) {
-      setLightboxState({ photos: localizedAlbumPhotos, index: idx });
+    } else {
+      openSection();
     }
   };
 
@@ -503,18 +504,8 @@ export default function App() {
 
   // Static Info Pages
   if (isStaticPage) {
-    const staticGallery: StaticGalleryItem[] = localizedAlbumPhotos.map((p) => ({
-      id: p.id,
-      src: p.src,
-      title: p.title,
-      category: p.category,
-      extraCategories: p.extraCategories,
-      categoryLabel: p.categoryLabel ?? p.category,
-    }));
-    const openStaticLightbox = (items: StaticGalleryItem[], idx: number) => {
-      const ids = new Set(items.map((it) => it.id));
-      const matched = localizedAlbumPhotos.filter((p) => ids.has(p.id));
-      setLightboxState({ photos: matched, index: idx });
+    const openSectionLightbox = (sectionKey: GallerySectionKey, idx: number) => {
+      setLightboxState({ photos: toAlbumPhotos(sectionKey), index: idx });
     };
     return (
       <div className="min-h-screen bg-[#120D0B] text-[#FAF3EC] antialiased">
@@ -523,8 +514,7 @@ export default function App() {
           slug={pathname as StaticPageSlug}
           lang={lang}
           onNavigate={navigate}
-          galleryItems={staticGallery}
-          onOpenLightbox={openStaticLightbox}
+          onOpenSectionLightbox={openSectionLightbox}
         />
         {mobileMenuBackdrop}
         {searchModal}
@@ -1024,7 +1014,7 @@ export default function App() {
                 <span className="h-[1px] w-8 bg-[#E28F6E]" />
                 <span className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] text-[#E28F6E] uppercase">
                   <Images className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{t.album.eyebrowPrefix} · {localizedAlbumPhotos.length} {t.album.photosWord}</span>
+                  <span>{t.album.eyebrowPrefix} · {totalGalleryCount} {t.album.photosWord}</span>
                 </span>
               </div>
               <h2 className="font-display mt-4 text-4xl font-medium text-[#FAF3EC] sm:text-5xl">
@@ -1035,25 +1025,25 @@ export default function App() {
               </p>
             </div>
 
-            <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 xl:flex-nowrap">
-              {ALBUM_FILTERS.map((cat) => {
-                const active = albumFilter === cat;
+            <div className="no-scrollbar flex flex-wrap items-center gap-2 pb-1">
+              {SECTION_GALLERIES.map((sec) => {
+                const active = albumSection === sec.key;
                 return (
                   <button
-                    key={cat}
+                    key={sec.key}
                     type="button"
                     aria-pressed={active}
                     onClick={() => {
-                      setAlbumFilter(cat);
-                      setAlbumVisibleCount(8);
+                      setAlbumSection(sec.key);
+                      setAlbumVisibleCount(12);
                     }}
-                    className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3.5 py-2 text-[10.5px] font-semibold tracking-[0.12em] uppercase transition ${
+                    className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3.5 py-2 text-[10.5px] font-semibold tracking-[0.1em] uppercase transition ${
                       active
                         ? 'bg-[#E28F6E] text-[#120D0B]'
                         : 'border border-white/15 bg-white/[0.03] text-[#D6C9BE] hover:border-[#E28F6E]/45 hover:text-white'
                     }`}
                   >
-                    {t.categories[cat] ?? cat}
+                    {sec.label[lang]}
                   </button>
                 );
               })}
@@ -1097,30 +1087,30 @@ export default function App() {
           {/* Pagination Controls */}
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <span className="tabular-nums text-[11px] font-medium tracking-[0.16em] text-[#A6978C] uppercase">
-              {t.album.showing(visibleAlbum.length, filteredAlbum.length)}
+              {t.album.showing(visibleAlbum.length, activeSectionAlbum.length)}
             </span>
 
-            {filteredAlbum.length > 8 && (
+            {activeSectionAlbum.length > 12 && (
               <button
                 type="button"
                 onClick={() => {
-                  if (visibleAlbum.length < filteredAlbum.length) {
-                    setAlbumVisibleCount((c) => c + 8);
+                  if (visibleAlbum.length < activeSectionAlbum.length) {
+                    setAlbumVisibleCount((c) => c + 12);
                   } else {
-                    setAlbumVisibleCount(8);
+                    setAlbumVisibleCount(12);
                     scrollToSection('moments');
                   }
                 }}
                 className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#E28F6E]/55 bg-[#E28F6E]/10 px-6 py-2.5 text-[11px] font-semibold tracking-[0.14em] text-[#F4C9B6] uppercase transition hover:bg-[#E28F6E] hover:text-[#120D0B]"
               >
                 <span>
-                  {visibleAlbum.length < filteredAlbum.length
+                  {visibleAlbum.length < activeSectionAlbum.length
                     ? t.album.loadMore
                     : t.album.showLess}
                 </span>
                 <ChevronDown
                   className={`h-3.5 w-3.5 transition-transform duration-300 ${
-                    visibleAlbum.length >= filteredAlbum.length ? 'rotate-180' : ''
+                    visibleAlbum.length >= activeSectionAlbum.length ? 'rotate-180' : ''
                   }`}
                 />
               </button>
@@ -1129,8 +1119,8 @@ export default function App() {
             <button
               type="button"
               onClick={() => {
-                if (filteredAlbum.length > 0) {
-                  setLightboxState({ photos: filteredAlbum, index: 0 });
+                if (activeSectionAlbum.length > 0) {
+                  setLightboxState({ photos: activeSectionAlbum, index: 0 });
                 }
               }}
               className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-6 py-2.5 text-[11px] font-semibold tracking-[0.14em] text-white uppercase transition hover:border-[#E28F6E]/60"

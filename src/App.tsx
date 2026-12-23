@@ -49,6 +49,8 @@ import { RoutePage } from './components/RoutePage';
 import { StaticInfoPage, type StaticGalleryItem, type StaticPageSlug } from './components/StaticInfoPage';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
+import { SearchModal } from './components/SearchModal';
+import type { SearchPlace } from './data/searchPlaces';
 
 const INTRO_SEEN_KEY = 'sst_intro_seen';
 const STATIC_SLUGS: StaticPageSlug[] = ['/about', '/services', '/gallery', '/contact', '/book'];
@@ -88,6 +90,7 @@ export default function App() {
   const [showMobileDock, setShowMobileDock] = useState(false);
   const [hideDock, setHideDock] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [activeCat, setActiveCat] = useState<TripCategory>('All');
   const [showAll, setShowAll] = useState(false);
   const [activeFleetId, setActiveFleetId] = useState(FLEET_OPTIONS[0].id);
@@ -350,6 +353,76 @@ export default function App() {
     });
   };
 
+  useEffect(() => {
+    const onGlobalKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setMobileMenuOpen(false);
+        setSearchOpen((v) => !v);
+        return;
+      }
+      if (e.key === '/' && !searchOpen) {
+        const target = e.target as HTMLElement | null;
+        const tag = target?.tagName;
+        if (
+          tag === 'INPUT' ||
+          tag === 'TEXTAREA' ||
+          tag === 'SELECT' ||
+          target?.isContentEditable
+        ) {
+          return;
+        }
+        e.preventDefault();
+        setMobileMenuOpen(false);
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onGlobalKey);
+    return () => window.removeEventListener('keydown', onGlobalKey);
+  }, [searchOpen]);
+
+  const handleSelectSearchPlace = (place: SearchPlace) => {
+    const { action } = place;
+    if (action.type === 'route') {
+      navigate(`/${action.slug}`);
+      return;
+    }
+    if (action.type === 'page') {
+      navigate(action.slug);
+      return;
+    }
+    if (action.type === 'fleet') {
+      setActiveFleetId(action.fleetId);
+      scrollToSection('fleet');
+      return;
+    }
+    if (action.type === 'journey') {
+      const idx = localizedAlbumPhotos.findIndex(
+        (p) => p.id === `journey-${action.journeyId}`
+      );
+      if (pathname !== '/') {
+        scrollPositionsRef.current.set(pathname, window.scrollY);
+        window.history.pushState({}, '', '/#gallery');
+        setPathname('/');
+        window.setTimeout(() => {
+          const target = document.getElementById('gallery');
+          if (target) {
+            const headerH = window.innerWidth >= 640 ? 68 : 60;
+            window.scrollTo({
+              top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerH),
+              behavior: 'auto',
+            });
+          }
+          if (idx !== -1) {
+            setLightboxState({ photos: localizedAlbumPhotos, index: idx });
+          }
+        }, 120);
+      } else if (idx !== -1) {
+        setLightboxState({ photos: localizedAlbumPhotos, index: idx });
+      }
+    }
+  };
+
   const sharedHeader = (
     <SiteHeader
       lang={lang}
@@ -359,8 +432,18 @@ export default function App() {
       onNavigate={navigate}
       onScrollToSection={scrollToSection}
       onSelectFleet={setActiveFleetId}
+      onOpenSearch={() => setSearchOpen(true)}
       mobileMenuOpen={mobileMenuOpen}
       setMobileMenuOpen={setMobileMenuOpen}
+    />
+  );
+
+  const searchModal = (
+    <SearchModal
+      open={searchOpen}
+      onClose={() => setSearchOpen(false)}
+      lang={lang}
+      onSelectPlace={handleSelectSearchPlace}
     />
   );
 
@@ -388,6 +471,17 @@ export default function App() {
         {sharedHeader}
         <RoutePage route={activeRoute} lang={lang} onNavigate={navigate} />
         {mobileMenuBackdrop}
+        {searchModal}
+        <GalleryLightbox
+          photos={lightboxState?.photos ?? []}
+          activeIndex={lightboxState?.index ?? null}
+          onChangeIndex={(next) =>
+            setLightboxState((prev) =>
+              next === null || !prev ? null : { ...prev, index: next }
+            )
+          }
+          lang={lang}
+        />
       </div>
     );
   }
@@ -417,6 +511,7 @@ export default function App() {
           onOpenLightbox={openStaticLightbox}
         />
         {mobileMenuBackdrop}
+        {searchModal}
         <GalleryLightbox
           photos={lightboxState?.photos ?? []}
           activeIndex={lightboxState?.index ?? null}
@@ -470,6 +565,7 @@ export default function App() {
         </main>
         <SiteFooter onNavigate={navigate} lang={lang} />
         {mobileMenuBackdrop}
+        {searchModal}
       </div>
     );
   }
@@ -1414,6 +1510,7 @@ export default function App() {
       <SiteFooter onNavigate={navigate} lang={lang} bottomPaddingClass="pb-24 md:pb-16" />
 
       {mobileMenuBackdrop}
+      {searchModal}
 
       {/* Floating Action Dock (auto-hides on Route Atlas, footer, and open mobile menu) */}
       <div

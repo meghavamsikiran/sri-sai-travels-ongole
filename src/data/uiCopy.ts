@@ -30,6 +30,28 @@ export const UI_COPY: Record<
       selectVehicle: string;
       selectGuests: string;
     };
+    search: {
+      openLabel: string;
+      buttonText: string;
+      dialogLabel: string;
+      closeLabel: string;
+      clearLabel: string;
+      placeholder: string;
+      helperTip: string;
+      popularTitle: string;
+      closestMatches: string;
+      resultCount: (n: number) => string;
+      noResultsTitle: string;
+      noResultsDesc: (query: string) => string;
+      askWhatsappCta: string;
+      askWhatsappShort: (place: string) => string;
+      askWhatsappCustom: (query: string) => string;
+      waQueryTemplate: (place: string) => string;
+      keyMove: string;
+      keyOpen: string;
+      keyClose: string;
+      shortcutHint: string;
+    };
     nav: {
       services: string;
       bookNow: string;
@@ -192,6 +214,28 @@ export const UI_COPY: Record<
       mapIframeTitle: 'Sri Sai Travels Ongole Location Map',
       selectVehicle: 'Select vehicle type',
       selectGuests: 'Select number of passengers',
+    },
+    search: {
+      openLabel: 'Search places & destinations',
+      buttonText: 'Search',
+      dialogLabel: 'Search destinations, temples & airports',
+      closeLabel: 'Close search',
+      clearLabel: 'Clear',
+      placeholder: 'Search place (e.g. Srisailam, తిరుపతి, அருணாசலம், श्रीशैलम)…',
+      helperTip: 'Supports English, తెలుగు, हिंदी, தமிழ் & spelling mistakes',
+      popularTitle: 'Popular Places',
+      closestMatches: 'Showing closest matches',
+      resultCount: (n) => `${n} ${n === 1 ? 'match' : 'matches'}`,
+      noResultsTitle: 'Place not listed yet?',
+      noResultsDesc: (q) => `We cover All-India custom trips from Ongole. Ask Vasu directly on WhatsApp for "${q}".`,
+      askWhatsappCta: 'Ask on WhatsApp',
+      askWhatsappShort: (p) => `Ask quote for ${p} on WhatsApp`,
+      askWhatsappCustom: (q) => `Ask about "${q}" on WhatsApp`,
+      waQueryTemplate: (p) => `Hello Sri Sai Travels, I want a trip quote from Ongole to ${p}.`,
+      keyMove: 'Navigate',
+      keyOpen: 'Open',
+      keyClose: 'Close',
+      shortcutHint: 'Press Ctrl+K / ⌘K anytime',
     },
     nav: {
       services: 'Services',
@@ -417,6 +461,28 @@ export const UI_COPY: Record<
       selectVehicle: 'వాహనం రకాన్ని ఎంచుకోండి',
       selectGuests: 'ప్రయాణికుల సంఖ్యను ఎంచుకోండి',
     },
+    search: {
+      openLabel: 'ప్రదేశాలను శోధించండి',
+      buttonText: 'శోధన',
+      dialogLabel: 'గమ్యస్థానాలు, ఆలయాలు & ఎయిర్‌పోర్ట్‌లను శోధించండి',
+      closeLabel: 'శోధన మూయండి',
+      clearLabel: 'క్లియర్',
+      placeholder: 'ప్రదేశం టైప్ చేయండి (ఉదా: శ్రీశైలం, tirupathi, அருணாசலம்)…',
+      helperTip: 'English, తెలుగు, हिंदी, தமிழ் & స్పెల్లింగ్ తప్పులకూ పనిచేస్తుంది',
+      popularTitle: 'ప్రముఖ ప్రదేశాలు',
+      closestMatches: 'సమీప ఫలితాలు చూపుతున్నాము',
+      resultCount: (n) => `${n} ఫలితాలు`,
+      noResultsTitle: 'ఈ ప్రదేశం జాబితాలో లేదా?',
+      noResultsDesc: (q) => `ఒంగోలు నుండి ఆల్-ఇండియా ట్రిప్‌లు అందుబాటులో ఉన్నాయి. "${q}" గురించి వాట్సాప్‌లో అడగండి.`,
+      askWhatsappCta: 'వాట్సాప్‌లో అడగండి',
+      askWhatsappShort: (p) => `${p} ధర వాట్సాప్‌లో అడగండి`,
+      askWhatsappCustom: (q) => `"${q}" గురించి వాట్సాప్‌లో అడగండి`,
+      waQueryTemplate: (p) => `నమస్కారం శ్రీ సాయి ట్రావెల్స్, ఒంగోలు నుండి ${p} ప్రయాణం ధర కావాలి.`,
+      keyMove: 'ఎంపిక',
+      keyOpen: 'తెరవండి',
+      keyClose: 'మూయండి',
+      shortcutHint: 'Ctrl+K / ⌘K నొక్కండి',
+    },
     nav: {
       services: 'సేవలు',
       bookNow: 'బుక్ చేయండి',
@@ -641,6 +707,28 @@ export const UI_COPY: Record<
       selectVehicle: 'वाहन चुनें',
       selectGuests: 'यात्रियों की संख्या चुनें',
     },
+    search: {
+      openLabel: 'जगहें खोजें',
+      buttonText: 'खोजें',
+      dialogLabel: 'मंदिर, शहर व एयरपोर्ट खोजें',
+      closeLabel: 'खोज बंद करें',
+      clearLabel: 'साफ करें',
+      placeholder: 'जगह लिखें (जैसे: श्रीशैलम, tirupati, తిరుపతి, மதுரை)…',
+      helperTip: 'English, हिंदी, తెలుగు, தமிழ் व गलत स्पेलिंग में भी खोजें',
+      popularTitle: 'प्रमुख स्थान',
+      closestMatches: 'सबसे मिलते-जुलते परिणाम',
+      resultCount: (n) => `${n} परिणाम`,
+      noResultsTitle: 'यह जगह सूची में नहीं मिली?',
+      noResultsDesc: (q) => `ओंगोल से पूरे भारत के कस्टम टूर उपलब्ध हैं। "${q}" के लिए व्हाट्सएप पर पूछें।`,
+      askWhatsappCta: 'व्हाट्सएप पर पूछें',
+      askWhatsappShort: (p) => `${p} का किराया व्हाट्सएप पर पूछें`,
+      askWhatsappCustom: (q) => `"${q}" के बारे में व्हाट्सएप पर पूछें`,
+      waQueryTemplate: (p) => `नमस्ते श्री साईं ट्रैवल्स, मुझे ओंगोल से ${p} का किराया जानना है।`,
+      keyMove: 'चुनें',
+      keyOpen: 'खोलें',
+      keyClose: 'बंद',
+      shortcutHint: 'कभी भी Ctrl+K / ⌘K दबाएँ',
+    },
     nav: {
       services: 'सेवाएँ',
       bookNow: 'बुक करें',
@@ -864,6 +952,28 @@ export const UI_COPY: Record<
       mapIframeTitle: 'ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல் வரைபடம்',
       selectVehicle: 'வாகனத்தைத் தேர்ந்தெடுக்கவும்',
       selectGuests: 'பயணிகள் எண்ணிக்கையைத் தேர்ந்தெடுக்கவும்',
+    },
+    search: {
+      openLabel: 'இடங்களைத் தேடுங்கள்',
+      buttonText: 'தேடு',
+      dialogLabel: 'இடங்கள், கோவில்கள் & விமான நிலையங்களைத் தேடுங்கள்',
+      closeLabel: 'தேடலை மூடு',
+      clearLabel: 'அழி',
+      placeholder: 'இடம் தட்டச்சு செய்க (உதா: அருணாசலம், srisailam, తిరుపతి)…',
+      helperTip: 'English, தமிழ், తెలుగు, हिंदी & எழுத்துப் பிழைகளுக்கும் பொருந்தும்',
+      popularTitle: 'பிரபலமான இடங்கள்',
+      closestMatches: 'அருகிலுள்ள முடிவுகள்',
+      resultCount: (n) => `${n} முடிவுகள்`,
+      noResultsTitle: 'இந்த இடம் பட்டியலில் இல்லையா?',
+      noResultsDesc: (q) => `ஓங்கோலில் இருந்து ஆல்-இந்தியா பயணங்கள் உள்ளன. "${q}" பற்றி வாட்ஸ்அப்பில் கேளுங்கள்.`,
+      askWhatsappCta: 'வாட்ஸ்அப்பில் கேளுங்கள்',
+      askWhatsappShort: (p) => `${p} கட்டணம் வாட்ஸ்அப்பில் கேட்க`,
+      askWhatsappCustom: (q) => `"${q}" பற்றி வாட்ஸ்அப்பில் கேளுங்கள்`,
+      waQueryTemplate: (p) => `வணக்கம் ஸ்ரீ சாய் டிராவல்ஸ், ஓங்கோல் முதல் ${p} பயணக் கட்டணம் வேண்டும்.`,
+      keyMove: 'நகர்',
+      keyOpen: 'திற',
+      keyClose: 'மூடு',
+      shortcutHint: 'எப்போதும் Ctrl+K / ⌘K அழுத்தலாம்',
     },
     nav: {
       services: 'சேவைகள்',

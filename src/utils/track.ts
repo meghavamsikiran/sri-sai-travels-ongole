@@ -6,7 +6,7 @@ declare global {
   }
 }
 
-export type ConversionEvent = 'call_click' | 'whatsapp_click' | 'review_click';
+export type ConversionEvent = 'call_click' | 'whatsapp_click' | 'review_click' | 'search_select';
 
 /**
  * Lightweight conversion event hook.

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Menu, Phone, X } from 'lucide-react';
+import { ArrowRight, Menu, Phone, Search, X } from 'lucide-react';
 import { PHONE_LINK } from '../data/siteData';
 import { COPY, LANG_OPTIONS, type Lang } from '../data/translations';
 import { UI_COPY } from '../data/uiCopy';
@@ -27,6 +27,7 @@ interface SiteHeaderProps {
   onNavigate: (path: string) => void;
   onScrollToSection: (sectionId: string) => void;
   onSelectFleet?: (fleetId: string) => void;
+  onOpenSearch: () => void;
   mobileMenuOpen: boolean;
   setMobileMenuOpen: (open: boolean | ((prev: boolean) => boolean)) => void;
 }
@@ -39,6 +40,7 @@ export function SiteHeader({
   onNavigate,
   onScrollToSection,
   onSelectFleet,
+  onOpenSearch,
   mobileMenuOpen,
   setMobileMenuOpen,
 }: SiteHeaderProps) {
@@ -376,8 +378,22 @@ export function SiteHeader({
           </a>
         </nav>
 
-        {/* Right Controls: Language Pill + Call CTA + Mobile Toggle */}
+        {/* Right Controls: Search + Language Pill + Call CTA + Mobile Toggle */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              closeMenus();
+              setMobileMenuOpen(false);
+              onOpenSearch();
+            }}
+            aria-label={ui.search.openLabel}
+            title={`${ui.search.openLabel} (Ctrl+K)`}
+            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/[0.06] text-[#FAF3EC] transition hover:border-[#E28F6E]/70 hover:bg-[#E28F6E]/15 hover:text-[#F4C9B6] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E]"
+          >
+            <Search className="h-4 w-4" aria-hidden="true" />
+          </button>
+
           {/* Short codes on md..xl so 1024px fits comfortably; full native names on xl+ */}
           <div
             className="hidden items-center rounded-full border border-white/15 bg-white/[0.05] p-0.5 md:flex"

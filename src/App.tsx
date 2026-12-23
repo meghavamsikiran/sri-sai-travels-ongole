@@ -385,6 +385,16 @@ export default function App() {
                   ))}
                   <div className="my-1 border-t border-white/[0.08]" />
                   <a
+                    href="/vijayawada-hyderabad-car-tempo-ongole"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate('/vijayawada-hyderabad-car-tempo-ongole');
+                    }}
+                    className="block rounded-xl px-3.5 py-2.5 text-[11px] font-medium tracking-[0.12em] text-[#E6DFD3] transition hover:bg-[#D4AF6A]/15 hover:text-[#F3DFB3]"
+                  >
+                    Airport Pickup &amp; Drop (HYD / VGA)
+                  </a>
+                  <a
                     href="#fleet"
                     onClick={(e) => {
                       e.preventDefault();

@@ -115,7 +115,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
     duration: '1 – 2 Days',
     vehicles: '12+1 Seater AC Tempo · AC Cars',
     seoTitle:
-      'Ongole to Tirupati Tempo Traveller & Car Rental | Kanipakam — Sri Sai Travels',
+      'Ongole to Tirupati Tempo Traveller & Car Travels | Kanipakam — Sri Sai Travels',
     seoDescription:
       'Comfortable overnight AC Tempo Traveller (12+1 seater) and cars from Ongole to Tirumala Tirupati, Padmavathi Ammavari & Kanipakam. Trusted 30+ years service. Call 094925 49639.',
     eyebrow: {
@@ -204,14 +204,14 @@ export const ROUTE_GUIDES: RouteGuide[] = [
     seoTitle:
       'Ongole to Vijayawada & Hyderabad Car & Tempo | Airport Transfers — Sri Sai Travels',
     seoDescription:
-      '24/7 car rentals & AC Tempo Travellers from Ongole to Vijayawada Kanaka Durga Temple, Gannavaram Airport, Hyderabad & RGIA Shamshabad Airport. Call 094925 49639.',
+      '24/7 chauffeur-driven AC cars & Tempo Travellers from Ongole to Vijayawada Kanaka Durga Temple, Gannavaram Airport, Hyderabad & RGIA Shamshabad Airport. Call 094925 49639.',
     eyebrow: {
       en: 'Airport, Temple & Business',
       te: 'ఎయిర్‌పోర్ట్, ఆలయం & బిజినెస్',
       hi: 'एयरपोर्ट, मंदिर व बिजनेस',
     },
     title: {
-      en: 'Ongole to Vijayawada & Hyderabad Tempo & Car Rentals',
+      en: 'Ongole to Vijayawada, Hyderabad & Airport Pickup/Drop',
       te: 'ఒంగోలు నుండి విజయవాడ & హైదరాబాద్ కారు & టెంపో సేవలు',
       hi: 'ओंगोल से विजयवाड़ा और हैदराबाद कार व टेम्पो सेवा',
     },

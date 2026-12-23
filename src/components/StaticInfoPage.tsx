@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowUpRight, MapPin, Phone, ShieldCheck, Star } from 'lucide-react';
 import { ROUTE_GUIDES } from '../data/routes';
 import { QuickQuoteForm } from './QuickQuoteForm';
+import { SiteFooter } from './SiteFooter';
 
 export type StaticPageSlug = '/about' | '/services' | '/gallery' | '/contact' | '/book';
 
@@ -219,37 +220,7 @@ export function StaticInfoPage({
         )}
       </main>
 
-      <footer className="border-t border-white/[0.08] bg-[#0B0A08] px-5 py-12 sm:px-8 lg:px-12">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
-          <div>
-            <div className="text-sm font-semibold tracking-[0.16em] text-white uppercase">
-              Sri Sai Travels
-            </div>
-            <div className="mt-0.5 text-xs text-[#9E9589]">
-              Ongole, Prakasam District, Andhra Pradesh · Open 24 Hours
-            </div>
-            <div className="mt-1 text-xs text-[#D4AF6A]">
-              Direct Booking Desk:{' '}
-              <a href="tel:+919492549639" className="font-semibold hover:underline">
-                +91 94925 49639
-              </a>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-5 text-[11px] font-medium tracking-[0.16em] text-[#A69C8E] uppercase">
-            <a href="/" onClick={(e) => { e.preventDefault(); onNavigate('/'); }} className="transition hover:text-[#D4AF6A]">Home</a>
-            <a href="/about" onClick={(e) => { e.preventDefault(); onNavigate('/about'); }} className="transition hover:text-[#D4AF6A]">About Company</a>
-            <a href="/services" onClick={(e) => { e.preventDefault(); onNavigate('/services'); }} className="transition hover:text-[#D4AF6A]">Services</a>
-            <a href="/gallery" onClick={(e) => { e.preventDefault(); onNavigate('/gallery'); }} className="transition hover:text-[#D4AF6A]">Gallery</a>
-            <a href="/contact" onClick={(e) => { e.preventDefault(); onNavigate('/contact'); }} className="transition hover:text-[#D4AF6A]">Contact Us</a>
-            <a href="/book" onClick={(e) => { e.preventDefault(); onNavigate('/book'); }} className="transition hover:text-[#D4AF6A]">Book Now</a>
-          </div>
-        </div>
-
-        <div className="mt-6 border-t border-white/[0.06] pt-6 text-center text-[11px] text-[#787065]">
-          © {new Date().getFullYear()} Sri Sai Travels, Ongole. All rights reserved.
-        </div>
-      </footer>
+      <SiteFooter onNavigate={onNavigate} />
     </div>
   );
 }

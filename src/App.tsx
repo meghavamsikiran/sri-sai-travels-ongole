@@ -43,6 +43,7 @@ import { GalleryLightbox } from './components/GalleryLightbox';
 import { LocalSeoFaq } from './components/LocalSeoFaq';
 import { RoutePage } from './components/RoutePage';
 import { StaticInfoPage, type StaticPageSlug } from './components/StaticInfoPage';
+import { SiteFooter } from './components/SiteFooter';
 
 const HOME_TITLE =
   'Sri Sai Travels Ongole | Tempo Travels & Car Rentals — Srisailam, Tirupati & All-India';
@@ -50,7 +51,6 @@ const HOME_DESC =
   'Sri Sai Travels Ongole — 30+ years trusted Tempo Travels & Car Rentals in Ongole. 12+1 Seater AC Force Tempo Travellers with LED TV and Innova/Ertiga/Etios cars for Srisailam, Mahanandi, Yaganti, Tirupati, Vijayawada, Hyderabad, airport transfers, weddings & All-India tours. Open 24/7. Call 094925 49639.';
 const SITE_ORIGIN = 'https://srisaitravelsongole.com';
 
-const CURRENT_YEAR = new Date().getFullYear();
 const INTRO_SEEN_KEY = 'sst_intro_seen';
 
 export default function App() {
@@ -1456,98 +1456,8 @@ export default function App() {
         </div>
       </section>
 
-      {/* Refined Minimal Footer */}
-      <footer className="border-t border-white/[0.08] bg-[#0B0A08] px-5 pt-14 pb-28 sm:px-8 md:pb-14 lg:px-12">
-        <div className="mx-auto flex w-full flex-col items-center justify-between gap-8 text-center md:flex-row md:text-left">
-          <div className="flex items-center gap-3.5">
-            <img
-              src="/images/logo.webp"
-              alt="Sri Sai Travels"
-              className="h-12 w-12 rounded-full border border-[#D4AF6A]/50 object-cover"
-            />
-            <div>
-              <div className="text-sm font-semibold tracking-[0.16em] text-white uppercase">
-                {t.brandName}
-              </div>
-              <div className="mt-0.5 text-xs text-[#9E9589]">
-                {t.footer.location}
-              </div>
-              <div className="mt-1 text-xs text-[#D4AF6A]">
-                {GOOGLE_LIVE_COPY[lang].phoneLabel}:{' '}
-                <a
-                  href={PHONE_LINK}
-                  onClick={() => trackEvent('call_click', 'footer_text')}
-                  className="font-semibold tracking-wide underline-offset-4 hover:underline"
-                >
-                  +91 94925 49639
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-5 text-[11px] font-medium tracking-[0.16em] text-[#A69C8E] uppercase">
-            <a href="/" onClick={(e) => { e.preventDefault(); navigate('/'); }} className="transition hover:text-[#D4AF6A]">Home</a>
-            <a href="/about" onClick={(e) => { e.preventDefault(); navigate('/about'); }} className="transition hover:text-[#D4AF6A]">About Company</a>
-            <a href="/services" onClick={(e) => { e.preventDefault(); navigate('/services'); }} className="transition hover:text-[#D4AF6A]">Services</a>
-            <a href="/gallery" onClick={(e) => { e.preventDefault(); navigate('/gallery'); }} className="transition hover:text-[#D4AF6A]">Gallery</a>
-            <a href="#fleet" onClick={(e) => { e.preventDefault(); scrollToSection('fleet'); }} className="transition hover:text-[#D4AF6A]">{t.nav.fleet}</a>
-            <a href="/contact" onClick={(e) => { e.preventDefault(); navigate('/contact'); }} className="transition hover:text-[#D4AF6A]">Contact Us</a>
-            <a href="/book" onClick={(e) => { e.preventDefault(); navigate('/book'); }} className="transition hover:text-[#D4AF6A]">Book Now</a>
-            <a
-              href={GOOGLE_REVIEW_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition hover:text-[#D4AF6A]"
-            >
-              {t.footer.googleReviews}
-            </a>
-          </div>
-        </div>
-
-        {/* Social Media & Location Icon Buttons */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
-          <a
-            href="https://www.facebook.com/share/1EHuekWWnj/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Sri Sai Travels on Facebook"
-            title="Facebook"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#CFC7BA] transition hover:border-[#D4AF6A] hover:bg-[#D4AF6A]/15 hover:text-[#F3DFB3]"
-          >
-            <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
-            </svg>
-          </a>
-          <a
-            href="https://www.instagram.com/srisaitravelsongole?utm_source=qr&avpt=MTlkd2NzZmc3d3RiOQ=="
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Sri Sai Travels on Instagram"
-            title="Instagram"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#CFC7BA] transition hover:border-[#D4AF6A] hover:bg-[#D4AF6A]/15 hover:text-[#F3DFB3]"
-          >
-            <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.95 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z" />
-            </svg>
-          </a>
-          <a
-            href="https://maps.app.goo.gl/8mPSNRG7xZr2MX8x5"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Sri Sai Travels on Google Maps"
-            title="Google Maps Location"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#CFC7BA] transition hover:border-[#D4AF6A] hover:bg-[#D4AF6A]/15 hover:text-[#F3DFB3]"
-          >
-            <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
-            </svg>
-          </a>
-        </div>
-
-        <div className="mt-6 border-t border-white/[0.06] pt-6 text-center text-[11px] text-[#787065]">
-          © {CURRENT_YEAR} {t.footer.copyright}
-        </div>
-      </footer>
+      {/* Refined 4-Column Editorial Footer */}
+      <SiteFooter onNavigate={navigate} bottomPaddingClass="pb-28 md:pb-14" />
 
       {/* Click-outside backdrop to dismiss mobile navigation menu */}
       <AnimatePresence>

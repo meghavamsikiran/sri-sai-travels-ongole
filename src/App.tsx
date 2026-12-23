@@ -162,13 +162,14 @@ export default function App() {
   const isStaticPage = STATIC_SLUGS.includes(pathname as StaticPageSlug);
   const isNotFound = pathname !== '/' && !activeRoute && !isStaticPage;
 
-  // Initialize preloader across mobile, tablet, Safari, and desktop without blocking on storage errors
+  // Show the Welcome intro on initial load of `/` across ALL mobile & desktop browsers
+  // (including iOS Low Power / Android Battery Saver). Internal SPA navigation never remounts App,
+  // so it never replays while browsing pages.
   const [preloading, setPreloading] = useState(() => {
     try {
-      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
       if (normalizePath(window.location.pathname) !== '/') return false;
       if (window.location.hash) return false;
-      return window.sessionStorage.getItem(INTRO_SEEN_KEY) !== '1';
+      return true;
     } catch {
       return true;
     }

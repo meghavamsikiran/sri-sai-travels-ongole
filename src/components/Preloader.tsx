@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { animate, motion, useMotionValue, useTransform } from 'framer-motion';
+import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'framer-motion';
 import { COPY, type Lang } from '../data/translations';
 import { LuxuryTempoRig } from './LuxuryTempoRig';
 
@@ -14,6 +14,7 @@ interface PreloaderProps {
  * and mounted inside parent <AnimatePresence> so the exit curtain slide plays cleanly.
  */
 export function Preloader({ onDone, lang }: PreloaderProps) {
+  const prefersReducedMotion = useReducedMotion();
   const roadRef = useRef<HTMLDivElement>(null);
   const doneRef = useRef(false);
   const finishTimerRef = useRef<number | null>(null);
@@ -33,8 +34,8 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
   const circleOffset = useTransform(progress, [0, 1], [358, 0]);
   const ribbonScaleX = progress;
   const vanX = useTransform(progress, [0, 1], [roadMetrics.startX, roadMetrics.endX]);
-  const wheelAngle = useTransform(progress, [0, 1], [0, 1260]);
-  const dashX = useTransform(progress, [0, 1], [0, -190]);
+  const wheelAngle = useTransform(progress, [0, 1], prefersReducedMotion ? [0, 0] : [0, 1260]);
+  const dashX = useTransform(progress, [0, 1], prefersReducedMotion ? [0, 0] : [0, -190]);
 
   const finishIntro = () => {
     if (doneRef.current) return;
@@ -92,12 +93,12 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
     });
 
     const controls = animate(progress, 1, {
-      duration: 2.6,
+      duration: prefersReducedMotion ? 1.8 : 2.6,
       ease: [0.45, 0, 0.55, 1],
       onComplete: () => {
         finishTimerRef.current = window.setTimeout(() => {
           finishIntro();
-        }, 220);
+        }, 200);
       },
     });
 
@@ -119,36 +120,37 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
       role="status"
       aria-live="polite"
       aria-label={t.brandName}
-      initial={{ y: 0 }}
-      exit={{ y: '-100%' }}
-      transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
+      initial={{ opacity: 1, y: 0 }}
+      exit={prefersReducedMotion ? { opacity: 0 } : { y: '-100%' }}
+      transition={{ duration: prefersReducedMotion ? 0.25 : 0.45, ease: [0.76, 0, 0.24, 1] }}
       onClick={finishIntro}
-      className="fixed inset-0 z-[100] flex h-[100dvh] w-full cursor-pointer flex-col justify-between overflow-hidden bg-[#120D0B] text-[#FAF3EC]"
+      style={{ WebkitTransform: 'translate3d(0,0,0)' }}
+      className="fixed inset-0 z-[100] flex w-full cursor-pointer flex-col justify-between overflow-hidden bg-[#120D0B] text-[#FAF3EC]"
     >
       {/* Full-Bleed Real Twilight Ghat Highway Backdrop */}
       <motion.img
         src="/images/cta-highway.webp"
         alt=""
-        initial={{ scale: 1.09 }}
-        animate={{ scale: 1.01 }}
-        transition={{ duration: 2.0, ease: [0.22, 1, 0.36, 1] }}
+        initial={prefersReducedMotion ? false : { scale: 1.09 }}
+        animate={prefersReducedMotion ? { scale: 1 } : { scale: 1.01 }}
+        transition={{ duration: prefersReducedMotion ? 0 : 2.0, ease: [0.22, 1, 0.36, 1] }}
         className="gpu-layer pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55"
       />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#120D0B]/88 via-[#120D0B]/58 to-[#120D0B]" />
 
       {/* Top Editorial Bar */}
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-6 pt-7 text-[10px] font-medium tracking-[0.24em] text-[#D6C9BE] uppercase sm:px-10 sm:pt-9">
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl shrink-0 items-center justify-between px-5 pt-5 text-[10px] font-medium tracking-[0.22em] text-[#D6C9BE] uppercase sm:px-10 sm:pt-9 sm:tracking-[0.24em]">
         <span>{t.preloaderLocation}</span>
         <span className="tabular-nums text-[#E28F6E]">{t.preloaderTrust}</span>
       </div>
 
       {/* Center Emblem + Brand Title (uses div, NOT duplicate h1!) */}
-      <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 text-center">
+      <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center px-5 text-center sm:px-6">
         <motion.div
-          initial={{ scale: 0.9, opacity: 0 }}
+          initial={prefersReducedMotion ? false : { scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mb-6 flex h-24 w-24 items-center justify-center sm:h-28 sm:w-28"
+          transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mb-4 flex h-20 w-20 items-center justify-center sm:mb-6 sm:h-28 sm:w-28"
         >
           <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
             <circle
@@ -212,7 +214,7 @@ export function Preloader({ onDone, lang }: PreloaderProps) {
       </div>
 
       {/* Dedicated Asphalt Highway Track with Sculpted Running Tempo Traveller */}
-      <div className="relative z-10 w-full pb-safe pb-6 sm:pb-10">
+      <div className="relative z-10 w-full shrink-0 pb-safe sm:pb-10">
         <div
           ref={roadRef}
           className="relative h-[66px] w-full overflow-x-clip sm:h-[112px]"

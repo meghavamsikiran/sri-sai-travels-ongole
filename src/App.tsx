@@ -404,8 +404,11 @@ export default function App() {
             <div className="group relative">
               <button
                 type="button"
-                onClick={() => navigate('/services')}
-                className="relative flex items-center gap-1 py-1 transition hover:text-[#F3DFB3]"
+                onClick={() => {
+                  (document.activeElement as HTMLElement | null)?.blur?.();
+                  navigate('/services');
+                }}
+                className="relative flex cursor-pointer items-center gap-1 py-1 transition hover:text-[#F3DFB3]"
                 aria-haspopup="true"
               >
                 <span>Services</span>
@@ -413,51 +416,70 @@ export default function App() {
               </button>
               <div className="pointer-events-none invisible absolute top-full left-0 z-50 w-52 pt-2 opacity-0 transition-all duration-150 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
                 <div className="rounded-xl border border-[#D4AF6A]/25 bg-[#110F0C]/95 p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.8)] backdrop-blur-xl">
-                  {[
-                    {
-                      region: 'Ongole & Prakasam',
-                      items: [
-                        { label: '12+1 AC Tempo Traveller', section: 'fleet' },
-                        { label: 'Airport Pickup & Drop (Hyderabad / Vijayawada)', slug: '/vijayawada-hyderabad-car-tempo-ongole' },
-                        { label: 'AC Cars (Innova / Ertiga / Etios)', section: 'fleet' },
-                        { label: 'Wedding & Group Shuttles', section: 'gallery' },
-                      ],
-                    },
-                    {
-                      region: 'Andhra Pradesh',
-                      items: [
-                        { label: 'Srisailam, Mahanandi & Yaganti', slug: '/srisailam-tempo-traveller-ongole' },
-                        { label: 'Tirupati, Tirumala & Kanipakam', slug: '/tirupati-tempo-traveller-ongole' },
-                        { label: 'Vijayawada Kanaka Durga', slug: '/vijayawada-hyderabad-car-tempo-ongole' },
-                      ],
-                    },
-                    {
-                      region: 'Telangana',
-                      items: [
-                        { label: 'Hyderabad & RGIA Airport', slug: '/vijayawada-hyderabad-car-tempo-ongole' },
-                      ],
-                    },
-                    {
-                      region: 'Tamil Nadu',
-                      items: [
-                        { label: 'Arunachalam, Kanchipuram & Vellore', slug: '/all-india-tempo-traveller-ongole' },
-                      ],
-                    },
-                    {
-                      region: 'All India',
-                      items: [
-                        { label: 'All-India 12+1 Tempo Permits', slug: '/all-india-tempo-traveller-ongole' },
-                        { label: 'Kerala, Shirdi & Varanasi Tours', slug: '/all-india-tempo-traveller-ongole' },
-                        { label: 'Custom Family & Pilgrimage Tours', slug: '/all-india-tempo-traveller-ongole' },
-                      ],
-                    },
-                  ].map((group) => (
+                  {(
+                    [
+                      {
+                        region: 'Ongole & Prakasam',
+                        href: '/services',
+                        items: [
+                          { label: '12+1 AC Tempo Traveller', section: 'fleet', fleetId: 'tempo-12' },
+                          { label: 'Airport Pickup & Drop (Hyderabad / Vijayawada)', slug: '/vijayawada-hyderabad-car-tempo-ongole' },
+                          { label: 'AC Cars (Innova / Ertiga / Etios)', section: 'fleet', fleetId: 'cars' },
+                          { label: 'Wedding & Group Shuttles', slug: '/gallery' },
+                        ],
+                      },
+                      {
+                        region: 'Andhra Pradesh',
+                        href: '/srisailam-tempo-traveller-ongole',
+                        items: [
+                          { label: 'Srisailam, Mahanandi & Yaganti', slug: '/srisailam-tempo-traveller-ongole' },
+                          { label: 'Tirupati, Tirumala & Kanipakam', slug: '/tirupati-tempo-traveller-ongole' },
+                          { label: 'Vijayawada Kanaka Durga', slug: '/vijayawada-hyderabad-car-tempo-ongole' },
+                        ],
+                      },
+                      {
+                        region: 'Telangana',
+                        href: '/vijayawada-hyderabad-car-tempo-ongole',
+                        items: [
+                          { label: 'Hyderabad & RGIA Airport', slug: '/vijayawada-hyderabad-car-tempo-ongole' },
+                        ],
+                      },
+                      {
+                        region: 'Tamil Nadu',
+                        href: '/all-india-tempo-traveller-ongole',
+                        items: [
+                          { label: 'Arunachalam, Kanchipuram & Vellore', slug: '/all-india-tempo-traveller-ongole' },
+                        ],
+                      },
+                      {
+                        region: 'All India',
+                        href: '/all-india-tempo-traveller-ongole',
+                        items: [
+                          { label: 'All-India 12+1 Tempo Permits', slug: '/all-india-tempo-traveller-ongole' },
+                          { label: 'Kerala, Shirdi & Varanasi Tours', slug: '/all-india-tempo-traveller-ongole' },
+                          { label: 'Custom Family & Pilgrimage Tours', slug: '/book' },
+                        ],
+                      },
+                    ] as {
+                      region: string;
+                      href: string;
+                      items: { label: string; slug?: string; section?: string; fleetId?: string }[];
+                    }[]
+                  ).map((group) => (
                     <div key={group.region} className="group/sub relative">
-                      <div className="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-[11px] font-medium tracking-[0.06em] text-[#E6DFD3] normal-case transition group-hover/sub:bg-[#D4AF6A]/15 group-hover/sub:text-[#F3DFB3]">
+                      <a
+                        href={group.href}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          (document.activeElement as HTMLElement | null)?.blur?.();
+                          navigate(group.href);
+                        }}
+                        className="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-[11px] font-medium tracking-[0.06em] text-[#E6DFD3] normal-case transition group-hover/sub:bg-[#D4AF6A]/15 group-hover/sub:text-[#F3DFB3]"
+                      >
                         <span>{group.region}</span>
                         <span className="text-[#D4AF6A]">+</span>
-                      </div>
-                      <div className="pointer-events-none invisible absolute top-0 left-full z-50 w-60 pl-1.5 opacity-0 transition-all duration-150 group-hover/sub:pointer-events-auto group-hover/sub:visible group-hover/sub:opacity-100">
+                      </a>
+                      <div className="pointer-events-none invisible absolute top-0 left-full z-50 w-60 pl-1 opacity-0 transition-all duration-150 group-focus-within/sub:pointer-events-auto group-focus-within/sub:visible group-focus-within/sub:opacity-100 group-hover/sub:pointer-events-auto group-hover/sub:visible group-hover/sub:opacity-100">
                         <div className="rounded-xl border border-[#D4AF6A]/25 bg-[#110F0C]/95 p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl">
                           {group.items.map((item) => (
                             <a
@@ -465,6 +487,10 @@ export default function App() {
                               href={item.slug ?? `#${item.section}`}
                               onClick={(e) => {
                                 e.preventDefault();
+                                (document.activeElement as HTMLElement | null)?.blur?.();
+                                if (item.fleetId) {
+                                  setActiveFleetId(item.fleetId);
+                                }
                                 if (item.slug) {
                                   navigate(item.slug);
                                 } else if (item.section) {

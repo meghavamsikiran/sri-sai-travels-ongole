@@ -8,7 +8,7 @@ interface PreloaderProps {
   lang: Lang;
 }
 
-const MILESTONE_INDICES = [0, 1, 2, 3, 6, 9];
+const MILESTONE_INDICES = [0, 1, 2, 3, 5, 6];
 const MILESTONE_PCTS = [0, 0.2, 0.4, 0.6, 0.8, 1];
 
 /**

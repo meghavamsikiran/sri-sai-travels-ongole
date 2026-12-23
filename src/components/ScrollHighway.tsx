@@ -21,222 +21,277 @@ import { UI_COPY } from '../data/uiCopy';
 import { trackEvent } from '../utils/track';
 import { LuxuryTempoRig } from './LuxuryTempoRig';
 
+type MarkerKind = 'hub' | 'temple' | 'airport' | 'coast';
+
 interface StopConfig {
   code: string;
   kmValue: number;
   kmLabel: string;
   plusSuffix?: boolean;
+  kind: MarkerKind;
   img: string;
   /** Per-image focal point so key landmarks never crop awkwardly on any screen ratio */
   objectPos: string;
   slug?: string;
-  /** Projected coordinates on 360x320 South India Atlas */
+  /** Real projected coordinates on 360x320 South India Peninsula map (lon 73.5..84.0, lat 18.2..7.5) */
   x: number;
   y: number;
   labelX: number;
   labelY: number;
   anchor: 'start' | 'middle' | 'end';
-  /** SVG cubic/quadratic path from Ongole origin (or previous hub) */
+  /** SVG quadratic path from Ongole origin (or natural corridor hub) */
   pathD?: string;
 }
 
+/**
+ * Ordered by Sri Sai Travels' business priority:
+ * Ongole → Srisailam (~20/mo) → Tirupati → Vijayawada → Godavari → Arunachalam → Kerala → Hyderabad (RGIA) → Bengaluru (BLR) → Pondicherry
+ */
 const STOP_CONFIG: StopConfig[] = [
   {
     code: '01',
     kmValue: 0,
     kmLabel: '0 KM',
+    kind: 'hub',
     img: '/images/cta-highway.webp',
     objectPos: '72% 45%',
-    x: 197.5,
-    y: 115.2,
-    labelX: 209,
-    labelY: 119,
+    x: 218.6,
+    y: 90.9,
+    labelX: 232,
+    labelY: 94,
     anchor: 'start',
   },
   {
     code: '02',
-    kmValue: 145,
-    kmLabel: '~145 KM',
-    img: '/images/dest-vijayawada.webp',
-    objectPos: '56% 42%',
-    slug: '/vijayawada-hyderabad-car-tempo-ongole',
-    x: 236.9,
-    y: 70.7,
-    labelX: 228,
-    labelY: 62,
-    anchor: 'end',
-    pathD: 'M 197.5 115.2 Q 226 98 236.9 70.7',
-  },
-  {
-    code: '03',
     kmValue: 205,
     kmLabel: '~205 KM',
+    kind: 'temple',
     img: '/images/dest-srisailam.webp',
     objectPos: '52% 40%',
     slug: '/srisailam-tempo-traveller-ongole',
-    x: 119.6,
-    y: 89.9,
-    labelX: 112,
-    labelY: 82,
+    x: 183.6,
+    y: 75.7,
+    labelX: 171,
+    labelY: 80,
     anchor: 'end',
-    pathD: 'M 197.5 115.2 Q 160 88 119.6 89.9',
+    pathD: 'M 218.6 90.9 Q 202 80 183.6 75.7',
   },
   {
-    code: '04',
+    code: '03',
     kmValue: 260,
     kmLabel: '~260 KM',
+    kind: 'temple',
     img: '/images/dest-tirupati.webp',
     objectPos: '60% 38%',
     slug: '/tirupati-tempo-traveller-ongole',
-    x: 155.9,
-    y: 198.8,
-    labelX: 166,
-    labelY: 202,
-    anchor: 'start',
-    pathD: 'M 197.5 115.2 Q 186 164 155.9 198.8',
+    x: 199.9,
+    y: 139.6,
+    labelX: 187,
+    labelY: 136,
+    anchor: 'end',
+    pathD: 'M 218.6 90.9 Q 214 118 199.9 139.6',
+  },
+  {
+    code: '04',
+    kmValue: 145,
+    kmLabel: '~145 KM',
+    kind: 'temple',
+    img: '/images/dest-vijayawada.webp',
+    objectPos: '56% 42%',
+    slug: '/vijayawada-hyderabad-car-tempo-ongole',
+    x: 236.5,
+    y: 64.2,
+    labelX: 232,
+    labelY: 49,
+    anchor: 'middle',
+    pathD: 'M 218.6 90.9 Q 232 79 236.5 64.2',
   },
   {
     code: '05',
     kmValue: 320,
     kmLabel: '~320 KM',
+    kind: 'temple',
     img: '/images/dest-godavari.webp',
     objectPos: '52% 40%',
     slug: '/vijayawada-hyderabad-car-tempo-ongole',
-    x: 282,
-    y: 52,
-    labelX: 282,
-    labelY: 41,
+    x: 270.6,
+    y: 52.7,
+    labelX: 280,
+    labelY: 67,
     anchor: 'middle',
-    pathD: 'M 236.9 70.7 Q 258 58 282 52',
+    pathD: 'M 236.5 64.2 Q 254 57 270.6 52.7',
   },
   {
     code: '06',
-    kmValue: 335,
-    kmLabel: '~335 KM',
-    img: '/images/dest-hyderabad.webp',
-    objectPos: '50% 42%',
-    slug: '/vijayawada-hyderabad-car-tempo-ongole',
-    x: 94.4,
-    y: 31.6,
-    labelX: 103,
-    labelY: 34.5,
-    anchor: 'start',
-    pathD: 'M 197.5 115.2 Q 140 62 94.4 31.6',
-  },
-  {
-    code: '07',
     kmValue: 440,
     kmLabel: '~440 KM',
+    kind: 'temple',
     img: '/images/dest-arunachalam.webp',
     objectPos: '46% 36%',
     slug: '/all-india-tempo-traveller-ongole',
-    x: 133.2,
-    y: 256,
-    labelX: 120,
-    labelY: 260,
+    x: 189.5,
+    y: 176.2,
+    labelX: 176,
+    labelY: 180,
     anchor: 'end',
-    pathD: 'M 155.9 198.8 Q 140 228 133.2 256',
+    pathD: 'M 199.9 139.6 Q 194 158 189.5 176.2',
+  },
+  {
+    code: '07',
+    kmValue: 1000,
+    kmLabel: '1,000+ KM',
+    plusSuffix: true,
+    kind: 'coast',
+    img: '/images/dest-kerala.webp',
+    objectPos: '50% 45%',
+    slug: '/all-india-tempo-traveller-ongole',
+    x: 114.6,
+    y: 233.3,
+    labelX: 102,
+    labelY: 236,
+    anchor: 'end',
+    pathD: 'M 149.1 150.8 Q 124 190 114.6 233.3',
   },
   {
     code: '08',
-    kmValue: 480,
-    kmLabel: '~480 KM',
-    img: '/images/dest-pondicherry.webp',
-    objectPos: '50% 45%',
-    slug: '/all-india-tempo-traveller-ongole',
-    x: 196,
-    y: 266,
-    labelX: 196,
-    labelY: 282,
-    anchor: 'middle',
-    pathD: 'M 133.2 256 Q 166 266 196 266',
+    kmValue: 335,
+    kmLabel: '~335 KM',
+    kind: 'airport',
+    img: '/images/dest-hyderabad.webp',
+    objectPos: '50% 42%',
+    slug: '/vijayawada-hyderabad-car-tempo-ongole',
+    x: 170.5,
+    y: 45.1,
+    labelX: 158,
+    labelY: 44,
+    anchor: 'end',
+    pathD: 'M 218.6 90.9 Q 194 64 170.5 45.1',
   },
   {
     code: '09',
     kmValue: 505,
     kmLabel: '~505 KM',
+    kind: 'airport',
     img: '/images/dest-karnataka.webp',
     objectPos: '50% 40%',
     slug: '/all-india-tempo-traveller-ongole',
-    x: 52,
-    y: 208,
-    labelX: 52,
-    labelY: 196,
-    anchor: 'middle',
-    pathD: 'M 155.9 198.8 Q 104 202 52 208',
+    x: 149.1,
+    y: 150.8,
+    labelX: 136,
+    labelY: 152,
+    anchor: 'end',
+    pathD: 'M 199.9 139.6 Q 174 146 149.1 150.8',
   },
   {
     code: '10',
-    kmValue: 1000,
-    kmLabel: '1,000+ KM',
-    plusSuffix: true,
-    img: '/images/dest-kerala.webp',
+    kmValue: 480,
+    kmLabel: '~480 KM',
+    kind: 'coast',
+    img: '/images/dest-pondicherry.webp',
     objectPos: '50% 45%',
     slug: '/all-india-tempo-traveller-ongole',
-    x: 34,
-    y: 300,
-    labelX: 44,
-    labelY: 304,
+    x: 211.5,
+    y: 183.8,
+    labelX: 224,
+    labelY: 187,
     anchor: 'start',
-    pathD: 'M 52 208 Q 38 256 34 300',
+    pathD: 'M 189.5 176.2 Q 200 181 211.5 183.8',
   },
 ];
 
-/** Real Andhra Pradesh & Tamil Nadu East Coast silhouette projected into 360x320 */
-const COAST_LINE =
-  'M 360 32 C 328 56, 290 78, 270 86.5 C 248 94, 232 98, 221.9 102.1 C 211 107, 206 112, 205.4 115.5 C 202 124, 198.5 130, 197.5 135.5 C 199 148, 202 155, 204.7 162.2 C 208 175, 210 183, 211.3 188.9 C 213 204, 214 214, 213.3 223.2 C 211 233, 209 239, 206.7 243.7 C 196 258, 189 266, 183 274 C 180 285, 179.5 298, 179 320';
+/** Authentic South India peninsula outline projected into 360x320 (West Coast → Kanyakumari → East Coast) */
+const PENINSULA_PATH =
+  'M 12 0 L 18 36 L 26 70 L 33.5 93.3 L 42.4 108.7 L 54 134 L 64.1 158.4 L 78 182 L 91.7 201.9 L 106 236.4 L 116 256 L 126.2 274.4 L 144.3 284.8 L 164 276 L 180 264 L 196.6 253.2 L 200 236 L 212.4 214.4 L 212.4 183.8 L 221 168 L 225.8 154 L 222.5 118.1 L 223.7 90.9 L 236 80 L 251.3 72.9 L 268 62 L 284 52.4 L 300 42 L 315.2 33.1 L 333 20 L 352 0 Z';
 
-const SEA_AREA = `${COAST_LINE} L 360 320 L 360 32 Z`;
+/** Subtle state borders separating Telangana, Andhra Pradesh, Karnataka, Tamil Nadu & Kerala */
+const STATE_BORDERS = [
+  'M 154.7 75 L 182 72 L 211.2 61.9 L 234 55 L 252.8 43.6', // TS / AP
+  'M 139.9 30.5 L 146 56 L 154.7 75', // TS / KA
+  'M 154.7 75 L 131 101.1 L 142 118 L 151.8 132.5 L 151.8 150', // KA / AP
+  'M 151.8 150 L 151.8 161.3 L 136 176 L 110.2 197.9', // KA / TN
+  'M 151.8 150 L 178 148 L 196.3 145.6 L 225.8 154', // AP / TN
+  'M 89.4 192.7 L 110.2 197.9', // KA / KL
+  'M 110.2 197.9 L 122 214 L 131 229.3 L 134 248 L 133.9 260.7 L 144.3 284.8', // KL / TN
+];
 
 const RADAR_LABELS: Record<
   Lang,
   {
     header: string;
     bay: string;
-    hyderabad: string;
+    arabian: string;
     chennai: string;
-    kerala: string;
-    shirdiNorth: string;
     panIndia: string;
+    legendAirport: string;
+    legendTemple: string;
+    legendHub: string;
   }
 > = {
   en: {
-    header: 'Andhra & South India',
+    header: 'South India Route Map',
     bay: 'BAY OF BENGAL',
-    hyderabad: 'HYDERABAD',
+    arabian: 'ARABIAN SEA',
     chennai: 'CHENNAI',
-    kerala: 'KERALA',
-    shirdiNorth: 'SHIRDI / NORTH',
     panIndia: 'PAN-INDIA PERMITS',
+    legendAirport: 'Airport',
+    legendTemple: 'Pilgrimage',
+    legendHub: 'Origin / Coast',
   },
   te: {
-    header: 'ఆంధ్ర & దక్షిణ భారతదేశం',
+    header: 'దక్షిణ భారత రూట్ మ్యాప్',
     bay: 'బంగాళాఖాతం',
-    hyderabad: 'హైదరాబాద్',
+    arabian: 'అరేబియా సముద్రం',
     chennai: 'చెన్నై',
-    kerala: 'కేరళ',
-    shirdiNorth: 'షిర్డీ / ఉత్తర భారతం',
     panIndia: 'ఆల్-ఇండియా పర్మిట్లు',
-  },
-  hi: {
-    header: 'आंध्र और दक्षिण भारत',
-    bay: 'बंगाल की खाड़ी',
-    hyderabad: 'हैदराबाद',
-    chennai: 'चेन्नई',
-    kerala: 'केरल',
-    shirdiNorth: 'शिरडी / उत्तर भारत',
-    panIndia: 'ऑल-इंडिया परमिट',
+    legendAirport: 'ఎయిర్‌పోర్ట్',
+    legendTemple: 'పుణ్యక్షేత్రం',
+    legendHub: 'ప్రారంభం / తీరం',
   },
   ta: {
-    header: 'ஆந்திரா & தென்னிந்தியா',
+    header: 'தென்னிந்திய வழி வரைபடம்',
     bay: 'வங்காள விரிகுடா',
-    hyderabad: 'ஹைதராபாத்',
+    arabian: 'அரபிக்கடல்',
     chennai: 'சென்னை',
-    kerala: 'கேரளா',
-    shirdiNorth: 'ஷீரடி / வட இந்தியா',
     panIndia: 'ஆல்-இந்தியா பர்மிட்',
+    legendAirport: 'விமானம்',
+    legendTemple: 'கோவில்',
+    legendHub: 'தொடக்கம் / கடல்',
+  },
+  hi: {
+    header: 'दक्षिण भारत रूट मैप',
+    bay: 'बंगाल की खाड़ी',
+    arabian: 'अरब सागर',
+    chennai: 'चेन्नई',
+    panIndia: 'ऑल-इंडिया परमिट',
+    legendAirport: 'एयरपोर्ट',
+    legendTemple: 'तीर्थस्थल',
+    legendHub: 'प्रारंभ / तट',
   },
 };
+
+/** Crisp miniature Airplane SVG icon (centered around 0,0) for RGIA & BLR airport markers */
+function AirplaneIcon({ color }: { color: string }) {
+  return (
+    <path
+      d="M0,-5.4 L1.1,-1.5 L5.2,1.1 L5.2,2.3 L1.1,0.8 L1.0,3.6 L2.4,4.7 L2.4,5.4 L0,4.7 L-2.4,5.4 L-2.4,4.7 L-1.0,3.6 L-1.1,0.8 L-5.2,2.3 L-5.2,1.1 L-1.1,-1.5 Z"
+      fill={color}
+      transform="rotate(32)"
+    />
+  );
+}
+
+/** Crisp geometric South Indian Temple Gopuram icon (centered around 0,0) for pilgrimage markers */
+function TempleIcon({ color }: { color: string }) {
+  return (
+    <g fill={color}>
+      <circle cx={0} cy={-4.6} r={0.8} />
+      <polygon points="0,-3.9 -2.3,-1.8 2.3,-1.8" />
+      <rect x={-3.1} y={-1.4} width={6.2} height={1.6} rx={0.2} />
+      <rect x={-3.9} y={0.6} width={7.8} height={2.1} rx={0.2} />
+      <rect x={-4.6} y={3.1} width={9.2} height={1.5} rx={0.2} />
+    </g>
+  );
+}
 
 function formatKmLabel(kmValue: number, kmUnit: string, isOrigin: boolean, isPlus: boolean): string {
   if (isOrigin) return `0 ${kmUnit}`;
@@ -256,7 +311,7 @@ function interpolateKm(progress: number): { value: number; isPlus: boolean } {
   const a = STOP_CONFIG[lower].kmValue;
   const b = STOP_CONFIG[lower + 1].kmValue;
   const value = Math.round(a + (b - a) * eased);
-  return { value, isPlus: clamped >= 0.9 };
+  return { value, isPlus: lower === 6 || (lower === 5 && rawFrac > 0.72) };
 }
 
 interface ScrollHighwayProps {
@@ -335,16 +390,16 @@ export const ScrollHighway = memo(function ScrollHighway({
   });
   const driver = prefersReducedMotion ? scrollYProgress : smooth;
 
-  // Leg-by-leg SVG pathLength animations synchronized with the 10 chapters
-  const leg1 = useTransform(driver, [0.02, 0.12], [0, 1]); // Ongole -> Vijayawada
-  const leg2 = useTransform(driver, [0.12, 0.23], [0, 1]); // Ongole -> Srisailam
-  const leg3 = useTransform(driver, [0.23, 0.34], [0, 1]); // Ongole -> Tirupati
+  // Leg-by-leg SVG pathLength animations synchronized with the 10 priority chapters
+  const leg1 = useTransform(driver, [0.02, 0.12], [0, 1]); // Ongole -> Srisailam
+  const leg2 = useTransform(driver, [0.12, 0.23], [0, 1]); // Ongole -> Tirupati
+  const leg3 = useTransform(driver, [0.23, 0.34], [0, 1]); // Ongole -> Vijayawada
   const leg4 = useTransform(driver, [0.34, 0.45], [0, 1]); // Vijayawada -> Godavari
-  const leg5 = useTransform(driver, [0.45, 0.56], [0, 1]); // Ongole -> Hyderabad
-  const leg6 = useTransform(driver, [0.56, 0.67], [0, 1]); // Tirupati -> Arunachalam
-  const leg7 = useTransform(driver, [0.67, 0.78], [0, 1]); // Arunachalam -> Pondicherry
-  const leg8 = useTransform(driver, [0.78, 0.89], [0, 1]); // Tirupati -> Karnataka/BLR
-  const leg9 = useTransform(driver, [0.89, 0.99], [0, 1]); // Karnataka -> Kerala
+  const leg5 = useTransform(driver, [0.45, 0.56], [0, 1]); // Tirupati -> Arunachalam
+  const leg6 = useTransform(driver, [0.56, 0.67], [0, 1]); // Bengaluru -> Kerala
+  const leg7 = useTransform(driver, [0.67, 0.78], [0, 1]); // Ongole -> Hyderabad (RGIA)
+  const leg8 = useTransform(driver, [0.78, 0.89], [0, 1]); // Tirupati -> Bengaluru (BLR)
+  const leg9 = useTransform(driver, [0.89, 0.99], [0, 1]); // Arunachalam -> Pondicherry
   const legProgress = [null, leg1, leg2, leg3, leg4, leg5, leg6, leg7, leg8, leg9];
 
   // Subtle background vertical parallax (kept within scale bleed so edges never show)
@@ -632,35 +687,35 @@ export const ScrollHighway = memo(function ScrollHighway({
             </div>
 
             <svg
-              viewBox="0 0 360 320"
+              viewBox="0 0 360 302"
               className="h-auto w-full select-none"
               role="img"
               aria-label={aria.routeMap}
             >
               <defs>
                 <radialGradient id="ongolePulse" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="rgba(226,143,110,0.42)" />
+                  <stop offset="0%" stopColor="rgba(226,143,110,0.45)" />
                   <stop offset="100%" stopColor="rgba(226,143,110,0)" />
                 </radialGradient>
-                <linearGradient id="bayGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="rgba(226,143,110,0.08)" />
-                  <stop offset="100%" stopColor="rgba(226,143,110,0.02)" />
+                <linearGradient id="landGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="rgba(226,143,110,0.13)" />
+                  <stop offset="100%" stopColor="rgba(226,143,110,0.05)" />
                 </linearGradient>
               </defs>
 
-              {/* Subtle lat/lon cartographic grid */}
-              {[60, 120, 180, 240, 300].map((gx) => (
+              {/* Subtle cartographic grid */}
+              {[72, 144, 216, 288].map((gx) => (
                 <line
                   key={`vx-${gx}`}
                   x1={gx}
                   y1={0}
                   x2={gx}
-                  y2={320}
+                  y2={302}
                   stroke="rgba(255,255,255,0.035)"
                   strokeWidth="0.7"
                 />
               ))}
-              {[64, 128, 192, 256].map((gy) => (
+              {[60, 120, 180, 240].map((gy) => (
                 <line
                   key={`hy-${gy}`}
                   x1={0}
@@ -672,49 +727,69 @@ export const ScrollHighway = memo(function ScrollHighway({
                 />
               ))}
 
-              {/* Bay of Bengal water tint & authentic East Coastline */}
-              <path d={SEA_AREA} fill="url(#bayGrad)" />
+              {/* Real South India Peninsula (both Arabian Sea & Bay of Bengal coasts) */}
               <path
-                d={COAST_LINE}
-                fill="none"
-                stroke="rgba(226,143,110,0.28)"
-                strokeWidth="1.2"
+                d={PENINSULA_PATH}
+                fill="url(#landGrad)"
+                stroke="rgba(226,143,110,0.34)"
+                strokeWidth="1.25"
+                strokeLinejoin="round"
               />
+
+              {/* Subtle state borders (TS / AP / KA / TN / KL) */}
+              {STATE_BORDERS.map((borderD, idx) => (
+                <path
+                  key={`st-${idx}`}
+                  d={borderD}
+                  fill="none"
+                  stroke="rgba(255,255,255,0.12)"
+                  strokeWidth="0.75"
+                  strokeDasharray="2.5 3"
+                />
+              ))}
+
+              {/* Faint state codes for instant orientation */}
+              <g fill="rgba(255,255,255,0.18)" fontSize="7.5" fontWeight="600" letterSpacing="1">
+                <text x={160} y={62} textAnchor="middle">TS</text>
+                <text x={176} y={114} textAnchor="middle">AP</text>
+                <text x={96} y={134} textAnchor="middle">KA</text>
+                <text x={170} y={224} textAnchor="middle">TN</text>
+                <text x={122} y={258} textAnchor="middle">KL</text>
+              </g>
+
+              {/* Arabian Sea & Bay of Bengal water labels */}
               <text
-                x="284"
-                y="196"
+                x="44"
+                y="214"
                 textAnchor="middle"
-                fill="rgba(226,143,110,0.52)"
-                fontSize={lang === 'en' ? '8.5' : '9'}
-                letterSpacing={lang === 'en' ? '2.5' : '0'}
+                fill="rgba(226,143,110,0.44)"
+                fontSize={lang === 'en' ? '7.5' : '8'}
+                letterSpacing={lang === 'en' ? '1.8' : '0'}
+                style={lang === 'en' ? { fontStyle: 'italic' } : undefined}
+              >
+                {rLabel.arabian}
+              </text>
+              <text
+                x="294"
+                y="168"
+                textAnchor="middle"
+                fill="rgba(226,143,110,0.48)"
+                fontSize={lang === 'en' ? '7.5' : '8'}
+                letterSpacing={lang === 'en' ? '1.8' : '0'}
                 style={lang === 'en' ? { fontStyle: 'italic' } : undefined}
               >
                 {rLabel.bay}
               </text>
 
-              {/* Radar distance range rings centered on Ongole */}
-              {[48, 96, 148].map((r) => (
-                <circle
-                  key={`ring-${r}`}
-                  cx={197.5}
-                  cy={115.2}
-                  r={r}
-                  fill="none"
-                  stroke="rgba(226,143,110,0.08)"
-                  strokeDasharray="2 4"
-                  strokeWidth="0.8"
-                />
-              ))}
-
-              {/* Served Chennai reference dot */}
-              <circle cx={212} cy={223.1} r={2.2} fill="#E28F6E" opacity={0.55} />
+              {/* Reference Chennai coastal dot */}
+              <circle cx={225.2} cy={154} r={2.1} fill="#E28F6E" opacity={0.5} />
               <text
-                x={221}
-                y={226}
-                fill="#D6C8BD"
-                fontSize="7.5"
+                x={234}
+                y={157}
+                fill="rgba(214,200,189,0.68)"
+                fontSize="6.8"
                 fontWeight="500"
-                letterSpacing={lang === 'en' ? '0.8' : '0'}
+                letterSpacing={lang === 'en' ? '0.6' : '0'}
               >
                 {rLabel.chennai}
               </text>
@@ -727,37 +802,14 @@ export const ScrollHighway = memo(function ScrollHighway({
                       key={`base-${stop.code}`}
                       d={stop.pathD}
                       fill="none"
-                      stroke="rgba(255,255,255,0.12)"
-                      strokeWidth="1.2"
-                      strokeDasharray="3 4"
+                      stroke="rgba(255,255,255,0.14)"
+                      strokeWidth="1.15"
+                      strokeDasharray="2.5 3.5"
                     />
                   )
               )}
 
-              {/* Subtle north expansion arc (Shirdi / North India) */}
-              <motion.g
-                animate={{ opacity: activeStop === 9 ? 0.85 : activeStop === 5 ? 0.55 : 0.2 }}
-                transition={{ duration: 0.45 }}
-              >
-                <path
-                  d="M 94.4 31.6 Q 62 30 28 24"
-                  fill="none"
-                  stroke="#E28F6E"
-                  strokeWidth="1"
-                  strokeDasharray="2.5 4"
-                />
-                <text
-                  x="10"
-                  y="14"
-                  fill="#E28F6E"
-                  fontSize={lang === 'en' ? '7' : '8'}
-                  letterSpacing={lang === 'en' ? '0.8' : '0'}
-                >
-                  {rLabel.shirdiNorth}
-                </text>
-              </motion.g>
-
-              {/* Scroll-driven glowing brass route legs */}
+              {/* Scroll-driven glowing route legs */}
               {STOP_CONFIG.map((stop, i) => {
                 const pathLen = legProgress[i];
                 if (!stop.pathD || !pathLen) return null;
@@ -767,7 +819,7 @@ export const ScrollHighway = memo(function ScrollHighway({
                     d={stop.pathD}
                     fill="none"
                     stroke="#E28F6E"
-                    strokeWidth="2.2"
+                    strokeWidth="2.1"
                     strokeLinecap="round"
                     style={{ pathLength: pathLen }}
                   />
@@ -775,12 +827,17 @@ export const ScrollHighway = memo(function ScrollHighway({
               })}
 
               {/* Ambient glow behind Ongole Origin */}
-              <circle cx={197.5} cy={115.2} r={22} fill="url(#ongolePulse)" />
+              <circle cx={218.6} cy={90.9} r={22} fill="url(#ongolePulse)" />
 
-              {/* Clickable destination nodes for all 10 route chapters */}
+              {/* Clickable Markers: Airplane (RGIA & BLR airports), Temple Gopuram (pilgrimage), Hub / Coast dots */}
               {stops.map((stop, i) => {
                 const isActive = i === activeStop;
                 const reached = i <= activeStop;
+                const isIconPin = stop.kind === 'airport' || stop.kind === 'temple';
+                const pinFill = isActive ? '#E28F6E' : '#18110E';
+                const pinStroke = isActive ? '#FDF8F3' : reached ? '#E28F6E' : 'rgba(226,143,110,0.48)';
+                const iconColor = isActive ? '#120D0B' : reached ? '#F4C9B6' : 'rgba(244,201,182,0.75)';
+
                 return (
                   <g
                     key={`node-${stop.code}`}
@@ -800,15 +857,15 @@ export const ScrollHighway = memo(function ScrollHighway({
                       <motion.circle
                         cx={stop.x}
                         cy={stop.y}
-                        r={12}
+                        r={isIconPin ? 14 : 11}
                         fill="none"
                         stroke="#E28F6E"
                         strokeWidth="1.2"
-                        initial={{ scale: 0.7, opacity: 0.9 }}
+                        initial={{ scale: 0.78, opacity: 0.9 }}
                         animate={
                           prefersReducedMotion
                             ? { scale: 1, opacity: 0.65 }
-                            : { scale: [0.85, 1.45, 0.85], opacity: [0.9, 0.15, 0.9] }
+                            : { scale: [0.85, 1.38, 0.85], opacity: [0.9, 0.15, 0.9] }
                         }
                         transition={{
                           repeat: Infinity,
@@ -818,28 +875,41 @@ export const ScrollHighway = memo(function ScrollHighway({
                         style={{ transformOrigin: `${stop.x}px ${stop.y}px` }}
                       />
                     )}
-                    <circle
-                      cx={stop.x}
-                      cy={stop.y}
-                      r={13}
-                      fill="transparent"
-                    />
-                    <circle
-                      cx={stop.x}
-                      cy={stop.y}
-                      r={i === 0 ? 5.2 : isActive ? 4.8 : 3.1}
-                      fill={reached ? '#E28F6E' : '#261B17'}
-                      stroke={isActive ? '#FBE8DF' : reached ? '#E28F6E' : 'rgba(255,255,255,0.38)'}
-                      strokeWidth={isActive ? 1.8 : 1.1}
-                    />
+                    <circle cx={stop.x} cy={stop.y} r={14} fill="transparent" />
+
+                    {isIconPin ? (
+                      <g transform={`translate(${stop.x}, ${stop.y})`}>
+                        <circle
+                          r={isActive ? 8.6 : 7.2}
+                          fill={pinFill}
+                          stroke={pinStroke}
+                          strokeWidth={isActive ? 1.6 : 1.15}
+                        />
+                        {stop.kind === 'airport' ? (
+                          <AirplaneIcon color={iconColor} />
+                        ) : (
+                          <TempleIcon color={iconColor} />
+                        )}
+                      </g>
+                    ) : (
+                      <circle
+                        cx={stop.x}
+                        cy={stop.y}
+                        r={stop.kind === 'hub' ? 5.2 : isActive ? 4.8 : 3.4}
+                        fill={isActive ? '#FBE8DF' : reached ? '#E28F6E' : '#261B17'}
+                        stroke={isActive ? '#E28F6E' : reached ? '#E28F6E' : 'rgba(255,255,255,0.45)'}
+                        strokeWidth={isActive ? 1.8 : 1.2}
+                      />
+                    )}
+
                     <text
                       x={stop.labelX}
                       y={stop.labelY}
                       textAnchor={stop.anchor}
-                      fill={isActive ? '#FBE8DF' : reached ? '#DDD0C5' : 'rgba(255,255,255,0.52)'}
-                      fontSize={isActive ? '8.5' : '7.4'}
+                      fill={isActive ? '#FBE8DF' : reached ? '#EAE0D7' : 'rgba(255,255,255,0.58)'}
+                      fontSize={isActive ? '8.2' : '7.1'}
                       fontWeight={isActive ? 700 : 500}
-                      letterSpacing={lang === 'en' ? '0.6' : '0'}
+                      letterSpacing={lang === 'en' ? '0.5' : '0'}
                     >
                       {lang === 'en' ? stop.name.toUpperCase() : stop.name}
                     </text>
@@ -847,6 +917,28 @@ export const ScrollHighway = memo(function ScrollHighway({
                 );
               })}
             </svg>
+
+            {/* Compact Icon Legend */}
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-white/[0.08] pt-2 text-[9px] text-[#C9B9AC]">
+              <span className="inline-flex items-center gap-1.5">
+                <svg viewBox="-7 -7 14 14" className="h-3 w-3" aria-hidden="true">
+                  <circle r={6.4} fill="#18110E" stroke="#E28F6E" strokeWidth="1" />
+                  <AirplaneIcon color="#F4C9B6" />
+                </svg>
+                <span>{rLabel.legendAirport}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <svg viewBox="-7 -7 14 14" className="h-3 w-3" aria-hidden="true">
+                  <circle r={6.4} fill="#18110E" stroke="#E28F6E" strokeWidth="1" />
+                  <TempleIcon color="#F4C9B6" />
+                </svg>
+                <span>{rLabel.legendTemple}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-[#E28F6E]" aria-hidden="true" />
+                <span>{rLabel.legendHub}</span>
+              </span>
+            </div>
           </div>
         </div>
 

@@ -381,6 +381,30 @@ export default function App() {
     return () => window.removeEventListener('keydown', onGlobalKey);
   }, [searchOpen]);
 
+  const openJourneyById = (journeyId: number) => {
+    const idx = localizedAlbumPhotos.findIndex((p) => p.id === `journey-${journeyId}`);
+    if (pathname !== '/') {
+      scrollPositionsRef.current.set(pathname, window.scrollY);
+      window.history.pushState({}, '', '/#gallery');
+      setPathname('/');
+      window.setTimeout(() => {
+        const target = document.getElementById('gallery');
+        if (target) {
+          const headerH = window.innerWidth >= 640 ? 68 : 60;
+          window.scrollTo({
+            top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerH),
+            behavior: 'auto',
+          });
+        }
+        if (idx !== -1) {
+          setLightboxState({ photos: localizedAlbumPhotos, index: idx });
+        }
+      }, 120);
+    } else if (idx !== -1) {
+      setLightboxState({ photos: localizedAlbumPhotos, index: idx });
+    }
+  };
+
   const handleSelectSearchPlace = (place: SearchPlace) => {
     const { action } = place;
     if (action.type === 'route') {
@@ -397,29 +421,7 @@ export default function App() {
       return;
     }
     if (action.type === 'journey') {
-      const idx = localizedAlbumPhotos.findIndex(
-        (p) => p.id === `journey-${action.journeyId}`
-      );
-      if (pathname !== '/') {
-        scrollPositionsRef.current.set(pathname, window.scrollY);
-        window.history.pushState({}, '', '/#gallery');
-        setPathname('/');
-        window.setTimeout(() => {
-          const target = document.getElementById('gallery');
-          if (target) {
-            const headerH = window.innerWidth >= 640 ? 68 : 60;
-            window.scrollTo({
-              top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerH),
-              behavior: 'auto',
-            });
-          }
-          if (idx !== -1) {
-            setLightboxState({ photos: localizedAlbumPhotos, index: idx });
-          }
-        }, 120);
-      } else if (idx !== -1) {
-        setLightboxState({ photos: localizedAlbumPhotos, index: idx });
-      }
+      openJourneyById(action.journeyId);
     }
   };
 
@@ -432,6 +434,7 @@ export default function App() {
       onNavigate={navigate}
       onScrollToSection={scrollToSection}
       onSelectFleet={setActiveFleetId}
+      onOpenJourney={openJourneyById}
       onOpenSearch={() => setSearchOpen(true)}
       mobileMenuOpen={mobileMenuOpen}
       setMobileMenuOpen={setMobileMenuOpen}

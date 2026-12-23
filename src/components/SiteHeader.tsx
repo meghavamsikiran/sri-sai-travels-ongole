@@ -11,6 +11,7 @@ interface ServiceItem {
   slug?: string;
   section?: string;
   fleetId?: string;
+  journeyId?: number;
 }
 
 interface ServiceGroup {
@@ -27,6 +28,7 @@ interface SiteHeaderProps {
   onNavigate: (path: string) => void;
   onScrollToSection: (sectionId: string) => void;
   onSelectFleet?: (fleetId: string) => void;
+  onOpenJourney?: (journeyId: number) => void;
   onOpenSearch: () => void;
   mobileMenuOpen: boolean;
   setMobileMenuOpen: (open: boolean | ((prev: boolean) => boolean)) => void;
@@ -40,6 +42,7 @@ export function SiteHeader({
   onNavigate,
   onScrollToSection,
   onSelectFleet,
+  onOpenJourney,
   onOpenSearch,
   mobileMenuOpen,
   setMobileMenuOpen,
@@ -59,9 +62,9 @@ export function SiteHeader({
       href: '/services',
       items: [
         { label: ui.nav.items.tempo12, section: 'fleet', fleetId: 'tempo-12' },
-        { label: ui.nav.items.airport, slug: '/vijayawada-hyderabad-car-tempo-ongole' },
         { label: ui.nav.items.cars, section: 'fleet', fleetId: 'cars' },
-        { label: ui.nav.items.wedding, slug: '/gallery' },
+        { label: ui.nav.items.airport, journeyId: 7 },
+        { label: ui.nav.items.wedding, journeyId: 10 },
       ],
     },
     {
@@ -71,6 +74,7 @@ export function SiteHeader({
         { label: ui.nav.items.srisailam, slug: '/srisailam-tempo-traveller-ongole' },
         { label: ui.nav.items.tirupati, slug: '/tirupati-tempo-traveller-ongole' },
         { label: ui.nav.items.vijayawada, slug: '/vijayawada-hyderabad-car-tempo-ongole' },
+        { label: ui.nav.items.godavari, journeyId: 4 },
       ],
     },
     {
@@ -84,7 +88,17 @@ export function SiteHeader({
       region: ui.nav.regions.tn,
       href: '/all-india-tempo-traveller-ongole',
       items: [
-        { label: ui.nav.items.arunachalam, slug: '/all-india-tempo-traveller-ongole' },
+        { label: ui.nav.items.arunachalam, journeyId: 5 },
+        { label: ui.nav.items.southTn, journeyId: 5 },
+        { label: ui.nav.items.pondicherry, journeyId: 9 },
+      ],
+    },
+    {
+      region: ui.nav.regions.kaKl,
+      href: '/all-india-tempo-traveller-ongole',
+      items: [
+        { label: ui.nav.items.bengaluru, journeyId: 8 },
+        { label: ui.nav.items.kerala, journeyId: 6 },
       ],
     },
     {
@@ -92,7 +106,6 @@ export function SiteHeader({
       href: '/all-india-tempo-traveller-ongole',
       items: [
         { label: ui.nav.items.permits, slug: '/all-india-tempo-traveller-ongole' },
-        { label: ui.nav.items.kerala, slug: '/all-india-tempo-traveller-ongole' },
         { label: ui.nav.items.custom, slug: '/book' },
       ],
     },
@@ -143,7 +156,9 @@ export function SiteHeader({
     if (item.fleetId && onSelectFleet) {
       onSelectFleet(item.fleetId);
     }
-    if (item.slug) {
+    if (item.journeyId && onOpenJourney) {
+      onOpenJourney(item.journeyId);
+    } else if (item.slug) {
       onNavigate(item.slug);
     } else if (item.section) {
       onScrollToSection(item.section);
@@ -334,7 +349,7 @@ export function SiteHeader({
                       <div
                         role="menu"
                         aria-hidden={!(servicesOpen && subOpen)}
-                        className={`absolute top-0 left-full z-50 w-60 pl-1.5 transition-all duration-150 ${
+                        className={`absolute top-0 left-full z-50 w-72 pl-1.5 transition-all duration-150 ${
                           servicesOpen && subOpen
                             ? 'pointer-events-auto visible opacity-100'
                             : 'pointer-events-none invisible opacity-0'
@@ -346,7 +361,7 @@ export function SiteHeader({
                               key={item.label}
                               role="menuitem"
                               tabIndex={servicesOpen && subOpen ? 0 : -1}
-                              href={item.slug ?? `#${item.section}`}
+                              href={item.slug ?? (item.journeyId ? '/#gallery' : `#${item.section}`)}
                               onClick={(e) => {
                                 e.preventDefault();
                                 handleServiceItem(item);

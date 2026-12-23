@@ -23,11 +23,11 @@ const FAQ_COPY: Record<
       },
       {
         q: 'Do you provide Tempo Traveller from Ongole to Srisailam, Mahanandi & Yaganti?',
-        a: 'Yes. We run around 20 Srisailam trips every month, covering Mahanandi, Yaganti, Ahobilam, Brahmamgari Matham, Jogulamba Shakti Peetham & Mantralayam.',
+        a: 'Yes. We run around 20 Srisailam trips every month, covering Srisailam, Jogulamba Shakti Peetham (Alampur), Mantralayam, Yaganti, Mahanandi, Ahobilam & Brahmamgari Matham in travel order.',
       },
       {
         q: 'Can we book for Tirupati, Dwaraka Tirumala, Arunachalam, Pondicherry, Kerala or Karnataka?',
-        a: 'Yes. With All-India tourist permits, we organize Tirumala Tirupati, Vijayawada Kanaka Durga, Dwaraka Tirumala & Annavaram, Arunachalam & South Tamil Nadu, Pondicherry & Nagore–Velankanni, Kerala, and Karnataka tours from Ongole.',
+        a: 'Yes. With All-India tourist permits, we organize Tirumala Tirupati, Vijayawada Kanaka Durga, Dwaraka Tirumala to Annavaram, Kanchipuram to Arunachalam, Madurai & Kanyakumari, Puducherry to Velankanni, Kerala (Wayanad to Trivandrum), and Karnataka tours from Ongole.',
       },
       {
         q: 'Are you available 24 hours for airport pickups and drops?',
@@ -50,7 +50,7 @@ const FAQ_COPY: Record<
       },
       {
         q: 'ఒంగోలు నుండి శ్రీశైలం, మహానంది & యాగంటి టెంపో ట్రావెలర్ దొరుకుతుందా?',
-        a: 'అవును. నెలకు సుమారు 20 శ్రీశైలం ట్రిప్‌లు నిర్వహిస్తున్నాము — మహానంది, యాగంటి, అహోబిలం, బ్రహ్మంగారి మఠం, జోగులాంబ & మంత్రాలయం కూడా కవర్ చేస్తాము.',
+        a: 'అవును. నెలకు సుమారు 20 శ్రీశైలం ట్రిప్‌లు నిర్వహిస్తున్నాము — ప్రయాణ క్రమంలో శ్రీశైలం, జోగులాంబ, మంత్రాలయం, యాగంటి, మహానంది, అహోబిలం & బ్రహ్మంగారి మఠం కవర్ చేస్తాము.',
       },
       {
         q: 'తిరుపతి, ద్వారకా తిరుమల, అరుణాచలం, పాండిచ్చేరి, కేరళ లేదా కర్ణాటక టూర్లకు బుక్ చేయవచ్చా?',
@@ -77,7 +77,7 @@ const FAQ_COPY: Record<
       },
       {
         q: 'क्या ओंगोल से श्रीशैलम, महानंदी और यागंती के लिए टेम्पो मिलता है?',
-        a: 'जी हाँ। अनुभवी नल्लमला घाट-रोड ड्राइवरों के साथ श्रीशैलम (लगभग 20 मासिक यात्राएँ), महानंदी, यागंती, अहोबिलम, ब्रह्ममगारी मठ, जोगुलम्बा और मंत्रालयम हमारा प्रमुख पैकेज है।',
+        a: 'जी हाँ। अनुभवी नल्लमला घाट-रोड ड्राइवरों के साथ यात्रा क्रम में श्रीशैलम (~20 मासिक यात्राएँ), जोगुलम्बा, मंत्रालयम, यागंती, महानंदी, अहोबिलम और ब्रह्ममगारी मठ हमारा प्रमुख पैकेज है।',
       },
       {
         q: 'क्या तिरुपति, विजयवाड़ा, हैदराबाद, बेंगलुरु या ऑल-इंडिया टूर के लिए बुकिंग होती है?',
@@ -104,7 +104,7 @@ const FAQ_COPY: Record<
       },
       {
         q: 'ஓங்கோலில் இருந்து ஸ்ரீசைலம், மகாநந்தி, யாகந்திக்கு டெம்போ கிடைக்குமா?',
-        a: 'ஆம். அனுபவம் வாய்ந்த நல்லமலை மலைப்பாதை ஓட்டுநர்களுடன் ஸ்ரீசைலம், மகாநந்தி, யாகந்தி, அஹோபிலம், பிரம்மம்காரி மடம், ஜோகுலாம்பா மற்றும் மந்திராலயம் யாத்திரைகள் எங்கள் சிறப்பு சேவை.',
+        a: 'ஆம். அனுபவம் வாய்ந்த நல்லமலை மலைப்பாதை ஓட்டுநர்களுடன் பயண வரிசையில் ஸ்ரீசைலம், ஜோகுலாம்பா, மந்திராலயம், யாகந்தி, மகாநந்தி, அஹோபிலம் மற்றும் பிரம்மம்காரி மடம் யாத்திரைகள் எங்கள் சிறப்பு சேவை.',
       },
       {
         q: 'திருப்பதி, அருணாசலம், புதுச்சேரி, நாகூர்-வேளாங்கண்ணி, கேரளா மற்றும் கர்நாடகா செல்லலாமா?',

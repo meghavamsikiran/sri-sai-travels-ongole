@@ -74,9 +74,7 @@ export function QuickQuoteForm({
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [pickup, setPickup] = useState('');
-  const [pickupDirty, setPickupDirty] = useState(false);
   const [destination, setDestination] = useState(defaultDestination ?? '');
-  const [destDirty, setDestDirty] = useState(Boolean(defaultDestination));
   const [date, setDate] = useState('');
   const [returnDate, setReturnDate] = useState('');
   const [stops, setStops] = useState('');
@@ -88,8 +86,8 @@ export function QuickQuoteForm({
   const [error, setError] = useState('');
   const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
 
-  const pickupValue = pickupDirty ? pickup : copy.defaultPickup;
-  const destValue = destDirty ? destination : (defaultDestination ?? copy.defaultDest);
+  const pickupValue = pickup;
+  const destValue = destination;
 
   const today = toLocalIsoDate(0);
   const tomorrow = toLocalIsoDate(1);
@@ -162,7 +160,7 @@ export function QuickQuoteForm({
       wl.heading,
       `• ${wl.name}: ${name.trim()}`,
       `• ${wl.phone}: ${phone.trim()}`,
-      `• ${wl.pickup}: ${pickupValue.trim() || copy.defaultPickup}`,
+      pickupValue.trim() ? `• ${wl.pickup}: ${pickupValue.trim()}` : null,
       `• ${wl.destination}: ${destValue.trim()}`,
       `• ${wl.date}: ${formatReadableDate(date, lang)}`,
       returnDate ? `• ${wl.returnDate}: ${formatReadableDate(returnDate, lang)}` : null,
@@ -254,7 +252,6 @@ export function QuickQuoteForm({
             type="text"
             value={pickupValue}
             onChange={(e) => {
-              setPickupDirty(true);
               setPickup(e.target.value);
               clearError();
             }}
@@ -277,7 +274,6 @@ export function QuickQuoteForm({
             aria-describedby={errorField === 'dest' ? errorId : undefined}
             value={destValue}
             onChange={(e) => {
-              setDestDirty(true);
               setDestination(e.target.value);
               clearError();
             }}
@@ -293,15 +289,15 @@ export function QuickQuoteForm({
 
         {/* Buttons sit outside <label> for valid HTML semantics */}
         <div className="block">
-          <div className="mb-1.5 flex items-center justify-between gap-2">
+          <div className="mb-1.5 flex min-h-[20px] items-center justify-between gap-2">
             <label
               htmlFor={dateInputId}
-              className="flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] text-[#A6978C] uppercase"
+              className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[10px] font-semibold tracking-[0.14em] text-[#A6978C] uppercase"
             >
-              <Calendar className="h-3 w-3 text-[#E28F6E]" aria-hidden="true" />
-              {copy.dateLabel}
+              <Calendar className="h-3 w-3 shrink-0 text-[#E28F6E]" aria-hidden="true" />
+              <span>{copy.dateLabel}</span>
             </label>
-            <div className="flex items-center gap-1.5">
+            <div className="flex shrink-0 items-center gap-1">
               <button
                 type="button"
                 onClick={() => {
@@ -309,7 +305,7 @@ export function QuickQuoteForm({
                   if (returnDate && returnDate < today) setReturnDate('');
                   clearError();
                 }}
-                className={`cursor-pointer rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase transition ${
+                className={`cursor-pointer whitespace-nowrap rounded-full px-2 py-0.5 text-[9.5px] font-semibold uppercase transition ${
                   date === today
                     ? 'bg-[#E28F6E] text-[#120D0B]'
                     : 'border border-white/15 text-[#D6C9BE] hover:border-[#E28F6E]/60'
@@ -324,7 +320,7 @@ export function QuickQuoteForm({
                   if (returnDate && returnDate < tomorrow) setReturnDate('');
                   clearError();
                 }}
-                className={`cursor-pointer rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase transition ${
+                className={`cursor-pointer whitespace-nowrap rounded-full px-2 py-0.5 text-[9.5px] font-semibold uppercase transition ${
                   date === tomorrow
                     ? 'bg-[#E28F6E] text-[#120D0B]'
                     : 'border border-white/15 text-[#D6C9BE] hover:border-[#E28F6E]/60'
@@ -353,7 +349,7 @@ export function QuickQuoteForm({
         </div>
 
         <label className="block">
-          <span className="mb-1.5 block text-[10px] font-semibold tracking-[0.16em] text-[#A6978C] uppercase">
+          <span className="mb-1.5 flex min-h-[20px] items-center whitespace-nowrap text-[10px] font-semibold tracking-[0.14em] text-[#A6978C] uppercase">
             {copy.returnDateLabel}
           </span>
           <input

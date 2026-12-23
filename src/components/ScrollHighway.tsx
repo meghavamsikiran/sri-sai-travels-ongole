@@ -1,6 +1,7 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import {
   AnimatePresence,
+  animate,
   motion,
   useMotionValueEvent,
   useReducedMotion,
@@ -22,6 +23,8 @@ import { trackEvent } from '../utils/track';
 import { LuxuryTempoRig } from './LuxuryTempoRig';
 
 type MarkerKind = 'hub' | 'temple' | 'airport' | 'coast';
+type ScopeKey = 'ap' | 'ts' | 'tn' | 'ka' | 'south';
+type ViewBoxTuple = [number, number, number, number];
 
 interface StopConfig {
   code: string;
@@ -29,11 +32,14 @@ interface StopConfig {
   kmLabel: string;
   plusSuffix?: boolean;
   kind: MarkerKind;
+  scopeKey: ScopeKey;
+  /** Auto-zoomed SVG viewBox [x, y, w, h] matching 360:302 aspect ratio so other states frame naturally */
+  viewBox: ViewBoxTuple;
   img: string;
   /** Per-image focal point so key landmarks never crop awkwardly on any screen ratio */
   objectPos: string;
   slug?: string;
-  /** Real projected coordinates on 360x320 South India Peninsula map (lon 73.5..84.0, lat 18.2..7.5) */
+  /** Real projected coordinates on 360x302 South India Peninsula map (lon 73.5..84.0, lat 18.2..7.5) */
   x: number;
   y: number;
   labelX: number;
@@ -43,9 +49,12 @@ interface StopConfig {
   pathD?: string;
 }
 
+const FULL_PENINSULA_VB: ViewBoxTuple = [0, 0, 360, 302];
+
 /**
  * Ordered by Sri Sai Travels' business priority:
  * Ongole → Srisailam (~20/mo) → Tirupati → Vijayawada → Godavari → Arunachalam → Kerala → Hyderabad (RGIA) → Bengaluru (BLR) → Pondicherry
+ * Distances reflect approximate one-way driving road KM from Ongole.
  */
 const STOP_CONFIG: StopConfig[] = [
   {
@@ -53,6 +62,8 @@ const STOP_CONFIG: StopConfig[] = [
     kmValue: 0,
     kmLabel: '0 KM',
     kind: 'hub',
+    scopeKey: 'ap',
+    viewBox: [106, 14, 224, 188],
     img: '/images/cta-highway.webp',
     objectPos: '72% 45%',
     x: 218.6,
@@ -63,9 +74,11 @@ const STOP_CONFIG: StopConfig[] = [
   },
   {
     code: '02',
-    kmValue: 205,
-    kmLabel: '~205 KM',
+    kmValue: 180,
+    kmLabel: '~180 KM',
     kind: 'temple',
+    scopeKey: 'ts',
+    viewBox: [102, 16, 218, 183],
     img: '/images/dest-srisailam.webp',
     objectPos: '52% 40%',
     slug: '/srisailam-tempo-traveller-ongole',
@@ -81,6 +94,8 @@ const STOP_CONFIG: StopConfig[] = [
     kmValue: 260,
     kmLabel: '~260 KM',
     kind: 'temple',
+    scopeKey: 'ap',
+    viewBox: [110, 48, 208, 174],
     img: '/images/dest-tirupati.webp',
     objectPos: '60% 38%',
     slug: '/tirupati-tempo-traveller-ongole',
@@ -93,9 +108,11 @@ const STOP_CONFIG: StopConfig[] = [
   },
   {
     code: '04',
-    kmValue: 145,
-    kmLabel: '~145 KM',
+    kmValue: 150,
+    kmLabel: '~150 KM',
     kind: 'temple',
+    scopeKey: 'ap',
+    viewBox: [134, 14, 208, 174],
     img: '/images/dest-vijayawada.webp',
     objectPos: '56% 42%',
     slug: '/vijayawada-hyderabad-car-tempo-ongole',
@@ -108,9 +125,11 @@ const STOP_CONFIG: StopConfig[] = [
   },
   {
     code: '05',
-    kmValue: 320,
-    kmLabel: '~320 KM',
+    kmValue: 340,
+    kmLabel: '~340 KM',
     kind: 'temple',
+    scopeKey: 'ap',
+    viewBox: [140, 8, 214, 180],
     img: '/images/dest-godavari.webp',
     objectPos: '52% 40%',
     slug: '/vijayawada-hyderabad-car-tempo-ongole',
@@ -126,6 +145,8 @@ const STOP_CONFIG: StopConfig[] = [
     kmValue: 440,
     kmLabel: '~440 KM',
     kind: 'temple',
+    scopeKey: 'tn',
+    viewBox: [86, 60, 236, 198],
     img: '/images/dest-arunachalam.webp',
     objectPos: '46% 36%',
     slug: '/all-india-tempo-traveller-ongole',
@@ -138,10 +159,12 @@ const STOP_CONFIG: StopConfig[] = [
   },
   {
     code: '07',
-    kmValue: 1000,
-    kmLabel: '1,000+ KM',
+    kmValue: 850,
+    kmLabel: '850+ KM',
     plusSuffix: true,
     kind: 'coast',
+    scopeKey: 'south',
+    viewBox: FULL_PENINSULA_VB,
     img: '/images/dest-kerala.webp',
     objectPos: '50% 45%',
     slug: '/all-india-tempo-traveller-ongole',
@@ -154,9 +177,11 @@ const STOP_CONFIG: StopConfig[] = [
   },
   {
     code: '08',
-    kmValue: 335,
-    kmLabel: '~335 KM',
+    kmValue: 330,
+    kmLabel: '~330 KM',
     kind: 'airport',
+    scopeKey: 'ts',
+    viewBox: [78, 8, 228, 191],
     img: '/images/dest-hyderabad.webp',
     objectPos: '50% 42%',
     slug: '/vijayawada-hyderabad-car-tempo-ongole',
@@ -169,9 +194,11 @@ const STOP_CONFIG: StopConfig[] = [
   },
   {
     code: '09',
-    kmValue: 505,
-    kmLabel: '~505 KM',
+    kmValue: 465,
+    kmLabel: '~465 KM',
     kind: 'airport',
+    scopeKey: 'ka',
+    viewBox: [14, 50, 282, 236],
     img: '/images/dest-karnataka.webp',
     objectPos: '50% 40%',
     slug: '/all-india-tempo-traveller-ongole',
@@ -184,9 +211,11 @@ const STOP_CONFIG: StopConfig[] = [
   },
   {
     code: '10',
-    kmValue: 480,
-    kmLabel: '~480 KM',
+    kmValue: 455,
+    kmLabel: '~455 KM',
     kind: 'coast',
+    scopeKey: 'tn',
+    viewBox: [96, 62, 234, 196],
     img: '/images/dest-pondicherry.webp',
     objectPos: '50% 45%',
     slug: '/all-india-tempo-traveller-ongole',
@@ -217,52 +246,81 @@ const STATE_BORDERS = [
 const RADAR_LABELS: Record<
   Lang,
   {
-    header: string;
+    scopes: Record<ScopeKey, string>;
     bay: string;
     arabian: string;
     chennai: string;
     panIndia: string;
+    approxNote: string;
     legendAirport: string;
     legendTemple: string;
     legendHub: string;
   }
 > = {
   en: {
-    header: 'South India Route Map',
+    scopes: {
+      ap: 'Andhra Pradesh',
+      ts: 'AP & Telangana',
+      tn: 'AP & Tamil Nadu',
+      ka: 'Karnataka & AP',
+      south: 'South India',
+    },
     bay: 'BAY OF BENGAL',
     arabian: 'ARABIAN SEA',
     chennai: 'CHENNAI',
     panIndia: 'PAN-INDIA PERMITS',
+    approxNote: 'Approx. one-way road distance from Ongole',
     legendAirport: 'Airport',
     legendTemple: 'Pilgrimage',
     legendHub: 'Origin / Coast',
   },
   te: {
-    header: 'దక్షిణ భారత రూట్ మ్యాప్',
+    scopes: {
+      ap: 'ఆంధ్రప్రదేశ్',
+      ts: 'ఏపీ & తెలంగాణ',
+      tn: 'ఏపీ & తమిళనాడు',
+      ka: 'కర్ణాటక & ఏపీ',
+      south: 'దక్షిణ భారతదేశం',
+    },
     bay: 'బంగాళాఖాతం',
     arabian: 'అరేబియా సముద్రం',
     chennai: 'చెన్నై',
     panIndia: 'ఆల్-ఇండియా పర్మిట్లు',
+    approxNote: 'ఒంగోలు నుండి సుమారు రోడ్డు దూరం (ఒక వైపు)',
     legendAirport: 'ఎయిర్‌పోర్ట్',
     legendTemple: 'పుణ్యక్షేత్రం',
     legendHub: 'ప్రారంభం / తీరం',
   },
   ta: {
-    header: 'தென்னிந்திய வழி வரைபடம்',
+    scopes: {
+      ap: 'ஆந்திரப் பிரதேசம்',
+      ts: 'ஏபி & தெலுங்கானா',
+      tn: 'ஏபி & தமிழ்நாடு',
+      ka: 'கர்நாடகா & ஏபி',
+      south: 'தென்னிந்தியா',
+    },
     bay: 'வங்காள விரிகுடா',
     arabian: 'அரபிக்கடல்',
     chennai: 'சென்னை',
     panIndia: 'ஆல்-இந்தியா பர்மிட்',
+    approxNote: 'ஓங்கோலில் இருந்து தோராய சாலை தூரம் (ஒரு வழி)',
     legendAirport: 'விமானம்',
     legendTemple: 'கோவில்',
     legendHub: 'தொடக்கம் / கடல்',
   },
   hi: {
-    header: 'दक्षिण भारत रूट मैप',
+    scopes: {
+      ap: 'आंध्र प्रदेश',
+      ts: 'आंध्र व तेलंगाना',
+      tn: 'आंध्र व तमिलनाडु',
+      ka: 'कर्नाटक व आंध्र',
+      south: 'दक्षिण भारत',
+    },
     bay: 'बंगाल की खाड़ी',
     arabian: 'अरब सागर',
     chennai: 'चेन्नई',
     panIndia: 'ऑल-इंडिया परमिट',
+    approxNote: 'ओंगोल से अनुमानित सड़क दूरी (एक तरफ)',
     legendAirport: 'एयरपोर्ट',
     legendTemple: 'तीर्थस्थल',
     legendHub: 'प्रारंभ / तट',
@@ -346,11 +404,44 @@ export const ScrollHighway = memo(function ScrollHighway({
 
   const trackRef = useRef<HTMLElement>(null);
   const roadRef = useRef<HTMLDivElement>(null);
+  const mapSvgRef = useRef<SVGSVGElement>(null);
+  const vbRef = useRef<ViewBoxTuple>([...STOP_CONFIG[0].viewBox]);
   const kmRef = useRef<HTMLSpanElement>(null);
+  const tildeRef = useRef<HTMLSpanElement>(null);
   const plusRef = useRef<HTMLSpanElement>(null);
   const stopIdxRef = useRef(0);
   const [activeStop, setActiveStop] = useState(0);
   const [roadMetrics, setRoadMetrics] = useState({ startX: 24, endX: 760 });
+
+  // Smoothly auto-zoom & pan the SVG map viewBox whenever the active state/region changes
+  useEffect(() => {
+    const svg = mapSvgRef.current;
+    if (!svg) return;
+    const from: ViewBoxTuple = [...vbRef.current];
+    const to = STOP_CONFIG[activeStop].viewBox;
+    const formatVb = (v: ViewBoxTuple) =>
+      `${v[0].toFixed(1)} ${v[1].toFixed(1)} ${v[2].toFixed(1)} ${v[3].toFixed(1)}`;
+    if (prefersReducedMotion) {
+      vbRef.current = [...to];
+      svg.setAttribute('viewBox', formatVb(to));
+      return;
+    }
+    const ctrl = animate(0, 1, {
+      duration: 0.72,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (p) => {
+        const cur: ViewBoxTuple = [
+          from[0] + (to[0] - from[0]) * p,
+          from[1] + (to[1] - from[1]) * p,
+          from[2] + (to[2] - from[2]) * p,
+          from[3] + (to[3] - from[3]) * p,
+        ];
+        vbRef.current = cur;
+        svg.setAttribute('viewBox', formatVb(cur));
+      },
+    });
+    return () => ctrl.stop();
+  }, [activeStop, prefersReducedMotion]);
 
   useEffect(() => {
     const measure = () => {
@@ -433,6 +524,9 @@ export const ScrollHighway = memo(function ScrollHighway({
       : interpolateKm(clamped);
     if (kmRef.current) {
       kmRef.current.textContent = value.toLocaleString('en-IN');
+    }
+    if (tildeRef.current) {
+      tildeRef.current.style.opacity = value > 0 && !isPlus ? '0.85' : '0';
     }
     if (plusRef.current) {
       plusRef.current.style.opacity = isPlus ? '1' : '0';
@@ -544,6 +638,13 @@ export const ScrollHighway = memo(function ScrollHighway({
                 <span>{t.odometer}</span>
               </span>
               <div className="font-display tabular-nums flex items-baseline justify-end gap-0.5 text-lg leading-none font-semibold text-white sm:text-2xl">
+                <span
+                  ref={tildeRef}
+                  style={{ opacity: 0 }}
+                  className="text-sm text-[#E28F6E] transition-opacity duration-200 sm:text-base"
+                >
+                  ~
+                </span>
                 <span ref={kmRef}>0</span>
                 <span
                   ref={plusRef}
@@ -679,7 +780,7 @@ export const ScrollHighway = memo(function ScrollHighway({
             <div className="mb-2 flex items-center justify-between border-b border-white/[0.08] pb-2 text-[9px] font-semibold tracking-[0.22em] text-[#D6C9BE] uppercase">
               <span className="flex items-center gap-1.5 text-[#E28F6E]">
                 <Compass className="h-3 w-3" />
-                <span>{rLabel.header}</span>
+                <span>{rLabel.scopes[current.scopeKey]}</span>
               </span>
               <span className="tabular-nums text-[#948478]">
                 {current.code} / 10
@@ -687,8 +788,9 @@ export const ScrollHighway = memo(function ScrollHighway({
             </div>
 
             <svg
-              viewBox="0 0 360 302"
-              className="h-auto w-full select-none"
+              ref={mapSvgRef}
+              viewBox="106 14 224 188"
+              className="h-auto w-full overflow-hidden rounded-lg select-none"
               role="img"
               aria-label={aria.routeMap}
             >
@@ -731,9 +833,10 @@ export const ScrollHighway = memo(function ScrollHighway({
               <path
                 d={PENINSULA_PATH}
                 fill="url(#landGrad)"
-                stroke="rgba(226,143,110,0.34)"
+                stroke="rgba(226,143,110,0.38)"
                 strokeWidth="1.25"
                 strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
               />
 
               {/* Subtle state borders (TS / AP / KA / TN / KL) */}
@@ -742,14 +845,15 @@ export const ScrollHighway = memo(function ScrollHighway({
                   key={`st-${idx}`}
                   d={borderD}
                   fill="none"
-                  stroke="rgba(255,255,255,0.12)"
-                  strokeWidth="0.75"
+                  stroke="rgba(255,255,255,0.14)"
+                  strokeWidth="0.9"
                   strokeDasharray="2.5 3"
+                  vectorEffect="non-scaling-stroke"
                 />
               ))}
 
               {/* Faint state codes for instant orientation */}
-              <g fill="rgba(255,255,255,0.18)" fontSize="7.5" fontWeight="600" letterSpacing="1">
+              <g fill="rgba(255,255,255,0.22)" fontSize="7.2" fontWeight="600" letterSpacing="1">
                 <text x={160} y={62} textAnchor="middle">TS</text>
                 <text x={176} y={114} textAnchor="middle">AP</text>
                 <text x={96} y={134} textAnchor="middle">KA</text>
@@ -759,23 +863,23 @@ export const ScrollHighway = memo(function ScrollHighway({
 
               {/* Arabian Sea & Bay of Bengal water labels */}
               <text
-                x="44"
-                y="214"
+                x="48"
+                y="206"
                 textAnchor="middle"
-                fill="rgba(226,143,110,0.44)"
+                fill="rgba(226,143,110,0.48)"
                 fontSize={lang === 'en' ? '7.5' : '8'}
-                letterSpacing={lang === 'en' ? '1.8' : '0'}
+                letterSpacing={lang === 'en' ? '1.6' : '0'}
                 style={lang === 'en' ? { fontStyle: 'italic' } : undefined}
               >
                 {rLabel.arabian}
               </text>
               <text
-                x="294"
-                y="168"
+                x="284"
+                y="130"
                 textAnchor="middle"
-                fill="rgba(226,143,110,0.48)"
-                fontSize={lang === 'en' ? '7.5' : '8'}
-                letterSpacing={lang === 'en' ? '1.8' : '0'}
+                fill="rgba(226,143,110,0.5)"
+                fontSize={lang === 'en' ? '6.8' : '7.4'}
+                letterSpacing={lang === 'en' ? '1.4' : '0'}
                 style={lang === 'en' ? { fontStyle: 'italic' } : undefined}
               >
                 {rLabel.bay}
@@ -802,9 +906,10 @@ export const ScrollHighway = memo(function ScrollHighway({
                       key={`base-${stop.code}`}
                       d={stop.pathD}
                       fill="none"
-                      stroke="rgba(255,255,255,0.14)"
-                      strokeWidth="1.15"
+                      stroke="rgba(255,255,255,0.16)"
+                      strokeWidth="1.1"
                       strokeDasharray="2.5 3.5"
+                      vectorEffect="non-scaling-stroke"
                     />
                   )
               )}
@@ -819,8 +924,9 @@ export const ScrollHighway = memo(function ScrollHighway({
                     d={stop.pathD}
                     fill="none"
                     stroke="#E28F6E"
-                    strokeWidth="2.1"
+                    strokeWidth="2.0"
                     strokeLinecap="round"
+                    vectorEffect="non-scaling-stroke"
                     style={{ pathLength: pathLen }}
                   />
                 );
@@ -939,6 +1045,9 @@ export const ScrollHighway = memo(function ScrollHighway({
                 <span>{rLabel.legendHub}</span>
               </span>
             </div>
+            <p className="mt-1.5 text-center text-[8.5px] tracking-[0.06em] text-[#9E8E82]">
+              {rLabel.approxNote}
+            </p>
           </div>
         </div>
 

@@ -1736,7 +1736,11 @@ const PREPARED_PLACES = prepareSearchDocuments(
   }))
 );
 
-export const POPULAR_PLACES: SearchPlace[] = SEARCH_PLACES.filter((p) => p.popular);
+const TOP_PICK_IDS = ['srisailam', 'tirupati', 'arunachalam'] as const;
+
+export const POPULAR_PLACES: SearchPlace[] = TOP_PICK_IDS.map((id) =>
+  PLACE_MAP.get(id)
+).filter((p): p is SearchPlace => Boolean(p));
 
 export interface PlaceSearchResult {
   place: SearchPlace;

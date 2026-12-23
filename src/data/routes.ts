@@ -25,10 +25,10 @@ export const ROUTE_GUIDES: RouteGuide[] = [
     slug: 'srisailam-tempo-traveller-ongole',
     image: '/images/dest-srisailam.webp',
     distance: {
-      en: '~205 KM (one-way)',
-      te: '~205 కి.మీ (ఒక వైపు)',
-      hi: '~205 किमी (एक तरफ)',
-      ta: '~205 கி.மீ (ஒரு வழி)',
+      en: '~180 KM (one-way)',
+      te: '~180 కి.మీ (ఒక వైపు)',
+      hi: '~180 किमी (एक तरफ)',
+      ta: '~180 கி.மீ (ஒரு வழி)',
     },
     duration: {
       en: '2 – 3 Days',
@@ -289,10 +289,10 @@ export const ROUTE_GUIDES: RouteGuide[] = [
     slug: 'vijayawada-hyderabad-car-tempo-ongole',
     image: '/images/dest-vijayawada.webp',
     distance: {
-      en: '~145 KM (VJA) / ~335 KM (HYD)',
-      te: '~145 కి.మీ (విజయవాడ) / ~335 కి.మీ (హైదరాబాద్)',
-      hi: '~145 किमी (विजयवाड़ा) / ~335 किमी (हैदराबाद)',
-      ta: '~145 கி.மீ (விஜயவாடா) / ~335 கி.மீ (ஹைதராபாத்)',
+      en: '~150 KM (VJA) / ~330 KM (HYD)',
+      te: '~150 కి.మీ (విజయవాడ) / ~330 కి.మీ (హైదరాబాద్)',
+      hi: '~150 किमी (विजयवाड़ा) / ~330 किमी (हैदराबाद)',
+      ta: '~150 கி.மீ (விஜயவாடா) / ~330 கி.மீ (ஹைதராபாத்)',
     },
     duration: {
       en: 'Same-Day / 1 – 3 Days',

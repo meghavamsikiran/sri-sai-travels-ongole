@@ -36,7 +36,7 @@ export const JOURNEYS: Journey[] = [
     title: 'Srisailam, Mahanandi & Yaganti',
     route: 'Ongole → Nallamala Ghat Circuit',
     duration: '2 – 3 Days',
-    vehicle: '14-Seater AC Tempo Traveller',
+    vehicle: '12+1 Seater AC Tempo Traveller',
     category: 'Pilgrimage',
     img: '/images/dest-srisailam.webp',
     caption:
@@ -55,7 +55,7 @@ export const JOURNEYS: Journey[] = [
     title: 'Tirumala Tirupati & Kanipakam',
     route: 'Ongole → Seven Hills',
     duration: '1 – 2 Days',
-    vehicle: '14-Seater AC Tempo Traveller',
+    vehicle: '12+1 Seater AC Tempo Traveller',
     category: 'Pilgrimage',
     img: '/images/dest-tirupati.webp',
     caption:
@@ -91,7 +91,7 @@ export const JOURNEYS: Journey[] = [
     title: 'Arunachalam & Kanchipuram Yatra',
     route: 'Ongole → Tamil Nadu Temple Circuit',
     duration: '3 – 4 Days',
-    vehicle: '14-Seater AC Tempo Traveller',
+    vehicle: '12+1 Seater AC Tempo Traveller',
     category: 'All-India',
     img: '/images/dest-arunachalam.webp',
     caption:
@@ -127,7 +127,7 @@ export const JOURNEYS: Journey[] = [
     title: 'Kerala Backwaters & Munnar Hills',
     route: 'Ongole → Kochi · Munnar · Alleppey',
     duration: '5 – 7 Days',
-    vehicle: '14-Seater AC Tempo Traveller',
+    vehicle: '12+1 Seater AC Tempo Traveller',
     category: 'All-India',
     img: '/images/dest-kerala.webp',
     caption:
@@ -145,7 +145,7 @@ export const JOURNEYS: Journey[] = [
     title: 'Weddings & Grand Celebrations',
     route: 'Ongole & Prakasam District',
     duration: 'Custom Event Fleet',
-    vehicle: '12 & 14-Seater Tempo Fleet',
+    vehicle: '12+1 Seater Tempo Fleet',
     category: 'Events',
     img: '/images/dest-wedding.webp',
     caption:
@@ -190,9 +190,9 @@ export interface FleetOption {
 
 export const FLEET_OPTIONS: FleetOption[] = [
   {
-    id: 'tempo-14',
-    label: '14-Seater Tempo',
-    capacity: '14 Guests + Driver',
+    id: 'tempo-12',
+    label: '12+1 Seater Tempo',
+    capacity: '12 Guests + Driver',
     tagline: 'Flagship Force Traveller · AC + LED TV',
     description:
       'Our signature long-distance group coach built for pilgrimages, extended families, and All-India yatras. Generous aisle room, high-roof standing clearance, and dual-zone cooling across every row.',
@@ -210,7 +210,7 @@ export const FLEET_OPTIONS: FleetOption[] = [
   {
     id: 'tempo-interior',
     label: 'Luxury Cabin',
-    capacity: '12 & 14 Guests',
+    capacity: '12+1 Guests',
     tagline: 'Spotless Two-Tone Leatherette Interiors',
     description:
       'Step inside a calm, spotless cabin designed for effortless multi-day travel. Cushioned cognac-and-cream reclining seats, pleated privacy curtains, overhead storage racks, and gentle suspension for ghat roads.',

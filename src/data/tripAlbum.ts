@@ -36,7 +36,7 @@ const FLEET_AND_MOMENT_PHOTOS: AlbumPhoto[] = [
     title: 'Force Traveller on Nallamala Ghat Road',
     subtitle: 'AP16 TQ 1010 · Srisailam Highway',
     category: 'Our Fleet',
-    highlights: ['14-Seater AC Force Traveller', 'Ghat-Road Experienced Driver', 'All-India Permit'],
+    highlights: ['12+1 Seater AC Force Traveller', 'Ghat-Road Experienced Driver', 'All-India Permit'],
   },
   {
     id: 'moment-van-front',

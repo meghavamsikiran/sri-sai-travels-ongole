@@ -10,7 +10,7 @@ interface LuxuryTempoRigProps {
 }
 
 /**
- * Photorealistic Force Tempo Traveller (12/14-Seater High-Roof AC Coach)
+ * Photorealistic Force Tempo Traveller (12+1 Seater High-Roof AC Coach)
  * Clean Apple-Vision studio cutout of our 90° orthographic side-profile photo
  * with sub-pixel calibrated rotating real steel wheel hubcaps, natural dipped
  * automotive headlight illumination (no hard polygon cone edges!), subtle

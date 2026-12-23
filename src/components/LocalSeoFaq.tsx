@@ -19,7 +19,7 @@ const FAQ_COPY: Record<
     items: [
       {
         q: 'Which seating options are available for AC Tempo Traveller rental in Ongole?',
-        a: 'We operate 12-seater and 14-seater AC Force Tempo Travellers equipped with push-back leatherette seats, LED TV, privacy curtains, and luggage carriers — plus AC cars (Toyota Innova Crysta, Ertiga, and Etios).',
+        a: 'We operate 12+1 seater AC Force Tempo Travellers equipped with push-back leatherette seats, LED TV, privacy curtains, and luggage carriers — plus AC cars (Toyota Innova Crysta, Ertiga, and Etios).',
       },
       {
         q: 'Do you provide Tempo Traveller from Ongole to Srisailam, Mahanandi & Yaganti?',
@@ -35,7 +35,7 @@ const FAQ_COPY: Record<
       },
       {
         q: 'Do you provide Tempo Travellers for marriages and family functions?',
-        a: 'Yes. We coordinate multiple 12 and 14-seater Tempo Travellers and cars for weddings, receptions, and guest shuttles across Ongole and Prakasam District.',
+        a: 'Yes. We coordinate multiple 12+1 seater Tempo Travellers and cars for weddings, receptions, and guest shuttles across Ongole and Prakasam District.',
       },
     ],
   },
@@ -46,7 +46,7 @@ const FAQ_COPY: Record<
     items: [
       {
         q: 'ఒంగోలులో ఏ సీటింగ్ ఏసీ టెంపో ట్రావెలర్లు అందుబాటులో ఉన్నాయి?',
-        a: 'మా వద్ద 12-సీటర్ మరియు 14-సీటర్ ఏసీ ఫోర్స్ టెంపో ట్రావెలర్లు (పుష్-బ్యాక్ సీట్లు, ఎల్‌ఈడీ టీవీ, కర్టన్లతో) మరియు ఇన్నోవా క్రిస్టా, ఎర్టిగా, ఇటియోస్ కార్లు ఉన్నాయి.',
+        a: 'మా వద్ద 12+1 సీటర్ ఏసీ ఫోర్స్ టెంపో ట్రావెలర్లు (పుష్-బ్యాక్ సీట్లు, ఎల్‌ఈడీ టీవీ, కర్టన్లతో) మరియు ఇన్నోవా క్రిస్టా, ఎర్టిగా, ఇటియోస్ కార్లు ఉన్నాయి.',
       },
       {
         q: 'ఒంగోలు నుండి శ్రీశైలం, మహానంది & యాగంటి టెంపో ట్రావెలర్ దొరుకుతుందా?',
@@ -73,7 +73,7 @@ const FAQ_COPY: Record<
     items: [
       {
         q: 'ओंगोल में एसी टेम्पो ट्रैवलर के कौन-कौन से सीटर विकल्प उपलब्ध हैं?',
-        a: 'हमारे पास 12-सीटर और 14-सीटर एसी फोर्स टेम्पो ट्रैवलर (पुश-बैक सीटें, एलईडी टीवी और पर्दों के साथ) तथा इनोवा क्रिस्टा, अर्टिगा और इटियोस एसी कारें उपलब्ध हैं।',
+        a: 'हमारे पास 12+1 सीटर एसी फोर्स टेम्पो ट्रैवलर (पुश-बैक सीटें, एलईडी टीवी और पर्दों के साथ) तथा इनोवा क्रिस्टा, अर्टिगा और इटियोस एसी कारें उपलब्ध हैं।',
       },
       {
         q: 'क्या ओंगोल से श्रीशैलम, महानंदी और यागंती के लिए टेम्पो मिलता है?',

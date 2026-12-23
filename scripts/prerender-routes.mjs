@@ -22,14 +22,14 @@ const ROUTES = [
     slug: 'srisailam-tempo-traveller-ongole',
     title: 'Ongole to Srisailam Tempo Traveller | Mahanandi & Yaganti — Sri Sai Travels',
     description:
-      'Book 12 & 14-Seater AC Force Tempo Traveller from Ongole to Srisailam, Mahanandi & Yaganti with experienced Nallamala ghat-road drivers. LED TV, push-back seats, 24/7 dispatch. Call 094925 49639.',
+      'Book 12+1 Seater AC Force Tempo Traveller from Ongole to Srisailam, Mahanandi & Yaganti with experienced Nallamala ghat-road drivers. LED TV, push-back seats, 24/7 dispatch. Call 094925 49639.',
     heading: 'Ongole to Srisailam, Mahanandi & Yaganti Tempo Traveller',
   },
   {
     slug: 'tirupati-tempo-traveller-ongole',
     title: 'Ongole to Tirupati Tempo Traveller & Car Rental | Kanipakam — Sri Sai Travels',
     description:
-      'Comfortable overnight AC Tempo Traveller (12 & 14-seater) and cars from Ongole to Tirumala Tirupati, Padmavathi Ammavari & Kanipakam. Trusted 30+ years service. Call 094925 49639.',
+      'Comfortable overnight AC Tempo Traveller (12+1 seater) and cars from Ongole to Tirumala Tirupati, Padmavathi Ammavari & Kanipakam. Trusted 30+ years service. Call 094925 49639.',
     heading: 'Ongole to Tirumala Tirupati & Kanipakam Tempo Traveller',
   },
   {

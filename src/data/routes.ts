@@ -26,11 +26,11 @@ export const ROUTE_GUIDES: RouteGuide[] = [
     image: '/images/dest-srisailam.webp',
     distance: '~180 KM (one-way)',
     duration: '2 – 3 Days',
-    vehicles: '12 & 14-Seater AC Tempo · AC Cars',
+    vehicles: '12+1 Seater AC Tempo · AC Cars',
     seoTitle:
       'Ongole to Srisailam Tempo Traveller | Mahanandi & Yaganti — Sri Sai Travels',
     seoDescription:
-      'Book 12 & 14-Seater AC Force Tempo Traveller from Ongole to Srisailam, Mahanandi & Yaganti with experienced Nallamala ghat-road drivers. LED TV, push-back seats, 24/7 dispatch. Call 094925 49639.',
+      'Book 12+1 Seater AC Force Tempo Traveller from Ongole to Srisailam, Mahanandi & Yaganti with experienced Nallamala ghat-road drivers. LED TV, push-back seats, 24/7 dispatch. Call 094925 49639.',
     eyebrow: {
       en: 'Signature Pilgrimage Route',
       te: 'ప్రధాన పుణ్యక్షేత్ర మార్గం',
@@ -42,7 +42,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
       hi: 'ओंगोल से श्रीशैलम, महानंदी और यागंती टेम्पो ट्रैवलर',
     },
     summary: {
-      en: 'Travel calmly through the scenic Nallamala forests in our spotless 12 & 14-Seater AC Force Tempo Travellers equipped with push-back leatherette seats, LED TV, and experienced ghat-road drivers who know darshan timings.',
+      en: 'Travel calmly through the scenic Nallamala forests in our spotless 12+1 Seater AC Force Tempo Travellers equipped with push-back leatherette seats, LED TV, and experienced ghat-road drivers who know darshan timings.',
       te: 'పుష్-బ్యాక్ సీట్లు, ఎల్‌ఈడీ టీవీ మరియు నల్లమల ఘాట్-రోడ్ అనుభవం ఉన్న డ్రైవర్లతో శ్రీశైలం, మహానంది & యాగంటి యాత్రను హాయిగా పూర్తి చేయండి.',
       hi: 'पुश-बैक सीटों, एलईडी टीवी और अनुभवी नल्लमला घाट-रोड ड्राइवरों के साथ श्रीशैलम, महानंदी और यागंती की सुरक्षित पारिवारिक यात्रा।',
     },
@@ -76,21 +76,21 @@ export const ROUTE_GUIDES: RouteGuide[] = [
     },
     included: {
       en: [
-        '12 or 14-Seater AC Force Tempo Traveller with LED TV',
+        '12+1 Seater AC Force Tempo Traveller with LED TV',
         'Seasoned Nallamala ghat-road chauffeur',
         'Pickup from Railway Station, Bus Stand, or anywhere in Ongole',
         'Transparent per-km rate — no hidden app fees',
         'Luggage carrier & privacy window curtains',
       ],
       te: [
-        '12 లేదా 14-సీటర్ ఏసీ ఫోర్స్ టెంపో ట్రావెలర్ (టీవీతో)',
+        '12+1 సీటర్ ఏసీ ఫోర్స్ టెంపో ట్రావెలర్ (టీవీతో)',
         'అనుభవజ్ఞులైన నల్లమల ఘాట్-రోడ్ డ్రైవర్',
         'రైల్వే స్టేషన్, బస్‌స్టాండ్ లేదా ఒంగోలులో ఎక్కడి నుండైనా పికప్',
         'స్పష్టమైన కిలోమీటర్ ధర — దాచిన ఛార్జీలు లేవు',
         'లగేజ్ క్యారియర్ & విండో కర్టన్లు',
       ],
       hi: [
-        '12 या 14-सीटर एसी फोर्स टेम्पो ट्रैवलर (एलईडी टीवी सहित)',
+        '12+1 सीటర్ एसी फोर्स टेम्पो ट्रैवलर (एलईडी टीवी सहित)',
         'अनुभवी नल्लमला घाट-रोड ड्राइवर',
         'रेलवे स्टेशन, बस-स्टैंड या ओंगोल में कहीं से भी पिकअप',
         'स्पष्ट प्रति-किमी किराया — कोई छिपा चार्ज नहीं',
@@ -113,11 +113,11 @@ export const ROUTE_GUIDES: RouteGuide[] = [
     image: '/images/dest-tirupati.webp',
     distance: '~260 KM (one-way)',
     duration: '1 – 2 Days',
-    vehicles: '12 & 14-Seater AC Tempo · AC Cars',
+    vehicles: '12+1 Seater AC Tempo · AC Cars',
     seoTitle:
       'Ongole to Tirupati Tempo Traveller & Car Rental | Kanipakam — Sri Sai Travels',
     seoDescription:
-      'Comfortable overnight AC Tempo Traveller (12 & 14-seater) and cars from Ongole to Tirumala Tirupati, Padmavathi Ammavari & Kanipakam. Trusted 30+ years service. Call 094925 49639.',
+      'Comfortable overnight AC Tempo Traveller (12+1 seater) and cars from Ongole to Tirumala Tirupati, Padmavathi Ammavari & Kanipakam. Trusted 30+ years service. Call 094925 49639.',
     eyebrow: {
       en: 'Family Darshan Special',
       te: 'కుటుంబ దర్శనం ప్రత్యేక సేవ',
@@ -216,7 +216,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
       hi: 'ओंगोल से विजयवाड़ा और हैदराबाद कार व टेम्पो सेवा',
     },
     summary: {
-      en: 'Punctual 24/7 airport drops, same-day Kanaka Durga Temple returns, and smooth Hyderabad city or RGIA Shamshabad transfers in spotless Innova Crysta, Ertiga, Etios, and 12/14-seater Tempo Travellers.',
+      en: 'Punctual 24/7 airport drops, same-day Kanaka Durga Temple returns, and smooth Hyderabad city or RGIA Shamshabad transfers in spotless Innova Crysta, Ertiga, Etios, and 12+1 seater Tempo Travellers.',
       te: 'విజయవాడ దుర్గమ్మ గుడి దర్శనం, గన్నవరం & శంషాబాద్ ఎయిర్‌పోర్ట్ డ్రాప్/పికప్ మరియు హైదరాబాద్ బిజినెస్ ట్రిప్స్ కోసం 24/7 అందుబాటులో ఉంటాము.',
       hi: 'विजयवाड़ा कनकदुर्गा दर्शन, गन्नवरम व शमशाबाद एयरपोर्ट ड्रॉप/पिकअप और हैदराबाद यात्रा के लिए 24/7 उपलब्ध कार व टेम्पो सेवा।',
     },
@@ -252,7 +252,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
       en: [
         'Early-morning 4 AM airport drop reliability',
         'Flight & train delay friendly pickup wait',
-        'Innova Crysta, Ertiga, Etios & 12/14-Seater Tempo',
+        'Innova Crysta, Ertiga, Etios & 12+1 Seater Tempo',
         'Fast Ongole Railway Station & Bus-Stand dispatch',
         'Clear fixed or per-km billing upfront',
       ],
@@ -266,7 +266,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
       hi: [
         'सुबह 4 बजे एयरपोर्ट ड्रॉप की समय पर सेवा',
         'फ्लाइट/ट्रेन देरी होने पर सुविधाजनक वेटिंग',
-        'इनोवा क्रिस्टा, अर्टिगा, इटियोस व 12/14-सीटर टेम्पो',
+        'इनोवा क्रिस्टा, अर्टिगा, इटियोस व 12+1 सीटर टेम्पो',
         'ओंगोल रेलवे स्टेशन व बस-स्टैंड से तुरंत पिकअप',
         'पहले से तय स्पष्ट किराया',
       ],
@@ -287,7 +287,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
     image: '/images/dest-arunachalam.webp',
     distance: 'Interstate All-India Permits',
     duration: '3 – 10+ Days',
-    vehicles: '12 & 14-Seater AC Force Tempo Traveller',
+    vehicles: '12+1 Seater AC Force Tempo Traveller',
     seoTitle:
       'All-India Tempo Traveller Tours from Ongole | Arunachalam, Shirdi & Kerala',
     seoDescription:

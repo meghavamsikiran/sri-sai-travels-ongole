@@ -893,6 +893,8 @@ export default function App() {
               {visibleJourneys.map((trip, idx) => {
                 const isHeroFeature = activeCat === 'All' && idx === 0;
                 const jt = t.journeys[trip.id];
+                const highlights = jt?.highlights ?? trip.highlights;
+                const sectionPhotoCount = getGalleryByJourneyId(trip.id)?.photos.length ?? 0;
                 return (
                   <motion.article
                     key={trip.id}
@@ -933,8 +935,10 @@ export default function App() {
                         <span>{formatCategoryLabel(trip)}</span>
                       </div>
 
-                      <div className="absolute right-4 bottom-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-[#1C1512] shadow-md transition duration-300 group-hover:scale-110 group-hover:bg-[#1C1512] group-hover:text-[#F4C9B6]">
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      <div className="absolute right-3.5 bottom-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#120D0B]/88 px-3 py-1.5 text-[10px] font-semibold tracking-[0.1em] text-[#FAF3EC] shadow-md backdrop-blur-sm transition duration-300 group-hover:bg-[#E28F6E] group-hover:text-[#120D0B]">
+                        <Images className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span className="tabular-nums">{sectionPhotoCount}</span>
+                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                       </div>
                     </div>
 
@@ -965,11 +969,39 @@ export default function App() {
                         <p className="mt-2.5 text-sm leading-relaxed text-[#5E5048]">
                           {jt?.caption ?? trip.caption}
                         </p>
+
+                        {highlights.length > 0 && (
+                          <div className="mt-4 border-t border-[#1C1512]/8 pt-3.5">
+                            <div className="text-[10px] font-semibold tracking-[0.14em] text-[#9C2400] uppercase">
+                              {t.placesCovered}
+                            </div>
+                            <ul
+                              className={`mt-2 ${
+                                isHeroFeature
+                                  ? 'grid gap-x-6 gap-y-2 sm:grid-cols-2'
+                                  : 'space-y-1.5'
+                              }`}
+                            >
+                              {highlights.map((stop) => (
+                                <li
+                                  key={stop}
+                                  className="flex items-start gap-2 text-[12px] leading-snug text-[#3B2E28]"
+                                >
+                                  <Check
+                                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#9C2400]"
+                                    aria-hidden="true"
+                                  />
+                                  <span>{stop}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
                       </div>
 
-                      <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#1C1512]/10 pt-4 text-xs font-medium text-[#4F3F38]">
+                      <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#1C1512]/10 pt-4 text-xs font-medium text-[#4F3F38]">
                         <span className="truncate">{jt?.vehicle ?? trip.vehicle}</span>
-                        <div className="flex shrink-0 items-center gap-2.5">
+                        <div className="flex shrink-0 items-center gap-2">
                           {trip.mapsRouteUrl && (
                             <a
                               href={mapsDeviceUrl(trip.mapsRouteUrl)}
@@ -978,13 +1010,13 @@ export default function App() {
                               onClick={(e) => e.stopPropagation()}
                               aria-label={ui.aria.openDirectionsFor(jt?.title ?? trip.title)}
                               title={ui.aria.routeDirections}
-                              className="relative z-20 inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#1C1512]/15 bg-[#F6EFE7] text-[#9C2400] transition hover:border-[#9C2400] hover:bg-[#9C2400] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9C2400]"
+                              className="relative z-20 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#1C1512]/15 bg-[#F6EFE7] text-[#9C2400] transition hover:border-[#9C2400] hover:bg-[#9C2400] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9C2400]"
                             >
                               <DirectionsGlyph className="h-4 w-4" />
                             </a>
                           )}
-                          <span className="inline-flex items-center gap-1 font-semibold text-[#1C1512] transition group-hover:text-[#9C2400]">
-                            {t.explore}
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1C1512] px-3.5 py-1.5 text-[11px] font-semibold text-[#FAF3EC] transition group-hover:bg-[#9C2400]">
+                            <span>{t.viewStopsPhotos}</span>
                             <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" aria-hidden="true" />
                           </span>
                         </div>

@@ -39,6 +39,8 @@ export interface SiteCopy {
   whatsappQuote: string;
   viewTrips: string;
   explore: string;
+  viewStopsPhotos: string;
+  placesCovered: string;
   nav: {
     journeys: string;
     fleet: string;
@@ -153,6 +155,8 @@ export const COPY: Record<Lang, SiteCopy> = {
     whatsappQuote: 'WhatsApp Quote',
     viewTrips: 'View Trips',
     explore: 'Explore',
+    viewStopsPhotos: 'Stops & Photos',
+    placesCovered: 'Places Covered',
     nav: {
       journeys: 'Journeys',
       fleet: 'Fleet',
@@ -482,6 +486,8 @@ export const COPY: Record<Lang, SiteCopy> = {
     whatsappQuote: 'వాట్సాప్‌లో ధర అడగండి',
     viewTrips: 'ట్రిప్స్ చూడండి',
     explore: 'చూడండి',
+    viewStopsPhotos: 'స్థలాలు & ఫోటోలు',
+    placesCovered: 'కవర్ చేసే ప్రదేశాలు',
     nav: {
       journeys: 'యాత్రలు',
       fleet: 'వాహనాలు',
@@ -871,6 +877,8 @@ export const COPY: Record<Lang, SiteCopy> = {
     whatsappQuote: 'व्हाट्सएप पर रेट पूछें',
     viewTrips: 'यात्राएँ देखें',
     explore: 'देखें',
+    viewStopsPhotos: 'स्थान व फ़ोटो',
+    placesCovered: 'कवर किए जाने वाले स्थान',
     nav: {
       journeys: 'यात्राएँ',
       fleet: 'गाड़ियाँ',
@@ -1260,6 +1268,8 @@ export const COPY: Record<Lang, SiteCopy> = {
     whatsappQuote: 'வாட்ஸ்அப்பில் விலை கேட்க',
     viewTrips: 'பயணங்களைப் பார்க்க',
     explore: 'பார்க்க',
+    viewStopsPhotos: 'இடங்கள் & படங்கள்',
+    placesCovered: 'கவர் செய்யப்படும் இடங்கள்',
     nav: {
       journeys: 'பயணங்கள்',
       fleet: 'வாகனங்கள்',

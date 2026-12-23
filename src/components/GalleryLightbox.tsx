@@ -150,7 +150,7 @@ export function GalleryLightbox({
           {/* Top bar */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="mx-auto flex w-full max-w-6xl items-center justify-between py-2"
+            className="mx-auto flex w-full max-w-6xl shrink-0 items-center justify-between py-1.5 sm:py-2"
           >
             <div className="flex items-center gap-3">
               <span className="tabular-nums rounded-full border border-[#E28F6E]/40 bg-[#E28F6E]/10 px-3.5 py-1 text-[11px] font-semibold tracking-[0.18em] text-[#F4C9B6]">
@@ -173,12 +173,12 @@ export function GalleryLightbox({
           {/* Center Main Stage */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-6 overflow-y-auto py-3 md:grid-cols-12"
+            className="mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col gap-4 overflow-y-auto overscroll-contain py-2 md:grid md:grid-cols-12 md:items-center md:gap-6 md:py-3"
           >
             <div
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
-              className="relative flex aspect-[4/3] max-h-[68svh] w-full touch-pan-y items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#0B0807] md:col-span-8"
+              className="relative flex aspect-[4/3] w-full shrink-0 touch-pan-y items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#0B0807] md:col-span-8 md:max-h-[68svh]"
             >
               <AnimatePresence mode="wait">
                 <motion.img
@@ -202,7 +202,7 @@ export function GalleryLightbox({
                       onChangeIndex((activeIndex - 1 + photos.length) % photos.length)
                     }
                     aria-label={aria.prevPhoto}
-                    className="absolute top-1/2 left-3 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/65 text-white backdrop-blur transition hover:border-[#E28F6E] hover:text-[#E28F6E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E]"
+                    className="absolute top-1/2 left-2.5 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/65 text-white backdrop-blur transition hover:border-[#E28F6E] hover:text-[#E28F6E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E] sm:left-3 sm:h-10 sm:w-10"
                   >
                     <ArrowLeft className="h-4 w-4" />
                   </button>
@@ -210,7 +210,7 @@ export function GalleryLightbox({
                     type="button"
                     onClick={() => onChangeIndex((activeIndex + 1) % photos.length)}
                     aria-label={aria.nextPhoto}
-                    className="absolute top-1/2 right-3 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/65 text-white backdrop-blur transition hover:border-[#E28F6E] hover:text-[#E28F6E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E]"
+                    className="absolute top-1/2 right-2.5 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/65 text-white backdrop-blur transition hover:border-[#E28F6E] hover:text-[#E28F6E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E] sm:right-3 sm:h-10 sm:w-10"
                   >
                     <ArrowRight className="h-4 w-4" />
                   </button>
@@ -218,11 +218,11 @@ export function GalleryLightbox({
               )}
             </div>
 
-            <div className="flex flex-col justify-center rounded-2xl border border-white/10 bg-[#19120F] p-6 md:col-span-4">
+            <div className="flex shrink-0 flex-col justify-center rounded-2xl border border-white/10 bg-[#19120F] p-4 sm:p-6 md:col-span-4">
               <div className="text-[10px] font-semibold tracking-[0.22em] text-[#E28F6E] uppercase">
                 {current.categoryLabel ?? current.category}
               </div>
-              <h3 className="font-display mt-2 text-3xl font-medium leading-tight text-white">
+              <h3 className="font-display mt-1.5 text-2xl font-medium leading-tight text-white sm:mt-2 sm:text-3xl">
                 {current.title}
               </h3>
               <p className="mt-2 inline-flex items-start gap-1.5 text-xs text-[#B9A99E]">
@@ -280,7 +280,7 @@ export function GalleryLightbox({
           {photos.length > 1 && (
             <div
               onClick={(e) => e.stopPropagation()}
-              className="mx-auto w-full max-w-6xl pt-2 pb-safe"
+              className="mx-auto w-full max-w-6xl shrink-0 pt-2 pb-safe"
             >
               <div className="no-scrollbar flex items-center gap-2.5 overflow-x-auto px-1 py-1">
                 {photos.map((photo, i) => {

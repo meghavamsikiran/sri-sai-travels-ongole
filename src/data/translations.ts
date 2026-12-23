@@ -1,9 +1,10 @@
-export type Lang = 'en' | 'te' | 'hi';
+export type Lang = 'en' | 'te' | 'hi' | 'ta';
 
 export const LANG_OPTIONS: { code: Lang; short: string; label: string }[] = [
   { code: 'en', short: 'EN', label: 'English' },
   { code: 'te', short: 'తె', label: 'తెలుగు' },
   { code: 'hi', short: 'हि', label: 'हिंदी' },
+  { code: 'ta', short: 'த', label: 'தமிழ்' },
 ];
 
 export interface JourneyTranslation {
@@ -166,7 +167,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     heroDescPrefix: 'Three decades of calm, punctual journeys from Ongole — ',
     heroDescBold: '12+1 Seater AC Force Tempo Travellers with TV',
     heroDescSuffix:
-      ' and chauffeur-driven AC cars for Srisailam, Tirupati, weddings, airport transfers & custom All-India tours.',
+      ' and chauffeur-driven AC cars for Srisailam, Tirupati, Dwaraka Tirumala, Arunachalam, Kerala, Karnataka, airport transfers & weddings.',
     marqueeLabel: 'Signature Routes & Organised Journeys',
     marqueeHint: 'Hover to pause · Tap to explore',
     stats: [
@@ -179,7 +180,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     galleryTitleStart: 'Organised Journeys We Are',
     galleryTitleAccent: 'Known For.',
     galleryDesc:
-      'Every destination below reflects our real Andhra Pradesh, South India, and All-India routes. Tap any journey to inspect highlights and inquire instantly.',
+      'Every destination below reflects our real Andhra Pradesh, Telangana, Tamil Nadu, Karnataka, Kerala & All-India routes. Tap any journey to inspect highlights and inquire instantly.',
     showFewer: 'Show Fewer Journeys',
     viewMore: (count) => `View ${count} More ${count === 1 ? 'Journey' : 'Journeys'}`,
     categories: {
@@ -194,67 +195,83 @@ export const COPY: Record<Lang, SiteCopy> = {
     journeys: {
       1: {
         title: 'Srisailam, Mahanandi & Yaganti',
-        route: 'Ongole → Nallamala Ghat Circuit',
+        route: 'Ongole → Nallamala & Rayalaseema Circuit',
         duration: '2 – 3 Days',
         vehicle: '12+1 Seater AC Tempo Traveller',
         caption:
-          'Our most requested family pilgrimage through the misty Nallamala forests, driven by seasoned ghat-road chauffeurs.',
+          'Our most requested family pilgrimage (~20 trips/month to Srisailam), covering Mahanandi, Yaganti, Ahobilam, Brahmamgari Matham, Jogulamba Shakti Peetham & Mantralayam.',
       },
       2: {
-        title: 'Tirumala Tirupati & Kanipakam',
-        route: 'Ongole → Seven Hills',
+        title: 'Tirumala Tirupati',
+        route: 'Ongole → Tirumala & Talakona',
         duration: '1 – 2 Days',
         vehicle: '12+1 Seater AC Tempo Traveller',
         caption:
-          'Peaceful overnight departures from Ongole with punctual temple drop-offs for families and senior citizens.',
+          'Peaceful overnight departures from Ongole covering Tirumala Temple and nearby shrines, Padmavathi Ammavari Temple & Talakona Forest.',
       },
       3: {
         title: 'Vijayawada Kanaka Durga Temple',
-        route: 'Ongole → Indrakeeladri & Amaravati',
+        route: 'Ongole → Indrakeeladri & Amaravathi',
         duration: 'Same-Day Return',
         vehicle: '12+1 Seater AC Tempo & Cars',
         caption:
-          'Direct morning-to-evening darshan trips along the Krishna River with spotless vehicles and courteous service.',
+          'Direct morning-to-evening darshan covering Kanaka Durga Temple, Penuganchiprolu Lakshmi Tirupathamma Temple & Amaravathi Amaralingeswara Temple.',
       },
       4: {
-        title: 'Arunachalam & Kanchipuram Yatra',
-        route: 'Ongole → Tamil Nadu Temple Circuit',
-        duration: '3 – 4 Days',
+        title: 'Dwaraka Tirumala & Annavaram',
+        route: 'Ongole → Godavari Temple Circuit',
+        duration: '2 – 3 Days',
         vehicle: '12+1 Seater AC Tempo Traveller',
         caption:
-          'Dedicated full-moon Girivalam and South India temple yatras with interstate permits and rested drivers.',
+          'Sacred Godavari-region pilgrimage covering Dwaraka Tirumala, Annavaram, Pithapuram Datta Peetham, Vadapalli Venkateswara Swamy & Draksharamam Temple.',
       },
       5: {
-        title: 'Hyderabad Heritage & Airport',
-        route: 'Ongole → Old City & RGIA Airport',
-        duration: '1 – 3 Days',
-        vehicle: 'AC Tempo & Innova Crysta',
+        title: 'Arunachalam & Kanchipuram Yatra',
+        route: 'Ongole → Tamil Nadu Temple Circuit',
+        duration: '3 – 6 Days',
+        vehicle: '12+1 Seater AC Tempo Traveller',
         caption:
-          'Direct departures to Charminar, Ramoji Film City, Yadadri, corporate meetings, and Shamshabad Airport.',
+          'Complete Tamil Nadu temple yatras covering Arunachalam, Kanchipuram, Sripuram Golden Temple, Madurai Meenakshi, Kanyakumari, Rameswaram, Palani & Chidambaram.',
       },
       6: {
         title: 'Kerala Backwaters & Munnar Hills',
-        route: 'Ongole → Kochi · Munnar · Alleppey',
-        duration: '5 – 7 Days',
+        route: 'Ongole → Thiruvananthapuram · Munnar · Wayanad',
+        duration: '5 – 8 Days',
         vehicle: '12+1 Seater AC Tempo Traveller',
         caption:
-          'Custom All-India family holidays crafted at transparent per-km rates with comfortable long-haul touring vans.',
+          'Custom Kerala family holidays covering backwaters, Munnar Hills, Anantha Padmanabhaswamy Temple, Guruvayur, Varkala, Wayanad, Alleppey & Thekkady.',
       },
       7: {
+        title: 'Hyderabad Heritage & Airport',
+        route: 'Primary: 24/7 RGIA Airport Pickup/Drop',
+        duration: 'On-Demand / 1 – 2 Days',
+        vehicle: 'Innova Crysta · Ertiga · Etios · Tempo',
+        caption:
+          'Primarily dedicated to 24/7 Shamshabad (RGIA) Airport pickups & drops from Ongole. Heritage sightseeing trips in Hyderabad are arranged on special request.',
+      },
+      8: {
+        title: 'Bengaluru Airport & Karnataka Heritage',
+        route: 'Primary: 24/7 BLR Airport Pickup/Drop',
+        duration: 'On-Demand / 3 – 7 Days',
+        vehicle: 'AC Cars & 12+1 Seater Tempo',
+        caption:
+          'Primarily for 24/7 Kempegowda Airport (BLR) pickups & drops. Karnataka tours (on request) cover Mysuru, Coorg, Mangaluru, Udupi, Kukke Subrahmanya, Dharmasthala, Gokarna, Dandeli, Murudeshwar & Sringeri.',
+      },
+      9: {
+        title: 'Pondicherry, Nagore & Velankanni',
+        route: 'Ongole → Puducherry · Nagapattinam Coast',
+        duration: '2 – 4 Days',
+        vehicle: '12+1 Seater AC Tempo Traveller',
+        caption:
+          'Scenic coastal pilgrimages and getaways covering Puducherry (Pondicherry) tourist spots, Nagore Dargah, Nagapattinam & Velankanni Shrine.',
+      },
+      10: {
         title: 'Weddings & Grand Celebrations',
         route: 'Ongole & Prakasam District',
         duration: 'Custom Event Fleet',
         vehicle: '12+1 Seater Tempo Fleet',
         caption:
           'Seamless guest shuttles, marriage baraat convoys, and reception transport handled with punctuality and warmth.',
-      },
-      8: {
-        title: 'Airport, Railway & Bus-Stand Transfers',
-        route: '24/7 Dispatch · Ongole, BZA & HYD',
-        duration: 'On-Demand',
-        vehicle: 'Toyota Innova Crysta · Ertiga · Etios',
-        caption:
-          'Chauffeur-driven AC cars ready round the clock for early-morning airport drops and urgent station pickups.',
       },
     },
     highway: {
@@ -266,12 +283,12 @@ export const COPY: Record<Lang, SiteCopy> = {
       kmUnit: 'KM',
       stops: ['Ongole', 'Vijayawada', 'Srisailam', 'Tirupati', 'Arunachalam', 'All India'],
       stopSubtitles: [
-        'Pickup from Railway Station, Bus Stand, or anywhere in Ongole with 12+1 Seater AC Force Tempo Travellers and AC cars.',
-        'Direct NH-16 darshan & airport runs along the Krishna River to Kanaka Durga Temple, Amaravati & Gannavaram Airport.',
-        'Our signature Nallamala forest ghat pilgrimage covering Mallikarjuna Jyotirlinga, Mahanandi & Yaganti.',
-        'Overnight chilled AC departures for peaceful Tirumala Tirupati, Padmavathi Ammavari & Kanipakam darshan.',
-        'Interstate AC Tempo Traveller yatras for Annamalaiyar Temple, full-moon Girivalam, Kanchipuram & Golden Temple Vellore.',
-        'Interstate tourist permits for Kerala, Shirdi, Varanasi & custom family tours across India.',
+        'Pickup anywhere in Ongole with 12+1 Seater AC Force Tempo Travellers and chauffeur-driven AC cars.',
+        'Direct NH-16 darshan to Kanaka Durga Temple, Penuganchiprolu, Amaravathi Amaralingeswara & Gannavaram Airport.',
+        '~20 trips every month covering Srisailam, Mahanandi, Yaganti, Ahobilam, Brahmamgari Matham, Jogulamba & Mantralayam.',
+        'Overnight chilled AC departures for Tirumala Temple, Padmavathi Ammavari & Talakona Forest.',
+        'Tamil Nadu yatras covering Arunachalam, Kanchipuram, Sripuram Golden Temple, Madurai, Kanyakumari, Rameswaram, Palani & Chidambaram.',
+        'Interstate permits for Dwaraka Tirumala, Annavaram, Pondicherry, Nagore–Velankanni, Kerala, Bengaluru & Karnataka.',
       ],
       stopDurations: ['Origin Hub', '~3 hrs', '~4.5 hrs', '~5 hrs', '~8.5 hrs', 'Multi-Day'],
       routeAction: 'View Route Guide',
@@ -295,7 +312,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           title: 'Punctual Pickup Across Ongole',
-          desc: 'Our experienced, courteous chauffeur arrives on time at Ongole Railway Station, Bus Stand, or anywhere in Ongole.',
+          desc: 'Our experienced, courteous chauffeur arrives on time anywhere in Ongole for smooth departures.',
         },
         {
           title: 'Peaceful Darshan & Safe Return',
@@ -335,7 +352,7 @@ export const COPY: Record<Lang, SiteCopy> = {
             'Individual Curtains & Reading Lights',
             'All-India Tourist Permit',
           ],
-          idealFor: 'Srisailam · Tirupati · Arunachalam · Weddings · All-India Tours',
+          idealFor: 'Srisailam · Tirupati · Arunachalam · Kerala · Karnataka · Weddings',
         },
         'tempo-interior': {
           label: 'Luxury Cabin',
@@ -358,16 +375,16 @@ export const COPY: Record<Lang, SiteCopy> = {
           capacity: '4 to 7 Guests',
           tagline: 'Toyota Innova Crysta · Maruti Ertiga · Toyota Etios',
           description:
-            'Private, punctual sedans and premium MPVs for executive business visits, Vijayawada and Hyderabad airport transfers, urgent Ongole railway pickups, and small-family darshan trips.',
+            'Private, punctual sedans and premium MPVs for executive business visits, Vijayawada, Hyderabad (RGIA), and Bengaluru (BLR) airport transfers, and small-family darshan trips.',
           specs: [
             'Innova Crysta · Ertiga · Etios',
             'Chilled Cabin AC',
             '24/7 Early-Morning Dispatch',
-            'Airport & Station Tracking',
+            'Airport Pickup & Drop Tracking',
             'Transparent Per-Km Billing',
             'Courteous Highway Drivers',
           ],
-          idealFor: 'Airport Transfers · Business Trips · Quick Station Pickups',
+          idealFor: 'Airport Transfers · Business Trips · Family Darshan',
         },
       },
     },
@@ -441,7 +458,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     heroDescPrefix: 'ఒంగోలు నుండి 30+ ఏళ్ల నమ్మకమైన ప్రయాణాలు — ',
     heroDescBold: '12+1-సీటర్ ఏసీ టెంపో ట్రావెలర్లు (టీవీతో)',
     heroDescSuffix:
-      ' మరియు సౌకర్యవంతమైన ఏసీ కార్లు. శ్రీశైలం, తిరుపతి, పెళ్లిళ్లు, ఎయిర్‌పోర్ట్ పికప్‌లు మరియు ఆల్-ఇండియా టూర్లకు అందుబాటులో ఉన్నాయి.',
+      ' మరియు ఏసీ కార్లు. శ్రీశైలం, తిరుపతి, ద్వారకా తిరుమల, అరుణాచలం, కేరళ, కర్ణాటక, ఎయిర్‌పోర్ట్ ట్రాన్స్‌ఫర్లు & పెళ్లిళ్ల కోసం అందుబాటులో ఉన్నాయి.',
     marqueeLabel: 'ప్రసిద్ధ మార్గాలు & యాత్రలు',
     marqueeHint: 'ఆపడానికి ట్యాప్ చేయండి · వివరాలు చూడండి',
     stats: [
@@ -454,7 +471,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     galleryTitleStart: 'మేము నిర్వహించే ప్రసిద్ధ',
     galleryTitleAccent: 'యాత్రలు & టూర్లు.',
     galleryDesc:
-      'ఆంధ్రప్రదేశ్, దక్షిణ భారతదేశం మరియు ఆల్-ఇండియా రూట్లలో మా వాహనాలు నడుస్తున్నాయి. వివరాలు చూడటానికి ఏదైనా యాత్రపై క్లిక్ చేయండి.',
+      'ఆంధ్రప్రదేశ్, తెలంగాణ, తమిళనాడు, కర్ణాటక, కేరళ మరియు ఆల్-ఇండియా రూట్లలో మా వాహనాలు నడుస్తున్నాయి. వివరాలు చూడటానికి ఏదైనా యాత్రపై క్లిక్ చేయండి.',
     showFewer: 'తక్కువ యాత్రలు చూపించు',
     viewMore: (count) => `మరో ${count} యాత్రలు చూడండి`,
     categories: {
@@ -462,37 +479,37 @@ export const COPY: Record<Lang, SiteCopy> = {
       Pilgrimage: 'పుణ్యక్షేత్రాలు',
       'All-India': 'ఆల్-ఇండియా',
       Events: 'పెళ్లిళ్లు & ఫంక్షన్లు',
-      Transfers: 'ఎయిర్‌పోర్ట్ / స్టేషన్',
+      Transfers: 'ఎయిర్‌పోర్ట్ సేవలు',
       'Our Fleet': 'మా వాహనాలు',
       'Client Trips': 'కస్టమర్ ట్రిప్స్',
     },
     journeys: {
       1: {
         title: 'శ్రీశైలం, మహానంది & యాగంటి',
-        route: 'ఒంగోలు → నల్లమల ఘాట్ మార్గం',
+        route: 'ఒంగోలు → నల్లమల & రాయలసీమ మార్గం',
         duration: '2 – 3 రోజులు',
         vehicle: '12+1 సీటర్ ఏసీ టెంపో ట్రావెలర్',
         caption:
-          'అనుభవజ్ఞులైన ఘాట్-రోడ్ డ్రైవర్లతో నల్లమల అడవుల గుండా సురక్షితమైన కుటుంబ తీర్థయాత్ర.',
+          'నెలకు సుమారు 20 శ్రీశైలం ట్రిప్‌లు — మహానంది, యాగంటి, అహోబిలం, బ్రహ్మంగారి మఠం, జోగులాంబ శక్తి పీఠం & మంత్రాలయం దర్శనం.',
         highlights: [
-          'మల్లికార్జున జ్యోతిర్లింగ దర్శనం',
-          'మహానంది & యాగంటి ఆలయ సందర్శన',
-          'అనుభవజ్ఞులైన ఘాట్-రోడ్ డ్రైవర్',
-          'పుష్-బ్యాక్ ఏసీ సీట్లు & ఎల్‌ఈడీ టీవీ',
+          'శ్రీశైలం (నెలకు ~20 ట్రిప్‌లు)',
+          'మహానంది, యాగంటి & అహోబిలం',
+          'బ్రహ్మంగారి మఠం & జోగులాంబ శక్తి పీఠం',
+          'మంత్రాలయం శ్రీ రాఘవేంద్ర స్వామి ఆలయం',
         ],
       },
       2: {
-        title: 'తిరుమల తిరుపతి & కాణిపాకం',
-        route: 'ఒంగోలు → ఏడుకొండలు',
+        title: 'తిరుమల తిరుపతి',
+        route: 'ఒంగోలు → తిరుమల & తలకోన',
         duration: '1 – 2 రోజులు',
         vehicle: '12+1 సీటర్ ఏసీ టెంపో ట్రావెలర్',
         caption:
-          'కుటుంబాలు మరియు పెద్దల కోసం ఒంగోలు నుండి రాత్రి బయలుదేరి సమయానికి తిరుమల చేర్చే ఏసీ టెంపో సేవ.',
+          'తిరుమల ఆలయం మరియు సమీప క్షేత్రాలు, పద్మావతి అమ్మవారి ఆలయం (తిరుచానూరు) & తలకోన అడవి దర్శనానికి సౌకర్యవంతమైన ఏసీ టెంపో సేవ.',
         highlights: [
-          'తిరుమల & పద్మావతి అమ్మవారి దర్శనం',
-          'కాణిపాకం వినాయక ఆలయం (ఐచ్ఛికం)',
+          'తిరుమల ఆలయం & సమీప ప్రదేశాలు',
+          'పద్మావతి అమ్మవారి ఆలయం (తిరుచానూరు)',
+          'తలకోన అడవి & జలపాతం',
           'సౌకర్యవంతమైన రాత్రి ఏసీ ప్రయాణం',
-          'దర్శన సమయానికి అనుగుణంగా వెయిటింగ్',
         ],
       },
       3: {
@@ -501,82 +518,110 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: 'ఒకే రోజులో తిరిగి రాక',
         vehicle: '12+1 సీటర్ ఏసీ టెంపో & కార్లు',
         caption:
-          'కృష్ణా నది తీరాన దుర్గమ్మ దర్శనం కోసం శుభ్రమైన వాహనాలతో ఉదయం వెళ్లి సాయంత్రం తిరిగి వచ్చే సేవ.',
+          'కనకదుర్గమ్మ ఆలయం, పెనుగంచిప్రోలు లక్ష్మీ తిరుపతమ్మ ఆలయం & అమరావతి అమరలింగేశ్వర స్వామి ఆలయం ఒకే రోజు దర్శనం.',
         highlights: [
-          'కనకదుర్గమ్మ కొండపై దర్శనం',
-          'ప్రకాశం బ్యారేజ్ & అమరావతి',
+          'విజయవాడ కనకదుర్గమ్మ ఆలయం',
+          'పెనుగంచిప్రోలు లక్ష్మీ తిరుపతమ్మ ఆలయం',
+          'అమరావతి అమరలింగేశ్వర ఆలయం',
           'ఒకే రోజులో హాయిగా తిరిగి రాక',
-          'చిన్న & పెద్ద కుటుంబాలకు ఉత్తమం',
         ],
       },
       4: {
-        title: 'అరుణాచలం & కాంచీపురం యాత్ర',
-        route: 'ఒంగోలు → తమిళనాడు ఆలయాల టూర్',
-        duration: '3 – 4 రోజులు',
+        title: 'ద్వారకా తిరుమల & అన్నవరం',
+        route: 'ఒంగోలు → గోదావరి ఆలయాల టూర్',
+        duration: '2 – 3 రోజులు',
         vehicle: '12+1 సీటర్ ఏసీ టెంపో ట్రావెలర్',
         caption:
-          'పౌర్ణమి గిరిప్రదక్షిణ మరియు దక్షిణ భారత ఆలయ యాత్రల కోసం ఆల్-ఇండియా పర్మిట్‌తో సౌకర్యవంతమైన వాహనాలు.',
+          'ద్వారకా తిరుమల, అన్నవరం, పిఠాపురం దత్త పీఠం, వాడపల్లి వేంకటేశ్వర స్వామి & ద్రాక్షారామం ఆలయాల పవిత్ర యాత్ర.',
         highlights: [
-          'అరుణాచలేశ్వర ఆలయం & గిరిప్రదక్షిణ',
-          'కాంచీపురం & వెల్లూరు గోల్డెన్ టెంపుల్',
-          'ఆల్-ఇండియా ఇంటర్‌స్టేట్ పర్మిట్లు',
-          'దూర యాత్రలకు పెద్ద లగేజ్ క్యారియర్',
+          'ద్వారకా తిరుమల & అన్నవరం',
+          'పిఠాపురం దత్త పీఠం',
+          'వాడపల్లి వేంకటేశ్వర స్వామి ఆలయం',
+          'ద్రాక్షారామం పంచారామ ఆలయం',
         ],
       },
       5: {
-        title: 'హైదరాబాద్ సిటీ టూర్ & ఎయిర్‌పోర్ట్',
-        route: 'ఒంగోలు → చార్మినార్ & శంషాబాద్ ఎయిర్‌పోర్ట్',
-        duration: '1 – 3 రోజులు',
-        vehicle: 'ఏసీ టెంపో & ఇన్నోవా క్రిస్టా',
+        title: 'అరుణాచలం & కాంచీపురం యాత్ర',
+        route: 'ఒంగోలు → తమిళనాడు ఆలయాల టూర్',
+        duration: '3 – 6 రోజులు',
+        vehicle: '12+1 సీటర్ ఏసీ టెంపో ట్రావెలర్',
         caption:
-          'చార్మినార్, రామోజీ ఫిల్మ్ సిటీ, యాదాద్రి, బిజినెస్ ట్రిప్స్ మరియు 24/7 ఎయిర్‌పోర్ట్ డ్రాప్/పికప్.',
+          'అరుణాచలం, కాంచీపురం, శ్రీపురం గోల్డెన్ టెంపుల్, మధురై మీనాక్షి, కన్యాకుమారి, రామేశ్వరం, పళని & చిదంబరం ఆలయ యాత్ర.',
         highlights: [
-          'చార్మినార్, బిర్లా మందిర్ & రామోజీ',
-          '24/7 శంషాబాద్ ఎయిర్‌పోర్ట్ ట్రాన్స్‌ఫర్లు',
-          'సమయానికి నమ్మకమైన పికప్ సేవ',
-          'సెడాన్, ఎర్టిగా, ఇన్నోవా & టెంపో',
+          'అరుణాచలం, కాంచీపురం & శ్రీపురం గోల్డెన్ టెంపుల్',
+          'మధురై మీనాక్షి & రామేశ్వరం',
+          'కన్యాకుమారి సూర్యోదయం & త్రివేణి సంగమం',
+          'పళని & చిదంబరం నటరాజ ఆలయం',
         ],
       },
       6: {
-        title: 'కేరళ బ్యాక్‌వాటర్స్ & మున్నార్ టూర్',
-        route: 'ఒంగోలు → కొచ్చి · మున్నార్ · అలెప్పీ',
-        duration: '5 – 7 రోజులు',
+        title: 'కేరళ బ్యాక్‌వాటర్స్ & మున్నార్ హిల్స్',
+        route: 'ఒంగోలు → తిరువనంతపురం · మున్నార్ · వయనాడ్',
+        duration: '5 – 8 రోజులు',
         vehicle: '12+1 సీటర్ ఏసీ టెంపో ట్రావెలర్',
         caption:
-          'సరసమైన ధరలతో కుటుంబం అందరూ కలిసి వెళ్లే కస్టమ్ ఆల్-ఇండియా హాలిడే టూర్ ప్యాకేజీలు.',
+          'కేరళ బ్యాక్‌వాటర్స్, మున్నార్, అనంత పద్మనాభ స్వామి ఆలయం, గురువాయూరు, వర్కల, వయనాడ్, అలెప్పీ & తెక్కడి టూర్.',
         highlights: [
-          'కస్టమ్ మల్టీ-స్టేట్ టూర్ ప్లాన్',
-          'విశాలమైన రిక్లైనింగ్ ఫ్యామిలీ క్యాబిన్',
-          'ప్రతి రోజు శుభ్రపరచబడిన వాహనం',
-          'స్పష్టమైన డీజిల్ & టోల్ లెక్కింపు',
+          'కేరళ బ్యాక్‌వాటర్స్, అలెప్పీ & తెక్కడి',
+          'మున్నార్ హిల్స్, వయనాడ్ & వర్కల',
+          'అనంత పద్మనాభ స్వామి ఆలయం (తిరువనంతపురం)',
+          'గురువాయూరు శ్రీకృష్ణ ఆలయం (త్రిశ్శూర్)',
         ],
       },
       7: {
+        title: 'హైదరాబాద్ హెరిటేజ్ & ఎయిర్‌పోర్ట్',
+        route: 'ప్రధానం: 24/7 శంషాబాద్ ఎయిర్‌పోర్ట్ పికప్/డ్రాప్',
+        duration: 'ఎప్పుడైనా / 1 – 2 రోజులు',
+        vehicle: 'ఇన్నోవా క్రిస్టా · ఎర్టిగా · ఇటియోస్ · టెంపో',
+        caption:
+          'ప్రధానంగా 24/7 శంషాబాద్ (RGIA) ఎయిర్‌పోర్ట్ పికప్ & డ్రాప్ కోసం. ప్రత్యేక విజ్ఞప్తిపై హైదరాబాద్ సిటీ టూర్ కూడా ఏర్పాటు చేస్తాము.',
+        highlights: [
+          'ప్రధానం: 24/7 RGIA ఎయిర్‌పోర్ట్ పికప్/డ్రాప్',
+          'ఫ్లైట్ ఆలస్యమైనా వెయిటింగ్ సదుపాయం',
+          'ఏసీ కార్లు & 12+1 సీటర్ టెంపో',
+          'విజ్ఞప్తిపై హైదరాబాద్ దర్శనం',
+        ],
+      },
+      8: {
+        title: 'బెంగళూరు ఎయిర్‌పోర్ట్ & కర్ణాటక టూర్',
+        route: 'ప్రధానం: 24/7 కెంపేగౌడ (BLR) ఎయిర్‌పోర్ట్ సేవలు',
+        duration: 'ఎప్పుడైనా / 3 – 7 రోజులు',
+        vehicle: 'ఏసీ కార్లు & 12+1 సీటర్ టెంపో',
+        caption:
+          'ప్రధానంగా 24/7 బెంగళూరు ఎయిర్‌పోర్ట్ పికప్/డ్రాప్ కోసం. విజ్ఞప్తిపై మైసూరు, కూర్గ్, మంగళూరు, ఉడుపి, కుక్కే సుబ్రహ్మణ్యం, ధర్మస్థల, గోకర్ణ, దండేలి, మురుడేశ్వర్ & శృంగేరి పీఠం.',
+        highlights: [
+          'ప్రధానం: 24/7 BLR ఎయిర్‌పోర్ట్ పికప్/డ్రాప్',
+          'మైసూరు, కూర్గ్, మంగళూరు & ఉడుపి',
+          'కుక్కే సుబ్రహ్మణ్యం, ధర్మస్థల & శృంగేరి',
+          'గోకర్ణ, దండేలి & మురుడేశ్వర్ ఆలయం',
+        ],
+      },
+      9: {
+        title: 'పాండిచ్చేరి, నాగూర్ & వేలాంకణ్ణి',
+        route: 'ఒంగోలు → పుదుచ్చేరి · నాగపట్నం తీరం',
+        duration: '2 – 4 రోజులు',
+        vehicle: '12+1 సీటర్ ఏసీ టెంపో ట్రావెలర్',
+        caption:
+          'పుదుచ్చేరి (పాండిచ్చేరి) పర్యాటక ప్రదేశాలు, నాగూర్ దర్గా, నాగపట్నం & వేలాంకణ్ణి మాత ఆలయ తీర్థయాత్ర.',
+        highlights: [
+          'పుదుచ్చేరి (పాండిచ్చేరి) & సమీప ప్రాంతాలు',
+          'నాగూర్ దర్గా',
+          'నాగపట్నం తీర ప్రాంతం',
+          'వేలాంకణ్ణి మాత ఆలయం',
+        ],
+      },
+      10: {
         title: 'పెళ్లిళ్లు & శుభకార్యాల రవాణా',
         route: 'ఒంగోలు & ప్రకాశం జిల్లా',
         duration: 'మీ అవసరానికి అనుగుణంగా',
         vehicle: '12+1-సీటర్ టెంపో వాహనాలు',
         caption:
-          'పెళ్లిళ్లు, రిసెప్షన్లు మరియు బంధువుల స్టేషన్ పికప్‌ల కోసం సమయానికి చేరుకునే టెంపో & కారు సేవలు.',
+          'పెళ్లిళ్లు, రిసెప్షన్లు మరియు బంధువుల రాకపోకల కోసం సమయానికి చేరుకునే టెంపో & కారు సేవలు.',
         highlights: [
           'బహుళ టెంపో & కార్ల సమన్వయం',
-          'రైల్వే & బస్‌స్టాండ్ అతిథుల పికప్',
+          'అతిథుల పికప్ & షటిల్ సేవ',
           'మర్యాదగల అనుభవజ్ఞులైన డ్రైవర్లు',
           'సమయానికి ఆఫీస్ కోఆర్డినేషన్',
-        ],
-      },
-      8: {
-        title: 'ఎయిర్‌పోర్ట్, రైల్వే & బస్‌స్టాండ్ పికప్',
-        route: '24/7 సేవ · ఒంగోలు, విజయవాడ & హైదరాబాద్',
-        duration: 'ఎప్పుడైనా సిద్ధం',
-        vehicle: 'ఇన్నోవా క్రిస్టా · ఎర్టిగా · ఇటియోస్',
-        caption:
-          'తెల్లవారుజామున ఎయిర్‌పోర్ట్ డ్రాప్ లేదా రాత్రి రైల్వే స్టేషన్ పికప్ కోసం ఎప్పుడైనా సిద్ధంగా ఉండే ఏసీ కార్లు.',
-        highlights: [
-          'ఒంగోలు స్టేషన్ & బస్‌స్టాండ్ తక్షణ సేవ',
-          'తెల్లవారుజామున 4 గంటల ఎయిర్‌పోర్ట్ డ్రాప్',
-          'ఫ్లైట్/ట్రైన్ ఆలస్యమైనా వెయిటింగ్',
-          'శుభ్రమైన చల్లని ఏసీ క్యాబిన్లు',
         ],
       },
     },
@@ -589,12 +634,12 @@ export const COPY: Record<Lang, SiteCopy> = {
       kmUnit: 'కి.మీ',
       stops: ['ఒంగోలు', 'విజయవాడ', 'శ్రీశైలం', 'తిరుపతి', 'అరుణాచలం', 'ఆల్ ఇండియా'],
       stopSubtitles: [
-        '12+1-సీటర్ ఏసీ ఫోర్స్ టెంపో ట్రావెలర్లు మరియు ఏసీ కార్లతో రైల్వే స్టేషన్, బస్‌స్టాండ్ లేదా ఒంగోలులో ఎక్కడి నుండైనా తక్షణ సేవ.',
-        'కృష్ణా నది తీరాన కనకదుర్గమ్మ ఆలయం, అమరావతి మరియు గన్నవరం ఎయిర్‌పోర్ట్ కోసం నేరుగా NH-16 సేవలు.',
-        'అనుభవజ్ఞులైన ఘాట్-రోడ్ డ్రైవర్లతో నల్లమల అడవుల గుండా శ్రీశైలం, మహానంది & యాగంటి కుటుంబ యాత్ర.',
-        'తిరుమల తిరుపతి, పద్మావతి అమ్మవారు & కాణిపాకం దర్శనం కోసం రాత్రి హాయిగా బయలుదేరే ఏసీ టెంపో సేవ.',
-        'పౌర్ణమి గిరిప్రదక్షిణ, అరుణాచలేశ్వర ఆలయం, కాంచీపురం & వెల్లూరు గోల్డెన్ టెంపుల్ కోసం ఏసీ టెంపో యాత్రలు.',
-        'కేరళ, షిర్డీ, కాశీ మరియు భారతదేశం అంతటా కుటుంబ యాత్రల కోసం ఆల్-ఇండియా పర్మిట్లు.',
+        '12+1-సీటర్ ఏసీ ఫోర్స్ టెంపో ట్రావెలర్లు మరియు ఏసీ కార్లతో ఒంగోలులో ఎక్కడి నుండైనా తక్షణ సేవ.',
+        'కనకదుర్గమ్మ ఆలయం, పెనుగంచిప్రోలు, అమరావతి అమరలింగేశ్వర & గన్నవరం ఎయిర్‌పోర్ట్ సేవలు.',
+        'నెలకు సుమారు 20 శ్రీశైలం ట్రిప్‌లు — మహానంది, యాగంటి, అహోబిలం, బ్రహ్మంగారి మఠం, జోగులాంబ & మంత్రాలయం.',
+        'తిరుమల ఆలయం, పద్మావతి అమ్మవారు & తలకోన అడవి దర్శనం కోసం ఏసీ టెంపో సేవ.',
+        'అరుణాచలం, కాంచీపురం, శ్రీపురం గోల్డెన్ టెంపుల్, మధురై, కన్యాకుమారి, రామేశ్వరం, పళని & చిదంబరం.',
+        'ద్వారకా తిరుమల, అన్నవరం, పాండిచ్చేరి, నాగూర్–వేలాంకణ్ణి, కేరళ, బెంగళూరు & కర్ణాటక ఆల్-ఇండియా పర్మిట్లు.',
       ],
       stopDurations: ['ప్రారంభ కేంద్రం', '~3 గంటలు', '~4.5 గంటలు', '~5 గంటలు', '~8.5 గంటలు', 'బహుళ రోజులు'],
       routeAction: 'రూట్ వివరాలు',
@@ -618,7 +663,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           title: 'ఒంగోలులో సమయానికి పికప్',
-          desc: 'అనుభవజ్ఞులైన డ్రైవర్ సమయానికి రైల్వే స్టేషన్, బస్‌స్టాండ్ లేదా ఒంగోలులో ఎక్కడి నుండైనా పికప్ చేస్తారు.',
+          desc: 'అనుభవజ్ఞులైన డ్రైవర్ సమయానికి ఒంగోలులో ఎక్కడి నుండైనా పికప్ చేస్తారు.',
         },
         {
           title: 'ఆనందకరమైన దర్శనం & సురక్షిత ప్రయాణం',
@@ -649,7 +694,7 @@ export const COPY: Record<Lang, SiteCopy> = {
           capacity: '12 మంది + డ్రైవర్',
           tagline: 'ఫోర్స్ ట్రావెలర్ · ఏసీ + ఎల్‌ఈడీ టీవీ',
           description:
-            'పుణ్యక్షేత్ర యాత్రలు, పెద్ద కుటుంబాలు మరియు ఆల్-ఇండియా టూర్ల కోసం విశాలమైన ఏసీ టెంపో ట్రావెలర్. మంచి లెగ్‌రూమ్ మరియు చల్లని ఏసీ సదుపాయం.',
+            'పుణ్యక్షేత్ర యాత్రలు, పెద్ద కుటుంబాలు మరియు ఆల్-ఇండియా టూర్ల కోసం విశాలమైన ఏసీ టెంపో ట్రావెలర్.',
           specs: [
             'డ్యూయల్-జోన్ రూఫ్ ఏసీ',
             'ఎల్‌ఈడీ టీవీ & మ్యూజిక్ సిస్టమ్',
@@ -658,7 +703,7 @@ export const COPY: Record<Lang, SiteCopy> = {
             'కిటికీలకు కర్టన్లు',
             'ఆల్-ఇండియా టూరిస్ట్ పర్మిట్',
           ],
-          idealFor: 'శ్రీశైలం · తిరుపతి · అరుణాచలం · పెళ్లిళ్లు · ఆల్-ఇండియా టూర్స్',
+          idealFor: 'శ్రీశైలం · తిరుపతి · అరుణాచలం · కేరళ · కర్ణాటక · పెళ్లిళ్లు',
         },
         'tempo-interior': {
           label: 'లగ్జరీ క్యాబిన్',
@@ -681,7 +726,7 @@ export const COPY: Record<Lang, SiteCopy> = {
           capacity: '4 నుండి 7 మంది',
           tagline: 'ఇన్నోవా క్రిస్టా · ఎర్టిగా · ఇటియోస్',
           description:
-            'విజయవాడ మరియు హైదరాబాద్ ఎయిర్‌పోర్ట్ డ్రాప్/పికప్, రైల్వే స్టేషన్ పికప్ మరియు బిజినెస్ ట్రిప్స్ కోసం 24 గంటలూ అందుబాటులో ఉండే కార్లు.',
+            'విజయవాడ, హైదరాబాద్ (RGIA) మరియు బెంగళూరు (BLR) ఎయిర్‌పోర్ట్ డ్రాప్/పికప్ మరియు బిజినెస్ ట్రిప్స్ కోసం 24 గంటలూ అందుబాటులో ఉండే కార్లు.',
           specs: [
             'ఇన్నోవా క్రిస్టా · ఎర్టిగా · ఇటియోస్',
             'చల్లని ఏసీ క్యాబిన్',
@@ -690,7 +735,7 @@ export const COPY: Record<Lang, SiteCopy> = {
             'స్పష్టమైన కిలోమీటర్ రేటు',
             'మర్యాదగల డ్రైవర్లు',
           ],
-          idealFor: 'ఎయిర్‌పోర్ట్ ట్రాన్స్‌ఫర్లు · బిజినెస్ ట్రిప్స్ · స్టేషన్ పికప్',
+          idealFor: 'ఎయిర్‌పోర్ట్ ట్రాన్స్‌ఫర్లు · బిజినెస్ ట్రిప్స్ · దర్శనం',
         },
       },
     },
@@ -761,10 +806,10 @@ export const COPY: Record<Lang, SiteCopy> = {
     heroTitleStart: 'पूरे भारत में आपका भरोसेमंद',
     heroTitleAccent: 'टेम्पो और कार',
     heroTitleEnd: 'यात्रा साथी।',
-    heroDescPrefix: 'ओंगोल से 30+ वर्षों की सुरक्षित और समय पर सेवा — ',
+    heroDescPrefix: 'ओंगोल से 30+ वर्षों की सुरक्षित सेवा — ',
     heroDescBold: '12+1 सीटर एसी टेम्पो ट्रैवलर (टीवी के साथ)',
     heroDescSuffix:
-      ' और आरामदायक एसी कारें। श्रीशैलम, तिरुपति, शादी, एयरपोर्ट पिकअप और ऑल-इंडिया टूर के लिए उपलब्ध।',
+      ' और एसी कारें। श्रीशैलम, तिरुपति, द्वारका तिरुमला, अरुणाचलम, केरल, कर्नाटक, एयरपोर्ट पिकअप व शादी के लिए उपलब्ध।',
     marqueeLabel: 'प्रमुख रूट्स और यात्राएँ',
     marqueeHint: 'रोकने के लिए होवर करें · विवरण देखें',
     stats: [
@@ -777,7 +822,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     galleryTitleStart: 'हमारे प्रमुख और पसंदीदा',
     galleryTitleAccent: 'तीर्थ व टूर।',
     galleryDesc:
-      'आंध्र प्रदेश, दक्षिण भारत और ऑल-इंडिया रूट्स की वास्तविक यात्राएँ। पूरी जानकारी और रेट के लिए किसी भी यात्रा पर टैप करें।',
+      'आंध्र प्रदेश, तेलंगाना, तमिलनाडु, कर्नाटक, केरल और ऑल-इंडिया रूट्स की वास्तविक यात्राएँ। विवरण देखने के लिए किसी भी यात्रा पर टैप करें।',
     showFewer: 'कम यात्राएँ दिखाएँ',
     viewMore: (count) => `${count} और यात्राएँ देखें`,
     categories: {
@@ -785,37 +830,37 @@ export const COPY: Record<Lang, SiteCopy> = {
       Pilgrimage: 'तीर्थयात्रा',
       'All-India': 'ऑल-इंडिया',
       Events: 'शादी / फंक्शन',
-      Transfers: 'एयरपोर्ट / स्टेशन',
+      Transfers: 'एयरपोर्ट सेवा',
       'Our Fleet': 'हमारी गाड़ियाँ',
       'Client Trips': 'कस्टमर ट्रिप्स',
     },
     journeys: {
       1: {
         title: 'श्रीशैलम, महानंदी और यागंती',
-        route: 'ओंगोल → नल्लमला घाट सर्किट',
+        route: 'ओंगोल → नल्लमला व रायलसीमा सर्किट',
         duration: '2 – 3 दिन',
         vehicle: '12+1 सीटर एसी टेम्पो ट्रैवलर',
         caption:
-          'अनुभवी घाट-रोड ड्राइवरों के साथ नल्लमला पहाड़ियों से होकर सुरक्षित पारिवारिक तीर्थयात्रा।',
+          'हर महीने लगभग 20 श्रीशैलम यात्राएँ — महानंदी, यागंती, अहोबिलम, ब्रह्ममगारी मठ, जोगुलम्बा शक्ति पीठ और मंत्रालयम दर्शन।',
         highlights: [
-          'मल्लिकार्जुन ज्योतिर्लिंग दर्शन',
-          'महानंदी व यागंती मंदिर भ्रमण',
-          'अनुभवी घाट-रोड ड्राइवर',
-          'पुश-बैक एसी सीटें व एलईडी टीवी',
+          'श्रीशैलम (~20 यात्राएँ/माह)',
+          'महानंदी, यागंती व अहोबिलम',
+          'ब्रह्ममगारी मठ व जोगुलम्बा शक्ति पीठ',
+          'मंत्रालयम राघवेंद्र स्वामी मंदिर',
         ],
       },
       2: {
-        title: 'तिरुमला तिरुपति और काणिपाकम',
-        route: 'ओंगोल → सप्तगिरि दर्शन',
+        title: 'तिरुमला तिरुपति',
+        route: 'ओंगोल → तिरुमला व तलकोना',
         duration: '1 – 2 दिन',
         vehicle: '12+1 सीटर एसी टेम्पो ट्रैवलर',
         caption:
-          'परिवार और बुजुर्गों के लिए ओंगोल से आरामदायक रात्रि प्रस्थान और समय पर मंदिर ड्रॉप।',
+          'तिरुमला मंदिर व आसपास के स्थान, पद्मावती अम्मावारी मंदिर (तिरुचनूर) और तलकोना जंगल की आरामदायक यात्रा।',
         highlights: [
-          'तिरुमला व पद्मावती अम्मावारी दर्शन',
-          'काणिपाकम विनायक ऐड-ऑन',
+          'तिरुमला मंदिर व नजदीकी स्थल',
+          'पद्मावती अम्मावारी मंदिर (तिरुचनूर)',
+          'तलकोना जंगल व झरना',
           'आरामदायक रात्रि एसी यात्रा',
-          'दर्शन समय के अनुसार सुविधाजनक प्रतीक्षा',
         ],
       },
       3: {
@@ -824,82 +869,110 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: 'उसी दिन वापसी',
         vehicle: '12+1 सीटर एसी टेम्पो व कारें',
         caption:
-          'कृष्णा नदी किनारे कनकदुर्गा दर्शन के लिए साफ गाड़ियों के साथ सुबह जाना और शाम वापसी।',
+          'कनकदुर्गा मंदिर, पेनुगंचिप्रोलु लक्ष्मी तिरुपतम्मा मंदिर और अमरावती अमरलिंगेश्वर मंदिर के लिए एक-दिवसीय दर्शन।',
         highlights: [
-          'कनकदुर्गा हिलटॉप दर्शन',
-          'प्रकाशम बैराज व अमरावती',
+          'विजयवाड़ा कनकदुर्गा मंदिर',
+          'पेनुगंचिप्रोलु लक्ष्मी तिरुपतम्मा मंदिर',
+          'अमरावती अमरलिंगेश्वर मंदिर',
           'उसी दिन आरामदायक वापसी',
-          'छोटे व बड़े परिवारों के लिए उपयुक्त',
         ],
       },
       4: {
-        title: 'अरुणाचलम और कांचीपुरम यात्रा',
-        route: 'ओंगोल → तमिलनाडु मंदिर सर्किट',
-        duration: '3 – 4 दिन',
+        title: 'द्वारका तिरुमला और अन्नवरम',
+        route: 'ओंगोल → गोदावरी मंदिर सर्किट',
+        duration: '2 – 3 दिन',
         vehicle: '12+1 सीटर एसी टेम्पो ट्रैवलर',
         caption:
-          'पूर्णिमा गिरिवलम और दक्षिण भारत मंदिर यात्रा के लिए ऑल-इंडिया परमिट वाली आरामदायक गाड़ियाँ।',
+          'द्वारका तिरुमला, अन्नवरम, पीठापुरम दत्त पीठम, वाडपल्ली वेंकटेश्वर स्वामी और द्राक्षारामम मंदिर की पवित्र तीर्थयात्रा।',
         highlights: [
-          'अरुणाचलम मंदिर व गिरिवलम',
-          'कांचीपुरम व वेल्लोर गोल्डन टेम्पल',
-          'ऑल-इंडिया इंटरस्टेट परमिट शामिल',
-          'लंबी यात्रा हेतु बड़ा लगेज कैरियर',
+          'द्वारका तिरुमला व अन्नवरम',
+          'पीठापुरम दत्त पीठम',
+          'वाडपल्ली वेंकटेश्वर स्वामी मंदिर',
+          'द्राक्षारामम पंचाराम मंदिर',
         ],
       },
       5: {
-        title: 'हैदराबाद टूर और एयरपोर्ट',
-        route: 'ओंगोल → चारमीनार व शमशाबाद एयरपोर्ट',
-        duration: '1 – 3 दिन',
-        vehicle: 'एसी टेम्पो व इनोवा क्रिस्टा',
+        title: 'अरुणाचलम और कांचीपुरम यात्रा',
+        route: 'ओंगोल → तमिलनाडु मंदिर सर्किट',
+        duration: '3 – 6 दिन',
+        vehicle: '12+1 सीटर एसी टेम्पो ट्रैवलर',
         caption:
-          'चारमीनार, रामोजी फिल्म सिटी, यादाद्री, बिजनेस ट्रिप और 24/7 एयरपोर्ट पिकअप/ड्रॉप।',
+          'अरुणाचलम, कांचीपुरम, श्रीपुरम गोल्डन टेम्पल, मदुरै मीनाक्षी, कन्याकुमारी, रामेश्वरम, पलानी और चिदंबरम मंदिर यात्रा।',
         highlights: [
-          'चारमीनार, बिड़ला मंदिर व रामोजी',
-          '24/7 शमशाबाद एयरपोर्ट ट्रांसफर',
-          'समय पर भरोसेमंद पिकअप ट्रैकिंग',
-          'सेडान, अर्टिगा, इनोवा व टेम्पो',
+          'अरुणाचलम, कांचीपुरम व श्रीपुरम गोल्डन टेम्पल',
+          'मदुरै मीनाक्षी व रामेश्वरम',
+          'कन्याकुमारी सूर्योदय व त्रिवेणी संगम',
+          'पलानी व चिदंबरम नटराज मंदिर',
         ],
       },
       6: {
         title: 'केरल बैकवाटर्स और मुन्नार हिल्स',
-        route: 'ओंगोल → कोच्चि · मुन्नार · अल्लेप्पी',
-        duration: '5 – 7 दिन',
+        route: 'ओंगोल → तिरुवनंतपुरम · मुन्नार · वायनाड',
+        duration: '5 – 8 दिन',
         vehicle: '12+1 सीटर एसी टेम्पो ट्रैवलर',
         caption:
-          'सही किराए और आरामदायक लंबी दूरी की गाड़ियों के साथ कस्टम ऑल-इंडिया फैमिली हॉलिडे टूर।',
+          'केरल बैकवाटर्स, मुन्नार, अनंत पद्मनाभस्वामी मंदिर, गुरुवायूर, वर्कला, वायनाड, अल्लेप्पी और थेक्कडी की फैमिली ट्रिप।',
         highlights: [
-          'कस्टम मल्टी-स्टेट टूर प्लान',
-          'विशाल रिक्लाइनिंग फैमिली केबिन',
-          'रोजाना साफ-सुथरी सैनिटाइज्ड गाड़ी',
-          'स्पष्ट ईंधन व टोल किराया',
+          'केरल बैकवाटर्स, अल्लेप्पी व थेक्कडी',
+          'मुन्नार हिल्स, वायनाड व वर्कला',
+          'अनंत पद्मनाभस्वामी मंदिर (तिरुवनंतपुरम)',
+          'गुरुवायूर श्री कृष्ण मंदिर (त्रिशूर)',
         ],
       },
       7: {
+        title: 'हैदराबाद हेरिटेज और एयरपोर्ट',
+        route: 'मुख्य: 24/7 RGIA एयरपोर्ट पिकअप/ड्रॉप',
+        duration: 'तुरंत / 1 – 2 दिन',
+        vehicle: 'इनोवा क्रिस्टा · अर्टिगा · इटियोस · टेम्पो',
+        caption:
+          'मुख्य रूप से 24/7 शमशाबाद (RGIA) एयरपोर्ट पिकअप व ड्रॉप सेवा। अनुरोध पर हैदराबाद शहर दर्शन भी उपलब्ध।',
+        highlights: [
+          'मुख्य सेवा: 24/7 RGIA एयरपोर्ट पिकअप/ड्रॉप',
+          'फ्लाइट देरी पर प्रतीक्षा सुविधा',
+          'एसी कारें व 12+1 सीटर टेम्पो',
+          'अनुरोध पर हैदराबाद दर्शनीय स्थल',
+        ],
+      },
+      8: {
+        title: 'बेंगलुरु एयरपोर्ट और कर्नाटक हेरिटेज',
+        route: 'मुख्य: 24/7 BLR एयरपोर्ट पिकअप/ड्रॉप',
+        duration: 'तुरंत / 3 – 7 दिन',
+        vehicle: 'एसी कारें व 12+1 सीटर टेम्पो',
+        caption:
+          'मुख्य रूप से 24/7 केम्पेगौड़ा (BLR) एयरपोर्ट पिकअप व ड्रॉप। अनुरोध पर मैसूर, कूर्ग, मंगलुरु, उडुपी, कुक्के सुब्रमण्य, धर्मस्थल, गोकर्ण, डांडेली, मुरुदेश्वर व श्रृंगेरी।',
+        highlights: [
+          'मुख्य सेवा: 24/7 BLR एयरपोर्ट पिकअप/ड्रॉप',
+          'मैसूर, कूर्ग, मंगलुरु व उडुपी',
+          'कुक्के सुब्रमण्य, धर्मस्थल व श्रृंगेरी पीठ',
+          'गोकर्ण, डांडेली व मुरुदेश्वर मंदिर',
+        ],
+      },
+      9: {
+        title: 'पुडुचेरी, नागोर और वेलंकन्नी',
+        route: 'ओंगोल → पुडुचेरी · नागपट्टिनम तट',
+        duration: '2 – 4 दिन',
+        vehicle: '12+1 सीटर एसी टेम्पो ट्रैवलर',
+        caption:
+          'पुडुचेरी (पांडिचेरी) के पर्यटन स्थल, नागोर दरगाह, नागपट्टिनम और वेलंकन्नी चर्च की तटीय यात्रा।',
+        highlights: [
+          'पुडुचेरी (पांडिचेरी) व आसपास के स्थल',
+          'नागोर दरगाह',
+          'नागपट्टिनम तटीय क्षेत्र',
+          'वेलंकन्नी माता तीर्थस्थल',
+        ],
+      },
+      10: {
         title: 'शादी और बड़े पारिवारिक समारोह',
         route: 'ओंगोल व प्रकाशम जिला',
         duration: 'जरूरत अनुसार बुकिंग',
         vehicle: '12+1 सीटर टेम्पो फ्लीट',
         caption:
-          'शादी, रिसेप्शन और मेहमानों के स्टेशन पिकअप के लिए समय पर पहुँचने वाली गाड़ियाँ।',
+          'शादी, रिसेप्शन और मेहमानों के आने-जाने के लिए समय पर पहुँचने वाली गाड़ियाँ।',
         highlights: [
           'कई टेम्पो व कारों का समन्वय',
-          'रेलवे व बस-स्टैंड मेहमान पिकअप',
+          'मेहमान पिकअप व शटल सेवा',
           'विनम्र व अनुभवी ड्राइवर',
           'ऑन-कॉल इवेंट कोऑर्डिनेशन',
-        ],
-      },
-      8: {
-        title: 'एयरपोर्ट, रेलवे और बस-स्टैंड पिकअप',
-        route: '24/7 सेवा · ओंगोल, विजयवाड़ा व हैदराबाद',
-        duration: 'तुरंत उपलब्ध',
-        vehicle: 'इनोवा क्रिस्टा · अर्टिगा · इटियोस',
-        caption:
-          'सुबह 4 बजे एयरपोर्ट ड्रॉप हो या रात को रेलवे स्टेशन पिकअप — हमेशा तैयार एसी कारें।',
-        highlights: [
-          'ओंगोल स्टेशन व बस-स्टैंड तुरंत सेवा',
-          'सुबह 4 बजे एयरपोर्ट ड्रॉप',
-          'फ्लाइट/ट्रेन देरी पर प्रतीक्षा',
-          'साफ-सुथरा कूल एसी केबिन',
         ],
       },
     },
@@ -912,12 +985,12 @@ export const COPY: Record<Lang, SiteCopy> = {
       kmUnit: 'किमी',
       stops: ['ओंगोल', 'विजयवाड़ा', 'श्रीशैलम', 'तिरुपति', 'अरुणाचलम', 'ऑल इंडिया'],
       stopSubtitles: [
-        '12+1 सीटर एसी फोर्स टेम्पो ट्रैवलर व एसी कारों के साथ रेलवे स्टेशन, बस-स्टैंड या ओंगोल में कहीं से भी तुरंत पिकअप।',
-        'कृष्णा नदी किनारे कनकदुर्गा मंदिर, अमरावती और गन्नवरम एयरपोर्ट के लिए सीधी NH-16 सेवा।',
-        'अनुभवी घाट-रोड ड्राइवरों के साथ नल्लमला पहाड़ियों से श्रीशैलम, महानंदी और यागंती की सुरक्षित तीर्थयात्रा।',
-        'तिरुमला तिरुपति, पद्मावती अम्मावारी और काणिपाकम दर्शन के लिए आरामदायक रात्रि एसी यात्रा।',
-        'पूर्णिमा गिरिवलम, अरुणाचलम मंदिर, कांचीपुरम व वेल्लोर गोल्डन टेम्पल के लिए इंटरस्टेट एसी टेम्पो यात्रा।',
-        'केरल, शिरडी, वाराणसी और पूरे भारत के कस्टम फैमिली टूर के लिए ऑल-इंडिया परमिट।',
+        '12+1 सीटर एसी फोर्स टेम्पो ट्रैवलर व एसी कारों के साथ ओंगोल में कहीं से भी तुरंत पिकअप।',
+        'कनकदुर्गा मंदिर, पेनुगंचिप्रोलु, अमरावती अमरलिंगेश्वर व गन्नवरम एयरपोर्ट के लिए सीधी सेवा।',
+        'हर माह लगभग 20 श्रीशैलम यात्राएँ — महानंदी, यागंती, अहोबिलम, ब्रह्ममगारी मठ, जोगुलम्बा व मंत्रालयम।',
+        'तिरुमला मंदिर, पद्मावती अम्मावारी व तलकोना जंगल दर्शन के लिए एसी टेम्पो यात्रा।',
+        'अरुणाचलम, कांचीपुरम, श्रीपुरम गोल्डन टेम्पल, मदुरै, कन्याकुमारी, रामेश्वरम, पलानी व चिदंबरम।',
+        'द्वारका तिरुमला, अन्नवरम, पुडुचेरी, नागोर–वेलंकन्नी, केरल, बेंगलुरु व कर्नाटक परमिट।',
       ],
       stopDurations: ['प्रस्थान केंद्र', '~3 घंटे', '~4.5 घंटे', '~5 घंटे', '~8.5 घंटे', 'मल्टी-डे'],
       routeAction: 'रूट गाइड देखें',
@@ -941,7 +1014,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           title: 'ओंगोल में समय पर पिकअप',
-          desc: 'अनुभवी और विनम्र ड्राइवर समय पर रेलवे स्टेशन, बस-स्टैंड या ओंगोल में कहीं से भी पिकअप करते हैं।',
+          desc: 'अनुभवी और विनम्र ड्राइवर समय पर ओंगोल में कहीं से भी पिकअप करते हैं।',
         },
         {
           title: 'सुखद दर्शन और सुरक्षित वापसी',
@@ -972,7 +1045,7 @@ export const COPY: Record<Lang, SiteCopy> = {
           capacity: '12 यात्री + ड्राइवर',
           tagline: 'फोर्स ट्रैवलर · एसी + एलईडी टीवी',
           description:
-            'तीर्थयात्रा, बड़े परिवार और ऑल-इंडिया टूर के लिए हमारी सबसे लोकप्रिय एसी टेम्पो ट्रैवलर। भरपूर लेगरूम और शानदार कूलिंग।',
+            'तीर्थयात्रा, बड़े परिवार और ऑल-इंडिया टूर के लिए हमारी सबसे लोकप्रिय एसी टेम्पो ट्रैवलर।',
           specs: [
             'डुअल-ज़ोन रूफ एसी',
             'एलईडी टीवी व म्यूजिक सिस्टम',
@@ -981,7 +1054,7 @@ export const COPY: Record<Lang, SiteCopy> = {
             'पर्दे व रीडिंग लाइट्स',
             'ऑल-इंडिया टूरिस्ट परमिट',
           ],
-          idealFor: 'श्रीशैलम · तिरुपति · अरुणाचलम · शादी · ऑल-इंडिया टूर',
+          idealFor: 'श्रीशैलम · तिरुपति · अरुणाचलम · केरल · कर्नाटक · शादी',
         },
         'tempo-interior': {
           label: 'लक्ज़री केबिन',
@@ -1004,16 +1077,16 @@ export const COPY: Record<Lang, SiteCopy> = {
           capacity: '4 से 7 यात्री',
           tagline: 'इनोवा क्रिस्टा · अर्टिगा · इटियोस',
           description:
-            'विजयवाड़ा और हैदराबाद एयरपोर्ट ड्रॉप/पिकअप, रेलवे स्टेशन सेवा और बिजनेस ट्रिप्स के लिए 24 घंटे उपलब्ध निजी कारें।',
+            'विजयवाड़ा, हैदराबाद (RGIA) और बेंगलुरु (BLR) एयरपोर्ट ड्रॉप/पिकअप व बिजनेस ट्रिप्स के लिए 24 घंटे उपलब्ध निजी कारें।',
           specs: [
             'इनोवा क्रिस्टा · अर्टिगा · इटियोस',
             'बढ़िया केबिन एसी',
             '24/7 सुबह जल्दी पिकअप',
-            'एयरपोर्ट व ट्रेन ट्रैकिंग',
+            'एयरपोर्ट ट्रैकिंग',
             'सही व स्पष्ट बिलिंग',
             'विनम्र हाईवे ड्राइवर',
           ],
-          idealFor: 'एयरपोर्ट ट्रांसफर · बिजनेस ट्रिप · स्टेशन पिकअप',
+          idealFor: 'एयरपोर्ट ट्रांसफर · बिजनेस ट्रिप · दर्शन',
         },
       },
     },
@@ -1062,5 +1135,355 @@ export const COPY: Record<Lang, SiteCopy> = {
     preloaderSub: 'पूरे भारत में एसी टेम्पो और कार सेवाएँ',
     preloaderSkip: 'स्किप करने के लिए कहीं भी टैप करें',
   },
-};
 
+  ta: {
+    brandName: 'ஸ்ரீ சாய் டிராவல்ஸ்',
+    brandSub: 'ஓங்கோல் · 30+ ஆண்டுகள் அனுபவம்',
+    brandSubShort: 'ஓங்கோல் · 30+ ஆண்டுகள்',
+    callNow: 'அழைக்கவும்',
+    whatsapp: 'வாட்ஸ்அப்',
+    whatsappQuote: 'வாட்ஸ்அப்பில் விலை கேட்க',
+    viewTrips: 'பயணங்களைப் பார்க்க',
+    explore: 'பார்க்க',
+    nav: {
+      journeys: 'பயணங்கள்',
+      fleet: 'வாகனங்கள்',
+      album: 'புகைப்பட ஆல்பம்',
+      howItWorks: 'முன்பதிவு முறை',
+      reviews: 'மதிப்புரைகள்',
+    },
+    mobileBadge: '5.0 கூகுள் மதிப்பீடு',
+    heroEyebrow: 'ஓங்கோல் · ஆந்திர பிரதேசம் · ஆல்-இந்தியா பர்மிட்',
+    heroTitleStart: 'இந்தியா முழுவதும் உங்கள் நம்பகமான',
+    heroTitleAccent: 'டெம்போ & கார்',
+    heroTitleEnd: 'பயணத் துணை.',
+    heroDescPrefix: 'ஓங்கோலில் இருந்து 30+ ஆண்டுகள் நம்பகமான பயணம் — ',
+    heroDescBold: '12+1 சீட்டர் ஏசி போர்ஸ் டெம்போ டிராவலர் (டிவியுடன்)',
+    heroDescSuffix:
+      ' மற்றும் ஏசி கார்கள். ஸ்ரீசைலம், திருப்பதி, அருணாசலம், புதுச்சேரி, நாகூர்–வேளாங்கண்ணி, கேரளா, கர்நாடகா, விமான நிலைய பிக்கப் & திருமணங்களுக்கு கிடைக்கும்.',
+    marqueeLabel: 'முக்கிய வழிகள் & பயணங்கள்',
+    marqueeHint: 'நிறுத்த தொட்டுப் பார்க்கவும்',
+    stats: [
+      { value: '30+', label: 'ஆண்டுகள் ஓங்கோல் சேவை' },
+      { value: '5.0 ★', label: 'கூகுள் மதிப்பீடு' },
+      { value: '12+1', label: 'சீட்டர் ஏசி டெம்போ + கார்கள்' },
+      { value: '24 / 7', label: 'ஆல்-இந்தியா & விமான நிலைய சேவை' },
+    ],
+    galleryEyebrow: 'பயணத் தொகுப்பு',
+    galleryTitleStart: 'நாங்கள் நடத்தும் முக்கிய',
+    galleryTitleAccent: 'யாத்திரை & சுற்றுலாக்கள்.',
+    galleryDesc:
+      'ஆந்திரா, தெலங்கானா, தமிழ்நாடு, கர்நாடகா, கேரளா & ஆல்-இந்தியா வழிகளின் விவரங்களை அறிய எந்தப் பயணத்தையும் தட்டவும்.',
+    showFewer: 'குறைவாகக் காட்டு',
+    viewMore: (count) => `மேலும் ${count} பயணங்களைக் காட்டு`,
+    categories: {
+      All: 'அனைத்தும்',
+      Pilgrimage: 'புனித யாத்திரை',
+      'All-India': 'ஆல்-இந்தியா',
+      Events: 'திருமணங்கள் & விழாக்கள்',
+      Transfers: 'விமான நிலைய சேவை',
+      'Our Fleet': 'எங்கள் வாகனங்கள்',
+      'Client Trips': 'வாடிக்கையாளர் பயணங்கள்',
+    },
+    journeys: {
+      1: {
+        title: 'ஸ்ரீசைலம், மகாநந்தி & யாகந்தி',
+        route: 'ஓங்கோல் → நல்லமலை & ராயலசீமா',
+        duration: '2 – 3 நாட்கள்',
+        vehicle: '12+1 சீட்டர் ஏசி டெம்போ டிராவலர்',
+        caption:
+          'மாதம் சுமார் 20 ஸ்ரீசைலம் பயணங்கள் — மகாநந்தி, யாகந்தி, அஹோபிலம், பிரம்மம்காரி மடம், ஜோகுலாம்பா சக்தி பீடம் & மந்திராலயம் தரிசனம்.',
+        highlights: [
+          'ஸ்ரீசைலம் (மாதம் ~20 பயணங்கள்)',
+          'மகாநந்தி, யாகந்தி & அஹோபிலம்',
+          'பிரம்மம்காரி மடம் & ஜோகுலாம்பா சக்தி பீடம்',
+          'மந்திராலயம் ராகவேந்திர சுவாமி கோவில்',
+        ],
+      },
+      2: {
+        title: 'திருமலை திருப்பதி',
+        route: 'ஓங்கோல் → திருமலை & தலகோனா',
+        duration: '1 – 2 நாட்கள்',
+        vehicle: '12+1 சீட்டர் ஏசி டெம்போ டிராவலர்',
+        caption:
+          'திருமலை கோவில் மற்றும் அருகிலுள்ள இடங்கள், பத்மாவதி அம்மன் கோவில் (திருச்சானூர்) & தலகோனா வனப்பகுதிக்கு வசதியான ஏசி டெம்போ சேவை.',
+        highlights: [
+          'திருமலை கோவில் & அருகிலுள்ள இடங்கள்',
+          'பத்மாவதி அம்மன் கோவில் (திருச்சானூர்)',
+          'தலகோனா வனம் & நீர்வீழ்ச்சி',
+          'சவுகரியமான இரவு ஏசி பயணம்',
+        ],
+      },
+      3: {
+        title: 'விஜயவாடா கனகதுர்க்கை கோவில்',
+        route: 'ஓங்கோல் → இந்திரகீலாத்ரி & அமராவதி',
+        duration: 'ஒரே நாளில் திரும்புதல்',
+        vehicle: '12+1 சீட்டர் ஏசி டெம்போ & கார்கள்',
+        caption:
+          'கனகதுர்க்கை கோவில், பெனுகஞ்சிப்ரோலு லட்சுமி திருபதம்மா கோவில் & அமராவதி அமரலிங்கேஸ்வரர் கோவில் ஒரு நாள் தரிசனம்.',
+        highlights: [
+          'விஜயவாடா கனகதுர்க்கை கோவில்',
+          'பெனுகஞ்சிப்ரோலு லட்சுமி திருபதம்மா கோவில்',
+          'அமராவதி அமரலிங்கேஸ்வரர் கோவில்',
+          'ஒரே நாளில் வசதியாக திரும்புதல்',
+        ],
+      },
+      4: {
+        title: 'துவாரகா திருமலை & அன்னவரம்',
+        route: 'ஓங்கோல் → கோதாவரி கோவில் சுற்றுலா',
+        duration: '2 – 3 நாட்கள்',
+        vehicle: '12+1 சீட்டர் ஏசி டெம்போ டிராவலர்',
+        caption:
+          'துவாரகா திருமலை, அன்னவரம், பிதாபுரம் தத்த பீடம், வாடபள்ளி வெங்கடேஸ்வரர் & திராக்ஷாராமம் கோவில் புனித யாத்திரை.',
+        highlights: [
+          'துவாரகா திருமலை & அன்னவரம்',
+          'பிதாபுரம் தத்த பீடம்',
+          'வாடபள்ளி வெங்கடேஸ்வரர் கோவில்',
+          'திராக்ஷாராமம் பஞ்சாராம கோவில்',
+        ],
+      },
+      5: {
+        title: 'அருணாசலம் & காஞ்சிபுரம் யாத்திரை',
+        route: 'ஓங்கோல் → தமிழ்நாடு கோவில் சுற்றுலா',
+        duration: '3 – 6 நாட்கள்',
+        vehicle: '12+1 சீட்டர் ஏசி டெம்போ டிராவலர்',
+        caption:
+          'அருணாசலம், காஞ்சிபுரம், ஸ்ரீபுரம் தங்கக் கோவில், மதுரை மீனாட்சி, கன்னியாகுமரி, ராமேஸ்வரம், பழனி & சிதம்பரம் கோவில் யாத்திரை.',
+        highlights: [
+          'அருணாசலம், காஞ்சிபுரம் & ஸ்ரீபுரம் தங்கக் கோவில்',
+          'மதுரை மீனாட்சி & ராமேஸ்வரம்',
+          'கன்னியாகுமரி சூரிய உதயம் & முக்கடல் சங்கமம்',
+          'பழனி & சிதம்பரம் நடராஜர் கோவில்',
+        ],
+      },
+      6: {
+        title: 'கேரளா பேக்வாட்டர்ஸ் & மூணார்',
+        route: 'ஓங்கோல் → திருவனந்தபுரம் · மூணார் · வயநாடு',
+        duration: '5 – 8 நாட்கள்',
+        vehicle: '12+1 சீட்டர் ஏசி டெம்போ டிராவலர்',
+        caption:
+          'கேரளா பேக்வாட்டர்ஸ், மூணார், அனந்த பத்மநாபசுவாமி கோவில், குருவாயூர், வர்கலா, வயநாடு, ஆலப்புழா & தேக்கடி சுற்றுலா.',
+        highlights: [
+          'கேரளா பேக்வாட்டர்ஸ், ஆலப்புழா & தேக்கடி',
+          'மூணார் மலை, வயநாடு & வர்கலா',
+          'அனந்த பத்மநாபசுவாமி கோவில் (திருவனந்தபுரம்)',
+          'குருவாயூர் ஸ்ரீ கிருஷ்ணர் கோவில் (திருச்சூர்)',
+        ],
+      },
+      7: {
+        title: 'ஹைதராபாத் & விமான நிலையம்',
+        route: 'முதன்மை: 24/7 RGIA விமான நிலைய பிக்கப்/டிராப்',
+        duration: 'எப்போதும் / 1 – 2 நாட்கள்',
+        vehicle: 'இன்னோவா கிரிஸ்டா · எர்டிகா · எட்டியோஸ் · டெம்போ',
+        caption:
+          'முதன்மையாக 24/7 ஷம்ஷாபாத் (RGIA) விமான நிலைய பிக்கப் & டிராப். கோரிக்கையின் பேரில் ஹைதராபாத் சுற்றுலாவும் ஏற்பாடு செய்யப்படும்.',
+        highlights: [
+          'முதன்மை: 24/7 RGIA விமான நிலைய பிக்கப்/டிராப்',
+          'விமான தாமதத்திற்கும் காத்திருப்பு வசதி',
+          'ஏசி கார்கள் & 12+1 சீட்டர் டெம்போ',
+          'கோரிக்கையின் பேரில் ஹைதராபாத் சுற்றுலா',
+        ],
+      },
+      8: {
+        title: 'பெங்களூரு விமான நிலையம் & கர்நாடகா',
+        route: 'முதன்மை: 24/7 BLR விமான நிலைய பிக்கப்/டிராப்',
+        duration: 'எப்போதும் / 3 – 7 நாட்கள்',
+        vehicle: 'ஏசி கார்கள் & 12+1 சீட்டர் டெம்போ',
+        caption:
+          'முதன்மையாக 24/7 கெம்பேகவுடா (BLR) விமான நிலைய பிக்கப் & டிராப். கோரிக்கையின் பேரில் மைசூர், கூர்க், மங்களூரு, உடுப்பி, குக்கே சுப்ரமண்யா, தர்மஸ்தலா, கோகர்ணா, தண்டேலி, முருதேஷ்வர் & சிருங்கேரி.',
+        highlights: [
+          'முதன்மை: 24/7 BLR விமான நிலைய பிக்கப்/டிராப்',
+          'மைசூர், கூர்க், மங்களூரு & உடுப்பி',
+          'குக்கே சுப்ரமண்யா, தர்மஸ்தலா & சிருங்கேரி',
+          'கோகர்ணா, தண்டேலி & முருதேஷ்வர் கோவில்',
+        ],
+      },
+      9: {
+        title: 'புதுச்சேரி, நாகூர் & வேளாங்கண்ணி',
+        route: 'ஓங்கோல் → புதுச்சேரி · நாகப்பட்டினம்',
+        duration: '2 – 4 நாட்கள்',
+        vehicle: '12+1 சீட்டர் ஏசி டெம்போ டிராவலர்',
+        caption:
+          'புதுச்சேரி (பாண்டிச்சேரி) சுற்றுலாத் தலங்கள், நாகூர் தர்கா, நாகப்பட்டினம் & வேளாங்கண்ணி மாதா ஆலயப் பயணம்.',
+        highlights: [
+          'புதுச்சேரி (பாண்டிச்சேரி) & அருகிலுள்ள இடங்கள்',
+          'நாகூர் தர்கா',
+          'நாகப்பட்டினம் கடற்கரை',
+          'வேளாங்கண்ணி மாதா ஆலயம்',
+        ],
+      },
+      10: {
+        title: 'திருமணங்கள் & குடும்ப விழாக்கள்',
+        route: 'ஓங்கோல் & பிரகாசம் மாவட்டம்',
+        duration: 'தேவைக்கேற்ப',
+        vehicle: '12+1 சீட்டர் டெம்போ வாகனங்கள்',
+        caption:
+          'திருமணம், வரவேற்பு மற்றும் விருந்தினர் அழைத்துவர நேரத்திற்கு வரும் டெம்போ & கார் சேவைகள்.',
+        highlights: [
+          'பல டெம்போ & கார் ஒருங்கிணைப்பு',
+          'விருந்தினர் பிக்கப் & ஷட்டில் சேவை',
+          'அனுபவமான பணிவான ஓட்டுநர்கள்',
+          'நேரடி ஒருங்கிணைப்பு',
+        ],
+      },
+    },
+    highway: {
+      eyebrow: 'வழித்தட வரைபடம்',
+      titleStart: 'ஓங்கோலில் இருந்து',
+      titleAccent: 'இந்தியா முழுவதும்.',
+      approaching: 'தற்போதைய இடம்',
+      odometer: 'பயண தூரம்',
+      kmUnit: 'கி.மீ',
+      stops: ['ஓங்கோல்', 'விஜயவாடா', 'ஸ்ரீசைலம்', 'திருப்பதி', 'அருணாசலம்', 'ஆல் இந்தியா'],
+      stopSubtitles: [
+        '12+1 சீட்டர் ஏசி போர்ஸ் டெம்போ டிராவலர் மற்றும் ஏசி கார்களுடன் ஓங்கோலில் எங்கிருந்தும் உடனடி சேவை.',
+        'கனகதுர்க்கை கோவில், பெனுகஞ்சிப்ரோலு, அமராவதி & கன்னவரம் விமான நிலைய நேரடி சேவை.',
+        'மாதம் ~20 ஸ்ரீசைலம் பயணங்கள் — மகாநந்தி, யாகந்தி, அஹோபிலம், பிரம்மம்காரி மடம், ஜோகுலாம்பா & மந்திராலயம்.',
+        'திருமலை கோவில், பத்மாவதி அம்மன் & தலகோனா வனப்பகுதி தரிசனத்திற்கு ஏசி டெம்போ.',
+        'அருணாசலம், காஞ்சிபுரம், ஸ்ரீபுரம் தங்கக் கோவில், மதுரை, கன்னியாகுமரி, ராமேஸ்வரம், பழனி & சிதம்பரம்.',
+        'துவாரகா திருமலை, அன்னவரம், புதுச்சேரி, நாகூர்–வேளாங்கண்ணி, கேரளா, பெங்களூரு & கர்நாடகா பர்மிட்.',
+      ],
+      stopDurations: ['தொடக்கம்', '~3 மணி', '~4.5 மணி', '~5 மணி', '~8.5 மணி', 'பல நாட்கள்'],
+      routeAction: 'வழி விவரம்',
+      quoteAction: 'பயணம் திட்டமிடு',
+      scrollHint: 'வழியைக் காண ஸ்க்ரோல் செய்யவும்',
+    },
+    timeline: {
+      eyebrow: 'எளிய முன்பதிவு',
+      titleStart: 'உங்கள் ஒவ்வொரு பயணமும்',
+      titleAccent: 'எங்கள் பொறுப்பு.',
+      desc: 'ஓங்கோலில் உங்கள் முதல் அழைப்பிலிருந்து பாதுகாப்பாக வீடு திரும்பும் வரை அனைத்தும் நேரடியாக கவனிக்கப்படும்.',
+      badge: '24/7 சேவை · உடனடி உறுதிப்படுத்தல்',
+      steps: [
+        {
+          title: 'உங்கள் வழி மற்றும் எண்ணிக்கையைச் சொல்லுங்கள்',
+          desc: '1 முதல் 12 பயணிகளுக்கு எங்கு, எப்போது செல்ல வேண்டும் என அழைப்பு அல்லது வாட்ஸ்அப்பில் கூறுங்கள்.',
+        },
+        {
+          title: 'சுத்தமான வாகனம் & தெளிவான விலை',
+          desc: 'மறைமுகக் கட்டணம் ஏதுமின்றி ஏசி டெம்போ அல்லது காருக்கு வெளிப்படையான கட்டணம் உடனடியாக வழங்கப்படும்.',
+        },
+        {
+          title: 'ஓங்கோலில் நேரத்திற்கு பிக்கப்',
+          desc: 'அனுபவம் வாய்ந்த ஓட்டுநர் ஓங்கோலில் நீங்கள் சொல்லும் இடத்திற்கு நேரத்திற்கு வருவார்.',
+        },
+        {
+          title: 'மகிழ்ச்சியான தரிசனம் & பாதுகாப்பான திரும்புதல்',
+          desc: 'ஏசி, டிவி மற்றும் சாய்வு இருக்கைகளுடன் நிம்மதியான பயணம் மேற்கொண்டு வீடு திரும்புங்கள்.',
+        },
+      ],
+    },
+    album: {
+      eyebrowPrefix: 'முழு புகைப்படத் தொகுப்பு',
+      photosWord: 'புகைப்படங்கள்',
+      titleStart: 'வாடிக்கையாளர் பயணங்கள் &',
+      titleAccent: 'வாகன ஆல்பம்.',
+      desc: 'எங்கள் புனித யாத்திரைகள், குடும்ப சுற்றுலாக்கள் மற்றும் வாகனப் புகைப்படங்களைப் பாருங்கள்.',
+      showing: (shown, total) => `${total} இல் ${shown} புகைப்படங்கள்`,
+      loadMore: 'மேலும் புகைப்படங்கள்',
+      showLess: 'குறைவாகக் காட்டு',
+      openFilmstrip: 'முழு ஆல்பம் திறக்க',
+    },
+    fleet: {
+      eyebrow: 'எங்கள் வாகனங்கள்',
+      titleStart: 'வசதியான &',
+      titleAccent: 'பாதுகாப்பான',
+      titleEnd: 'பயணத்திற்கு.',
+      idealForLabel: 'ஏற்றவை',
+      items: {
+        'tempo-12': {
+          label: '12+1 சீட்டர் டெம்போ',
+          capacity: '12 பயணிகள் + ஓட்டுநர்',
+          tagline: 'போர்ஸ் டிராவலர் · ஏசி + எல்இடி டிவி',
+          description:
+            'புனித யாத்திரைகள், பெரிய குடும்பங்கள் மற்றும் ஆல்-இந்தியா சுற்றுலாக்களுக்கான விசாலமான ஏசி டெம்போ டிராவலர்.',
+          specs: [
+            'டூயல்-ஸோன் ரூஃப் ஏசி',
+            'எல்இடி டிவி & ஆடியோ',
+            'புஷ்-பேக் இருக்கைகள்',
+            'லக்கேஜ் கேரியர்',
+            'திரைச்சீலைகள் & விளக்குகள்',
+            'ஆல்-இந்தியா டூரிஸ்ட் பர்மிட்',
+          ],
+          idealFor: 'ஸ்ரீசைலம் · திருப்பதி · அருணாசலம் · கேரளா · கர்நாடகா · திருமணம்',
+        },
+        'tempo-interior': {
+          label: 'சொகுசு கேபின்',
+          capacity: '12 பயணிகள் + ஓட்டுநர்',
+          tagline: 'சுத்தமான டூ-டோன் லெதர் இருக்கைகள்',
+          description:
+            'நீண்ட பயணங்களில் சோர்வின்றி செல்ல வசதியான சாய்வு இருக்கைகள், திரைச்சீலைகள் மற்றும் மூத்தோருக்கு எளிதான நுழைவுப் படி.',
+          specs: [
+            'சாய்வு இருக்கைகள்',
+            'சுத்தப்படுத்தப்பட்ட கேபின்',
+            'ஜன்னல் திரைச்சீலைகள்',
+            'லக்கேஜ் ரேக்',
+            'மொபைல் சார்ஜிங்',
+            'மூத்தோருக்கு எளிய நுழைவு',
+          ],
+          idealFor: 'குடும்ப சுற்றுலா · மூத்தோர் யாத்திரை',
+        },
+        cars: {
+          label: 'ஏசி கார்கள்',
+          capacity: '4 முதல் 7 பயணிகள்',
+          tagline: 'இன்னோவா கிரிஸ்டா · எர்டிகா · எட்டியோஸ்',
+          description:
+            'விஜயவாடா, ஹைதராபாத் (RGIA) மற்றும் பெங்களூரு (BLR) விமான நிலைய பிக்கப்/டிராப் மற்றும் குடும்பப் பயணங்களுக்கு 24/7 கார்கள்.',
+          specs: [
+            'இன்னோவா கிரிஸ்டா · எர்டிகா · எட்டியோஸ்',
+            'குளிர்ந்த ஏசி கேபின்',
+            '24/7 அதிகாலை சேவை',
+            'விமான நிலைய கண்காணிப்பு',
+            'வெளிப்படையான கட்டணம்',
+            'அனுபவமான ஓட்டுநர்கள்',
+          ],
+          idealFor: 'விமான நிலையம் · வணிகப் பயணம் · தரிசனம்',
+        },
+      },
+    },
+    reviews: {
+      eyebrow: 'வாடிக்கையாளர் நம்பிக்கை',
+      titleStart: 'ஓங்கோல் குடும்பங்களின்',
+      titleAccent: 'நம்பகமான',
+      titleEnd: 'பயணச் சேவை.',
+      verifiedGoogle: 'கூகுள் மேப்ஸ் மதிப்பீடு',
+      readReviews: 'மதிப்புரைகள்',
+      writeReview: 'மதிப்புரை எழுத',
+      ownerBadge: 'உரிமையாளர் & வாகனம்',
+      ownerEyebrow: 'உரிமையாளர் & தலைமை ஓட்டுநர்',
+      ownerTitleStart: 'நேரடியாக',
+      ownerTitleAccent: 'வாசு அவர்கள்',
+      ownerTitleEnd: '& குழுவினர் சேவை.',
+      ownerDesc:
+        'ஓங்கோலில் ஸ்ரீ சாய் டிராவல்ஸ் முன்பதிவு செய்யும்போது இடைத்தரகர்கள் இன்றி நேரடியாக உரிமையாளரிடமே பேசுகிறீர்கள்.',
+      ownerChips: [
+        'நேரடி உரிமையாளர் முன்பதிவு',
+        'மலைப்பாதை நிபுணர்கள்',
+        'உண்மையான வாகனம் — AP16 TQ 1010',
+        'மறைமுகக் கட்டணம் இல்லை',
+      ],
+    },
+    cta: {
+      badge: '24 மணி நேரமும் திறந்திருக்கும் · ஓங்கோல் முதல் இந்தியா முழுவதும்',
+      titleStart: 'நீங்கள் எங்கு செல்ல விரும்பினாலும்,',
+      titleAccent: 'பாதுகாப்பாக அழைத்துச் செல்வோம்.',
+      desc: 'நேர்மையான கட்டணம் மற்றும் உடனடி வாகன விவரங்களுக்கு எங்கள் ஓங்கோல் அலுவலகத்தைத் தொடர்பு கொள்ளவும்.',
+    },
+    waMessages: {
+      general:
+        'வணக்கம் ஸ்ரீ சாய் டிராவல்ஸ், டெம்போ டிராவலர் / கார் முன்பதிவு விவரம் வேண்டும்.',
+      fleet: (name) =>
+        `வணக்கம் ஸ்ரீ சாய் டிராவல்ஸ், ${name} கட்டண விவரம் வேண்டும்.`,
+      owner:
+        'வணக்கம் வாசு / ஸ்ரீ சாய் டிராவல்ஸ், டெம்போ / கார் முன்பதிவு செய்ய வேண்டும்.',
+      photo: (title) =>
+        `வணக்கம் ஸ்ரீ சாய் டிராவல்ஸ், உங்கள் ஆல்பத்தில் "${title}" பார்த்தேன், கட்டணம் தெரிவிக்கவும்.`,
+    },
+    preloaderLocation: 'ஓங்கோல் · ஆந்திர பிரதேசம்',
+    preloaderTrust: '30+ ஆண்டுகள் நம்பிக்கை',
+    preloaderWelcome: 'வரவேற்கிறோம்',
+    preloaderCity: 'ஓங்கோல்',
+    preloaderSub: 'இந்தியா முழுவதும் ஏசி டெம்போ & கார் சேவைகள்',
+    preloaderSkip: 'தவிர்க்க எங்கும் தட்டவும்',
+  },
+};

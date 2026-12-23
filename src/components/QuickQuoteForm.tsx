@@ -35,7 +35,8 @@ function formatReadableDate(iso: string, lang: Lang): string {
   const [y, m, d] = iso.split('-').map(Number);
   if (!y || !m || !d) return iso;
   const dateObj = new Date(y, m - 1, d);
-  const locale = lang === 'te' ? 'te-IN' : lang === 'hi' ? 'hi-IN' : 'en-IN';
+  const locale =
+    lang === 'te' ? 'te-IN' : lang === 'hi' ? 'hi-IN' : lang === 'ta' ? 'ta-IN' : 'en-IN';
   return dateObj.toLocaleDateString(locale, {
     day: 'numeric',
     month: 'short',

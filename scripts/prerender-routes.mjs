@@ -79,7 +79,7 @@ const ROUTES = [
     name: 'Srisailam Tempo',
     title: 'Ongole to Srisailam Tempo — Sri Sai Travels',
     description:
-      '12+1 Seater AC Tempo Traveller from Ongole to Srisailam, Mahanandi & Yaganti with ghat-road drivers. Call +91 94925 49639.',
+      '~20 monthly trips from Ongole to Srisailam, Mahanandi, Yaganti, Ahobilam, Brahmamgari Matham, Jogulamba & Mantralayam. Call +91 94925 49639.',
     heading: 'Ongole to Srisailam, Mahanandi & Yaganti Tempo Traveller',
   },
   {
@@ -87,23 +87,23 @@ const ROUTES = [
     name: 'Tirupati Tempo',
     title: 'Ongole to Tirupati Tempo — Sri Sai Travels',
     description:
-      'Overnight 12+1 Seater AC Tempo Traveller and cars from Ongole to Tirumala Tirupati & Kanipakam. Call +91 94925 49639.',
-    heading: 'Ongole to Tirumala Tirupati & Kanipakam Tempo Traveller',
+      'Overnight 12+1 Seater AC Tempo Traveller and cars from Ongole to Tirumala, Padmavathi Ammavari Temple & Talakona Forest. Call +91 94925 49639.',
+    heading: 'Ongole to Tirumala Tirupati & Talakona Tempo Traveller',
   },
   {
     slug: 'vijayawada-hyderabad-car-tempo-ongole',
     name: 'Vijayawada & Hyderabad',
     title: 'Ongole to Vijayawada & Hyderabad — Sri Sai Travels',
     description:
-      '24/7 AC cars & Tempo Travellers from Ongole to Vijayawada, Gannavaram Airport, Hyderabad & RGIA. Call +91 94925 49639.',
-    heading: 'Ongole to Vijayawada, Hyderabad & Airport Pickup/Drop',
+      'Vijayawada Kanaka Durga, Penuganchiprolu, Amaravathi, Dwaraka Tirumala, Annavaram & 24/7 Hyderabad (RGIA) airport transfers. Call +91 94925 49639.',
+    heading: 'Ongole to Vijayawada, Godavari Temples & Hyderabad Airport',
   },
   {
     slug: 'all-india-tempo-traveller-ongole',
     name: 'All-India Tours',
     title: 'All-India Tempo Tours — Sri Sai Travels Ongole',
     description:
-      'All-India 12+1 AC Tempo Traveller tours from Ongole to Arunachalam, Kerala, Shirdi & Varanasi. Call +91 94925 49639.',
+      'All-India 12+1 AC Tempo tours from Ongole to Arunachalam, Madurai, Rameswaram, Pondicherry, Nagore–Velankanni, Kerala & Karnataka. Call +91 94925 49639.',
     heading: 'All-India Tempo Traveller Packages from Ongole',
   },
 ];

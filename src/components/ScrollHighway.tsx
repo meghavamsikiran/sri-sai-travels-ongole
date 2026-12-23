@@ -177,6 +177,15 @@ const RADAR_LABELS: Record<
     shirdiNorth: 'शिरडी / उत्तर भारत',
     panIndia: 'ऑल-इंडिया परमिट',
   },
+  ta: {
+    header: 'ஆந்திரா & தென்னிந்தியா',
+    bay: 'வங்காள விரிகுடா',
+    hyderabad: 'ஹைதராபாத்',
+    chennai: 'சென்னை',
+    kerala: 'கேரளா',
+    shirdiNorth: 'ஷீரடி / வட இந்தியா',
+    panIndia: 'ஆல்-இந்தியா பர்மிட்',
+  },
 };
 
 function formatKmLabel(kmValue: number, kmUnit: string, isOrigin: boolean, isPlus: boolean): string {
@@ -816,7 +825,9 @@ export const ScrollHighway = memo(function ScrollHighway({
                           ? 'అరుణాచలం'
                           : lang === 'hi'
                             ? 'अरुणाचलम'
-                            : 'ARUNACHALAM'
+                            : lang === 'ta'
+                              ? 'அருணாசலம்'
+                              : 'ARUNACHALAM'
                         : lang === 'en'
                           ? stop.name.toUpperCase()
                           : stop.name}

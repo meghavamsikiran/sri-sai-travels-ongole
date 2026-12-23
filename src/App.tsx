@@ -62,7 +62,7 @@ export default function App() {
   const [lang, setLang] = useState<Lang>(() => {
     try {
       const saved = window.localStorage.getItem('sst_lang');
-      if (saved === 'en' || saved === 'te' || saved === 'hi') return saved;
+      if (saved === 'en' || saved === 'te' || saved === 'hi' || saved === 'ta') return saved;
     } catch {
       // ignore storage errors
     }

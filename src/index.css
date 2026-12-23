@@ -15,7 +15,7 @@
   html {
     background-color: var(--bg-espresso);
     color: #FAF3EC;
-    font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', 'Noto Sans Devanagari', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -26,6 +26,10 @@
 
   html[lang='hi'] {
     font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  html[lang='ta'] {
+    font-family: 'Noto Sans Tamil', 'Plus Jakarta Sans', sans-serif;
   }
 
   body {
@@ -48,13 +52,14 @@
 }
 
 .font-display {
-  font-family: 'Cormorant Garamond', 'Noto Sans Telugu', 'Noto Sans Devanagari', Georgia, serif;
+  font-family: 'Cormorant Garamond', 'Noto Sans Telugu', 'Noto Sans Devanagari', 'Noto Sans Tamil', Georgia, serif;
 }
 
-/* Keep Telugu and Hindi display headings crisp, upright, and spacious */
+/* Keep Telugu, Hindi, and Tamil display headings crisp, upright, and spacious */
 html[lang='te'] .font-display,
-html[lang='hi'] .font-display {
-  font-family: 'Noto Sans Telugu', 'Noto Sans Devanagari', sans-serif;
+html[lang='hi'] .font-display,
+html[lang='ta'] .font-display {
+  font-family: 'Noto Sans Telugu', 'Noto Sans Devanagari', 'Noto Sans Tamil', sans-serif;
   font-style: normal;
   line-height: 1.24;
   letter-spacing: 0;
@@ -64,8 +69,13 @@ html[lang='hi'] .font-display {
   font-family: 'Noto Sans Devanagari', 'Noto Sans Telugu', sans-serif;
 }
 
+html[lang='ta'] .font-display {
+  font-family: 'Noto Sans Tamil', 'Plus Jakarta Sans', sans-serif;
+}
+
 html[lang='te'] .font-display em,
-html[lang='hi'] .font-display em {
+html[lang='hi'] .font-display em,
+html[lang='ta'] .font-display em {
   font-style: normal;
 }
 

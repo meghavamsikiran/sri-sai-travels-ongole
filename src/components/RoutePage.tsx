@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
-import { ArrowRight, Check, Clock, MapPin, Navigation, Phone, Route } from 'lucide-react';
+import { ArrowRight, Check, Clock, MapPin, Phone, Route } from 'lucide-react';
 import { JOURNEYS, PHONE_LINK, waUrl } from '../data/siteData';
 import { ROUTE_GUIDES, SITE_URL, type RouteGuide } from '../data/routes';
 import { COPY, type Lang } from '../data/translations';
 import { BOOKING_DETAILS, UI_COPY } from '../data/uiCopy';
 import { trackEvent } from '../utils/track';
-import { WhatsAppGlyph } from './Icons';
+import { DirectionsGlyph, WhatsAppGlyph } from './Icons';
 import { SiteFooter } from './SiteFooter';
 
 interface RoutePageProps {
@@ -123,7 +123,7 @@ export function RoutePage({ route, lang, onNavigate }: RoutePageProps) {
                 aria-label={ui.aria.openDirectionsFor(route.title[lang])}
                 className="inline-flex items-center gap-2 rounded-full border border-[#E28F6E]/45 bg-[#E28F6E]/10 px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#F4C9B6] uppercase transition hover:border-[#E28F6E] hover:bg-[#E28F6E]/20"
               >
-                <Navigation className="h-4 w-4" aria-hidden="true" />
+                <DirectionsGlyph className="h-4 w-4" />
                 <span>{ui.aria.routeDirections}</span>
               </a>
             )}

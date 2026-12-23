@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Check, MapPin, Navigation, Phone, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, MapPin, Phone, X } from 'lucide-react';
 import { PHONE_LINK, waUrl } from '../data/siteData';
 import { COPY, type Lang } from '../data/translations';
 import { UI_COPY } from '../data/uiCopy';
 import { trackEvent } from '../utils/track';
-import { WhatsAppGlyph } from './Icons';
+import { DirectionsGlyph, WhatsAppGlyph } from './Icons';
 
 export interface AlbumPhoto {
   id: string;
@@ -270,7 +270,7 @@ export function GalleryLightbox({
                     aria-label={aria.openDirectionsFor(current.title)}
                     className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E28F6E]/40 bg-[#E28F6E]/10 px-5 py-2.5 text-xs font-semibold tracking-[0.12em] text-[#F4C9B6] uppercase transition hover:border-[#E28F6E] hover:bg-[#E28F6E]/20"
                   >
-                    <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
+                    <DirectionsGlyph className="h-4 w-4" />
                     <span>{aria.routeDirections}</span>
                   </a>
                 )}

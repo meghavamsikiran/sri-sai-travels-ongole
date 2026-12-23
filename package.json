@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/prerender-routes.mjs",
+    "build": "tsc -b && vite build && node scripts/prerender-routes.mjs && node scripts/verify-site.mjs",
+    "verify": "node scripts/verify-site.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },

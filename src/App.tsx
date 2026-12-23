@@ -9,6 +9,7 @@ import {
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUp,
   ArrowUpRight,
   Check,
   ChevronDown,
@@ -509,6 +510,29 @@ export default function App() {
     </AnimatePresence>
   );
 
+  const dockVisible = pathname === '/' && !hideDock && showMobileDock && !mobileMenuOpen;
+  const showBackToTop = showMobileDock && !mobileMenuOpen && !searchOpen && !lightboxState;
+
+  const backToTopButton = (
+    <button
+      type="button"
+      onClick={() =>
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' })
+      }
+      aria-label={ui.aria.backToTop}
+      title={ui.aria.backToTop}
+      className={`fixed right-4 z-40 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#E28F6E]/45 bg-[#16100D]/92 text-[#F4C9B6] shadow-[0_14px_34px_rgba(0,0,0,0.6)] backdrop-blur-sm transition-all duration-300 hover:border-[#E28F6E] hover:bg-[#E28F6E] hover:text-[#120D0B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E] md:right-6 ${
+        dockVisible ? 'bottom-[calc(max(1rem,env(safe-area-inset-bottom))+64px)]' : 'bottom-safe'
+      } ${
+        showBackToTop
+          ? 'pointer-events-auto translate-y-0 opacity-100'
+          : 'pointer-events-none translate-y-4 opacity-0'
+      }`}
+    >
+      <ArrowUp className="h-4 w-4" aria-hidden="true" />
+    </button>
+  );
+
   // Route Guides
   if (activeRoute) {
     return (
@@ -517,6 +541,7 @@ export default function App() {
         <RoutePage route={activeRoute} lang={lang} onNavigate={navigate} />
         {mobileMenuBackdrop}
         {searchModal}
+        {backToTopButton}
         <GalleryLightbox
           photos={lightboxState?.photos ?? []}
           activeIndex={lightboxState?.index ?? null}
@@ -547,6 +572,7 @@ export default function App() {
         />
         {mobileMenuBackdrop}
         {searchModal}
+        {backToTopButton}
         <GalleryLightbox
           photos={lightboxState?.photos ?? []}
           activeIndex={lightboxState?.index ?? null}
@@ -1585,6 +1611,7 @@ export default function App() {
 
       {mobileMenuBackdrop}
       {searchModal}
+      {backToTopButton}
 
       {/* Floating Action Dock (auto-hides on Route Atlas, footer, and open mobile menu) */}
       <div

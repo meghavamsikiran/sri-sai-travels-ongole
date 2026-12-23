@@ -28,6 +28,7 @@ export const UI_COPY: Record<
       instagram: string;
       googleMaps: string;
       email: string;
+      backToTop: string;
       mapIframeTitle: string;
       selectVehicle: string;
       selectGuests: string;
@@ -247,6 +248,7 @@ export const UI_COPY: Record<
       instagram: 'Sri Sai Travels on Instagram',
       googleMaps: 'Sri Sai Travels on Google Maps',
       email: 'Email Sri Sai Travels',
+      backToTop: 'Back to top',
       mapIframeTitle: 'Sri Sai Travels Ongole Location Map',
       selectVehicle: 'Select vehicle type',
       selectGuests: 'Select number of passengers',
@@ -341,7 +343,7 @@ export const UI_COPY: Record<
       routeTirupati: 'Tirumala Tirupati & Talakona',
       routeVjaHyd: 'Vijayawada, Annavaram & HYD Airport',
       routeAllIndia: 'TN, Puducherry, Kerala & Karnataka',
-      address: 'Trunk Road, Ongole, Prakasam District, Andhra Pradesh 523001',
+      address: '37-1-407/10/3, 1st Cross Road, Bhagyanagar 1st Line, Ongole, Andhra Pradesh 523001, India',
       hours: 'Open 24 Hours · 7 Days',
       readReviews: 'Google Maps Listing ↗',
       writeReview: 'Write a Review ↗',
@@ -527,6 +529,7 @@ export const UI_COPY: Record<
       instagram: 'ఇన్‌స్టాగ్రామ్‌లో శ్రీ సాయి ట్రావెల్స్',
       googleMaps: 'గూగుల్ మ్యాప్స్‌లో శ్రీ సాయి ట్రావెల్స్',
       email: 'శ్రీ సాయి ట్రావెల్స్‌కు ఈమెయిల్ చేయండి',
+      backToTop: 'పైకి వెళ్లండి',
       mapIframeTitle: 'శ్రీ సాయి ట్రావెల్స్ ఒంగోలు లొకేషన్ మ్యాప్',
       selectVehicle: 'వాహనం రకాన్ని ఎంచుకోండి',
       selectGuests: 'ప్రయాణికుల సంఖ్యను ఎంచుకోండి',
@@ -621,7 +624,7 @@ export const UI_COPY: Record<
       routeTirupati: 'తిరుమల తిరుపతి & తలకోన',
       routeVjaHyd: 'విజయవాడ, అన్నవరం & హైదరాబాద్ ఎయిర్‌పోర్ట్',
       routeAllIndia: 'తమిళనాడు, పుదుచ్చేరి, కేరళ & కర్ణాటక',
-      address: 'ట్రంక్ రోడ్, ఒంగోలు, ప్రకాశం జిల్లా, ఆంధ్రప్రదేశ్ 523001',
+      address: '37-1-407/10/3, 1st క్రాస్ రోడ్, భాగ్యనగర్ 1st లైన్, ఒంగోలు, ఆంధ్రప్రదేశ్ 523001, ఇండియా',
       hours: '24 గంటలూ · 7 రోజులు అందుబాటులో',
       readReviews: 'గూగుల్ మ్యాప్స్ లిస్టింగ్ ↗',
       writeReview: 'రివ్యూ రాయండి ↗',
@@ -807,6 +810,7 @@ export const UI_COPY: Record<
       instagram: 'इंस्टाग्राम पर श्री साईं ट्रैवल्स',
       googleMaps: 'गूगल मैप्स पर श्री साईं ट्रैवल्स',
       email: 'श्री साईं ट्रैवल्स को ईमेल करें',
+      backToTop: 'ऊपर जाएँ',
       mapIframeTitle: 'श्री साईं ट्रैवल्स ओंगोल लोकेशन मैप',
       selectVehicle: 'वाहन चुनें',
       selectGuests: 'यात्रियों की संख्या चुनें',
@@ -901,7 +905,7 @@ export const UI_COPY: Record<
       routeTirupati: 'तिरुमला तिरुपति व तलकोना',
       routeVjaHyd: 'विजयवाड़ा, अन्नवरम व हैदराबाद एयरपोर्ट',
       routeAllIndia: 'तमिलनाडु, पुडुचेरी, केरल व कर्नाटक',
-      address: 'ट्रंक रोड, ओंगोल, प्रकाशम जिला, आंध्र प्रदेश 523001',
+      address: '37-1-407/10/3, 1st क्रॉस रोड, भाग्यनगर 1st लाइन, ओंगोल, आंध्र प्रदेश 523001, भारत',
       hours: '24 घंटे · सातों दिन उपलब्ध',
       readReviews: 'गूगल मैप्स लिस्टिंग ↗',
       writeReview: 'रिव्यू लिखें ↗',
@@ -1087,6 +1091,7 @@ export const UI_COPY: Record<
       instagram: 'இன்ஸ்டாகிராமில் ஸ்ரீ சாய் டிராவல்ஸ்',
       googleMaps: 'கூகுள் மேப்ஸில் ஸ்ரீ சாய் டிராவல்ஸ்',
       email: 'ஸ்ரீ சாய் டிராவல்ஸிற்கு மின்னஞ்சல் அனுப்பவும்',
+      backToTop: 'மேலே செல்ல',
       mapIframeTitle: 'ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல் வரைபடம்',
       selectVehicle: 'வாகனத்தைத் தேர்ந்தெடுக்கவும்',
       selectGuests: 'பயணிகள் எண்ணிக்கையைத் தேர்ந்தெடுக்கவும்',
@@ -1181,7 +1186,7 @@ export const UI_COPY: Record<
       routeTirupati: 'திருமலை திருப்பதி & தலகோனா',
       routeVjaHyd: 'விஜயவாடா, அன்னவரம் & HYD',
       routeAllIndia: 'தமிழ்நாடு, கேரளா & கர்நாடகா',
-      address: 'டிரங்க் ரோடு, ஓங்கோல், பிரகாசம் மாவட்டம், ஆந்திர பிரதேசம் 523001',
+      address: '37-1-407/10/3, 1st கிராஸ் ரோடு, பாக்யநகர் 1st லைன், ஓங்கோல், ஆந்திரப் பிரதேசம் 523001, இந்தியா',
       hours: '24 மணி நேரமும் · 7 நாட்களும்',
       readReviews: 'கூகுள் மேப்ஸ் பக்கம் ↗',
       writeReview: 'மதிப்புரை எழுத ↗',

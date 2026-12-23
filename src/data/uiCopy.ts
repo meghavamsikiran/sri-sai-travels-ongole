@@ -27,6 +27,7 @@ export const UI_COPY: Record<
       facebook: string;
       instagram: string;
       googleMaps: string;
+      email: string;
       mapIframeTitle: string;
       selectVehicle: string;
       selectGuests: string;
@@ -245,6 +246,7 @@ export const UI_COPY: Record<
       facebook: 'Sri Sai Travels on Facebook',
       instagram: 'Sri Sai Travels on Instagram',
       googleMaps: 'Sri Sai Travels on Google Maps',
+      email: 'Email Sri Sai Travels',
       mapIframeTitle: 'Sri Sai Travels Ongole Location Map',
       selectVehicle: 'Select vehicle type',
       selectGuests: 'Select number of passengers',
@@ -524,6 +526,7 @@ export const UI_COPY: Record<
       facebook: 'ఫేస్‌బుక్‌లో శ్రీ సాయి ట్రావెల్స్',
       instagram: 'ఇన్‌స్టాగ్రామ్‌లో శ్రీ సాయి ట్రావెల్స్',
       googleMaps: 'గూగుల్ మ్యాప్స్‌లో శ్రీ సాయి ట్రావెల్స్',
+      email: 'శ్రీ సాయి ట్రావెల్స్‌కు ఈమెయిల్ చేయండి',
       mapIframeTitle: 'శ్రీ సాయి ట్రావెల్స్ ఒంగోలు లొకేషన్ మ్యాప్',
       selectVehicle: 'వాహనం రకాన్ని ఎంచుకోండి',
       selectGuests: 'ప్రయాణికుల సంఖ్యను ఎంచుకోండి',
@@ -803,6 +806,7 @@ export const UI_COPY: Record<
       facebook: 'फेसबुक पर श्री साईं ट्रैवल्स',
       instagram: 'इंस्टाग्राम पर श्री साईं ट्रैवल्स',
       googleMaps: 'गूगल मैप्स पर श्री साईं ट्रैवल्स',
+      email: 'श्री साईं ट्रैवल्स को ईमेल करें',
       mapIframeTitle: 'श्री साईं ट्रैवल्स ओंगोल लोकेशन मैप',
       selectVehicle: 'वाहन चुनें',
       selectGuests: 'यात्रियों की संख्या चुनें',
@@ -1082,6 +1086,7 @@ export const UI_COPY: Record<
       facebook: 'பேஸ்புக்கில் ஸ்ரீ சாய் டிராவல்ஸ்',
       instagram: 'இன்ஸ்டாகிராமில் ஸ்ரீ சாய் டிராவல்ஸ்',
       googleMaps: 'கூகுள் மேப்ஸில் ஸ்ரீ சாய் டிராவல்ஸ்',
+      email: 'ஸ்ரீ சாய் டிராவல்ஸிற்கு மின்னஞ்சல் அனுப்பவும்',
       mapIframeTitle: 'ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல் வரைபடம்',
       selectVehicle: 'வாகனத்தைத் தேர்ந்தெடுக்கவும்',
       selectGuests: 'பயணிகள் எண்ணிக்கையைத் தேர்ந்தெடுக்கவும்',

@@ -1,3 +1,4 @@
+import { Mail } from 'lucide-react';
 import {
   EMAIL_DISPLAY,
   EMAIL_LINK,
@@ -101,6 +102,14 @@ export function SiteFooter({
               <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
               </svg>
+            </a>
+            <a
+              href={EMAIL_LINK}
+              aria-label={aria.email}
+              title={aria.email}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-[#D6C9BE] transition hover:border-[#E28F6E] hover:bg-[#E28F6E]/15 hover:text-[#F4C9B6]"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
         </div>

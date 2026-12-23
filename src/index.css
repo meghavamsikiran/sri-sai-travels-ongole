@@ -120,6 +120,17 @@ html[lang='ta'] .line-clamp-1 {
 }
 
 /* Seamless GPU-composited marquee track */
+@-webkit-keyframes marquee-left {
+  0% {
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    -webkit-transform: translate3d(-50%, 0, 0);
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 @keyframes marquee-left {
   0% {
     transform: translate3d(0, 0, 0);
@@ -134,16 +145,21 @@ html[lang='ta'] .line-clamp-1 {
   width: max-content;
   will-change: transform;
   transform: translate3d(0, 0, 0);
+  -webkit-animation: marquee-left 52s linear infinite;
   animation: marquee-left 52s linear infinite;
 }
 
-.animate-marquee-slow:hover {
-  animation-play-state: paused;
+/* Only pause on hover for real mouse pointers — mobile touch browsers latch :hover and freeze the strip */
+@media (hover: hover) and (pointer: fine) {
+  .animate-marquee-slow:hover {
+    animation-play-state: paused;
+  }
 }
 
+/* Gentle slower drift under iOS Low Power / Reduce Motion instead of freezing dead */
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-slow {
-    animation: none;
+    animation-duration: 90s;
   }
 }
 

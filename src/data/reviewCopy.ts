@@ -335,7 +335,7 @@ export const REVIEW_PAGE_COPY: Record<Lang, ReviewPageCopy> = {
     eyebrow: 'THANK YOU FOR TRAVELLING WITH US',
     title: 'Share Your Journey Review',
     subtitle:
-      'Pick your trip and vehicle below for a quick starter note — edit it in your own words and post directly on Google.',
+      'If you enjoyed our service and experience, please consider giving us a 5-star rating on Google! Pick your trip and vehicle below for a quick starter note.',
     stepTrip: '1. Which trip did you take?',
     stepVehicle: '2. Which vehicle did you travel in?',
     previewLabel: 'OPTIONAL STARTER NOTE (EDIT IN YOUR OWN WORDS)',
@@ -356,7 +356,7 @@ export const REVIEW_PAGE_COPY: Record<Lang, ReviewPageCopy> = {
     eyebrow: 'మాతో ప్రయాణించినందుకు ధన్యవాదాలు',
     title: 'మీ ప్రయాణ అనుభవాన్ని పంచుకోండి',
     subtitle:
-      'మీరు వెళ్లిన ప్రయాణం మరియు వాహనాన్ని ఎంచుకుని, మీ సొంత మాటల్లో Google లో చిన్న రివ్యూ రాయండి.',
+      'మా సేవ మరియు ప్రయాణ అనుభవం మీకు నచ్చినట్లయితే, దయచేసి Google లో 5-స్టార్ రేటింగ్ ఇవ్వండి! మీ ప్రయాణం మరియు వాహనాన్ని ఎంచుకుని చిన్న రివ్యూ రాయండి.',
     stepTrip: '1. మీరు ఏ ప్రయాణం చేశారు?',
     stepVehicle: '2. ఏ వాహనంలో ప్రయాణించారు?',
     previewLabel: 'చిన్న సూచన (మీ సొంత మాటల్లో మార్చుకోవచ్చు)',
@@ -377,7 +377,7 @@ export const REVIEW_PAGE_COPY: Record<Lang, ReviewPageCopy> = {
     eyebrow: 'எங்களுடன் பயணித்ததற்கு நன்றி',
     title: 'உங்கள் பயண அனுபவத்தை பகிரவும்',
     subtitle:
-      'உங்கள் பயணம் மற்றும் வாகனத்தைத் தேர்ந்தெடுத்து, உங்கள் சொந்த வார்த்தைகளில் Google இல் மதிப்புரை எழுதவும்.',
+      'எங்கள் சேவை மற்றும் பயண அனுபவம் உங்களுக்குப் பிடித்திருந்தால், Google இல் 5-நட்சத்திர மதிப்பீடு அளிக்கவும்! உங்கள் பயணம் மற்றும் வாகனத்தைத் தேர்ந்தெடுக்கவும்.',
     stepTrip: '1. நீங்கள் எந்த பயணம் செய்தீர்கள்?',
     stepVehicle: '2. எந்த வாகனத்தில் பயணித்தீர்கள்?',
     previewLabel: 'விருப்பக் குறிப்பு (உங்கள் சொந்த வார்த்தைகளில் மாற்றலாம்)',
@@ -398,7 +398,7 @@ export const REVIEW_PAGE_COPY: Record<Lang, ReviewPageCopy> = {
     eyebrow: 'हमारे साथ यात्रा करने के लिए धन्यवाद',
     title: 'अपना यात्रा अनुभव साझा करें',
     subtitle:
-      'अपनी यात्रा और वाहन चुनें — आप अपने शब्दों में बदलाव करके सीधे Google पर रिव्यू लिख सकते हैं।',
+      'अगर आपको हमारी सेवा और यात्रा का अनुभव पसंद आया हो, तो कृपया Google पर 5-स्टार रेटिंग दें! अपनी यात्रा और वाहन चुनकर अपने शब्दों में रिव्यू लिखें।',
     stepTrip: '1. आपने कौन-सी यात्रा की?',
     stepVehicle: '2. आपने किस वाहन में यात्रा की?',
     previewLabel: 'वैकल्पिक सुझाव (अपने शब्दों में बदल सकते हैं)',

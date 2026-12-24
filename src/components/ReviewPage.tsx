@@ -69,8 +69,34 @@ export function ReviewPage({ lang, onNavigate }: ReviewPageProps) {
     window.setTimeout(() => setCopiedState('idle'), 3000);
   };
 
+  const travelWallpaper = `url("data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' fill='none' stroke='%23D4956E' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.11'>` +
+      `<path d='M18 190 C 55 150, 75 110, 118 88 S 185 45, 208 20' stroke-dasharray='5 6'/>` +
+      `<path d='M42 48 c0-10 8-18 18-18s18 8 18 18c0 14-18 30-18 30s-18-16-18-30z'/>` +
+      `<circle cx='60' cy='47' r='5'/>` +
+      `<circle cx='165' cy='58' r='16'/>` +
+      `<path d='M165 44v28M151 58h28M157 50l16 16M173 50l-16 16' stroke-opacity='0.07'/>` +
+      `<path d='M132 152 l36-16 10 8-14 14 8 18-8 4-10-16-12 6-2 10-6 2-2-12-10-8 4-4 10 4 12-6-16-4z'/>` +
+      `<rect x='22' y='118' width='44' height='22' rx='5'/>` +
+      `<circle cx='33' cy='140' r='5'/>` +
+      `<circle cx='55' cy='140' r='5'/>` +
+      `<path d='M30 118l6-11h16l6 11'/>` +
+      `<path d='M92 184h40l-4-14h-32zM100 170l4-14h16l4 14M106 156l6-12 6 12'/>` +
+      `<path d='M104 28h14M111 21v14' stroke-opacity='0.09'/>` +
+      `<circle cx='192' cy='116' r='3'/>` +
+      `<circle cx='28' cy='172' r='3'/>` +
+    `</svg>`
+  )}")`;
+
   return (
-    <main className="min-h-[82vh] bg-[#120D0B] px-4 pb-16 pt-24 text-[#FAF5EE] sm:px-6 lg:px-8">
+    <main
+      className="min-h-[82vh] bg-[#120D0B] px-4 pb-16 pt-24 text-[#FAF5EE] sm:px-6 lg:px-8"
+      style={{
+        backgroundImage: travelWallpaper,
+        backgroundRepeat: 'repeat',
+        backgroundSize: '220px 220px',
+      }}
+    >
       <div className="mx-auto max-w-5xl">
         <button
           type="button"

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Copy, ExternalLink, RefreshCw, Star } from 'lucide-react';
+import { Check, Copy, ExternalLink, Star } from 'lucide-react';
 import { GOOGLE_REVIEW_URL } from '../data/siteData';
 import type { Lang } from '../data/translations';
 import {
@@ -169,44 +169,33 @@ export function ReviewPage({ lang, onNavigate }: ReviewPageProps) {
               <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D4956E]">
                 {c.previewLabel}
               </span>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setSeed((prev) => randomReviewSeed(prev))}
-                  aria-label="New suggestion"
-                  className="inline-flex items-center gap-1 rounded-full border border-[#D4956E]/30 px-2.5 py-1 text-[11px] font-medium text-[#E7DACB] transition hover:border-[#D4956E] hover:text-[#FAF5EE]"
-                >
-                  <RefreshCw className="h-3 w-3 text-[#D4956E]" />
-                  New
-                </button>
-                <button
-                  type="button"
-                  onClick={handleCopyOnly}
-                  className="inline-flex items-center gap-1 rounded-full border border-[#D4956E]/35 px-2.5 py-1 text-[11px] font-medium text-[#FAF5EE] transition hover:border-[#D4956E]"
-                >
-                  {copiedState === 'copy' ? (
-                    <>
-                      <Check className="h-3 w-3 text-[#D4956E]" />
-                      {c.copied}
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3 w-3 text-[#D4956E]" />
-                      {c.copyOnly}
-                    </>
-                  )}
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={handleCopyOnly}
+                className="inline-flex items-center gap-1 rounded-full border border-[#D4956E]/35 px-2.5 py-1 text-[11px] font-medium text-[#FAF5EE] transition hover:border-[#D4956E]"
+              >
+                {copiedState === 'copy' ? (
+                  <>
+                    <Check className="h-3 w-3 text-[#D4956E]" />
+                    {c.copied}
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3 w-3 text-[#D4956E]" />
+                    {c.copyOnly}
+                  </>
+                )}
+              </button>
             </div>
             <p className="text-sm leading-relaxed text-[#FAF5EE]">{suggestion}</p>
             <p className="mt-2 text-[11px] text-[#E7DACB]/60">{c.previewHint}</p>
           </div>
 
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-6">
             <button
               type="button"
               onClick={handleCopyAndOpen}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#D4956E] px-6 py-3.5 text-sm font-semibold text-[#120D0B] transition hover:bg-[#E2A57E]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#D4956E] px-6 py-3.5 text-sm font-semibold text-[#120D0B] transition hover:bg-[#E2A57E]"
             >
               {copiedState === 'open' ? (
                 <>
@@ -220,14 +209,6 @@ export function ReviewPage({ lang, onNavigate }: ReviewPageProps) {
                 </>
               )}
             </button>
-            <a
-              href={GOOGLE_REVIEW_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-full border border-[#D4956E]/35 px-5 py-3.5 text-xs font-medium text-[#FAF5EE]/90 transition hover:border-[#D4956E] hover:text-[#FAF5EE]"
-            >
-              {c.directLink}
-            </a>
           </div>
         </div>
 

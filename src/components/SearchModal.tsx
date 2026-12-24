@@ -319,30 +319,9 @@ export function SearchModal({ open, onClose, lang, onSelectPlace }: SearchModalP
             </div>
             )}
 
-            {/* Footer Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#120D0B] px-4 py-2.5 text-[11px] text-[#A6978C] sm:px-5">
-              <div className="hidden items-center gap-3 sm:flex">
-                <span>
-                  <kbd className="rounded border border-white/15 bg-white/[0.06] px-1.5 py-0.5 font-sans text-[10px] text-[#D6C9BE]">
-                    ↑↓
-                  </kbd>{' '}
-                  {ui.search.keyMove}
-                </span>
-                <span>
-                  <kbd className="rounded border border-white/15 bg-white/[0.06] px-1.5 py-0.5 font-sans text-[10px] text-[#D6C9BE]">
-                    ↵
-                  </kbd>{' '}
-                  {ui.search.keyOpen}
-                </span>
-                <span>
-                  <kbd className="rounded border border-white/15 bg-white/[0.06] px-1.5 py-0.5 font-sans text-[10px] text-[#D6C9BE]">
-                    Esc
-                  </kbd>{' '}
-                  {ui.search.keyClose}
-                </span>
-              </div>
-
-              {trimmed && searchResults.length > 0 && (
+            {/* Footer Bar (only shown for custom WhatsApp inquiry) */}
+            {trimmed && searchResults.length > 0 && (
+              <div className="flex items-center justify-end border-t border-white/10 bg-[#120D0B] px-4 py-2.5 text-[11px] text-[#A6978C] sm:px-5">
                 <a
                   href={customWaHref}
                   target="_blank"
@@ -353,13 +332,8 @@ export function SearchModal({ open, onClose, lang, onSelectPlace }: SearchModalP
                   <WhatsAppGlyph className="h-3.5 w-3.5 text-[#25D366]" />
                   <span>{ui.search.askWhatsappCustom(trimmed)}</span>
                 </a>
-              )}
-              {!trimmed && (
-                <span className="text-[10.5px] text-[#A6978C]">
-                  {ui.search.shortcutHint}
-                </span>
-              )}
-            </div>
+              </div>
+            )}
           </motion.div>
         </div>
       )}

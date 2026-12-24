@@ -169,7 +169,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     heroTitleStart: 'Your Trusted',
     heroTitleAccent: 'Tempo & Car',
     heroTitleEnd: 'Partner Across India.',
-    heroDescPrefix: 'Three decades of calm, punctual journeys from Ongole — ',
+    heroDescPrefix: 'Three decades of calm, punctual journeys from Ongole - ',
     heroDescBold: '12+1 Seater AC Force Tempo Travellers with TV',
     heroDescSuffix:
       ' and chauffeur-driven AC cars for Srisailam, Tirupati, Dwaraka Tirumala, Arunachalam, Kerala, Karnataka, airport transfers & weddings.',
@@ -276,7 +276,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: 'Custom Event Fleet',
         vehicle: '12+1 Seater AC Tempo & AC Cars',
         caption:
-          'Tempo Traveller and chauffeur-driven AC car services for marriages, receptions, guest transfers, and any grand celebration — locally or outstation.',
+          'Tempo Traveller and chauffeur-driven AC car services for marriages, receptions, guest transfers, and any grand celebration - locally or outstation.',
       },
     },
     highway: {
@@ -347,7 +347,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       steps: [
         {
           title: 'Tell Us Your Route & Group Size',
-          desc: 'Call or message on WhatsApp with your destination, travel dates, and guest count — from 1 to 12 travellers.',
+          desc: 'Call or message on WhatsApp with your destination, travel dates, and guest count - from 1 to 12 travellers.',
         },
         {
           title: 'Clean Vehicle Assigned on Confirmation',
@@ -359,7 +359,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           title: 'Peaceful Darshan & Safe Return',
-          desc: 'Travel relaxed with LED TV, reclining seats, and All-India interstate permits — reaching home with lasting memories.',
+          desc: 'Travel relaxed with LED TV, reclining seats, and All-India interstate permits - reaching home with lasting memories.',
         },
       ],
     },
@@ -368,7 +368,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       photosWord: 'Photos',
       titleStart: 'Client Trips &',
       titleAccent: 'Fleet Album.',
-      desc: 'Explore photos from our pilgrimage tours, family holidays, and flagship fleet — tap any photo to open the fullscreen viewer with swipe and keyboard controls.',
+      desc: 'Explore photos from our pilgrimage tours, family holidays, and flagship fleet - tap any photo to open the fullscreen viewer with swipe and keyboard controls.',
       showing: (shown, total) => `Showing ${shown} of ${total} Photos`,
       loadMore: 'Load More Photos',
       showLess: 'Show Less',
@@ -445,11 +445,11 @@ export const COPY: Record<Lang, SiteCopy> = {
       ownerTitleAccent: 'Vasu',
       ownerTitleEnd: '& Team.',
       ownerDesc:
-        'When you book Sri Sai Travels in Ongole, you speak directly with the owner — never a middleman app. Our family-run fleet knows every Srisailam ghat curve, Tirupati darshan timing, and All-India highway route so elders, women, and children travel with complete peace of mind.',
+        'When you book Sri Sai Travels in Ongole, you speak directly with the owner - never a middleman app. Our family-run fleet knows every Srisailam ghat curve, Tirupati darshan timing, and All-India highway route so elders, women, and children travel with complete peace of mind.',
       ownerChips: [
         'Direct Owner Booking',
         'Ghat-Road Experts',
-        'Real Vehicle — AP16 TQ 1010',
+        'Real Vehicle - AP16 TQ 1010',
         'Zero Hidden Charges',
       ],
     },
@@ -500,7 +500,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     heroTitleStart: 'భారతదేశం అంతటా మీ నమ్మకమైన',
     heroTitleAccent: 'టెంపో & కారు',
     heroTitleEnd: 'ప్రయాణ భాగస్వామి.',
-    heroDescPrefix: 'ఒంగోలు నుండి 30+ ఏళ్ల నమ్మకమైన ప్రయాణాలు — ',
+    heroDescPrefix: 'ఒంగోలు నుండి 30+ ఏళ్ల నమ్మకమైన ప్రయాణాలు - ',
     heroDescBold: '12+1-సీటర్ ఏసీ టెంపో ట్రావెలర్లు (టీవీతో)',
     heroDescSuffix:
       ' మరియు ఏసీ కార్లు. శ్రీశైలం, తిరుపతి, ద్వారకా తిరుమల, అరుణాచలం, కేరళ, కర్ణాటక, ఎయిర్‌పోర్ట్ ట్రాన్స్‌ఫర్లు & పెళ్లిళ్ల కోసం అందుబాటులో ఉన్నాయి.',
@@ -535,7 +535,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '2 – 3 రోజులు',
         vehicle: '12+1 సీటర్ ఏసీ టెంపో ట్రావెలర్',
         caption:
-          'నెలకు సుమారు 20 శ్రీశైలం ట్రిప్‌లు — జోగులాంబ శక్తి పీఠం (అలంపూర్), మంత్రాలయం, యాగంటి, మహానంది, అహోబిలం & బ్రహ్మంగారి మఠం దర్శనం.',
+          'నెలకు సుమారు 20 శ్రీశైలం ట్రిప్‌లు - జోగులాంబ శక్తి పీఠం (అలంపూర్), మంత్రాలయం, యాగంటి, మహానంది, అహోబిలం & బ్రహ్మంగారి మఠం దర్శనం.',
         highlights: [
           '1. శ్రీశైలం (నెలకు ~20 ట్రిప్‌లు)',
           '2. జోగులాంబ శక్తి పీఠం & 3. మంత్రాలయం',
@@ -759,7 +759,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       photosWord: 'ఫోటోలు',
       titleStart: 'కస్టమర్ ట్రిప్స్ &',
       titleAccent: 'వాహనాల ఆల్బమ్.',
-      desc: 'మా తీర్థయాత్రలు, కుటుంబ విహారయాత్రలు మరియు వాహనాల ఫోటోలను చూడండి — పెద్దగా చూడటానికి ఏదైనా ఫోటోపై ట్యాప్ చేయండి.',
+      desc: 'మా తీర్థయాత్రలు, కుటుంబ విహారయాత్రలు మరియు వాహనాల ఫోటోలను చూడండి - పెద్దగా చూడటానికి ఏదైనా ఫోటోపై ట్యాప్ చేయండి.',
       showing: (shown, total) => `${total} లో ${shown} ఫోటోలు చూపిస్తున్నాము`,
       loadMore: 'మరిన్ని ఫోటోలు చూడండి',
       showLess: 'తక్కువ ఫోటోలు చూపించు',
@@ -836,11 +836,11 @@ export const COPY: Record<Lang, SiteCopy> = {
       ownerTitleAccent: 'వాసు గారు',
       ownerTitleEnd: '& బృందం సేవలు.',
       ownerDesc:
-        'ఒంగోలులో శ్రీ సాయి ట్రావెల్స్ బుక్ చేసినప్పుడు మీరు నేరుగా యజమానితోనే మాట్లాడతారు — ఎటువంటి మధ్యవర్తులు ఉండరు. శ్రీశైలం ఘాట్ రోడ్లు, తిరుపతి దర్శన సమయాలు మరియు ఆల్-ఇండియా రూట్లలో మాకు పూర్తి అనుభవం ఉంది.',
+        'ఒంగోలులో శ్రీ సాయి ట్రావెల్స్ బుక్ చేసినప్పుడు మీరు నేరుగా యజమానితోనే మాట్లాడతారు - ఎటువంటి మధ్యవర్తులు ఉండరు. శ్రీశైలం ఘాట్ రోడ్లు, తిరుపతి దర్శన సమయాలు మరియు ఆల్-ఇండియా రూట్లలో మాకు పూర్తి అనుభవం ఉంది.',
       ownerChips: [
         'నేరుగా ఓనర్ బుకింగ్',
         'ఘాట్-రోడ్ నిపుణులు',
-        'అసలైన వాహనం — AP16 TQ 1010',
+        'అసలైన వాహనం - AP16 TQ 1010',
         'దాచిన ఛార్జీలు లేవు',
       ],
     },
@@ -891,7 +891,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     heroTitleStart: 'पूरे भारत में आपका भरोसेमंद',
     heroTitleAccent: 'टेम्पो और कार',
     heroTitleEnd: 'यात्रा साथी।',
-    heroDescPrefix: 'ओंगोल से 30+ वर्षों की सुरक्षित सेवा — ',
+    heroDescPrefix: 'ओंगोल से 30+ वर्षों की सुरक्षित सेवा - ',
     heroDescBold: '12+1 सीटर एसी टेम्पो ट्रैवलर (टीवी के साथ)',
     heroDescSuffix:
       ' और एसी कारें। श्रीशैलम, तिरुपति, द्वारका तिरुमला, अरुणाचलम, केरल, कर्नाटक, एयरपोर्ट पिकअप व शादी के लिए उपलब्ध।',
@@ -926,7 +926,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '2 – 3 दिन',
         vehicle: '12+1 सीटर एसी टेम्पो ट्रैवलर',
         caption:
-          'हर महीने लगभग 20 श्रीशैलम यात्राएँ — जोगुलम्बा शक्ति पीठ (आलमपुर), मंत्रालयम, यागंती, महानंदी, अहोबिलम और ब्रह्ममगारी मठ दर्शन।',
+          'हर महीने लगभग 20 श्रीशैलम यात्राएँ - जोगुलम्बा शक्ति पीठ (आलमपुर), मंत्रालयम, यागंती, महानंदी, अहोबिलम और ब्रह्ममगारी मठ दर्शन।',
         highlights: [
           '1. श्रीशैलम (~20 यात्राएँ/माह)',
           '2. जोगुलम्बा शक्ति पीठ व 3. मंत्रालयम',
@@ -1150,7 +1150,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       photosWord: 'फोटो',
       titleStart: 'कस्टमर ट्रिप्स और',
       titleAccent: 'गाड़ियों का एल्बम।',
-      desc: 'हमारी तीर्थयात्राओं, पारिवारिक टूर और गाड़ियों की तस्वीरें देखें — बड़ा देखने के लिए किसी भी फोटो पर टैप करें।',
+      desc: 'हमारी तीर्थयात्राओं, पारिवारिक टूर और गाड़ियों की तस्वीरें देखें - बड़ा देखने के लिए किसी भी फोटो पर टैप करें।',
       showing: (shown, total) => `${total} में से ${shown} फोटो दिख रहे हैं`,
       loadMore: 'और फोटो देखें',
       showLess: 'कम फोटो दिखाएँ',
@@ -1227,11 +1227,11 @@ export const COPY: Record<Lang, SiteCopy> = {
       ownerTitleAccent: 'वासु जी',
       ownerTitleEnd: 'और टीम द्वारा सेवा।',
       ownerDesc:
-        'ओंगोल में श्री साईं ट्रैवल्स बुक करते समय आप सीधे मालिक से बात करते हैं — कोई बीच वाला ऐप नहीं। श्रीशैलम घाट रोड, तिरुपति दर्शन और ऑल-इंडिया रूट्स का हमें पूरा अनुभव है।',
+        'ओंगोल में श्री साईं ट्रैवल्स बुक करते समय आप सीधे मालिक से बात करते हैं - कोई बीच वाला ऐप नहीं। श्रीशैलम घाट रोड, तिरुपति दर्शन और ऑल-इंडिया रूट्स का हमें पूरा अनुभव है।',
       ownerChips: [
         'सीधे मालिक से बुकिंग',
         'घाट-रोड विशेषज्ञ',
-        'असली गाड़ी — AP16 TQ 1010',
+        'असली गाड़ी - AP16 TQ 1010',
         'कोई छिपा चार्ज नहीं',
       ],
     },
@@ -1282,7 +1282,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     heroTitleStart: 'இந்தியா முழுவதும் உங்கள் நம்பகமான',
     heroTitleAccent: 'டெம்போ & கார்',
     heroTitleEnd: 'பயணத் துணை.',
-    heroDescPrefix: 'ஓங்கோலில் இருந்து 30+ ஆண்டுகள் நம்பகமான பயணம் — ',
+    heroDescPrefix: 'ஓங்கோலில் இருந்து 30+ ஆண்டுகள் நம்பகமான பயணம் - ',
     heroDescBold: '12+1 சீட்டர் ஏசி போர்ஸ் டெம்போ டிராவலர் (டிவியுடன்)',
     heroDescSuffix:
       ' மற்றும் ஏசி கார்கள். ஸ்ரீசைலம், திருப்பதி, அருணாசலம், புதுச்சேரி, நாகூர்–வேளாங்கண்ணி, கேரளா, கர்நாடகா, விமான நிலைய பிக்கப் & திருமணங்களுக்கு கிடைக்கும்.',
@@ -1317,7 +1317,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         duration: '2 – 3 நாட்கள்',
         vehicle: '12+1 சீட்டர் ஏசி டெம்போ டிராவலர்',
         caption:
-          'மாதம் ~20 ஸ்ரீசைலம் பயணங்கள் — ஜோகுலாம்பா சக்தி பீடம் (ஆலம்பூர்), மந்திராலயம், யாகந்தி, மகாநந்தி, அஹோபிலம் & பிரம்மம்காரி மடம் தரிசனம்.',
+          'மாதம் ~20 ஸ்ரீசைலம் பயணங்கள் - ஜோகுலாம்பா சக்தி பீடம் (ஆலம்பூர்), மந்திராலயம், யாகந்தி, மகாநந்தி, அஹோபிலம் & பிரம்மம்காரி மடம் தரிசனம்.',
         highlights: [
           '1. ஸ்ரீசைலம் (மாதம் ~20 பயணங்கள்)',
           '2. ஜோகுலாம்பா சக்தி பீடம் & 3. மந்திராலயம்',
@@ -1622,7 +1622,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       ownerChips: [
         'நேரடி உரிமையாளர் முன்பதிவு',
         'மலைப்பாதை நிபுணர்கள்',
-        'உண்மையான வாகனம் — AP16 TQ 1010',
+        'உண்மையான வாகனம் - AP16 TQ 1010',
         'மறைமுகக் கட்டணம் இல்லை',
       ],
     },

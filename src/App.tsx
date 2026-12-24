@@ -701,7 +701,7 @@ export default function App() {
                   key={opt.code}
                   type="button"
                   lang={opt.code}
-                  aria-label={`${opt.short} — ${opt.label}`}
+                  aria-label={`${opt.short} - ${opt.label}`}
                   aria-pressed={lang === opt.code}
                   onClick={() => setLang(opt.code)}
                   className={`cursor-pointer rounded-full px-2 py-1 text-[10px] font-bold transition ${
@@ -882,7 +882,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* WARM ALABASTER SILK CONTRAST BAND — Organised Trips Gallery */}
+      {/* WARM ALABASTER SILK CONTRAST BAND - Organised Trips Gallery */}
       <section
         id="gallery"
         className="bg-[#F6EFE7] py-20 text-[#1C1512] sm:py-28"

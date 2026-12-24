@@ -318,7 +318,7 @@ export const JOURNEYS: Journey[] = [
     category: 'Events',
     img: '/images/dest-wedding.webp',
     caption:
-      'Tempo Traveller and chauffeur-driven AC car services for marriages, receptions, guest transfers, and any grand celebration — locally or outstation.',
+      'Tempo Traveller and chauffeur-driven AC car services for marriages, receptions, guest transfers, and any grand celebration - locally or outstation.',
     highlights: [
       '12+1 Seater AC Tempo & AC Car Fleet',
       'Marriages, Receptions & Grand Celebrations',

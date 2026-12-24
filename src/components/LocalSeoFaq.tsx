@@ -19,7 +19,7 @@ const FAQ_COPY: Record<
     items: [
       {
         q: 'Which seating options are available for AC Tempo Traveller service in Ongole?',
-        a: 'We operate 12+1 seater AC Force Tempo Travellers equipped with push-back leatherette seats, LED TV, privacy curtains, and luggage carriers — plus AC cars (Toyota Innova Crysta, Ertiga, and Etios).',
+        a: 'We operate 12+1 seater AC Force Tempo Travellers equipped with push-back leatherette seats, LED TV, privacy curtains, and luggage carriers - plus AC cars (Toyota Innova Crysta, Ertiga, and Etios).',
       },
       {
         q: 'Do you provide Tempo Traveller from Ongole to Srisailam, Mahanandi & Yaganti?',
@@ -35,7 +35,7 @@ const FAQ_COPY: Record<
       },
       {
         q: 'Do you provide Tempo Travellers and cars for marriages and celebrations?',
-        a: 'Yes. We provide 12+1 seater AC Tempo Travellers and AC cars for marriages, receptions, guest pickups, and any grand celebration — locally from Ongole and for outstation venues across Andhra Pradesh, Telangana, and beyond.',
+        a: 'Yes. We provide 12+1 seater AC Tempo Travellers and AC cars for marriages, receptions, guest pickups, and any grand celebration - locally from Ongole and for outstation venues across Andhra Pradesh, Telangana, and beyond.',
       },
     ],
   },
@@ -50,7 +50,7 @@ const FAQ_COPY: Record<
       },
       {
         q: 'ఒంగోలు నుండి శ్రీశైలం, మహానంది & యాగంటి టెంపో ట్రావెలర్ దొరుకుతుందా?',
-        a: 'అవును. నెలకు సుమారు 20 శ్రీశైలం ట్రిప్‌లు నిర్వహిస్తున్నాము — శ్రీశైలం, జోగులాంబ, మంత్రాలయం, యాగంటి, మహానంది, అహోబిలం & బ్రహ్మంగారి మఠం కవర్ చేస్తాము.',
+        a: 'అవును. నెలకు సుమారు 20 శ్రీశైలం ట్రిప్‌లు నిర్వహిస్తున్నాము - శ్రీశైలం, జోగులాంబ, మంత్రాలయం, యాగంటి, మహానంది, అహోబిలం & బ్రహ్మంగారి మఠం కవర్ చేస్తాము.',
       },
       {
         q: 'తిరుపతి, ద్వారకా తిరుమల, అరుణాచలం, పాండిచ్చేరి, కేరళ లేదా కర్ణాటక టూర్లకు బుక్ చేయవచ్చా?',

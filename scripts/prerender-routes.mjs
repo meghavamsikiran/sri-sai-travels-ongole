@@ -40,7 +40,7 @@ const ROUTES = [
   {
     slug: 'about',
     name: 'About',
-    title: 'About Us — Sri Sai Travels Ongole',
+    title: 'About Us - Sri Sai Travels Ongole',
     description:
       'Three decades of punctual pilgrimage and family travel from Ongole across AP, Telangana & All-India. Call +91 94925 49639.',
     heading: 'About Sri Sai Travels, Ongole',
@@ -48,7 +48,7 @@ const ROUTES = [
   {
     slug: 'services',
     name: 'Services',
-    title: 'Our Services — Sri Sai Travels Ongole',
+    title: 'Our Services - Sri Sai Travels Ongole',
     description:
       '24/7 chauffeur-driven 12+1 Seater AC Force Tempo Travellers with LED TV and Innova Crysta, Ertiga & Etios cars in Ongole.',
     heading: 'Tempo Travellers, AC Cars & Airport Transfers',
@@ -56,7 +56,7 @@ const ROUTES = [
   {
     slug: 'gallery',
     name: 'Gallery',
-    title: 'Fleet & Trip Gallery — Sri Sai Travels Ongole',
+    title: 'Fleet & Trip Gallery - Sri Sai Travels Ongole',
     description:
       'Browse family trips, pilgrimage tours, and our 12+1 Seater AC Force Tempo Traveller fleet from Ongole.',
     heading: 'Real Journeys From Ongole',
@@ -64,7 +64,7 @@ const ROUTES = [
   {
     slug: 'contact',
     name: 'Contact',
-    title: 'Contact Us — Sri Sai Travels Ongole',
+    title: 'Contact Us - Sri Sai Travels Ongole',
     description:
       'Call +91 94925 49639 or WhatsApp Sri Sai Travels Ongole for 12+1 Seater AC Tempo Travellers and chauffeur-driven cars.',
     heading: 'Direct Owner Booking Desk',
@@ -72,7 +72,7 @@ const ROUTES = [
   {
     slug: 'book',
     name: 'Book Now',
-    title: 'Book a Ride — Sri Sai Travels Ongole',
+    title: 'Book a Ride - Sri Sai Travels Ongole',
     description:
       'Share your date, destination, vehicle and guest count to ask Sri Sai Travels Ongole for a quote on WhatsApp.',
     heading: 'Book Your Tempo or Car',
@@ -80,7 +80,7 @@ const ROUTES = [
   {
     slug: 'review',
     name: 'Write a Review',
-    title: 'Write a Google Review — Sri Sai Travels Ongole',
+    title: 'Write a Google Review - Sri Sai Travels Ongole',
     description:
       'Thank you for travelling with Sri Sai Travels Ongole. Pick your trip and vehicle to share a quick Google review.',
     heading: 'Share Your Journey Review',
@@ -88,7 +88,7 @@ const ROUTES = [
   {
     slug: 'srisailam-tempo-traveller-ongole',
     name: 'Srisailam Tempo',
-    title: 'Ongole to Srisailam Tempo — Sri Sai Travels',
+    title: 'Ongole to Srisailam Tempo - Sri Sai Travels',
     description:
       '~20 monthly trips from Ongole to Srisailam, Mahanandi, Yaganti, Ahobilam, Brahmamgari Matham, Jogulamba & Mantralayam. Call +91 94925 49639.',
     heading: 'Ongole to Srisailam, Mahanandi & Yaganti Tempo Traveller',
@@ -96,7 +96,7 @@ const ROUTES = [
   {
     slug: 'tirupati-tempo-traveller-ongole',
     name: 'Tirupati Tempo',
-    title: 'Ongole to Tirupati Tempo — Sri Sai Travels',
+    title: 'Ongole to Tirupati Tempo - Sri Sai Travels',
     description:
       'Overnight 12+1 Seater AC Tempo Traveller and cars from Ongole to Tirumala, Padmavathi Ammavari Temple & Talakona Forest. Call +91 94925 49639.',
     heading: 'Ongole to Tirumala Tirupati & Talakona Tempo Traveller',
@@ -104,7 +104,7 @@ const ROUTES = [
   {
     slug: 'vijayawada-hyderabad-car-tempo-ongole',
     name: 'Vijayawada & Hyderabad',
-    title: 'Ongole to Vijayawada & Hyderabad — Sri Sai Travels',
+    title: 'Ongole to Vijayawada & Hyderabad - Sri Sai Travels',
     description:
       'Vijayawada Kanaka Durga, Penuganchiprolu, Amaravathi, Dwaraka Tirumala, Annavaram & 24/7 Hyderabad (RGIA) airport transfers. Call +91 94925 49639.',
     heading: 'Ongole to Vijayawada, Annavaram & Hyderabad Airport',
@@ -112,7 +112,7 @@ const ROUTES = [
   {
     slug: 'all-india-tempo-traveller-ongole',
     name: 'All-India Tours',
-    title: 'All-India Tempo Tours — Sri Sai Travels Ongole',
+    title: 'All-India Tempo Tours - Sri Sai Travels Ongole',
     description:
       'All-India 12+1 AC Tempo tours from Ongole to Arunachalam, Madurai, Rameswaram, Pondicherry, Nagore–Velankanni, Kerala & Karnataka. Call +91 94925 49639.',
     heading: 'All-India Tempo Traveller Packages from Ongole',

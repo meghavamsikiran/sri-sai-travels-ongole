@@ -429,7 +429,7 @@ export function SiteHeader({
                 key={opt.code}
                 type="button"
                 lang={opt.code}
-                aria-label={`${opt.short} — ${opt.label}`}
+                aria-label={`${opt.short} - ${opt.label}`}
                 aria-pressed={lang === opt.code}
                 onClick={() => handleLangChange(opt.code)}
                 className={`cursor-pointer rounded-full px-2 py-1 text-[10px] font-semibold transition xl:px-2.5 ${

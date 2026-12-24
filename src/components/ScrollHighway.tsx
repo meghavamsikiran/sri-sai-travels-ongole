@@ -432,7 +432,7 @@ interface ScrollHighwayProps {
 /**
  * Editorial Cinema Atlas:
  * Full-bleed sticky scroll narrative showcasing Sri Sai Travels' real routes
- * radiating outward from Ongole — zero floating cutouts, zero dashed overlays,
+ * radiating outward from Ongole - zero floating cutouts, zero dashed overlays,
  * accurate piecewise-synchronized odometer, and pure GPU-composited motion.
  */
 export const ScrollHighway = memo(function ScrollHighway({
@@ -701,7 +701,7 @@ export const ScrollHighway = memo(function ScrollHighway({
           </div>
         </div>
 
-        {/* Mobile & Tablet Adaptive Panoramic Photo Frame (natural landscape ratio — zero awkward vertical cropping!) */}
+        {/* Mobile & Tablet Adaptive Panoramic Photo Frame (natural landscape ratio - zero awkward vertical cropping!) */}
         <div className="relative z-20 mx-4 mt-2.5 flex-1 max-h-[33svh] min-h-[150px] overflow-hidden rounded-2xl border border-[#E28F6E]/22 bg-[#1B1411] shadow-[0_14px_38px_rgba(0,0,0,0.55)] sm:mx-8 sm:mt-3.5 sm:max-h-[36svh] sm:min-h-[220px] lg:hidden">
           {stops.map((stop, i) => {
             const isActive = activeStop === i;
@@ -993,7 +993,7 @@ export const ScrollHighway = memo(function ScrollHighway({
                     className="cursor-pointer rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F4C9B6]"
                     role="button"
                     tabIndex={0}
-                    aria-label={`${lang === 'en' ? stop.name.toUpperCase() : stop.name} — ${aria.jumpToStop(stop.name)}`}
+                    aria-label={`${lang === 'en' ? stop.name.toUpperCase() : stop.name} - ${aria.jumpToStop(stop.name)}`}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();

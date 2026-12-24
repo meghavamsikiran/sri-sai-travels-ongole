@@ -1688,9 +1688,9 @@ export const SEARCH_PLACES: SearchPlace[] = [
     img: '/images/driver-with-van.webp',
     title: {
       en: 'Contact Sri Sai Travels Ongole',
-      te: 'సంప్రదించండి — శ్రీ సాయి ట్రావెల్స్ ఒంగోలు',
-      hi: 'संपर्क करें — श्री साईं ट्रैवल्स ओंगोल',
-      ta: 'தொடர்பு — ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல்',
+      te: 'సంప్రదించండి - శ్రీ సాయి ట్రావెల్స్ ఒంగోలు',
+      hi: 'संपर्क करें - श्री साईं ट्रैवल्स ओंगोल',
+      ta: 'தொடர்பு - ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல்',
     },
     subtitle: {
       en: 'Bhagyanagar 1st Line, Ongole · +91 94925 49639 · 24/7',

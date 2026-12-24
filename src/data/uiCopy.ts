@@ -206,29 +206,29 @@ export const UI_COPY: Record<
 > = {
   en: {
     seo: {
-      homeTitle: 'Sri Sai Travels Ongole — Tempo Travels & AC Cars',
+      homeTitle: 'Sri Sai Travels Ongole - Tempo Travels & AC Cars',
       homeDesc:
         '30+ years trusted Tempo Travels & AC cars in Ongole. 12+1 Seater Force Tempo Traveller & Innova/Ertiga/Etios for Srisailam, Tirupati & All-India. Call +91 94925 49639.',
       ogLocale: 'en_IN',
       pages: {
         '/about': {
-          title: 'About Us — Sri Sai Travels Ongole',
+          title: 'About Us - Sri Sai Travels Ongole',
           desc: 'Three decades of punctual pilgrimage and family travel from Ongole across AP, Telangana & All-India. Call +91 94925 49639.',
         },
         '/services': {
-          title: 'Our Services — Sri Sai Travels Ongole',
+          title: 'Our Services - Sri Sai Travels Ongole',
           desc: '24/7 chauffeur-driven 12+1 Seater AC Force Tempo Travellers with LED TV and Innova Crysta, Ertiga & Etios cars in Ongole.',
         },
         '/gallery': {
-          title: 'Fleet & Trip Gallery — Sri Sai Travels Ongole',
+          title: 'Fleet & Trip Gallery - Sri Sai Travels Ongole',
           desc: 'Browse family trips, pilgrimage tours, and our 12+1 Seater AC Force Tempo Traveller fleet from Ongole.',
         },
         '/contact': {
-          title: 'Contact Us — Sri Sai Travels Ongole',
+          title: 'Contact Us - Sri Sai Travels Ongole',
           desc: 'Call +91 94925 49639 or WhatsApp Sri Sai Travels Ongole for 12+1 Seater AC Tempo Travellers and chauffeur-driven cars.',
         },
         '/book': {
-          title: 'Book a Ride — Sri Sai Travels Ongole',
+          title: 'Book a Ride - Sri Sai Travels Ongole',
           desc: 'Share your date, destination, vehicle and guest count to ask Sri Sai Travels Ongole for a quote on WhatsApp.',
         },
       },
@@ -255,10 +255,10 @@ export const UI_COPY: Record<
       selectGuests: 'Select number of passengers',
       heroDesktopAlt: 'Sri Sai Travels Force Tempo Traveller on Nallamala Ghat Highway',
       heroMobileAlt: 'Sri Sai Travels AC Force Tempo Traveller',
-      ownerAlt: 'Vasu — Proprietor and Lead Driver, Sri Sai Travels Ongole',
+      ownerAlt: 'Vasu - Proprietor and Lead Driver, Sri Sai Travels Ongole',
       ctaHighwayAlt: 'Scenic South Indian ghat highway leading toward a hilltop temple at dusk',
       routeDirections: 'Route Directions',
-      mapsMobileNote: 'Mobile Maps shows first 3 stops — full list above',
+      mapsMobileNote: 'Mobile Maps shows first 3 stops - full list above',
       openDirectionsFor: (title) => `Open Google Maps route directions for ${title}`,
     },
     search: {
@@ -358,7 +358,7 @@ export const UI_COPY: Record<
         eyebrow: 'About Company · 30+ Years in Ongole',
         title: 'Sri Sai Travels, Ongole',
         subtitle:
-          'Three decades of calm, punctual pilgrimage and family travel across Andhra Pradesh, Telangana, Tamil Nadu & All-India — led directly by proprietor Vasu.',
+          'Three decades of calm, punctual pilgrimage and family travel across Andhra Pradesh, Telangana, Tamil Nadu & All-India - led directly by proprietor Vasu.',
       },
       '/services': {
         eyebrow: 'Our Services · 24/7 Chauffeur-Driven',
@@ -401,7 +401,7 @@ export const UI_COPY: Record<
       serviceCards: [
         {
           title: '12+1 AC Force Tempo Traveller',
-          desc: 'Push-back leatherette seats, dual-zone roof AC, LED TV, privacy curtains & luggage carrier — ideal for family yatras and group tours.',
+          desc: 'Push-back leatherette seats, dual-zone roof AC, LED TV, privacy curtains & luggage carrier - ideal for family yatras and group tours.',
         },
         {
           title: 'Chauffeur-Driven AC Cars',
@@ -409,7 +409,7 @@ export const UI_COPY: Record<
         },
         {
           title: 'Wedding & Event Shuttles',
-          desc: 'Coordinated Tempo Travellers and AC cars for marriages, receptions, and guest transfers — locally in Ongole and for outstation venues.',
+          desc: 'Coordinated Tempo Travellers and AC cars for marriages, receptions, and guest transfers - locally in Ongole and for outstation venues.',
         },
       ],
       routeSectionTitle: 'Signature Route Packages',
@@ -472,7 +472,7 @@ export const UI_COPY: Record<
       sendInstruction: 'Press Send in WhatsApp to contact us. Your request is not sent yet.',
       waLabels: {
         greeting: 'Om Sai Ram 🙏',
-        heading: '*New Trip Quote Request — Sri Sai Travels*',
+        heading: '*New Trip Quote Request - Sri Sai Travels*',
         name: 'Name',
         phone: 'Phone',
         pickup: 'Pickup',
@@ -498,7 +498,7 @@ export const UI_COPY: Record<
           desc: 'ఒంగోలులో 30+ ఏళ్ల అనుభవంతో నమ్మకమైన కుటుంబ & పుణ్యక్షేత్ర ప్రయాణ సేవలు. కాల్: +91 94925 49639.',
         },
         '/services': {
-          title: 'సేవలు | 12+1 టెంపో & ఏసీ కార్లు — శ్రీ సాయి ట్రావెల్స్',
+          title: 'సేవలు | 12+1 టెంపో & ఏసీ కార్లు - శ్రీ సాయి ట్రావెల్స్',
           desc: '24/7 డ్రైవర్‌తో కూడిన 12+1 సీటర్ ఏసీ ఫోర్స్ టెంపో ట్రావెలర్లు, ఇన్నోవా క్రిస్టా, ఎర్టిగా & ఇటియోస్ కార్లు.',
         },
         '/gallery': {
@@ -537,7 +537,7 @@ export const UI_COPY: Record<
       selectGuests: 'ప్రయాణికుల సంఖ్యను ఎంచుకోండి',
       heroDesktopAlt: 'నల్లమల ఘాట్ రోడ్డులో శ్రీ సాయి ట్రావెల్స్ ఫోర్స్ టెంపో ట్రావెలర్',
       heroMobileAlt: 'శ్రీ సాయి ట్రావెల్స్ ఏసీ ఫోర్స్ టెంపో ట్రావెలర్',
-      ownerAlt: 'వాసు — శ్రీ సాయి ట్రావెల్స్ ఒంగోలు యజమాని & డ్రైవర్',
+      ownerAlt: 'వాసు - శ్రీ సాయి ట్రావెల్స్ ఒంగోలు యజమాని & డ్రైవర్',
       ctaHighwayAlt: 'సాయంత్రం వేళ కొండ ఆలయం వైపు వెళ్లే దక్షిణ భారత ఘాట్ రోడ్డు',
       routeDirections: 'రూట్ మ్యాప్ దిశలు',
       mapsMobileNote: 'మొబైల్ మ్యాప్స్ మొదటి 3 స్టాప్‌లనే చూపిస్తుంది',
@@ -640,7 +640,7 @@ export const UI_COPY: Record<
         eyebrow: 'మా సంస్థ గురించి · ఒంగోలులో 30+ ఏళ్ల అనుభవం',
         title: 'శ్రీ సాయి ట్రావెల్స్, ఒంగోలు',
         subtitle:
-          'ఆంధ్రప్రదేశ్, తెలంగాణ, తమిళనాడు మరియు ఆల్-ఇండియా అంతటా 30 ఏళ్లకు పైగా నమ్మకమైన, సమయపాలనతో కూడిన కుటుంబ మరియు పుణ్యక్షేత్ర ప్రయాణాలు — యజమాని వాసు పర్యవేక్షణలో.',
+          'ఆంధ్రప్రదేశ్, తెలంగాణ, తమిళనాడు మరియు ఆల్-ఇండియా అంతటా 30 ఏళ్లకు పైగా నమ్మకమైన, సమయపాలనతో కూడిన కుటుంబ మరియు పుణ్యక్షేత్ర ప్రయాణాలు - యజమాని వాసు పర్యవేక్షణలో.',
       },
       '/services': {
         eyebrow: 'మా సేవలు · 24/7 డ్రైవర్‌తో కూడిన వాహనాలు',
@@ -683,7 +683,7 @@ export const UI_COPY: Record<
       serviceCards: [
         {
           title: '12+1 ఏసీ ఫోర్స్ టెంపో ట్రావెలర్',
-          desc: 'పుష్-బ్యాక్ సీట్లు, డ్యూయల్-జోన్ ఏసీ, ఎల్‌ఈడీ టీవీ, కర్టెన్లు & లగేజ్ క్యారియర్ — కుటుంబ యాత్రలు, గ్రూప్ టూర్లకు ఉత్తమం.',
+          desc: 'పుష్-బ్యాక్ సీట్లు, డ్యూయల్-జోన్ ఏసీ, ఎల్‌ఈడీ టీవీ, కర్టెన్లు & లగేజ్ క్యారియర్ - కుటుంబ యాత్రలు, గ్రూప్ టూర్లకు ఉత్తమం.',
         },
         {
           title: 'డ్రైవర్‌తో కూడిన ఏసీ కార్లు',
@@ -754,7 +754,7 @@ export const UI_COPY: Record<
       sendInstruction: 'మమ్మల్ని సంప్రదించడానికి వాట్సాప్‌లో Send నొక్కండి. సందేశం ఇంకా పంపబడలేదు.',
       waLabels: {
         greeting: 'ఓం సాయి రామ్ 🙏',
-        heading: '*కొత్త ప్రయాణ ధర విజ్ఞప్తి — శ్రీ సాయి ట్రావెల్స్*',
+        heading: '*కొత్త ప్రయాణ ధర విజ్ఞప్తి - శ్రీ సాయి ట్రావెల్స్*',
         name: 'పేరు',
         phone: 'మొబైల్ నంబర్',
         pickup: 'పికప్',
@@ -780,7 +780,7 @@ export const UI_COPY: Record<
           desc: 'ओंगोल में 30+ वर्षों के अनुभव के साथ भरोसेमंद पारिवारिक और तीर्थयात्रा सेवाएँ। कॉल: +91 94925 49639।',
         },
         '/services': {
-          title: 'सेवाएँ | 12+1 टेम्पो व एसी कारें — श्री साईं ट्रैवल्स',
+          title: 'सेवाएँ | 12+1 टेम्पो व एसी कारें - श्री साईं ट्रैवल्स',
           desc: '24/7 ड्राइवर सहित 12+1 सीटर एसी फोर्स टेम्पो ट्रैवलर, इनोवा क्रिस्टा, अर्टिगा और इटियोस कारें।',
         },
         '/gallery': {
@@ -819,7 +819,7 @@ export const UI_COPY: Record<
       selectGuests: 'यात्रियों की संख्या चुनें',
       heroDesktopAlt: 'नल्लमला घाट हाईवे पर श्री साईं ट्रैवल्स फोर्स टेम्पो ट्रैवलर',
       heroMobileAlt: 'श्री साईं ट्रैवल्स एसी फोर्स टेम्पो ट्रैवलर',
-      ownerAlt: 'वासु — श्री साईं ट्रैवल्स ओंगोल स्वामी व प्रमुख ड्राइवर',
+      ownerAlt: 'वासु - श्री साईं ट्रैवल्स ओंगोल स्वामी व प्रमुख ड्राइवर',
       ctaHighwayAlt: 'शाम के समय पहाड़ी मंदिर की ओर जाती दक्षिण भारत की घाट सड़क',
       routeDirections: 'रूट दिशा-निर्देश',
       mapsMobileNote: 'मोबाइल मैप्स पहले 3 पड़ाव दिखाता है',
@@ -922,7 +922,7 @@ export const UI_COPY: Record<
         eyebrow: 'हमारे बारे में · ओंगोल में 30+ वर्षों का विश्वास',
         title: 'श्री साईं ट्रैवल्स, ओंगोल',
         subtitle:
-          'आंध्र प्रदेश, तेलंगाना, तमिलनाडु और पूरे भारत में तीन दशकों से सुरक्षित, समय पर तीर्थ व पारिवारिक यात्राएँ — स्वामी वासु के सीधे मार्गदर्शन में।',
+          'आंध्र प्रदेश, तेलंगाना, तमिलनाडु और पूरे भारत में तीन दशकों से सुरक्षित, समय पर तीर्थ व पारिवारिक यात्राएँ - स्वामी वासु के सीधे मार्गदर्शन में।',
       },
       '/services': {
         eyebrow: 'हमारी सेवाएँ · 24/7 ड्राइवर सहित वाहन',
@@ -965,7 +965,7 @@ export const UI_COPY: Record<
       serviceCards: [
         {
           title: '12+1 एसी फोर्स टेम्पो ट्रैवलर',
-          desc: 'पुश-बैक सीटें, डुअल-ज़ोन एसी, एलईडी टीवी, पर्दे और लगेज कैरियर — पारिवारिक व ग्रुप यात्राओं के लिए सर्वोत्तम।',
+          desc: 'पुश-बैक सीटें, डुअल-ज़ोन एसी, एलईडी टीवी, पर्दे और लगेज कैरियर - पारिवारिक व ग्रुप यात्राओं के लिए सर्वोत्तम।',
         },
         {
           title: 'ड्राइवर सहित एसी कारें',
@@ -1036,7 +1036,7 @@ export const UI_COPY: Record<
       sendInstruction: 'हमसे संपर्क करने के लिए व्हाट्सएप में Send दबाएँ। अनुरोध अभी भेजा नहीं गया है।',
       waLabels: {
         greeting: 'ॐ साईं राम 🙏',
-        heading: '*नई यात्रा किराया पूछताछ — श्री साईं ट्रैवल्स*',
+        heading: '*नई यात्रा किराया पूछताछ - श्री साईं ट्रैवल्स*',
         name: 'नाम',
         phone: 'मोबाइल नंबर',
         pickup: 'पिकअप',
@@ -1052,29 +1052,29 @@ export const UI_COPY: Record<
   },
   ta: {
     seo: {
-      homeTitle: 'ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல் — ஏசி டெம்போ & கார்கள்',
+      homeTitle: 'ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல் - ஏசி டெம்போ & கார்கள்',
       homeDesc:
         'ஓங்கோலில் 30+ ஆண்டுகள் நம்பகமான 12+1 சீட்டர் ஏசி போர்ஸ் டெம்போ டிராவலர் & ஏசி கார்கள். ஸ்ரீசைலம், திருப்பதி, அருணாசலம், புதுச்சேரி, கேரளா & கர்நாடகா. +91 94925 49639.',
       ogLocale: 'ta_IN',
       pages: {
         '/about': {
-          title: 'எங்களைப் பற்றி — ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல்',
+          title: 'எங்களைப் பற்றி - ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல்',
           desc: 'ஓங்கோலில் 30+ ஆண்டுகள் அனுபவத்துடன் நம்பகமான குடும்ப & புனித யாத்திரை சேவைகள். அழைக்க: +91 94925 49639.',
         },
         '/services': {
-          title: 'எங்கள் சேவைகள் — ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல்',
+          title: 'எங்கள் சேவைகள் - ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல்',
           desc: '24/7 ஓட்டுநருடன் 12+1 சீட்டர் ஏசி போர்ஸ் டெம்போ டிராவலர், இன்னோவா கிரிஸ்டா, எர்டிகா & எட்டியோஸ் கார்கள்.',
         },
         '/gallery': {
-          title: 'புகைப்பட ஆல்பம் — ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல்',
+          title: 'புகைப்பட ஆல்பம் - ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல்',
           desc: 'எங்கள் 12+1 சீட்டர் ஏசி போர்ஸ் டெம்போ டிராவலர் மற்றும் உண்மையான குடும்ப யாத்திரைப் படங்களைப் பாருங்கள்.',
         },
         '/contact': {
-          title: 'தொடர்பு கொள்ள — ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல்',
+          title: 'தொடர்பு கொள்ள - ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல்',
           desc: '24/7 முன்பதிவு எண் +91 94925 49639 அல்லது வாட்ஸ்அப்பில் டெம்போ & கார் கட்டணம் கேட்கவும்.',
         },
         '/book': {
-          title: 'முன்பதிவு செய்க — ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல்',
+          title: 'முன்பதிவு செய்க - ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல்',
           desc: 'பயண விவரங்களை நிரப்பி வாட்ஸ்அப்பில் Send அழுத்திக் கட்டணம் கேளுங்கள்.',
         },
       },
@@ -1101,7 +1101,7 @@ export const UI_COPY: Record<
       selectGuests: 'பயணிகள் எண்ணிக்கையைத் தேர்ந்தெடுக்கவும்',
       heroDesktopAlt: 'நல்லமலை மலைப்பாதையில் ஸ்ரீ சாய் டிராவல்ஸ் போர்ஸ் டெம்போ டிராவலர்',
       heroMobileAlt: 'ஸ்ரீ சாய் டிராவல்ஸ் ஏசி போர்ஸ் டெம்போ டிராவலர்',
-      ownerAlt: 'வாசு — ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல் உரிமையாளர் மற்றும் ஓட்டுநர்',
+      ownerAlt: 'வாசு - ஸ்ரீ சாய் டிராவல்ஸ் ஓங்கோல் உரிமையாளர் மற்றும் ஓட்டுநர்',
       ctaHighwayAlt: 'மாலை நேரத்தில் மலைக் கோவிலுக்குச் செல்லும் தென்னிந்திய நெடுஞ்சாலை',
       routeDirections: 'வழி வரைபடம்',
       mapsMobileNote: 'மொபைல் மேப்ஸ் முதல் 3 இடங்களைக் காட்டும்',
@@ -1247,7 +1247,7 @@ export const UI_COPY: Record<
       serviceCards: [
         {
           title: '12+1 ஏசி போர்ஸ் டெம்போ டிராவலர்',
-          desc: 'புஷ்-பேக் இருக்கைகள், டூயல்-ஸோன் ஏசி, எல்இடி டிவி, திரைச்சீலைகள் & லக்கேஜ் கேரியர் — குடும்ப யாத்திரைகளுக்குச் சிறந்தது.',
+          desc: 'புஷ்-பேக் இருக்கைகள், டூயல்-ஸோன் ஏசி, எல்இடி டிவி, திரைச்சீலைகள் & லக்கேஜ் கேரியர் - குடும்ப யாத்திரைகளுக்குச் சிறந்தது.',
         },
         {
           title: 'ஓட்டுநருடன் ஏசி கார்கள்',
@@ -1318,7 +1318,7 @@ export const UI_COPY: Record<
       sendInstruction: 'எங்களைத் தொடர்புகொள்ள வாட்ஸ்அப்பில் Send அழுத்தவும். கோரிக்கை இன்னும் அனுப்பப்படவில்லை.',
       waLabels: {
         greeting: 'ஓம் சாய் ராம் 🙏',
-        heading: '*புதிய பயணக் கட்டண விசாரணை — ஸ்ரீ சாய் டிராவல்ஸ்*',
+        heading: '*புதிய பயணக் கட்டண விசாரணை - ஸ்ரீ சாய் டிராவல்ஸ்*',
         name: 'பெயர்',
         phone: 'மொபைல் எண்',
         pickup: 'பிக்கப் இடம்',

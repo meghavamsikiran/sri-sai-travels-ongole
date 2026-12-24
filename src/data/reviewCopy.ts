@@ -318,7 +318,7 @@ export function buildReviewSuggestion(
   }
   if (style === 2) {
     // Warm / emotional / family
-    return `${pick(EMOTIONAL_NOTES, r)} Thank you ${brand} for our ${tripPhrase} in the ${vehiclePhrase} — ${driver} and ${trust}.${emoji}`;
+    return `${pick(EMOTIONAL_NOTES, r)} Thank you ${brand} for our ${tripPhrase} in the ${vehiclePhrase} - ${driver} and ${trust}.${emoji}`;
   }
   // Excited / enthusiastic
   return `${pick(EXCITED_OPENERS, r)} Our ${tripPhrase} in the ${vehiclePhrase} from ${brand} was smooth from pickup to drop. Very ${driver}, ${feel}, and ${trust}. ${closing}${emoji}`;

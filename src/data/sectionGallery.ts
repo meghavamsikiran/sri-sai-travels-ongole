@@ -30,7 +30,7 @@ export interface GallerySectionMeta {
 /**
  * Future bulk photo drop-in folders:
  * Drop real trip photos into `src/assets/gallery/<section-key>/` (e.g. `srisailam/`, `tirupati/`, etc.)
- * and Vite will automatically append them ONLY to that section's individual gallery — zero code edits!
+ * and Vite will automatically append them ONLY to that section's individual gallery - zero code edits!
  */
 const AUTO_SECTION_UPLOADS = import.meta.glob(
   '../assets/gallery/*/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',

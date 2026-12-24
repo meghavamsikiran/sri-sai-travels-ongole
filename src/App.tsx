@@ -53,6 +53,7 @@ import { ScrollHighway } from './components/ScrollHighway';
 import { GalleryLightbox, type AlbumPhoto } from './components/GalleryLightbox';
 import { LocalSeoFaq } from './components/LocalSeoFaq';
 import { RoutePage } from './components/RoutePage';
+import { ReviewPage } from './components/ReviewPage';
 import { StaticInfoPage, type StaticPageSlug } from './components/StaticInfoPage';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
@@ -562,6 +563,20 @@ export default function App() {
           }
           lang={lang}
         />
+      </div>
+    );
+  }
+
+  // Dedicated 1-tap Review Helper Page (/review)
+  if (pathname === '/review') {
+    return (
+      <div className="min-h-screen bg-[#120D0B] text-[#FAF3EC] antialiased">
+        {sharedHeader}
+        <ReviewPage lang={lang} onNavigate={navigate} />
+        <SiteFooter lang={lang} onNavigate={navigate} />
+        {mobileMenuBackdrop}
+        {searchModal}
+        {backToTopButton}
       </div>
     );
   }

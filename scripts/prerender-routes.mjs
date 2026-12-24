@@ -78,6 +78,14 @@ const ROUTES = [
     heading: 'Book Your Tempo or Car',
   },
   {
+    slug: 'review',
+    name: 'Write a Review',
+    title: 'Write a Google Review — Sri Sai Travels Ongole',
+    description:
+      'Thank you for travelling with Sri Sai Travels Ongole. Pick your trip and vehicle to share a quick Google review.',
+    heading: 'Share Your Journey Review',
+  },
+  {
     slug: 'srisailam-tempo-traveller-ongole',
     name: 'Srisailam Tempo',
     title: 'Ongole to Srisailam Tempo — Sri Sai Travels',
@@ -112,9 +120,10 @@ const ROUTES = [
 ];
 
 const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
-const [{ RoutePage }, { StaticInfoPage }, { ROUTE_GUIDES }] = await Promise.all([
+const [{ RoutePage }, { StaticInfoPage }, { ReviewPage }, { ROUTE_GUIDES }] = await Promise.all([
   vite.ssrLoadModule('/src/components/RoutePage.tsx'),
   vite.ssrLoadModule('/src/components/StaticInfoPage.tsx'),
+  vite.ssrLoadModule('/src/components/ReviewPage.tsx'),
   vite.ssrLoadModule('/src/data/routes.ts'),
 ]);
 
@@ -153,12 +162,14 @@ for (const route of ROUTES) {
   const routeGuide = ROUTE_GUIDES.find((item) => item.slug === route.slug);
   const body = routeGuide
     ? renderToString(React.createElement(RoutePage, { route: routeGuide, lang: 'en', onNavigate: () => {} }))
-    : renderToString(React.createElement(StaticInfoPage, {
-        slug: `/${route.slug}`,
-        lang: 'en',
-        onNavigate: () => {},
-        onOpenSectionLightbox: () => {},
-      }));
+    : route.slug === 'review'
+      ? renderToString(React.createElement(ReviewPage, { lang: 'en', onNavigate: () => {} }))
+      : renderToString(React.createElement(StaticInfoPage, {
+          slug: `/${route.slug}`,
+          lang: 'en',
+          onNavigate: () => {},
+          onOpenSectionLightbox: () => {},
+        }));
   html = replaceOrThrow(html, /<div id="root"><\/div>/, `<div id="root">${body}</div>`, 'route body');
   html = replaceOrThrow(html, /<title>.*?<\/title>/s, `<title>${title}</title>`, 'title');
   html = replaceOrThrow(

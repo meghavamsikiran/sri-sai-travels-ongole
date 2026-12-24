@@ -70,7 +70,7 @@ const prerenderPath = path.resolve('scripts/prerender-routes.mjs');
 const routesSrcPath = path.resolve('src/data/routes.ts');
 const distDir = path.resolve('dist');
 
-const staticSlugs = ['about', 'services', 'gallery', 'contact', 'book'];
+const staticSlugs = ['about', 'services', 'gallery', 'contact', 'book', 'review'];
 const routeSlugs = fs.existsSync(routesSrcPath)
   ? [...fs.readFileSync(routesSrcPath, 'utf-8').matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1])
   : [];

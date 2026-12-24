@@ -1,6 +1,6 @@
 const RELOAD_GUARD_KEY = 'sst_reloaded_for_build';
-const CHECK_THROTTLE_MS = 60_000;
-const POLL_INTERVAL_MS = 5 * 60_000;
+const CHECK_THROTTLE_MS = 15_000;
+const POLL_INTERVAL_MS = 60_000;
 
 let lastCheckAt = 0;
 let pendingBuildId: string | null = null;
@@ -65,9 +65,11 @@ async function checkForUpdate(force = false): Promise<void> {
 }
 
 /**
- * Keeps already-open production tabs fresh without disrupting active form input or modals:
- * - Polls /version.json every 5 min while tab is visible
- * - Checks on tab return (visibilitychange, throttled to 60s)
+ * Keeps already-open production tabs fresh automatically for ANY website change
+ * (code, text, layout, styles, routes, or images) without interrupting form input:
+ * - Checks /version.json every 60s while visible
+ * - Checks immediately on tab focus, visibilitychange, popstate, and iOS/mobile bfcache pageshow
+ * - Applies queued updates once active input/modal closes
  * - Recovers automatically from stale chunk errors after a deploy (vite:preloadError)
  * - Loop-protected via sessionStorage so a single build can never reload twice
  */
@@ -81,14 +83,35 @@ export function initVersionCheck(): void {
     reloadOnceFor(`preload-${__APP_BUILD_ID__}`);
   });
 
+  // Catch iOS Safari / mobile Chrome Back-Forward Cache (bfcache) serving an old snapshot
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+      void checkForUpdate(true);
+    }
+  });
+
+  window.addEventListener('focus', () => {
+    void checkForUpdate();
+  });
+
+  window.addEventListener('popstate', () => {
+    void checkForUpdate();
+  });
+
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
       void checkForUpdate();
     }
   });
 
-  // Apply queued update once user leaves a form field
+  // Apply queued update once user finishes typing or closes a modal
   document.addEventListener('focusout', () => {
+    if (pendingBuildId) {
+      window.setTimeout(applyPendingIfIdle, 250);
+    }
+  });
+
+  document.addEventListener('click', () => {
     if (pendingBuildId) {
       window.setTimeout(applyPendingIfIdle, 250);
     }

@@ -444,9 +444,9 @@ export const SEARCH_PLACES: SearchPlace[] = [
     },
     subtitle: {
       en: 'Chinna Tirupati · Annavaram Circuit',
-      te: 'చిన్న తిరుపతి · గోదావరి ఆలయ సర్క్యూట్',
-      hi: 'चिन्ना तिरुपति · गोदावरी मंदिर सर्किट',
-      ta: 'சின்ன திருப்பதி · கோதாவரி சுற்றுலா',
+      te: 'చిన్న తిరుపతి · అన్నవరం సర్క్యూట్',
+      hi: 'चिन्ना तिरुपति · अन्नवरम सर्किट',
+      ta: 'சின்ன திருப்பதி · அன்னவரம் சுற்றுலா',
     },
     waName: {
       en: 'Dwaraka Tirumala',
@@ -475,9 +475,9 @@ export const SEARCH_PLACES: SearchPlace[] = [
     },
     subtitle: {
       en: 'Satyanarayana Swamy Temple · Dwaraka Tirumala & Annavaram',
-      te: 'సత్యనారాయణ స్వామి ఆలయం · గోదావరి సర్క్యూట్',
-      hi: 'सत्यनारायण स्वामी मंदिर · गोदावरी सर्किट',
-      ta: 'சத்யநாராயண சுவாமி கோவில் · கோதாவரி',
+      te: 'సత్యనారాయణ స్వామి ఆలయం · ద్వారకా తిరుమల & అన్నవరం',
+      hi: 'सत्यनारायण स्वामी मंदिर · द्वारका तिरुमला व अन्नवरम',
+      ta: 'சத்யநாராயண சுவாமி கோவில் · துவாரகா திருமலை & அன்னவரம்',
     },
     waName: {
       en: 'Annavaram',
@@ -504,9 +504,9 @@ export const SEARCH_PLACES: SearchPlace[] = [
     },
     subtitle: {
       en: 'Sripada Vallabha · Annavaram Circuit',
-      te: 'శ్రీపాద వల్లభ · గోదావరి సర్క్యూట్',
-      hi: 'श्रीपाद वल्लभ · गोदावरी सर्किट',
-      ta: 'ஸ்ரீபாத வல்லப · கோதாவரி சுற்றுலா',
+      te: 'శ్రీపాద వల్లభ · అన్నవరం సర్క్యూట్',
+      hi: 'श्रीपाद वल्लभ · अन्नवरम सर्किट',
+      ta: 'ஸ்ரீபாத வல்லப · அன்னவரம் சுற்றுலா',
     },
     waName: {
       en: 'Pithapuram Datta Peetham',
@@ -534,9 +534,9 @@ export const SEARCH_PLACES: SearchPlace[] = [
     },
     subtitle: {
       en: 'Konaseema · Annavaram Circuit',
-      te: 'కోనసీమ · గోదావరి సర్క్యూట్',
-      hi: 'कोनसीमा · गोदावरी सर्किट',
-      ta: 'கோனசீமா · கோதாவரி சுற்றுலா',
+      te: 'కోనసీమ · అన్నవరం సర్క్యూట్',
+      hi: 'कोनसीमा · अन्नवरम सर्किट',
+      ta: 'கோனசீமா · அன்னவரம் சுற்றுலா',
     },
     waName: {
       en: 'Vadapalli Venkateswara Swamy Temple',

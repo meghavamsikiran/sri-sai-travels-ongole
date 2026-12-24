@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { Analytics } from '@vercel/analytics/react';
 import './index.css';
 import App from './App.tsx';
+import { initVersionCheck } from './utils/versionCheck';
 
 interface ErrorBoundaryState {
   error: Error | null;
@@ -59,6 +60,8 @@ class ErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryStat
 if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
   window.history.scrollRestoration = 'manual';
 }
+
+initVersionCheck();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

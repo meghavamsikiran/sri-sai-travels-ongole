@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Check, Copy, ExternalLink, Star } from 'lucide-react';
+import { Check, Copy, ExternalLink, RefreshCw, Star } from 'lucide-react';
 import { GOOGLE_REVIEW_URL } from '../data/siteData';
 import type { Lang } from '../data/translations';
 import {
   buildReviewSuggestion,
+  randomReviewSeed,
   REVIEW_PAGE_COPY,
   REVIEW_TRIPS,
   REVIEW_VEHICLES,
@@ -19,10 +20,23 @@ export function ReviewPage({ lang, onNavigate }: ReviewPageProps) {
   const c = REVIEW_PAGE_COPY[lang];
   const [tripId, setTripId] = useState(REVIEW_TRIPS[0].id);
   const [vehicleId, setVehicleId] = useState(REVIEW_VEHICLES[0].id);
+  const [customTrip, setCustomTrip] = useState('');
+  const [customVehicle, setCustomVehicle] = useState('');
+  const [seed, setSeed] = useState(() => randomReviewSeed());
   const [copiedState, setCopiedState] = useState<'idle' | 'copy' | 'open'>('idle');
 
-  const suggestion = buildReviewSuggestion(tripId, vehicleId);
+  const suggestion = buildReviewSuggestion(tripId, vehicleId, seed, customTrip, customVehicle);
   const waShareUrl = `https://wa.me/?text=${encodeURIComponent(c.whatsappText)}`;
+
+  const handleSelectTrip = (id: string) => {
+    setTripId(id);
+    setSeed((prev) => randomReviewSeed(prev));
+  };
+
+  const handleSelectVehicle = (id: string) => {
+    setVehicleId(id);
+    setSeed((prev) => randomReviewSeed(prev));
+  };
 
   const copyText = async (text: string) => {
     try {
@@ -93,7 +107,7 @@ export function ReviewPage({ lang, onNavigate }: ReviewPageProps) {
                   <button
                     key={trip.id}
                     type="button"
-                    onClick={() => setTripId(trip.id)}
+                    onClick={() => handleSelectTrip(trip.id)}
                     className={`rounded-full border px-3.5 py-2 text-xs font-medium transition sm:text-sm ${
                       active
                         ? 'border-[#D4956E] bg-[#D4956E] text-[#120D0B]'
@@ -105,6 +119,15 @@ export function ReviewPage({ lang, onNavigate }: ReviewPageProps) {
                 );
               })}
             </div>
+            {tripId === 'custom' && (
+              <input
+                type="text"
+                value={customTrip}
+                onChange={(e) => setCustomTrip(e.target.value)}
+                placeholder="Where did you travel? (e.g. Shirdi, Vizag, Goa)"
+                className="mt-3 w-full rounded-xl border border-[#D4956E]/30 bg-[#120D0B] px-3.5 py-2.5 text-sm text-[#FAF5EE] placeholder-[#E7DACB]/45 focus:border-[#D4956E] focus:outline-none"
+              />
+            )}
           </div>
 
           <div className="mt-7">
@@ -118,7 +141,7 @@ export function ReviewPage({ lang, onNavigate }: ReviewPageProps) {
                   <button
                     key={vehicle.id}
                     type="button"
-                    onClick={() => setVehicleId(vehicle.id)}
+                    onClick={() => handleSelectVehicle(vehicle.id)}
                     className={`rounded-full border px-3.5 py-2 text-xs font-medium transition sm:text-sm ${
                       active
                         ? 'border-[#D4956E] bg-[#D4956E] text-[#120D0B]'
@@ -130,6 +153,15 @@ export function ReviewPage({ lang, onNavigate }: ReviewPageProps) {
                 );
               })}
             </div>
+            {vehicleId === 'other' && (
+              <input
+                type="text"
+                value={customVehicle}
+                onChange={(e) => setCustomVehicle(e.target.value)}
+                placeholder="Which vehicle? (e.g. Dzire, Crysta, Tempo)"
+                className="mt-3 w-full rounded-xl border border-[#D4956E]/30 bg-[#120D0B] px-3.5 py-2.5 text-sm text-[#FAF5EE] placeholder-[#E7DACB]/45 focus:border-[#D4956E] focus:outline-none"
+              />
+            )}
           </div>
 
           <div className="mt-7 rounded-2xl border border-[#D4956E]/25 bg-[#120D0B]/80 p-4">
@@ -137,23 +169,34 @@ export function ReviewPage({ lang, onNavigate }: ReviewPageProps) {
               <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D4956E]">
                 {c.previewLabel}
               </span>
-              <button
-                type="button"
-                onClick={handleCopyOnly}
-                className="inline-flex items-center gap-1 rounded-full border border-[#D4956E]/35 px-2.5 py-1 text-[11px] font-medium text-[#FAF5EE] transition hover:border-[#D4956E]"
-              >
-                {copiedState === 'copy' ? (
-                  <>
-                    <Check className="h-3 w-3 text-[#D4956E]" />
-                    {c.copied}
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3 w-3 text-[#D4956E]" />
-                    {c.copyOnly}
-                  </>
-                )}
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSeed((prev) => randomReviewSeed(prev))}
+                  aria-label="New suggestion"
+                  className="inline-flex items-center gap-1 rounded-full border border-[#D4956E]/30 px-2.5 py-1 text-[11px] font-medium text-[#E7DACB] transition hover:border-[#D4956E] hover:text-[#FAF5EE]"
+                >
+                  <RefreshCw className="h-3 w-3 text-[#D4956E]" />
+                  New
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCopyOnly}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#D4956E]/35 px-2.5 py-1 text-[11px] font-medium text-[#FAF5EE] transition hover:border-[#D4956E]"
+                >
+                  {copiedState === 'copy' ? (
+                    <>
+                      <Check className="h-3 w-3 text-[#D4956E]" />
+                      {c.copied}
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3 w-3 text-[#D4956E]" />
+                      {c.copyOnly}
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
             <p className="text-sm leading-relaxed text-[#FAF5EE]">{suggestion}</p>
             <p className="mt-2 text-[11px] text-[#E7DACB]/60">{c.previewHint}</p>

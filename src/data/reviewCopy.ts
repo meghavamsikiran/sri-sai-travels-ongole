@@ -123,6 +123,16 @@ export const REVIEW_TRIPS: ReviewTripOption[] = [
     },
     phrase: 'outstation tour from Ongole',
   },
+  {
+    id: 'custom',
+    label: {
+      en: 'Custom Trip',
+      te: 'ఇతర ప్రయాణం',
+      ta: 'மற்ற பயணம்',
+      hi: 'अन्य यात्रा',
+    },
+    phrase: 'outstation trip from Ongole',
+  },
 ];
 
 export const REVIEW_VEHICLES: ReviewVehicleOption[] = [
@@ -166,12 +176,158 @@ export const REVIEW_VEHICLES: ReviewVehicleOption[] = [
     },
     phrase: 'Toyota Etios AC sedan',
   },
+  {
+    id: 'other',
+    label: {
+      en: 'Other Car / Vehicle',
+      te: 'ఇతర కారు / వాహనం',
+      ta: 'மற்ற கார் / வாகனம்',
+      hi: 'अन्य कार / वाहन',
+    },
+    phrase: 'AC car',
+  },
 ];
 
-export function buildReviewSuggestion(tripId: string, vehicleId: string): string {
-  const trip = REVIEW_TRIPS.find((t) => t.id === tripId) ?? REVIEW_TRIPS[0];
-  const vehicle = REVIEW_VEHICLES.find((v) => v.id === vehicleId) ?? REVIEW_VEHICLES[0];
-  return `Had a safe, comfortable ${trip.phrase} in the ${vehicle.phrase} with Sri Sai Travels Ongole. Clean vehicle, polite driver, and on-time pickup!`;
+const OPENERS_SHORT = [
+  'Booked',
+  'Tried',
+  'Chose',
+  'Went with',
+  'Travelled with',
+];
+
+const BRAND_KW_CHIPS = [
+  'Sri Sai Travels Ongole',
+  'Sri Sai Travels (best Ongole travels)',
+  'Sri Sai Travels Ongole car travels',
+  'Sri Sai Travels Ongole tempo travels',
+  'Sri Sai Travels in Ongole',
+];
+
+const VEHICLE_FEEL = [
+  'clean and well-maintained',
+  'very neat with chilled AC',
+  'super comfortable',
+  'spotless and spacious',
+  'smooth and well kept',
+  'very comfortable for the whole family',
+];
+
+const DRIVER_DETAILS = [
+  'polite driver',
+  'friendly and safe driver',
+  'punctual driver who arrived early',
+  'experienced driver who knew every route',
+  'patient chauffeur who drove smoothly',
+  'helpful driver with great communication',
+];
+
+const PRICE_TRUST = [
+  'reasonable price',
+  'fair and transparent pricing',
+  'zero tension journey',
+  'totally worth it',
+  'on-time pickup and drop',
+  'very reliable service',
+];
+
+const EMOTIONAL_NOTES = [
+  'Our parents and elders felt completely relaxed throughout.',
+  'Felt like travelling with trusted family drivers.',
+  'Truly grateful for such a peaceful trip from start to finish.',
+  'Our whole family was happy and stress-free the entire way.',
+  'They took great care of our family the whole journey.',
+];
+
+const EXCITED_OPENERS = [
+  'Awesome experience!',
+  'Super smooth ride!',
+  'Really impressed!',
+  'Couldn’t have asked for a better trip!',
+  'Best travels experience in Ongole!',
+];
+
+const CLOSINGS = [
+  'Highly recommended.',
+  'Will definitely book again!',
+  'Go-to Ongole travels for us now.',
+  'Best choice for Ongole car travels & tempo trips.',
+  'Thank you team!',
+  'Easily one of the best Ongole travels.',
+  'Definitely recommending to friends and family.',
+];
+
+const LIGHT_EMOJIS = ['', '', '', ' 👍', ' 🙏', ' 😊', ' ✨'];
+
+function pick<T>(arr: T[], r: () => number): T {
+  return arr[Math.floor(r() * arr.length)];
+}
+
+function makeRng(seed: number): () => number {
+  let s = (seed >>> 0) || 1;
+  return () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+
+export function buildReviewSuggestion(
+  tripId: string,
+  vehicleId: string,
+  seed?: number,
+  customTrip?: string,
+  customVehicle?: string
+): string {
+  const r = typeof seed === 'number' ? makeRng(seed) : Math.random;
+  const baseTrip = REVIEW_TRIPS.find((t) => t.id === tripId) ?? REVIEW_TRIPS[0];
+  const baseVehicle = REVIEW_VEHICLES.find((v) => v.id === vehicleId) ?? REVIEW_VEHICLES[0];
+  const tripPhrase =
+    tripId === 'custom' && customTrip?.trim()
+      ? `Ongole to ${customTrip.trim()} trip`
+      : baseTrip.phrase;
+  const vehiclePhrase =
+    vehicleId === 'other' && customVehicle?.trim()
+      ? customVehicle.trim()
+      : baseVehicle.phrase;
+
+  const isTempo = vehicleId === 'tempo';
+  const brand =
+    r() < 0.45
+      ? pick(
+          isTempo
+            ? ['Sri Sai Travels Ongole', 'Sri Sai Travels Ongole tempo travels', 'Sri Sai Travels in Ongole']
+            : ['Sri Sai Travels Ongole', 'Sri Sai Travels Ongole car travels', 'Sri Sai Travels in Ongole'],
+          r
+        )
+      : pick(BRAND_KW_CHIPS, r);
+  const feel = pick(VEHICLE_FEEL, r);
+  const driver = pick(DRIVER_DETAILS, r);
+  const trust = pick(PRICE_TRUST, r);
+  const closing = pick(CLOSINGS, r);
+  const emoji = pick(LIGHT_EMOJIS, r);
+
+  // Mix 4 distinct human styles: quick short, normal practical, emotional/family, excited
+  const style = Math.floor(r() * 4);
+  if (style === 0) {
+    // Very short & quick
+    return `${pick(OPENERS_SHORT, r)} ${brand} for ${tripPhrase}. The ${vehiclePhrase} was ${feel}, ${driver}, ${trust}.${emoji}`;
+  }
+  if (style === 1) {
+    // Normal / practical
+    return `Had a safe and comfortable ${tripPhrase} with ${brand}. Our ${vehiclePhrase} was ${feel}, with a ${driver} and ${trust}. ${closing}${emoji}`;
+  }
+  if (style === 2) {
+    // Warm / emotional / family
+    return `${pick(EMOTIONAL_NOTES, r)} Thank you ${brand} for our ${tripPhrase} in the ${vehiclePhrase} — ${driver} and ${trust}.${emoji}`;
+  }
+  // Excited / enthusiastic
+  return `${pick(EXCITED_OPENERS, r)} Our ${tripPhrase} in the ${vehiclePhrase} from ${brand} was smooth from pickup to drop. Very ${driver}, ${feel}, and ${trust}. ${closing}${emoji}`;
+}
+
+export function randomReviewSeed(exclude?: number): number {
+  let next = Math.floor(Math.random() * 1_000_000) + 1;
+  if (typeof exclude === 'number' && next === exclude) next += 1;
+  return next;
 }
 
 export const REVIEW_PAGE_COPY: Record<Lang, ReviewPageCopy> = {

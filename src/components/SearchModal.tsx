@@ -164,20 +164,6 @@ export function SearchModal({ open, onClose, lang, onSelectPlace }: SearchModalP
                 spellCheck={false}
                 className="w-full min-w-0 bg-transparent text-sm text-[#FAF3EC] placeholder:text-[#A6978C] focus:outline-none sm:text-base [&::-webkit-search-cancel-button]:hidden"
               />
-              {query && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setQuery('');
-                    setActiveIndex(0);
-                    inputRef.current?.focus();
-                  }}
-                  aria-label={ui.search.clearLabel}
-                  className="shrink-0 cursor-pointer rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-1 text-[10px] font-semibold tracking-[0.08em] text-[#D6C9BE] uppercase transition hover:border-[#E28F6E]/50 hover:text-white"
-                >
-                  {ui.search.clearLabel}
-                </button>
-              )}
               <button
                 type="button"
                 onClick={onClose}

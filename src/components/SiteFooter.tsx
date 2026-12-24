@@ -4,7 +4,6 @@ import {
   EMAIL_LINK,
   FACEBOOK_URL,
   GOOGLE_MAPS_PLACE_URL,
-  GOOGLE_REVIEW_URL,
   INSTAGRAM_URL,
   MAPS_COORDS_URL,
   PHONE_DISPLAY,
@@ -173,15 +172,16 @@ export function SiteFooter({
               >
                 {f.readReviews}
               </a>
-              <a
-                href={GOOGLE_REVIEW_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent('review_click', 'footer_write')}
+              <button
+                type="button"
+                onClick={() => {
+                  trackEvent('review_click', 'footer_write');
+                  onNavigate('/review');
+                }}
                 className="inline-block text-[#D6C9BE] transition hover:text-[#E28F6E]"
               >
                 {f.writeReview}
-              </a>
+              </button>
             </div>
           </div>
           <a

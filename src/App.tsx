@@ -25,7 +25,6 @@ import {
   CATEGORIES,
   FLEET_OPTIONS,
   GOOGLE_MAPS_PLACE_URL,
-  GOOGLE_REVIEW_URL,
   JOURNEYS,
   matchesCategory,
   mapsDeviceUrl,
@@ -1420,16 +1419,17 @@ export default function App() {
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
 
-              <a
-                href={GOOGLE_REVIEW_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent('review_click', 'reviews_header_write')}
+              <button
+                type="button"
+                onClick={() => {
+                  trackEvent('review_click', 'reviews_header_write');
+                  navigate('/review');
+                }}
                 className="inline-flex items-center gap-2 rounded-full bg-[#1C1512] px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#F6EFE7] uppercase transition hover:bg-[#32241F]"
               >
                 <Star className="h-3.5 w-3.5 fill-[#E28F6E] text-[#E28F6E]" aria-hidden="true" />
                 <span>{t.reviews.writeReview}</span>
-              </a>
+              </button>
             </div>
           </div>
 
@@ -1562,16 +1562,17 @@ export default function App() {
                 <span>{GOOGLE_LIVE_COPY[lang].readCta}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
-              <a
-                href={GOOGLE_REVIEW_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent('review_click', 'google_banner_write')}
+              <button
+                type="button"
+                onClick={() => {
+                  trackEvent('review_click', 'google_banner_write');
+                  navigate('/review');
+                }}
                 className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[#E28F6E] px-6 py-3 text-xs font-bold tracking-[0.14em] text-[#120D0B] uppercase transition hover:bg-[#EEA689] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C9B6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C1512]"
               >
                 <Star className="h-3.5 w-3.5 fill-[#120D0B]" aria-hidden="true" />
                 <span>{GOOGLE_LIVE_COPY[lang].cta}</span>
-              </a>
+              </button>
             </div>
           </div>
         </div>

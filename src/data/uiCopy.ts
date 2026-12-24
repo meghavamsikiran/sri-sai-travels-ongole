@@ -65,6 +65,7 @@ export const UI_COPY: Record<
     nav: {
       services: string;
       bookNow: string;
+      rateUs: string;
       home: string;
       about: string;
       gallery: string;
@@ -285,6 +286,7 @@ export const UI_COPY: Record<
     nav: {
       services: 'Services',
       bookNow: 'Book Now',
+      rateUs: 'Rate Us',
       home: 'Home',
       about: 'About',
       gallery: 'Gallery',
@@ -566,6 +568,7 @@ export const UI_COPY: Record<
     nav: {
       services: 'సేవలు',
       bookNow: 'బుక్ చేయండి',
+      rateUs: 'రేటింగ్ ఇవ్వండి',
       home: 'హోమ్',
       about: 'మా గురించి',
       gallery: 'గ్యాలరీ',
@@ -847,6 +850,7 @@ export const UI_COPY: Record<
     nav: {
       services: 'सेवाएँ',
       bookNow: 'बुक करें',
+      rateUs: 'रेटिंग दें',
       home: 'होम',
       about: 'हमारे बारे में',
       gallery: 'गैलरी',
@@ -1128,6 +1132,7 @@ export const UI_COPY: Record<
     nav: {
       services: 'சேவைகள்',
       bookNow: 'முன்பதிவு',
+      rateUs: 'மதிப்பிடவும்',
       home: 'முகப்பு',
       about: 'எங்களைப் பற்றி',
       gallery: 'ஆல்பம்',

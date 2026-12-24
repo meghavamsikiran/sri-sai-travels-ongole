@@ -390,6 +390,16 @@ export function SiteHeader({
           >
             {ui.nav.bookNow}
           </a>
+          <a
+            href="/review"
+            onClick={(e) => {
+              e.preventDefault();
+              handleGo('/review');
+            }}
+            className="relative whitespace-nowrap py-1 text-[#D6C9BE] transition hover:text-[#FAF3EC] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[1px] after:origin-left after:scale-x-0 after:bg-[#E28F6E] after:transition-transform after:duration-300 hover:after:scale-x-100"
+          >
+            {ui.nav.rateUs}
+          </a>
         </nav>
 
         {/* Right Controls: Search + Language Pill + Call CTA + Mobile Toggle */}
@@ -610,6 +620,14 @@ export function SiteHeader({
                 className="flex w-full cursor-pointer items-center justify-between py-3.5 text-left font-semibold text-[#E28F6E] transition active:bg-white/[0.05] hover:text-[#F4C9B6]"
               >
                 <span>{ui.nav.bookNow}</span>
+                <ArrowRight className="h-3.5 w-3.5 text-[#E28F6E]" />
+              </button>
+              <button
+                type="button"
+                onClick={() => handleGo('/review')}
+                className="flex w-full cursor-pointer items-center justify-between py-3.5 text-left text-[#FAF3EC] transition active:bg-white/[0.05] hover:text-[#E28F6E]"
+              >
+                <span>{ui.nav.rateUs}</span>
                 <ArrowRight className="h-3.5 w-3.5 text-[#E28F6E]" />
               </button>
             </div>

@@ -169,7 +169,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     heroTitleStart: 'Your Trusted',
     heroTitleAccent: 'Tempo & Car',
     heroTitleEnd: 'Partner Across India.',
-    heroDescPrefix: 'Three decades of calm, punctual journeys from Ongole - ',
+    heroDescPrefix: 'Trusted Ongole Tempo Travels & Travels in Ongole (30+ years experience) - ',
     heroDescBold: '12+1 Seater AC Force Tempo Travellers with TV',
     heroDescSuffix:
       ' and chauffeur-driven AC cars for Srisailam, Tirupati, Dwaraka Tirumala, Arunachalam, Kerala, Karnataka, airport transfers & weddings.',
@@ -500,7 +500,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     heroTitleStart: 'భారతదేశం అంతటా మీ నమ్మకమైన',
     heroTitleAccent: 'టెంపో & కారు',
     heroTitleEnd: 'ప్రయాణ భాగస్వామి.',
-    heroDescPrefix: 'ఒంగోలు నుండి 30+ ఏళ్ల నమ్మకమైన ప్రయాణాలు - ',
+    heroDescPrefix: '30+ ఏళ్ల నమ్మకమైన ఒంగోలు టెంపో ట్రావెల్స్ - ',
     heroDescBold: '12+1-సీటర్ ఏసీ టెంపో ట్రావెలర్లు (టీవీతో)',
     heroDescSuffix:
       ' మరియు ఏసీ కార్లు. శ్రీశైలం, తిరుపతి, ద్వారకా తిరుమల, అరుణాచలం, కేరళ, కర్ణాటక, ఎయిర్‌పోర్ట్ ట్రాన్స్‌ఫర్లు & పెళ్లిళ్ల కోసం అందుబాటులో ఉన్నాయి.',
@@ -891,7 +891,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     heroTitleStart: 'पूरे भारत में आपका भरोसेमंद',
     heroTitleAccent: 'टेम्पो और कार',
     heroTitleEnd: 'यात्रा साथी।',
-    heroDescPrefix: 'ओंगोल से 30+ वर्षों की सुरक्षित सेवा - ',
+    heroDescPrefix: '30+ वर्षों से भरोसेमंद ओंगोल टेम्पो ट्रैवल्स - ',
     heroDescBold: '12+1 सीटर एसी टेम्पो ट्रैवलर (टीवी के साथ)',
     heroDescSuffix:
       ' और एसी कारें। श्रीशैलम, तिरुपति, द्वारका तिरुमला, अरुणाचलम, केरल, कर्नाटक, एयरपोर्ट पिकअप व शादी के लिए उपलब्ध।',
@@ -1282,7 +1282,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     heroTitleStart: 'இந்தியா முழுவதும் உங்கள் நம்பகமான',
     heroTitleAccent: 'டெம்போ & கார்',
     heroTitleEnd: 'பயணத் துணை.',
-    heroDescPrefix: 'ஓங்கோலில் இருந்து 30+ ஆண்டுகள் நம்பகமான பயணம் - ',
+    heroDescPrefix: '30+ ஆண்டுகள் நம்பகமான ஓங்கோல் டெம்போ டிராவல்ஸ் - ',
     heroDescBold: '12+1 சீட்டர் ஏசி போர்ஸ் டெம்போ டிராவலர் (டிவியுடன்)',
     heroDescSuffix:
       ' மற்றும் ஏசி கார்கள். ஸ்ரீசைலம், திருப்பதி, அருணாசலம், புதுச்சேரி, நாகூர்–வேளாங்கண்ணி, கேரளா, கர்நாடகா, விமான நிலைய பிக்கப் & திருமணங்களுக்கு கிடைக்கும்.',

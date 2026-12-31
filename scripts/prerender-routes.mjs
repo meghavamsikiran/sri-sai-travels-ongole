@@ -48,9 +48,9 @@ const ROUTES = [
   {
     slug: 'services',
     name: 'Services',
-    title: 'Our Services - Sri Sai Travels Ongole',
+    title: 'Tempo Travels in Ongole & AC Cars - Sri Sai Travels',
     description:
-      '24/7 chauffeur-driven 12+1 Seater AC Force Tempo Travellers with LED TV and Innova Crysta, Ertiga & Etios cars in Ongole.',
+      'Tempo Travels in Ongole with 24/7 chauffeur-driven 12+1 Seater AC Force Tempo Travellers (LED TV) and Innova Crysta, Ertiga & Etios cars.',
     heading: 'Tempo Travellers, AC Cars & Airport Transfers',
   },
   {

@@ -117,6 +117,30 @@ const ROUTES = [
       'All-India 12+1 AC Tempo tours from Ongole to Arunachalam, Madurai, Rameswaram, Pondicherry, Nagore–Velankanni, Kerala & Karnataka. Call +91 94925 49639.',
     heading: 'All-India Tempo Traveller Packages from Ongole',
   },
+  {
+    slug: 'tempo-travels-ongole',
+    name: 'Tempo Travels Ongole',
+    title: 'Ongole Tempo Travels - Tempo Travels in Ongole | Sri Sai Travels',
+    description:
+      'Trusted Tempo Travels in Ongole with 30+ years experience. Priority 12+1 Seater AC Force Tempo Traveller with push-back seats & LED TV, plus Innova Crysta, Ertiga & Etios cars. Call +91 94925 49639.',
+    heading: 'Ongole Tempo Travels - 12+1 Seater AC Tempo Traveller & Cars',
+  },
+  {
+    slug: 'wedding-tempo-traveller-ongole',
+    name: 'Wedding Tempo & Cars',
+    title: 'Wedding Tempo Traveller & AC Cars in Ongole - Sri Sai Travels',
+    description:
+      'Punctual 12+1 Seater AC Tempo Travellers & chauffeur-driven AC cars in Ongole for weddings, receptions, muhurtham transfers & guest pickups. Custom packages available. Call +91 94925 49639.',
+    heading: 'Wedding Tempo Traveller & Guest Transport in Ongole',
+  },
+  {
+    slug: 'hyderabad-airport-tempo-car-ongole',
+    name: 'Hyderabad Airport',
+    title: 'Ongole to Hyderabad Airport (RGIA) Tempo & Car - 24/7 | Sri Sai Travels',
+    description:
+      '24/7 Ongole to Hyderabad (RGIA), Bengaluru (BLR) & Vijayawada airport pickup and drop in 12+1 Seater AC Force Tempo Traveller or Innova Crysta, Ertiga & Etios cars. Call +91 94925 49639.',
+    heading: '24/7 Ongole to Hyderabad (RGIA) & Bengaluru Airport Tempo & Cars',
+  },
 ];
 
 const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });

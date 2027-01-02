@@ -181,7 +181,7 @@ export function SiteHeader({
 
   return (
     <header
-      className={`gpu-layer fixed top-0 right-0 left-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
+      className={`fixed top-0 right-0 left-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
         scrolled || !isHome || mobileMenuOpen
           ? 'border-b border-white/[0.1] bg-[#120D0B] shadow-[0_8px_32px_rgba(0,0,0,0.55)]'
           : 'border-b border-transparent bg-gradient-to-b from-[#120D0B]/85 via-[#120D0B]/40 to-transparent'

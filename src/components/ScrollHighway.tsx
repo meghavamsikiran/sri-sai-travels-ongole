@@ -607,34 +607,36 @@ export const ScrollHighway = memo(function ScrollHighway({
       <div className="sticky top-[60px] flex h-[calc(100svh-60px)] min-h-[520px] w-full flex-col justify-between overflow-hidden bg-[#120D0B] sm:top-[68px] sm:h-[calc(100svh-68px)] sm:min-h-[600px]">
         {/* Desktop Full-Bleed Real Destination Photography Layers (lg+) */}
         <div className="pointer-events-none absolute inset-0 hidden overflow-hidden bg-[#120D0B] lg:block">
-          {stops.map((stop, i) => {
-            const isActive = activeStop === i;
-            return (
-              <motion.div
-                key={stop.img}
-                initial={false}
-                animate={{
-                  opacity: isActive ? 1 : 0,
-                  scale: prefersReducedMotion ? 1.05 : isActive ? 1.06 : 1.12,
-                }}
-                transition={{
-                  opacity: { duration: 0.72, ease: [0.22, 1, 0.36, 1] },
-                  scale: { duration: isActive ? 6.5 : 0.8, ease: 'easeOut' },
-                }}
-                style={{ y: bgY }}
-                className="gpu-layer absolute inset-0"
-              >
-                <img
-                  src={stop.img}
-                  alt={stop.name}
-                  loading={isActive ? 'eager' : 'lazy'}
-                  decoding="async"
-                  style={{ objectPosition: stop.objectPos }}
-                  className="h-full w-full object-cover"
-                />
-              </motion.div>
-            );
-          })}
+          <motion.div style={{ y: bgY }} className="absolute inset-0">
+            {stops.map((stop, i) => {
+              const isActive = activeStop === i;
+              const shouldPreload = Math.abs(activeStop - i) <= 1 || i === 0;
+              return (
+                <motion.div
+                  key={stop.img}
+                  initial={false}
+                  animate={{
+                    opacity: isActive ? 1 : 0,
+                    scale: prefersReducedMotion ? 1.05 : isActive ? 1.06 : 1.12,
+                  }}
+                  transition={{
+                    opacity: { duration: 0.72, ease: [0.22, 1, 0.36, 1] },
+                    scale: { duration: isActive ? 6.5 : 0.8, ease: 'easeOut' },
+                  }}
+                  className="absolute inset-0"
+                >
+                  <img
+                    src={stop.img}
+                    alt={stop.name}
+                    loading={shouldPreload ? 'eager' : 'lazy'}
+                    decoding="async"
+                    style={{ objectPosition: stop.objectPos }}
+                    className="h-full w-full object-cover"
+                  />
+                </motion.div>
+              );
+            })}
+          </motion.div>
 
           {/* Editorial scrims: crisp dark reading zone left & bottom, open golden monument view right/center */}
           <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(18,13,11,0.92)_0%,rgba(18,13,11,0.66)_36%,rgba(18,13,11,0.2)_66%,rgba(18,13,11,0.62)_100%)]" />
@@ -705,12 +707,13 @@ export const ScrollHighway = memo(function ScrollHighway({
         <div className="relative z-20 mx-4 mt-2.5 flex-1 max-h-[33svh] min-h-[150px] overflow-hidden rounded-2xl border border-[#E28F6E]/22 bg-[#1B1411] shadow-[0_14px_38px_rgba(0,0,0,0.55)] sm:mx-8 sm:mt-3.5 sm:max-h-[36svh] sm:min-h-[220px] lg:hidden">
           {stops.map((stop, i) => {
             const isActive = activeStop === i;
+            const shouldPreload = Math.abs(activeStop - i) <= 1 || i === 0;
             return (
               <motion.img
                 key={`mob-${stop.img}`}
                 src={stop.img}
                 alt={stop.name}
-                loading={isActive ? 'eager' : 'lazy'}
+                loading={shouldPreload ? 'eager' : 'lazy'}
                 decoding="async"
                 initial={false}
                 animate={{
@@ -722,7 +725,7 @@ export const ScrollHighway = memo(function ScrollHighway({
                   scale: { duration: isActive ? 5.5 : 0.7, ease: 'easeOut' },
                 }}
                 style={{ objectPosition: stop.objectPos }}
-                className="gpu-layer absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover"
               />
             );
           })}

@@ -221,9 +221,18 @@ export default function App() {
   });
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 36);
-      setShowMobileDock(window.scrollY > 380);
+    let rafId = 0;
+    const updateScrollState = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      setScrolled((prev) => {
+        const next = y > 36;
+        return prev === next ? prev : next;
+      });
+      setShowMobileDock((prev) => {
+        const next = y > 380;
+        return prev === next ? prev : next;
+      });
       const atlasEl = document.getElementById('route-atlas');
       const footerEl = document.querySelector('footer');
       let shouldHide = false;
@@ -239,11 +248,18 @@ export default function App() {
           shouldHide = true;
         }
       }
-      setHideDock(shouldHide);
+      setHideDock((prev) => (prev === shouldHide ? prev : shouldHide));
     };
-    onScroll();
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(updateScrollState);
+    };
+    updateScrollState();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -531,7 +547,7 @@ export default function App() {
       }}
       aria-label={ui.aria.backToTop}
       title={ui.aria.backToTop}
-      className={`fixed right-4 z-[41] flex h-11 w-11 cursor-pointer touch-manipulation items-center justify-center rounded-full border border-[#E28F6E]/45 bg-[#16100D]/92 text-[#F4C9B6] shadow-[0_14px_34px_rgba(0,0,0,0.6)] backdrop-blur-sm transition-all duration-300 active:scale-95 active:border-[#E28F6E] active:bg-[#E28F6E] active:text-[#120D0B] [@media(hover:hover)]:hover:border-[#E28F6E] [@media(hover:hover)]:hover:bg-[#E28F6E] [@media(hover:hover)]:hover:text-[#120D0B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E] md:right-6 ${
+      className={`fixed right-4 z-[41] flex h-11 w-11 cursor-pointer touch-manipulation items-center justify-center rounded-full border border-[#E28F6E]/45 bg-[#16100D]/95 text-[#F4C9B6] shadow-[0_14px_34px_rgba(0,0,0,0.6)] transition-[opacity,transform,background-color,border-color] duration-300 active:scale-95 active:border-[#E28F6E] active:bg-[#E28F6E] active:text-[#120D0B] [@media(hover:hover)]:hover:border-[#E28F6E] [@media(hover:hover)]:hover:bg-[#E28F6E] [@media(hover:hover)]:hover:text-[#120D0B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E28F6E] md:right-6 ${
         dockVisible ? 'bottom-[calc(max(1rem,env(safe-area-inset-bottom))+64px)]' : 'bottom-safe'
       } ${
         showBackToTop
@@ -985,7 +1001,7 @@ export default function App() {
                         <span>{formatCategoryLabel(trip)}</span>
                       </div>
 
-                      <div className="absolute right-3.5 bottom-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#120D0B]/88 px-3 py-1.5 text-[10px] font-semibold tracking-[0.1em] text-[#FAF3EC] shadow-md backdrop-blur-sm transition duration-300 group-hover:bg-[#E28F6E] group-hover:text-[#120D0B]">
+                      <div className="absolute right-3.5 bottom-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#120D0B]/92 px-3 py-1.5 text-[10px] font-semibold tracking-[0.1em] text-[#FAF3EC] shadow-md transition duration-300 group-hover:bg-[#E28F6E] group-hover:text-[#120D0B]">
                         <Images className="h-3.5 w-3.5" aria-hidden="true" />
                         <span className="tabular-nums">{sectionPhotoCount}</span>
                         <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
